@@ -78,7 +78,7 @@ jobs:
       - name: Data-quality gate
         id: gate
         continue-on-error: true
-        run: python scripts/check_data.py --baseline "$RUNNER_TEMP/index.before.json" --report "$RUNNER_TEMP/report.md"
+        run: python scripts/check_data.py --baseline "$RUNNER_TEMP/index.before.json" --summary data/summary.json --report "$RUNNER_TEMP/report.md"
 
       - name: Tests and site build
         id: build

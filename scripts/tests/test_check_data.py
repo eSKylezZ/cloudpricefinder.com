@@ -46,3 +46,17 @@ def test_stale_provider_is_warning_not_failure():
 def test_fails_when_empty():
     ok, problems, _ = check({"providers": []}, None, now=NOW)
     assert not ok
+
+
+def test_failed_fetch_flagged_stale_with_reason():
+    ok, _, report = check(idx(aws=(7800, FRESH), gcp=(185, FRESH)), idx(aws=(7762, OLD), gcp=(185, OLD)),
+                          now=NOW, fetch_errors={"gcp": "GCP authentication failed"})
+    assert ok
+    assert "`gcp`: GCP authentication failed" in report
+
+
+def test_monthly_provider_within_backstop_not_stale():
+    # AWS only re-downloads when AWS publishes (~monthly): 3 weeks old is fine.
+    three_weeks = "2026-11-15T00:00:00+00:00"
+    ok, _, report = check(idx(aws=(7800, three_weeks)), idx(aws=(7762, OLD)), now=NOW)
+    assert ok and "Stale providers" not in report

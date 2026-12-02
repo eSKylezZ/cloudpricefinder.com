@@ -14,7 +14,7 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
 ### Data Collection (Python)
 
 - `scripts/fetch_{provider}.py` — provider-specific fetchers
-  - `fetch_aws.py` — AWS Pricing API (streaming `ijson`); on-demand + RI + Savings Plans; regions auto-discovered from EC2 region index
+  - `fetch_aws.py` — AWS Pricing API (streaming `ijson`); on-demand + RI + Savings Plans; regions auto-discovered from EC2 region index; regions processed in parallel (`AWS_FETCH_WORKERS`); Savings Plans downloaded only for `PRIMARY_PRICE_REGIONS`; skips all downloads when the published `sourceVersion` matches AWS's current (~monthly) publication (`AWS_FORCE_FETCH=1` overrides)
   - `fetch_azure.py` — Azure Retail Prices API; Consumption + Reservation rows; global API, no region filter needed
   - `fetch_gcp.py` — GCP Cloud Billing Catalog API; on-demand + CUD commitments; regions derived from SKU serviceRegions data
   - `fetch_oci.py` — Oracle cetools API; on-demand only (commitment pricing is account-level); 33 regions
@@ -24,7 +24,7 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
   - `fetch_vultr.py` — Vultr Plans API; on-demand; cloud compute, high-frequency, optimized, GPU tiers
 - `scripts/orchestrator.py` — runs fetchers in parallel; `PROVIDER_CONFIG` controls which are enabled
 - `scripts/aggregate.py` — consumes the newer of `data/providers/{p}.json` / `{p}.raw.json`, produces three-tier output; providers with no fresh data reuse their published `data/instances/{p}` (never dropped); records are sorted with a stable key so output is deterministic; `build_equivalents` stores a representative `instanceType` per family match
-- `scripts/check_data.py` — data-quality gate: fails if a provider vanished or shrank > 30% vs the previous index; flags providers older than 10 days as stale
+- `scripts/check_data.py` — data-quality gate: fails if a provider vanished or shrank > 30% vs the previous index; flags providers whose fetch failed this run (or older than 45 days) as stale
 - `scripts/copy-data.mjs` — post-build step; copies `data/` (minus raw provider files and legacy `all_instances.json`/`summary.json`) plus `_headers`/`_redirects` into `dist/`
 - `scripts/utils/` — `data_validator.py`, `data_normalizer.py`, `currency_converter.py`
 

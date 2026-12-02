@@ -525,11 +525,15 @@ def build_index(
         stamps = [
             str(i["lastUpdated"]) for insts in families.values() for i in insts if i.get("lastUpdated")
         ]
+        # Upstream publication version (AWS) — only when every record agrees,
+        # so a partial or mixed dataset never looks up to date.
+        versions = {i.get("sourceVersion") for insts in families.values() for i in insts}
         providers_meta.append({
             "id": provider,
             # Newest record timestamp: shows when this provider's data was last
             # actually fetched (stays old when published data was reused).
             "lastUpdated": max(stamps) if stamps else None,
+            **({"sourceVersion": versions.pop()} if len(versions) == 1 and None not in versions else {}),
             "instanceCount": instance_counts.get(provider, 0),
             "familyCount": len(families),
             "regionCount": len(regions),

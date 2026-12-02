@@ -127,13 +127,15 @@ cloudpricefinder/
    - `data/instances/{provider}/{id}.json` — single-instance detail with regional pricing
 
    If a provider has no fresh data (fetch failed, no credentials), its previously published data is reused rather than dropped, and it shows as stale.
-3. **Check** — `scripts/check_data.py` compares the new index with the published one and fails if a provider vanished or shrank by more than 30%.
+3. **Check** — `scripts/check_data.py` compares the new index with the published one and fails if a provider vanished or shrank by more than 30%, and lists providers whose fetch failed as stale.
 4. **Build** — `npm run build` runs Astro's static build and copies `data/` to `dist/data/`.
 5. **Deploy** — Cloudflare Pages builds and serves `main` from the edge.
 
 ### Automated data refresh
 
 `.github/workflows/data-refresh.yml` runs every Sunday at 04:00 UTC (or on demand from the Actions tab, optionally for specific providers). It fetches, aggregates, runs the data-quality gate, tests and a full site build, then opens a PR from `automation/pricing-data` and squash-merges it when everything passes. If a check fails, the PR stays open with the report and the run fails, so GitHub emails you.
+
+AWS only publishes new EC2 prices about once a month, so the job checks AWS's version first and skips the ~11 GB download when nothing has changed; most weeks the whole run takes a few minutes.
 
 One-time setup:
 

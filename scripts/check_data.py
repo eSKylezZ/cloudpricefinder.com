@@ -9,15 +9,18 @@ published one and fails (exit 1) if the refresh looks broken:
   - a provider that was published before is now missing
   - a provider's instance count dropped by more than --max-drop (default 30%)
 
-Providers whose newest record is older than --stale-days are reported as
-stale (a warning, not a failure: aggregate.py reuses published data when a
-fetch fails, so the site keeps working).
+Providers are reported as stale (a warning, not a failure — aggregate.py
+reuses published data when a fetch fails, so the site keeps working) when
+their fetch failed this run (errors in the orchestrator's --summary file) or,
+as a backstop, when their newest record is older than --stale-days. AWS
+legitimately ages up to ~5 weeks: it is only re-downloaded when AWS
+publishes a new price version (about monthly).
 
 Writes a Markdown report to stdout, to --report if given, and to
 $GITHUB_STEP_SUMMARY when running in GitHub Actions.
 
 Usage:
-    python scripts/check_data.py --baseline /tmp/index.before.json [--report report.md]
+    python scripts/check_data.py --baseline /tmp/index.before.json         [--summary data/summary.json] [--report report.md]
 """
 
 from __future__ import annotations
@@ -63,8 +66,9 @@ def check(
     new_index: dict[str, Any],
     baseline: dict[str, Any] | None,
     max_drop: float = 0.30,
-    stale_days: float = 10.0,
+    stale_days: float = 45.0,
     now: datetime | None = None,
+    fetch_errors: dict[str, str] | None = None,
 ) -> tuple[bool, list[str], str]:
     """Return (ok, problems, markdown_report)."""
     now = now or datetime.now(timezone.utc)
@@ -72,6 +76,7 @@ def check(
     old = _providers(baseline)
     problems: list[str] = []
     stale: list[str] = []
+    fetch_errors = fetch_errors or {}
 
     if sum(p.get("instanceCount", 0) for p in new.values()) == 0:
         problems.append("No instances in the new index.")
@@ -93,7 +98,7 @@ def check(
                     f"more than the {max_drop:.0%} limit."
                 )
         age = _age_days(new.get(pid, {}).get("lastUpdated"), now)
-        if pid in new and (age is None or age > stale_days):
+        if pid in new and (pid in fetch_errors or age is None or age > stale_days):
             stale.append(pid)
         fetched = new.get(pid, {}).get("lastUpdated") or "—"
         status = "⚠️ stale" if pid in stale else ("❌ missing" if pid not in new else "✅")
@@ -109,10 +114,10 @@ def check(
         "",
     ]
     if stale:
-        lines.append(
-            f"**Stale providers** (no fresh data in the last {stale_days:g} days, published data kept): "
-            + ", ".join(f"`{p}`" for p in stale)
-        )
+        lines.append("**Stale providers** (previously published data kept):")
+        for p in stale:
+            reason = fetch_errors.get(p) or f"no fresh data in {stale_days:g} days"
+            lines.append(f"- `{p}`: {str(reason)[:200]}")
         lines.append("")
     if problems:
         lines.append("### ❌ Checks failed")
@@ -128,21 +133,26 @@ def main() -> int:
     parser.add_argument("--baseline", type=Path, help="previously published index.json to compare against")
     parser.add_argument("--report", type=Path, help="also write the Markdown report here")
     parser.add_argument("--max-drop", type=float, default=0.30, help="max allowed per-provider drop (0.30 = 30%%)")
-    parser.add_argument("--stale-days", type=float, default=10.0, help="flag providers older than this many days")
+    parser.add_argument("--stale-days", type=float, default=45.0, help="flag providers older than this many days")
+    parser.add_argument("--summary", type=Path, help="orchestrator summary.json; providers with errors are flagged stale")
     args = parser.parse_args()
 
     new_index = _load(args.index)
     if new_index is None:
         print(f"ERROR: {args.index} not found", file=sys.stderr)
         return 1
-    ok, _problems, report = check(new_index, _load(args.baseline), args.max_drop, args.stale_days)
+    summary = _load(args.summary) or {}
+    errors = summary.get("errors") if isinstance(summary.get("errors"), dict) else {}
+    ok, _problems, report = check(
+        new_index, _load(args.baseline), args.max_drop, args.stale_days, fetch_errors=errors
+    )
 
     print(report)
     if args.report:
         args.report.write_text(report, encoding="utf-8")
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8") as f:
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        with open(step_summary, "a", encoding="utf-8") as f:
             f.write(report)
     return 0 if ok else 1
 

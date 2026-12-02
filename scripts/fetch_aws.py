@@ -648,6 +648,53 @@ def _fetch_savings_plans_for_region(
 # Per-region processing
 # ---------------------------------------------------------------------------
 
+def _version_from_url(url: str, service: str) -> Optional[str]:
+    """Extract the publication version id from a pricing URL, e.g.
+    /offers/v1.0/aws/AmazonEC2/20261201195509/us-east-1/index.json -> 20261201195509."""
+    m = re.search(rf"/{service}/(\d{{8,}})/", url)
+    return m.group(1) if m else None
+
+
+def _current_source_version(session: requests.Session, region_url_map: Dict[str, str]) -> Optional[str]:
+    """Return 'ec2-<ver>+sp-<ver>' for the currently published AWS pricing, or
+    None if either version can't be determined (then a full fetch runs)."""
+    ec2_versions = {_version_from_url(u, "AmazonEC2") for u in region_url_map.values()}
+    try:
+        sp_index = get_json(session, SP_INDEX_URL, timeout=REQUEST_TIMEOUT)
+    except Exception as exc:
+        logger.warning(f"Could not read Savings Plan index for version check: {exc}")
+        return None
+    sp_versions = {
+        _version_from_url(r.get("versionUrl", ""), "AWSComputeSavingsPlan") for r in sp_index.get("regions", [])
+    }
+    if len(ec2_versions) != 1 or len(sp_versions) != 1 or None in ec2_versions | sp_versions:
+        return None  # mixed or unknown versions: don't risk skipping
+    return f"ec2-{ec2_versions.pop()}+sp-{sp_versions.pop()}"
+
+
+def _published_source_version() -> Optional[str]:
+    """The AWS sourceVersion recorded in the published data/index.json, if any."""
+    index_path = _REPO_ROOT / "data" / "index.json"
+    try:
+        with open(index_path, encoding="utf-8") as f:
+            index = json.load(f)
+    except (OSError, ValueError):
+        return None
+    for provider in index.get("providers", []):
+        if provider.get("id") == "aws":
+            return provider.get("sourceVersion")
+    return None
+
+
+def _load_published_aws_records() -> List[Dict[str, Any]]:
+    """Previously published AWS instance records (data/instances/aws/*.json)."""
+    records = []
+    for path in sorted((_REPO_ROOT / "data" / "instances" / "aws").glob("*.json")):
+        with open(path, encoding="utf-8") as f:
+            records.append(json.load(f))
+    return records
+
+
 def _region_worker(job: Tuple[str, str]) -> Tuple[str, Any, Optional[str]]:
     """Process one region in a worker process: (region, result, error)."""
     region, region_url = job
@@ -934,6 +981,23 @@ def fetch_aws_data(
 
     logger.info(f"EC2 region index has {len(region_url_map)} regions")
 
+    # AWS publishes EC2 and Savings Plan prices as one version for all regions,
+    # roughly monthly. If the published data already came from these versions,
+    # reuse it instead of downloading ~11 GB of identical files.
+    source_version = _current_source_version(session, region_url_map)
+    logger.info(f"AWS source version: {source_version}")
+    if explicit_regions is None and os.environ.get("AWS_FORCE_FETCH") != "1":
+        published_version = _published_source_version()
+        if source_version and source_version == published_version:
+            published = _load_published_aws_records()
+            if published:
+                logger.info(
+                    f"AWS pricing unchanged since last publish ({source_version}) — "
+                    f"reusing {len(published)} published records, nothing downloaded. "
+                    "Set AWS_FORCE_FETCH=1 to fetch anyway."
+                )
+                return published
+
     # Determine which regions to process — discover dynamically when no --regions flag given.
     if explicit_regions is None:
         regions = sorted(
@@ -1046,6 +1110,14 @@ def fetch_aws_data(
         else:
             invalid_count += 1
     logger.info(f"Validation: {valid_count} valid, {invalid_count} invalid records")
+
+    # Record which AWS publication this data came from, so the next run can
+    # skip downloading if nothing changed. Only complete runs are stamped.
+    if explicit_regions is None and source_version:
+        for rec in merged:
+            rec["sourceVersion"] = source_version
+        for rec in ebs_records:
+            rec["sourceVersion"] = source_version
 
     # Step 6: Write output
     if output_path is None:
