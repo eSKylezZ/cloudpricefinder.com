@@ -1,5 +1,5 @@
-requests>=2.33.1
-beautifulsoup4>=4.14.3
-python-dotenv>=1.2.2
-ijson>=3.5.0
-google-auth>=2.52.0
+requests>=2.34.2
+ijson>=3.6.0
+google-auth>=2.63.1
+# Only used by scripts/extras/fetch_ai.py
+beautifulsoup4>=4.15.0
