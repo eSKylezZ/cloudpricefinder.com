@@ -2,9 +2,9 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { providerBadge } from '../lib/providers';
+import { providerBadge, providerLabel } from '../lib/providers';
 import { describeDate } from '../lib/seo-instances';
-import { BLEND_INPUT_RATIO, VENDOR_ORDER, groupModelsByHost, hostName, type AiModelRecord, type ModelGroup } from '../lib/model-match';
+import { BLEND_INPUT_RATIO, VENDOR_ORDER, groupModelsByHost, hostName, vendorMaker, type AiModelRecord, type ModelGroup } from '../lib/model-match';
 
 // Build time: every provider's AI token prices from data/products (AWS Bedrock,
 // Vertex AI, Azure, OCI, OVHcloud, Scaleway, Verda, first-party vendor APIs …).
@@ -23,6 +23,18 @@ const groups = groupModelsByHost(records, 2);
 const vendors = VENDOR_ORDER.map((vendor) => ({ vendor, models: groups.filter((g) => g.vendor === vendor) })).filter((v) => v.models.length > 0);
 const hostIds = [...new Set(groups.flatMap((g) => g.offers.map((o) => o.provider)))];
 const hosts = hostIds.map(hostName).sort((a, b) => a.localeCompare(b));
+
+// Maker filter buttons, in page order, with model counts.
+const makers = [...new Set(VENDOR_ORDER.map(vendorMaker))]
+  .map((maker) => ({ maker, count: groups.filter((g) => g.maker === maker).length }))
+  .filter((m) => m.count > 0);
+const maxHosts = Math.max(...groups.map((g) => g.offers.length));
+const hostSteps = [3, 4].filter((n) => n <= maxHosts);
+
+// Summary: most hosts first, then cheapest blended price.
+const summary = [...groups].sort(
+  (a, b) => b.offers.length - a.offers.length || a.offers[0].blended - b.offers[0].blended || a.displayName.localeCompare(b.displayName, 'en', { numeric: true }),
+);
 
 // "Prices as of": newest record per host among the offers shown.
 const hostDates = hostIds
@@ -50,7 +62,13 @@ function vs(pct: number): string {
   if (pct < 0.05) return 'Cheapest';
   return pct < 1 ? '+<1%' : `+${Math.round(pct)}%`;
 }
-const searchText = (g: ModelGroup) => [g.displayName, g.key, g.vendor, ...g.offers.flatMap((o) => [o.host, o.name])].join(' ').toLowerCase();
+function spread(g: ModelGroup): string {
+  const pct = g.offers[g.offers.length - 1].vsCheapestPct;
+  if (pct < 0.05) return 'Same';
+  return pct < 1 ? '+<1%' : `+${Math.round(pct)}%`;
+}
+const searchText = (g: ModelGroup) => [g.displayName, g.key, g.vendor, g.maker, ...g.offers.flatMap((o) => [o.host, o.name, providerLabel(o.provider)])].join(' ').toLowerCase();
+const filterAttrs = (g: ModelGroup) => ({ 'data-model': g.key, 'data-search': searchText(g), 'data-maker': g.maker, 'data-hosts': g.offers.length });
 
 const featured = ['gpt-oss-120b', 'llama-3-3-70b', 'claude-sonnet-5-5', 'deepseek-v3-2']
   .map((k) => groups.find((g) => g.key === k)?.displayName)
@@ -71,6 +89,11 @@ const jsonLd = {
     url: `https://cloudpricefinder.com/ai-models/#${slug(g)}`,
   })),
 };
+
+// Dark mode remaps --color-white to a dark surface (only plain .text-white is
+// rescued in global.css), so pressed pills use the remapped gray-900 instead.
+const pill =
+  'px-3 py-1 min-h-[32px] rounded-full border border-gray-300 text-sm text-gray-700 hover:border-primary-500 hover:text-primary-700 aria-pressed:bg-primary-600 aria-pressed:border-primary-600 aria-pressed:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500';
 ---
 
 <BaseLayout {title} {description}>
@@ -84,125 +107,183 @@ const jsonLd = {
     </nav>
 
     <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Same model, many hosts: LLM API prices</h1>
-    <p class="text-gray-600 mb-3 max-w-3xl">
-      Many models are sold by more than one cloud. gpt-oss, Llama, DeepSeek, Qwen and GLM run on AWS Bedrock,
-      Vertex AI, Azure, OCI and the European clouds, and Claude, Gemini and Grok are sold both by their makers and by
-      the big clouds. Each table below shows one model's standard on-demand token price on every host
-      that serves it, cheapest first. Only models with two or more hosts are listed: {groups.length} models across
-      {hosts.length} hosts.
+    <p class="text-gray-600 mb-2 max-w-3xl">
+      Open-weight models (gpt-oss, Llama, DeepSeek, Qwen, GLM) run on several clouds, and Claude, Gemini and Grok are
+      sold both by their makers and by the big clouds. Here are {groups.length} models with two or more of
+      {hosts.length} hosts, with each host's standard on-demand token price.
     </p>
     <p class="text-sm text-gray-600 mb-6 max-w-3xl">
-      Prices are in US dollars per million tokens (EUR prices are converted).
-      <strong class="font-semibold text-gray-800">Blended</strong> assumes {BLEND_INPUT_RATIO} input tokens for every output token:
-      (3 × input + output) ÷ 4. "vs cheapest" compares blended prices.
+      US dollars per million tokens (EUR prices converted).
+      <strong class="font-semibold text-gray-800">Blended</strong> assumes {BLEND_INPUT_RATIO} input tokens per output
+      token: (3 × input + output) ÷ 4. <strong class="font-semibold text-gray-800">Spread</strong> is how much more the
+      dearest host charges than the cheapest.
     </p>
 
-    <div class="mb-6 max-w-md">
-      <label for="model-filter" class="block text-sm font-medium text-gray-700 mb-1">Filter by model or host</label>
-      <input
-        id="model-filter"
-        type="search"
-        autocomplete="off"
-        placeholder="e.g. llama, gpt-oss, Bedrock, Scaleway"
-        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-        aria-describedby="model-filter-status"
-      />
-      <p id="model-filter-status" class="mt-1 text-xs text-gray-500" aria-live="polite">Showing all {groups.length} models.</p>
-    </div>
-
-    <nav aria-label="Models" class="mb-8 space-y-2 text-sm">
-      {vendors.map(({ vendor, models }) => (
-        <div class="flex flex-wrap items-baseline gap-2" data-toc-vendor={vendor}>
-          <span class="font-semibold text-gray-700 mr-1">{vendor}</span>
-          {models.map((g) => (
-            <a
-              href={`#${slug(g)}`}
-              data-toc-model={g.key}
-              class="px-2.5 py-1 rounded-full border border-gray-200 text-gray-700 hover:border-primary-400 hover:text-primary-700"
-            >
-              {g.displayName}<span class="sr-only">, {g.offers.length} hosts</span><span class="text-gray-400" aria-hidden="true"> · {g.offers.length}</span>
-            </a>
+    <div class="mb-4 space-y-3" role="group" aria-labelledby="filters-label">
+      <h2 id="filters-label" class="sr-only">Filter models</h2>
+      <div class="max-w-md">
+        <label for="model-filter" class="block text-sm font-medium text-gray-700 mb-1">Search models or hosts</label>
+        <input
+          id="model-filter"
+          type="search"
+          autocomplete="off"
+          placeholder="e.g. llama, gpt-oss, Bedrock, Scaleway"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          aria-describedby="model-filter-status"
+        />
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Maker">
+        <span class="text-sm font-medium text-gray-700 mr-1" aria-hidden="true">Maker:</span>
+        <button type="button" class={pill} data-maker-btn="" aria-pressed="true">All</button>
+        {makers.map(({ maker, count }) => (
+          <button type="button" class={pill} data-maker-btn={maker} aria-pressed="false">
+            {maker}<span class="sr-only">, {count} models</span>
+          </button>
+        ))}
+      </div>
+      {hostSteps.length > 0 && (
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Number of hosts">
+          <span class="text-sm font-medium text-gray-700 mr-1" aria-hidden="true">Hosts:</span>
+          <button type="button" class={pill} data-hosts-btn="2" aria-pressed="true">Any</button>
+          {hostSteps.map((n) => (
+            <button type="button" class={pill} data-hosts-btn={n} aria-pressed="false">{n}+<span class="sr-only"> hosts</span></button>
           ))}
         </div>
-      ))}
-    </nav>
+      )}
+      <p id="model-filter-status" class="text-sm text-gray-600" role="status" aria-live="polite">Showing all {groups.length} models.</p>
+    </div>
+
+    <div class="mb-10 overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+      <table class="w-full text-sm" id="model-summary">
+        <caption class="sr-only">
+          Models with more than one host: number of hosts, cheapest host, blended price there in US dollars per million tokens, and
+          price spread between hosts. Sorted by number of hosts, then price.
+        </caption>
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+            <th scope="col" class="px-3 sm:px-4 py-2.5">Model</th>
+            <th scope="col" class="hidden sm:table-cell px-3 py-2.5">Maker</th>
+            <th scope="col" class="px-3 py-2.5">Hosts</th>
+            <th scope="col" class="hidden md:table-cell px-3 py-2.5">Cheapest host</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Blended<span class="hidden sm:inline"> $/M</span></th>
+            <th scope="col" class="px-3 sm:px-4 py-2.5 text-right">Spread</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {summary.map((g) => (
+            <tr {...filterAttrs(g)} class="hover:bg-gray-50">
+              <th scope="row" class="px-3 sm:px-4 py-2 text-left font-medium">
+                <a href={`#${slug(g)}`} data-open-model class="text-primary-700 hover:underline">{g.displayName}</a>
+                <span class="sm:hidden block text-xs font-normal text-gray-500">{g.maker}</span>
+              </th>
+              <td class="hidden sm:table-cell px-3 py-2 text-gray-600 whitespace-nowrap">{g.maker}</td>
+              <td class="px-3 py-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="tabular-nums font-semibold text-gray-800 w-3 text-right">{g.offers.length}</span>
+                  <ul class="hidden md:flex flex-wrap gap-1" aria-label={`Hosts: ${g.offers.map((o) => o.host).join(', ')}`}>
+                    {g.offers.map((o) => (
+                      <li class={`px-1.5 py-px rounded text-[11px] leading-4 font-semibold whitespace-nowrap ${providerBadge(o.provider)}`} title={o.host}>
+                        {providerLabel(o.provider)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </td>
+              <td class="hidden md:table-cell px-3 py-2 text-gray-700 whitespace-nowrap">{g.offers[0].host}</td>
+              <td class="px-3 py-2 text-right tabular-nums">
+                <span class="font-semibold text-gray-900">{usd(g.offers[0].blended)}</span>
+                <span class="md:hidden block text-xs text-gray-500 whitespace-nowrap">{providerLabel(g.offers[0].provider)}</span>
+              </td>
+              <td class="px-3 sm:px-4 py-2 text-right tabular-nums text-gray-600 whitespace-nowrap">{spread(g)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl font-bold text-gray-900 mb-1">Prices on every host</h2>
+    <p class="text-sm text-gray-600 mb-5">Open a model to see input, output, cached and blended prices and context window per host, cheapest first.</p>
 
     {vendors.map(({ vendor, models }) => (
-      <section class="mb-10" aria-labelledby={vendorSlug(vendor)} data-vendor-section={vendor}>
-        <h2 id={vendorSlug(vendor)} class="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-1">{vendor}</h2>
-
-        {models.map((g) => (
-          <section id={slug(g)} class="mb-8 scroll-mt-20" aria-labelledby={`h-${slug(g)}`} data-model={g.key} data-search={searchText(g)}>
-            <h3 id={`h-${slug(g)}`} class="text-lg font-semibold text-gray-900 mb-1">
-              <a href={`#${slug(g)}`} class="hover:text-primary-700 hover:underline">{g.displayName}</a>
-            </h3>
-            <p class="text-sm text-gray-600 mb-2">
-              {g.offers.length} hosts · cheapest: <strong class="font-semibold text-gray-800">{g.offers[0].host}</strong> at {usd(g.offers[0].blended)}/M blended
-            </p>
-            <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
-              <table class="w-full text-sm">
-                <caption class="sr-only">{g.displayName} token prices by host, US dollars per million tokens, cheapest first</caption>
-                <thead>
-                  <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                    <th scope="col" class="px-4 py-2.5">Host</th>
-                    <th scope="col" class="px-4 py-2.5 text-right">Input $/M</th>
-                    <th scope="col" class="px-4 py-2.5 text-right">Output $/M</th>
-                    <th scope="col" class="px-4 py-2.5 text-right">Cached $/M</th>
-                    <th scope="col" class="px-4 py-2.5 text-right">Blended $/M</th>
-                    <th scope="col" class="px-4 py-2.5 text-right">Context</th>
-                    <th scope="col" class="px-4 py-2.5 text-right">vs cheapest</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100">
-                  {g.offers.map((o) => {
-                    const cheapest = o.vsCheapestPct < 0.05;
-                    return (
-                      <tr class={cheapest ? 'bg-emerald-50/40' : ''}>
-                        <th scope="row" class="px-4 py-2.5 text-left font-normal whitespace-nowrap">
-                          <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(o.provider)}`}>{o.host}</span>
-                          <span class="block mt-0.5 text-xs text-gray-500 font-mono">{o.name}</span>
-                        </th>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-700">{usd(o.input)}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-700">{usd(o.output)}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-600">{usd(o.cached)}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums font-semibold text-gray-900">{usd(o.blended)}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-600">{ctx(o.contextK)}</td>
-                        <td class={`px-4 py-2.5 text-right tabular-nums whitespace-nowrap ${cheapest ? 'font-semibold text-emerald-700' : 'text-gray-600'}`}>{vs(o.vsCheapestPct)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        ))}
+      <section class="mb-6" aria-labelledby={vendorSlug(vendor)} data-vendor-section={vendor}>
+        <h3 id={vendorSlug(vendor)} class="text-base font-semibold text-gray-900 mb-2">{vendor}</h3>
+        <div class="overflow-hidden rounded-lg border border-gray-200 bg-white divide-y divide-gray-200">
+          {models.map((g) => (
+            <details id={slug(g)} class="group scroll-mt-20" {...filterAttrs(g)}>
+              <summary class="flex cursor-pointer list-none items-center gap-3 px-3 sm:px-4 py-2 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 [&::-webkit-details-marker]:hidden">
+                <svg class="h-3.5 w-3.5 shrink-0 text-gray-500 transition-transform group-open:rotate-90" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M7.2 14.8a1 1 0 0 1 0-1.4L10.6 10 7.2 6.6a1 1 0 1 1 1.4-1.4l4.1 4.1a1 1 0 0 1 0 1.4l-4.1 4.1a1 1 0 0 1-1.4 0Z" clip-rule="evenodd" />
+                </svg>
+                <span class="font-medium text-gray-900">{g.displayName}</span>
+                <span class="ml-auto text-right text-xs sm:text-sm text-gray-600">
+                  {g.offers.length} hosts · from <strong class="font-semibold text-gray-800">{usd(g.offers[0].blended)}</strong>/M<span class="hidden sm:inline"> on {g.offers[0].host}</span>
+                </span>
+              </summary>
+              <div class="overflow-x-auto border-t border-gray-100">
+                <table class="w-full text-sm">
+                  <caption class="sr-only">{g.displayName} token prices by host, US dollars per million tokens, cheapest first</caption>
+                  <thead>
+                    <tr class="bg-gray-50 border-b border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      <th scope="col" class="px-4 py-2">Host</th>
+                      <th scope="col" class="px-4 py-2 text-right">Input $/M</th>
+                      <th scope="col" class="px-4 py-2 text-right">Output $/M</th>
+                      <th scope="col" class="px-4 py-2 text-right">Cached $/M</th>
+                      <th scope="col" class="px-4 py-2 text-right">Blended $/M</th>
+                      <th scope="col" class="px-4 py-2 text-right">Context</th>
+                      <th scope="col" class="px-4 py-2 text-right">vs cheapest</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    {g.offers.map((o) => {
+                      const cheapest = o.vsCheapestPct < 0.05;
+                      return (
+                        <tr class={cheapest ? 'bg-emerald-50/40' : ''}>
+                          <th scope="row" class="px-4 py-2 text-left font-normal whitespace-nowrap">
+                            <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(o.provider)}`}>{o.host}</span>
+                            <span class="block mt-0.5 text-xs text-gray-500 font-mono">{o.name}</span>
+                          </th>
+                          <td class="px-4 py-2 text-right tabular-nums text-gray-700">{usd(o.input)}</td>
+                          <td class="px-4 py-2 text-right tabular-nums text-gray-700">{usd(o.output)}</td>
+                          <td class="px-4 py-2 text-right tabular-nums text-gray-600">{usd(o.cached)}</td>
+                          <td class="px-4 py-2 text-right tabular-nums font-semibold text-gray-900">{usd(o.blended)}</td>
+                          <td class="px-4 py-2 text-right tabular-nums text-gray-600">{ctx(o.contextK)}</td>
+                          <td class={`px-4 py-2 text-right tabular-nums whitespace-nowrap ${cheapest ? 'font-semibold text-emerald-700' : 'text-gray-600'}`}>{vs(o.vsCheapestPct)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ))}
+        </div>
       </section>
     ))}
 
-    <p id="model-filter-empty" class="hidden mb-10 text-gray-600">No model or host matches that filter.</p>
+    <p id="model-filter-empty" class="hidden mb-10 text-gray-600">No model matches these filters.</p>
 
-    <section class="mb-8 max-w-3xl text-sm text-gray-600" aria-labelledby="h-method">
+    <section class="mt-10 mb-8 max-w-3xl text-sm text-gray-600" aria-labelledby="h-method">
       <h2 id="h-method" class="text-lg font-semibold text-gray-900 mb-2">How models are matched and priced</h2>
       <ul class="list-disc pl-5 space-y-1">
         <li>
-          Hosts name the same model differently ("Llama 3.3 70B", "Meta-Llama-3_3-70B-Instruct", "llama-3.3-70b-instruct").
-          Names are matched on model line, version, size and variant, so Llama 3.1 and 3.3, gpt-oss-20b and 120b, or
-          Gemini Flash and Flash-Lite stay separate. Snapshot dates and "instruct" or "preview" labels are ignored.
+          Hosts name models differently ("Llama 3.3 70B", "Meta-Llama-3_3-70B-Instruct", "llama-3.3-70b-instruct"), so names
+          are matched on model line, version, size and variant: Llama 3.1 and 3.3, gpt-oss-20b and 120b, or Gemini Flash and
+          Flash-Lite stay separate. Snapshot dates and "instruct" or "preview" labels are ignored. Each host's own name is
+          shown under it in the price table.
         </li>
         <li>
-          One price per host: the standard on-demand rate. Priority, provisioned-throughput, batch and long-context
-          rates are left out. Where a host has several standard rates (Azure Global vs Data Zone, or Bedrock's
-          per-region rows), the cheapest is shown. Bedrock rows priced under 60% of that model's typical rate are
-          treated as discounted tiers and skipped.
+          One price per host: the standard on-demand rate, without priority, provisioned, batch or long-context rates. Where a
+          host has several standard rates (Azure Global vs Data Zone, Bedrock's per-region rows) the cheapest is shown; Bedrock
+          rows under 60% of the model's typical rate are treated as discounted tiers and skipped.
         </li>
-        <li>Context is the window each host lists. "—" means the host doesn't publish it or the value isn't in our data.</li>
+        <li>Context is the window each host lists ("—" if not published).</li>
         <li>Rate limits, regions, latency and data residency differ between hosts. Check them along with the price.</li>
       </ul>
     </section>
 
     <section class="mb-10 max-w-3xl text-sm text-gray-600" aria-labelledby="h-fresh">
       <h2 id="h-fresh" class="text-lg font-semibold text-gray-900 mb-2">Data freshness</h2>
-      <p class="mb-2">Prices are collected nightly from each host's public pricing API or page. Dates below show when each host's prices were last updated:</p>
+      <p class="mb-2">Prices are collected nightly from each host's public pricing API or page. Last updated:</p>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
         {hostDates.map((h) => (
           <li>
@@ -223,29 +304,77 @@ const jsonLd = {
   const input = document.getElementById('model-filter') as HTMLInputElement | null;
   const status = document.getElementById('model-filter-status');
   const empty = document.getElementById('model-filter-empty');
-  const models = [...document.querySelectorAll<HTMLElement>('[data-model]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('#model-summary tr[data-model]')];
+  const details = [...document.querySelectorAll<HTMLDetailsElement>('details[data-model]')];
   const vendorSections = [...document.querySelectorAll<HTMLElement>('[data-vendor-section]')];
-  const tocVendors = [...document.querySelectorAll<HTMLElement>('[data-toc-vendor]')];
-  const tocLinks = [...document.querySelectorAll<HTMLElement>('[data-toc-model]')];
+  const makerBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-maker-btn]')];
+  const hostBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-hosts-btn]')];
+  const total = rows.length;
+
+  let maker = '';
+  let minHosts = 2;
+
+  function matches(el: HTMLElement, terms: string[]): boolean {
+    const hay = el.dataset.search ?? '';
+    return (
+      terms.every((t) => hay.includes(t)) &&
+      (!maker || el.dataset.maker === maker) &&
+      Number(el.dataset.hosts ?? 0) >= minHosts
+    );
+  }
 
   function applyFilter() {
     const terms = (input?.value ?? '').toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const visible = new Set<string>();
-    for (const el of models) {
-      const hay = el.dataset.search ?? '';
-      const show = terms.every((t) => hay.includes(t));
-      el.hidden = !show;
-      if (show) visible.add(el.dataset.model ?? '');
+    let shown = 0;
+    for (const el of rows) {
+      el.hidden = !matches(el, terms);
+      if (!el.hidden) shown++;
     }
-    for (const sec of vendorSections) sec.hidden = !sec.querySelector('[data-model]:not([hidden])');
-    for (const a of tocLinks) a.hidden = !visible.has(a.dataset.tocModel ?? '');
-    for (const row of tocVendors) row.hidden = !row.querySelector('[data-toc-model]:not([hidden])');
-    empty?.classList.toggle('hidden', visible.size > 0);
-    if (status) {
-      status.textContent = terms.length ? `Showing ${visible.size} of ${models.length} models.` : `Showing all ${models.length} models.`;
-    }
+    for (const el of details) el.hidden = !matches(el, terms);
+    for (const sec of vendorSections) sec.hidden = !sec.querySelector('details[data-model]:not([hidden])');
+    for (const b of makerBtns) b.setAttribute('aria-pressed', String(b.dataset.makerBtn === maker));
+    for (const b of hostBtns) b.setAttribute('aria-pressed', String(Number(b.dataset.hostsBtn) === minHosts));
+    empty?.classList.toggle('hidden', shown > 0);
+    const filtered = terms.length > 0 || maker !== '' || minHosts > 2;
+    if (status) status.textContent = filtered ? `Showing ${shown} of ${total} models.` : `Showing all ${total} models.`;
   }
 
   input?.addEventListener('input', applyFilter);
+  for (const b of makerBtns) {
+    b.addEventListener('click', () => {
+      maker = b.dataset.makerBtn ?? '';
+      applyFilter();
+    });
+  }
+  for (const b of hostBtns) {
+    b.addEventListener('click', () => {
+      minHosts = Number(b.dataset.hostsBtn) || 2;
+      applyFilter();
+    });
+  }
+
+  /** Open (and reveal, if filtered out) the model named in the URL hash. */
+  function openModel(id: string, scroll: boolean) {
+    const el = document.getElementById(id);
+    if (!(el instanceof HTMLDetailsElement)) return;
+    if (el.hidden) {
+      if (input) input.value = '';
+      maker = '';
+      minHosts = 2;
+      applyFilter();
+    }
+    el.open = true;
+    if (scroll) el.scrollIntoView({ block: 'start' });
+  }
+  const hashId = () => decodeURIComponent(location.hash.slice(1));
+
+  // Opens before the browser's own jump to the anchor, which also covers a
+  // click on the hash that is already in the URL (no hashchange then).
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-open-model]');
+    if (a) openModel(a.hash.slice(1), false);
+  });
+  window.addEventListener('hashchange', () => openModel(hashId(), true));
+  if (location.hash) openModel(hashId(), true);
   if (input?.value) applyFilter();
 </script>

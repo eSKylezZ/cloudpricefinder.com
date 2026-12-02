@@ -208,9 +208,11 @@ body {
 
 /* ── text-white rescue: --color-white is now dark, so restore white text ── */
 /* Targets text-white on coloured buttons/chips where white text is intentional */
-[data-theme="dark"] .text-white { color: #f8fafc; }
+[data-theme="dark"] .text-white,
+[data-theme="dark"] .aria-pressed\:text-white[aria-pressed="true"] { color: #f8fafc; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .text-white { color: #f8fafc; }
+  :root:not([data-theme="light"]) .text-white,
+  :root:not([data-theme="light"]) .aria-pressed\:text-white[aria-pressed="true"] { color: #f8fafc; }
 }
 
 /* ── Hover state corrections for dark mode ───────────────────── */

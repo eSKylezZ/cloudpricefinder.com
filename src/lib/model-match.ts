@@ -136,6 +136,105 @@ export function canonicalModelKey(record: Pick<AiModelRecord, 'modelName' | 'ins
   return { key: tokens.join('-'), displayName, snapshot, role };
 }
 
+// ── Display names ──────────────────────────────────────────────────────────
+
+/** Brand spellings for words that hosts often write in lowercase or ALL CAPS. */
+const WORD_CASE: Record<string, string> = {
+  deepseek: 'DeepSeek', minimax: 'MiniMax', glm: 'GLM', gpt: 'GPT', grok: 'Grok', llama: 'Llama', gemma: 'Gemma',
+  gemini: 'Gemini', qwen: 'Qwen', kimi: 'Kimi', mistral: 'Mistral', ministral: 'Ministral', magistral: 'Magistral',
+  devstral: 'Devstral', codestral: 'Codestral', pixtral: 'Pixtral', mixtral: 'Mixtral', claude: 'Claude',
+  nemotron: 'Nemotron', phi: 'Phi', er: 'ER', vl: 'VL', moe: 'MoE', oss: 'oss',
+};
+
+/** OpenAI writes its size words in lowercase: "GPT-5.4 mini", "GPT-5 pro". */
+const OPENAI_LOWER = new Set(['mini', 'nano', 'pro']);
+
+/**
+ * One consistent, human-readable spelling of a model name, whichever host it
+ * came from: "deepseek-v4-flash-0731" -> "DeepSeek V4 Flash",
+ * "Qwen3 235b-a22b-instruct-2507" -> "Qwen3 235B A22B", "gpt-5.4-mini" ->
+ * "GPT-5.4 mini", "Meta-Llama-3_3-70B-Instruct" -> "Llama 3.3 70B".
+ *
+ * Follows each maker's own style (OpenAI "gpt-oss-120b" / "o3-pro", Qwen's
+ * glued "Qwen3.6", Moonshot "Kimi K3.1", Google "Flash-Lite"). Packaging
+ * noise and snapshot date stamps are dropped; the stamp is returned so a
+ * caller can add it back when two models would otherwise share a name.
+ */
+export function formatModelName(raw: string): { name: string; snapshot: string | null } {
+  let s = cleanDisplayName(raw);
+  s = s.replace(/^[^/\s]+\//, '');
+  s = s.replace(/^(us|eu|apac|ap|global|jp|au|ca|us-gov)\.(?=[a-z])/i, '');
+  s = s.replace(/-v\d+(:\d+)?$/i, '').replace(/:\d+$/, '');
+  s = s.replace(/^([a-z0-9-]+)\.(?=[a-z])/i, (m, vendor: string) => (VENDOR_PREFIXES.has(vendor.toLowerCase()) ? '' : m));
+  s = s.replace(/(\d)_(\d)/g, '$1.$2'); // "Llama-3_3" -> "Llama-3.3"
+  s = s.replace(/(\d)([a-z]{3,})/gi, '$1 $2'); // "V4.1Flash" -> "V4.1 Flash"
+
+  // Split glued word + version ("qwen3.6", "Grok4", "nemotron3"); Qwen is re-glued below.
+  let tokens = s
+    .split(/[\s_-]+/)
+    .filter(Boolean)
+    .flatMap((t) => {
+      const m = /^([a-z]{3,})(\d[\d.]*)$/i.exec(t);
+      return m ? [m[1], m[2]] : [t];
+    });
+
+  let snapshot: string | null = null;
+  tokens = tokens.filter((t, i) => {
+    const lower = t.toLowerCase();
+    if (i > 0 && isDateStamp(t)) {
+      snapshot ??= t;
+      return false;
+    }
+    if (NOISE_TOKENS.has(lower)) return false;
+    if (lower === 'chat' && tokens[i + 1]?.toLowerCase() !== 'latest') return false;
+    return true;
+  });
+  while (tokens.length > 1 && VENDOR_PREFIXES.has(tokens[0].toLowerCase())) tokens.shift();
+  const lowers = tokens.map((t) => t.toLowerCase());
+  if (lowers.includes('maverick') || lowers.includes('scout')) tokens = tokens.filter((t) => !/^\d+[be]$/i.test(t));
+  if (!tokens.length) return { name: cleanDisplayName(raw), snapshot };
+
+  const first = tokens[0].toLowerCase();
+  // OpenAI open-weight and o-series ids are written in lowercase with hyphens.
+  if ((first === 'gpt' && tokens[1]?.toLowerCase() === 'oss') || /^o\d+$/.test(first)) {
+    return { name: tokens.map((t) => t.toLowerCase()).join('-'), snapshot };
+  }
+
+  const isGpt = first === 'gpt' && /^\d/.test(tokens[1] ?? '');
+  const cased = tokens.map((t) => {
+    const lower = t.toLowerCase();
+    if (WORD_CASE[lower]) return WORD_CASE[lower];
+    if (/^\d+(\.\d+)?[bmkt]$/i.test(t)) return t.toUpperCase(); // 24b -> 24B
+    if (/^[ae]\d+(\.\d+)?b$/i.test(t)) return t.toUpperCase(); // a22b -> A22B, e2b -> E2B
+    if (/^[a-z]\d+(\.\d+)*$/i.test(t)) return t.toUpperCase(); // v4 -> V4, k3.1 -> K3.1, m2 -> M2
+    if (isGpt && OPENAI_LOWER.has(lower)) return lower;
+    if (/^[a-z]{2,}$/.test(t)) return t.charAt(0).toUpperCase() + t.slice(1);
+    return t;
+  });
+
+  const out: string[] = [];
+  for (let i = 0; i < cased.length; i++) {
+    const t = cased[i];
+    const next = cased[i + 1];
+    if (i === 0 && isGpt) {
+      out.push(`GPT-${next}`); // "GPT-5.4", "GPT-4o"
+      i++;
+    } else if (t === 'Qwen' && next && /^\d/.test(next)) {
+      out.push(`Qwen${next}`); // "Qwen3.6"
+      i++;
+    } else if (t === 'Kimi' && next && /^\d/.test(next)) {
+      out.push('Kimi', `K${next}`); // "Kimi 3.1" -> "Kimi K3.1"
+      i++;
+    } else if (t === 'Flash' && next === 'Lite') {
+      out.push('Flash-Lite');
+      i++;
+    } else {
+      out.push(t);
+    }
+  }
+  return { name: out.join(' '), snapshot };
+}
+
 // ── Hosts ──────────────────────────────────────────────────────────────────
 
 const HOST_NAMES: Record<string, string> = {
@@ -194,6 +293,18 @@ export function modelVendor(key: string): string {
   return VENDOR_RULES.find(([re]) => re.test(key))?.[1] ?? 'Other';
 }
 
+/** Short maker name for filters: "Anthropic Claude" -> "Anthropic", "Zhipu GLM" -> "GLM". */
+const VENDOR_MAKER: Record<string, string> = {
+  'Anthropic Claude': 'Anthropic', OpenAI: 'OpenAI', 'OpenAI open-weight': 'OpenAI', 'Google Gemini': 'Google',
+  'Google Gemma': 'Google', 'Meta Llama': 'Meta', DeepSeek: 'DeepSeek', 'xAI Grok': 'xAI', Qwen: 'Qwen',
+  Mistral: 'Mistral', 'Zhipu GLM': 'GLM', 'Moonshot Kimi': 'Kimi', MiniMax: 'MiniMax', 'NVIDIA Nemotron': 'NVIDIA',
+  'Microsoft Phi': 'Microsoft',
+};
+
+export function vendorMaker(vendor: string): string {
+  return VENDOR_MAKER[vendor] ?? 'Other';
+}
+
 // ── Grouping ───────────────────────────────────────────────────────────────
 
 /** Blended $/M tokens assuming 3 input tokens per output token. */
@@ -221,6 +332,8 @@ export interface ModelGroup {
   key: string;
   displayName: string;
   vendor: string;
+  /** Short maker name ("Anthropic", "GLM"), see `vendorMaker`. */
+  maker: string;
   /** Sorted cheapest first (blended price). */
   offers: HostOffer[];
 }
@@ -298,6 +411,7 @@ export function groupModelsByHost(records: AiModelRecord[], minHosts = 2): Model
   }
 
   const groups: ModelGroup[] = [];
+  const snapshots = new Map<ModelGroup, string | null>();
   for (const [key, byHost] of standard) {
     if (byHost.size < minHosts) continue;
 
@@ -323,8 +437,9 @@ export function groupModelsByHost(records: AiModelRecord[], minHosts = 2): Model
       }))
       .sort((a, b) => a.blended - b.blended || a.host.localeCompare(b.host));
 
-    // The vendor's own spelling wins; otherwise prefer a readable "Title Case"
-    // name over a lowercase id ("Qwen3 Next 80B A3B" over "qwen3-next-80b-a3b").
+    // Start from the vendor's own spelling; otherwise prefer a readable "Title
+    // Case" name over a lowercase id ("Qwen3 Next 80B A3B" over
+    // "qwen3-next-80b-a3b"), then normalise it with `formatModelName`.
     const rank = (o: HostOffer) => {
       const i = NAME_PREFERENCE.indexOf(o.provider);
       const pref = i === -1 ? NAME_PREFERENCE.length : i;
@@ -334,8 +449,19 @@ export function groupModelsByHost(records: AiModelRecord[], minHosts = 2): Model
       return (o.provider === 'azure' ? 400 : 100 * (1 + unreadable)) + pref;
     };
     const namer = [...offers].sort((a, b) => rank(a) - rank(b))[0];
-    const displayName = namer.name.replace(/\s+preview$/i, '');
-    groups.push({ key, displayName, vendor: modelVendor(key), offers });
+    const { name: displayName, snapshot } = formatModelName(namer.name);
+    const vendor = modelVendor(key);
+    const group: ModelGroup = { key, displayName, vendor, maker: vendorMaker(vendor), offers };
+    groups.push(group);
+    snapshots.set(group, snapshot);
+  }
+
+  // Date stamps only where two different models would otherwise share a name.
+  const nameCount = new Map<string, number>();
+  for (const g of groups) nameCount.set(g.displayName, (nameCount.get(g.displayName) ?? 0) + 1);
+  for (const g of groups) {
+    const snap = snapshots.get(g);
+    if ((nameCount.get(g.displayName) ?? 0) > 1 && snap) g.displayName = `${g.displayName} ${snap}`;
   }
 
   return groups.sort((a, b) => {

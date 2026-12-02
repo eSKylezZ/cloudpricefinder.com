@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blendedPrice, canonicalModelKey, groupModelsByHost, hostName, modelVendor, type AiModelRecord } from './model-match';
+import { blendedPrice, canonicalModelKey, formatModelName, groupModelsByHost, hostName, modelVendor, vendorMaker, type AiModelRecord } from './model-match';
 
 const key = (modelName: string, instanceType = '') => canonicalModelKey({ modelName, instanceType }).key;
 
@@ -128,7 +128,68 @@ describe('canonicalModelKey — record roles', () => {
   });
 });
 
+describe('formatModelName — one consistent spelling', () => {
+  const name = (raw: string) => formatModelName(raw).name;
+  it.each([
+    ['gpt-5.4', 'GPT-5.4'],
+    ['gpt-5.4-mini', 'GPT-5.4 mini'],
+    ['GPT-5.4 mini', 'GPT-5.4 mini'],
+    ['gpt 4o mini 0718', 'GPT-4o mini'],
+    ['gpt-5-pro', 'GPT-5 pro'],
+    ['GPT-5.5 ShortCo', 'GPT-5.5'],
+    ['o3', 'o3'],
+    ['o3-pro', 'o3-pro'],
+    ['gpt-oss-120B', 'gpt-oss-120b'],
+    ['grok-4.3', 'Grok 4.3'],
+    ['Grok 4.2', 'Grok 4.2'],
+    ['deepseek-v4-flash-0731', 'DeepSeek V4 Flash'],
+    ['deepseek-v4-pro', 'DeepSeek V4 Pro'],
+    ['DeepSeek V4.1Flash 1017', 'DeepSeek V4.1 Flash'],
+    ['DeepSeek R1 0528', 'DeepSeek R1'],
+    ['DeepSeek v3.2', 'DeepSeek V3.2'],
+    ['Qwen3 235b-a22b-instruct-2507', 'Qwen3 235B A22B'],
+    ['Qwen3 coder-480b-a35b-instruct', 'Qwen3 Coder 480B A35B'],
+    ['qwen3.6-35b-a3b', 'Qwen3.6 35B A3B'],
+    ['Qwen3-Next-80b-A3B-Instruct', 'Qwen3 Next 80B A3B'],
+    ['Mistral-Small-3.2-24B-Instruct-2506', 'Mistral Small 3.2 24B'],
+    ['Meta-Llama-3_3-70B-Instruct', 'Llama 3.3 70B'],
+    ['Llama 4 Maverick 17B Instruct', 'Llama 4 Maverick'],
+    ['gemma-4-26b-a4b-it', 'Gemma 4 26B A4B'],
+    ['Gemini 2.5 Flash Lite', 'Gemini 2.5 Flash-Lite'],
+    ['Gemini 3 Flash Preview', 'Gemini 3 Flash'],
+    ['GLM-4.7', 'GLM 4.7'],
+    ['glm-5.3', 'GLM 5.3'],
+    ['Kimi 3.1 Pro', 'Kimi K3.1 Pro'],
+    ['Kimi K2 Thinking', 'Kimi K2 Thinking'],
+    ['Minimax M2', 'MiniMax M2'],
+    ['Claude Opus 5.5', 'Claude Opus 5.5'],
+  ])('%s -> %s', (raw, expected) => {
+    expect(name(raw)).toBe(expected);
+  });
+
+  it('returns the dropped snapshot stamp', () => {
+    expect(formatModelName('DeepSeek R1 0528').snapshot).toBe('0528');
+    expect(formatModelName('DeepSeek R1').snapshot).toBeNull();
+  });
+});
+
 describe('groupModelsByHost', () => {
+  it('normalises display names whichever host spelling is picked', () => {
+    const groups = groupModelsByHost([
+      rec('scaleway', 'deepseek-v4-flash-0731', 0.43, 0.87),
+      rec('azure', 'DeepSeek V4 Flash 0731', 0.44, 1.32),
+      rec('gcp', 'Qwen3 235b-a22b-instruct-2507', 0.22, 0.88),
+      rec('scaleway', 'qwen3-235b-a22b-instruct-2507', 0.2, 0.8),
+      rec('aws', 'Grok 4.3', 3, 15),
+      rec('xai', 'grok-4.3', 3, 15),
+    ]);
+    const names = Object.fromEntries(groups.map((g) => [g.key, g.displayName]));
+    expect(names['deepseek-v4-flash']).toBe('DeepSeek V4 Flash');
+    expect(names['qwen-3-235b']).toBe('Qwen3 235B A22B');
+    expect(names['grok-4-3']).toBe('Grok 4.3');
+    expect(groups.find((g) => g.key === 'grok-4-3')?.maker).toBe('xAI');
+  });
+
   it('keeps only models on 2+ hosts and sorts offers cheapest first', () => {
     const groups = groupModelsByHost([
       rec('gcp', 'gpt-oss-120b', 0.09, 0.36),
@@ -168,7 +229,7 @@ describe('groupModelsByHost', () => {
     const azure = groups[0].offers.find((o) => o.provider === 'azure')!;
     expect(azure.input).toBe(1.25);
     expect(azure.cached).toBe(0.125);
-    expect(groups[0].displayName).toBe('gpt-5.1'); // first-party spelling wins
+    expect(groups[0].displayName).toBe('GPT-5.1'); // first-party spelling, normalised
   });
 
   it('picks the snapshot other hosts carry when a host lists several', () => {
@@ -209,5 +270,11 @@ describe('helpers', () => {
     expect(modelVendor('glm-5-3')).toBe('Zhipu GLM');
     expect(modelVendor('kimi-2-thinking')).toBe('Moonshot Kimi');
     expect(modelVendor('palmyra-x5')).toBe('Other');
+  });
+  it('short maker names for filters', () => {
+    expect(vendorMaker('Anthropic Claude')).toBe('Anthropic');
+    expect(vendorMaker('OpenAI open-weight')).toBe('OpenAI');
+    expect(vendorMaker('Zhipu GLM')).toBe('GLM');
+    expect(vendorMaker('Other')).toBe('Other');
   });
 });
