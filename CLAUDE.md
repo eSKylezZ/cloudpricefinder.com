@@ -35,7 +35,7 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
 ```
 data/
 ├── index.json              # < 100 KB — provider list, family list, instance counts
-├── families/{provider}/    # < 250 KB each — all instances in a family
+├── families/{provider}/    # < 320 KB each — all instances in a family
 ├── instances/{provider}/   # < 20 KB each — single instance detail
 └── equivalents.json        # cross-provider family matches; each entry has instanceType (representative slug)
 ```

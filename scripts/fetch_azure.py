@@ -376,7 +376,7 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
                 'family': extract_family(sku_name),
                 'operatingSystem': os_label,
                 'commitments': [],
-                'regions': [country] if country else [],
+                'regions': [region] if region else [],  # ARM region code, e.g. usgovvirginia
                 'locationDetails': [loc_detail],
                 'source': 'Azure Retail Prices API',
                 'lastUpdated': now,
@@ -465,7 +465,7 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
                 'family': extract_family(sku_name),
                 'operatingSystem': os_label,
                 'commitments': [],
-                'regions': [country] if country else [],
+                'regions': [region] if region else [],  # ARM region code, e.g. usgovvirginia
                 'locationDetails': [loc_detail],
                 'source': 'Azure Retail Prices API (reservation-only)',
                 'lastUpdated': now,

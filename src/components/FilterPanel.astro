@@ -337,6 +337,7 @@
   import type { V3Index, V3ProviderEntry } from '../types';
   import { escapeHtml } from '../lib/html';
   import { providerLabel } from '../lib/providers';
+  import { regionKind, REGION_KIND_LABEL, REGION_KIND_TITLE } from '../lib/regions';
 
   let indexData: V3Index | null = null;
   let currentCategory: string = (() => {
@@ -830,7 +831,7 @@
     providers.forEach((provider) => {
       const heading = document.createElement('div');
       heading.className = 'text-xs font-semibold text-gray-500 uppercase tracking-wider mt-2 mb-1 first:mt-0';
-      heading.textContent = provider.id.toUpperCase();
+      heading.textContent = providerLabel(provider.id);
       container.appendChild(heading);
 
       provider.families.forEach((family) => {
@@ -872,18 +873,23 @@
       const heading = document.createElement('div');
       heading.className = 'region-provider-heading text-xs font-semibold text-gray-500 uppercase tracking-wider mt-2 mb-0.5 first:mt-0';
       heading.dataset.provider = provider.id;
-      heading.textContent = provider.id.toUpperCase();
+      heading.textContent = providerLabel(provider.id);
       container.appendChild(heading);
 
       [...provider.regions].sort().forEach((region) => {
         const label = document.createElement('label');
         label.className = 'region-item flex items-center ml-2 min-h-6 cursor-pointer';
+        const kind = regionKind(provider.id, region);
         label.dataset.region = region;
         label.dataset.provider = provider.id;
+        label.dataset.search = (kind ? `${region} ${REGION_KIND_LABEL[kind]}` : region).toLowerCase();
+        const badge = kind
+          ? ` <span class="region-kind region-kind-${kind} ml-1.5 px-1.5 rounded text-[0.6875rem] font-medium leading-4 whitespace-nowrap shrink-0" title="${escapeHtml(REGION_KIND_TITLE[kind])}">${REGION_KIND_LABEL[kind]}</span>`
+          : '';
         label.innerHTML = `
           <input type="checkbox" name="region" value="${escapeHtml(region)}"
             class="h-4 w-4 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
-          <span class="ml-1.5 text-xs text-gray-600 font-mono">${escapeHtml(region)}</span>
+          <span class="ml-1.5 text-xs text-gray-600 font-mono whitespace-nowrap">${escapeHtml(region)}</span>${badge}
         `;
         container.appendChild(label);
       });
@@ -922,8 +928,8 @@
         headingHasVisible = false;
         el.style.display = '';
       } else {
-        const region = el.dataset.region ?? '';
-        const visible = !q || region.toLowerCase().includes(q);
+        const haystack = el.dataset.search ?? (el.dataset.region ?? '').toLowerCase();
+        const visible = !q || haystack.includes(q);
         el.style.display = visible ? '' : 'none';
         if (visible) headingHasVisible = true;
       }

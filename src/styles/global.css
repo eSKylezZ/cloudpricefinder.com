@@ -246,3 +246,18 @@ th[data-sort]:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: -2px;
 }
+
+/* Region filter labels (gov / sovereign / China). Added by script, so they
+   live here rather than in FilterPanel's scoped styles. Text/background
+   pairs are at least 7:1 in both themes. */
+.region-kind-gov       { background: #fef3c7; color: #78350f; }
+.region-kind-sovereign { background: #dbeafe; color: #1e3a8a; }
+.region-kind-china     { background: #fee2e2; color: #7f1d1d; }
+[data-theme="dark"] .region-kind-gov       { background: #451a03; color: #fde68a; }
+[data-theme="dark"] .region-kind-sovereign { background: #172554; color: #bfdbfe; }
+[data-theme="dark"] .region-kind-china     { background: #450a0a; color: #fecaca; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .region-kind-gov       { background: #451a03; color: #fde68a; }
+  :root:not([data-theme="light"]) .region-kind-sovereign { background: #172554; color: #bfdbfe; }
+  :root:not([data-theme="light"]) .region-kind-china     { background: #450a0a; color: #fecaca; }
+}

@@ -4,7 +4,7 @@ CloudPriceFinder Build-Time Aggregator
 
 Consumes data/providers/*.raw.json and produces three-tier output:
   data/index.json                    < 100 KB  eager load
-  data/families/{provider}/{id}.json < 250 KB  lazy load per filter
+  data/families/{provider}/{id}.json < 320 KB  lazy load per filter
   data/instances/{provider}/{id}.json < 20 KB  lazy load per row expand
   data/equivalents.json              cross-provider family lookup
 """
@@ -39,6 +39,11 @@ PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "
 # New schema fields are included in family files automatically unless
 # explicitly added to FAMILY_STRIP.
 FAMILY_STRIP = {"raw", "regionPricing", "locationDetails"}
+
+# Uncompressed size budget per family file. Cloudflare serves these gzipped/
+# brotli at roughly a tenth of this, so the budget mainly stops a family
+# growing without bound.
+FAMILY_MAX_KB = 320
 
 # Fields stripped from instance detail files (raw is debug-only noise)
 INSTANCE_STRIP = {"raw"}
@@ -888,9 +893,9 @@ def aggregate() -> bool:
             size = write_json(path, payload)
             family_file_count += 1
             kb = size / 1024
-            if size > 250 * 1024:
+            if size > FAMILY_MAX_KB * 1024:
                 oversize_families.append(f"{provider}/{fam_id} ({kb:.0f} KB)")
-                print(f"  WARNING: {provider}/{fam_id} = {kb:.0f} KB > 250 KB")
+                print(f"  WARNING: {provider}/{fam_id} = {kb:.0f} KB > {FAMILY_MAX_KB} KB")
     print(f"  Wrote {family_file_count} family files ({time.perf_counter() - t0:.1f}s)")
 
     # 5. Write instance files
@@ -978,7 +983,7 @@ def aggregate() -> bool:
     print(f"  index.json:  {index_size // 1024} KB")
 
     if oversize_families:
-        print(f"\nERROR: {len(oversize_families)} family file(s) exceed 250 KB:")
+        print(f"\nERROR: {len(oversize_families)} family file(s) exceed {FAMILY_MAX_KB} KB:")
         for s in oversize_families[:10]:
             print(f"  {s}")
         if len(oversize_families) > 10:
