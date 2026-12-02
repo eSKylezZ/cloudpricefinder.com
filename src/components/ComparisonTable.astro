@@ -92,6 +92,7 @@
     </div>
 
     <!-- Commitment toggle -->
+    <p id="term-note" class="hidden text-xs text-gray-600" role="status"></p>
     <div id="commitment-toggle" class="flex items-center space-x-1 bg-gray-100 rounded-lg p-1 w-fit" role="group" aria-label="Pricing term">
       <button class="commitment-btn px-3 py-1 text-sm rounded-md font-medium transition-colors commitment-active focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
         data-term="on-demand">On-Demand</button>
@@ -1085,6 +1086,20 @@
     const termFiltered = activeCommitmentTerm === 'on-demand'
       ? baseFilteredInstances
       : baseFilteredInstances.filter(inst => inst.commitments?.some(c => c.term === activeCommitmentTerm));
+
+    // Say which providers a 1-yr/3-yr term hides instead of dropping them silently.
+    const termNote = document.getElementById('term-note');
+    if (termNote) {
+      const shown = new Set(termFiltered.map((i) => i.provider));
+      const hidden = [...new Set(baseFilteredInstances.map((i) => i.provider))].filter((p) => !shown.has(p));
+      if (activeCommitmentTerm !== 'on-demand' && hidden.length) {
+        const term = activeCommitmentTerm === '1yr' ? '1-year' : '3-year';
+        termNote.textContent = `Not shown: ${hidden.map(providerLabel).join(', ')} — no public ${term} commitment pricing. Switch to On-Demand to include them.`;
+        termNote.classList.remove('hidden');
+      } else {
+        termNote.classList.add('hidden');
+      }
+    }
 
     const sorted = [...termFiltered].sort((a, b) => {
       let av: number | string = 0;
@@ -2419,12 +2434,13 @@
     ],
     'ai-ml': [
       { key: 'provider', label: 'Provider', fmt: (v) => String(v ?? '').toUpperCase() },
-      { key: 'instanceType', label: 'Model ID' },
-      { key: 'modelName', label: 'Name', extraClass: 'max-w-xs truncate', fmt: (v) => String(v ?? '—') },
-      { key: 'modality', label: 'Modality', fmt: (v) => String(v ?? '—') },
-      { key: 'pricePerMInputTokens', label: '$/M In', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(2)}` : '—' },
-      { key: 'pricePerMOutputTokens', label: '$/M Out', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(2)}` : '—' },
-      { key: 'contextWindowK', label: 'Context', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `${v}K` : '—' },
+      { key: 'modelName', label: 'Model', extraClass: 'max-w-xs truncate', fmt: (v) => String(v ?? '—') },
+      { key: 'instanceType', label: 'Model ID', extraClass: 'font-mono text-xs text-gray-600' },
+      { key: 'pricePerMInputTokens', label: 'Input $/M', extraClass: 'font-mono tabular-nums', fmt: fmtTokens },
+      { key: 'pricePerMOutputTokens', label: 'Output $/M', extraClass: 'font-mono tabular-nums', fmt: fmtTokens },
+      { key: 'pricePerMCachedInputTokens', label: 'Cached in $/M', extraClass: 'font-mono tabular-nums', fmt: fmtTokens },
+      { key: 'batchDisplay', label: 'Batch in / out', extraClass: 'font-mono tabular-nums whitespace-nowrap', fmt: (v) => String(v ?? '—') },
+      { key: 'contextWindowK', label: 'Context', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? (Number(v) >= 1000 ? `${Number(v) / 1000}M` : `${v}K`) : '—' },
     ],
     'object-storage': [
       { key: 'provider', label: 'Provider', fmt: (v) => String(v ?? '').toUpperCase() },
@@ -2499,6 +2515,19 @@
       return;
     }
 
+    // Derived display fields + a stable order: provider, then the category's main price.
+    for (const item of items) {
+      const bi = item.pricePerMBatchInputTokens;
+      const bo = item.pricePerMBatchOutputTokens;
+      if (bi != null || bo != null) item.batchDisplay = `${fmtTokens(bi)} / ${fmtTokens(bo)}`;
+    }
+    const priceKey = PRODUCT_PRICE_KEY[category];
+    const num = (v: unknown) => (v == null || v === '' || !isFinite(Number(v)) ? Infinity : Number(v));
+    items.sort((a, b) =>
+      String(a.provider ?? '').localeCompare(String(b.provider ?? '')) ||
+      num(a[priceKey]) - num(b[priceKey]) ||
+      String(a.instanceType ?? '').localeCompare(String(b.instanceType ?? '')));
+
     allProductItems = items;
     productsPage = 1;
     pLoading.classList.add('hidden');
@@ -2510,6 +2539,17 @@
     }
     window.dispatchEvent(new CustomEvent('productProvidersLoaded', { detail: { providerCounts } }));
   }
+
+  /** $/M-token prices: 2 decimals from $1, otherwise 2 significant figures ($0.039, $0.0001). */
+  function fmtTokens(v: unknown): string {
+    if (v == null || v === '') return '—';
+    const n = Number(v);
+    if (!isFinite(n)) return '—';
+    return n >= 1 ? `$${n.toFixed(2)}` : `$${Number(n.toPrecision(2))}`;
+  }
+
+  // In the AI tab the cloud rows are the providers' hosted model services.
+  const AI_HOST_LABELS: Record<string, string> = { aws: 'AWS Bedrock', azure: 'Azure OpenAI', gcp: 'Vertex AI' };
 
   function applyAndRenderProducts(selectedProviders?: string[], selectedRegions?: string[]) {
     filteredProductItems = allProductItems.filter((item) => {
@@ -2590,7 +2630,8 @@
         let display: string;
         if (col.key === 'provider') {
           const prov = String(val ?? '').toLowerCase();
-          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(prov)}">${escapeHtml(providerLabel(prov))}</span>`;
+          const label = activeServiceCategory === 'ai-ml' ? (AI_HOST_LABELS[prov] ?? providerLabel(prov)) : providerLabel(prov);
+          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug whitespace-nowrap ${providerColor(prov)}">${escapeHtml(label)}</span>`;
         } else {
           display = col.fmt ? escapeHtml(col.fmt(val)) : (val != null ? escapeHtml(val) : '—');
         }
