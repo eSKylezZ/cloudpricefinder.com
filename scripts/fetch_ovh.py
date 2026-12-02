@@ -54,6 +54,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("fetch_ovh")
 
+# One timestamp per run, so records only change when prices do.
+_RUN_TIMESTAMP = datetime.now(timezone.utc).isoformat()
+
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
@@ -381,7 +384,7 @@ def _parse_eco_plan(
         "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd),
         "source": "ovh_eco_catalog_api",
         "description": invoice_name or f"OVHcloud {commercial_name or plan_code} ({cpu_model})",
-        "lastUpdated": datetime.now(timezone.utc).isoformat(),
+        "lastUpdated": _RUN_TIMESTAMP,
         "raw": {
             "planCode": plan_code,
             "invoiceName": invoice_name,
@@ -489,7 +492,7 @@ def _parse_vps_plan(
         "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd),
         "source": "ovh_vps_catalog_api",
         "description": invoice_name or f"OVHcloud VPS {plan_code}",
-        "lastUpdated": datetime.now(timezone.utc).isoformat(),
+        "lastUpdated": _RUN_TIMESTAMP,
         "raw": {
             "planCode": plan_code,
             "invoiceName": invoice_name,
@@ -607,7 +610,7 @@ def _parse_cloud_addon(
         "commitments": [],
         "source": "ovh_cloud_catalog_api",
         "description": invoice_name or f"OVHcloud {instance_name}",
-        "lastUpdated": datetime.now(timezone.utc).isoformat(),
+        "lastUpdated": _RUN_TIMESTAMP,
         "raw": {
             "planCode": plan_code,
             "invoiceName": invoice_name,
@@ -690,7 +693,7 @@ def _parse_bm_plan(
         "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd),
         "source": "ovh_baremetal_catalog_api",
         "description": invoice_name or f"OVHcloud {plan_code} ({cpu_model})",
-        "lastUpdated": datetime.now(timezone.utc).isoformat(),
+        "lastUpdated": _RUN_TIMESTAMP,
         "raw": {
             "planCode": plan_code,
             "invoiceName": invoice_name,
@@ -903,26 +906,24 @@ class OVHFetcher:
     def fetch_all(self) -> List[Dict[str, Any]]:
         """Fetch cloud, bare-metal, eco, and VPS catalogs and combine."""
         instances: List[Dict[str, Any]] = []
+        failed: List[str] = []
 
-        try:
-            instances.extend(self._fetch_cloud_instances())
-        except Exception as exc:
-            logger.error(f"Failed to fetch OVH cloud catalog: {exc}")
+        for name, fetch in (
+            ("cloud", self._fetch_cloud_instances),
+            ("bare-metal", self._fetch_bm_instances),
+            ("eco", self._fetch_eco_instances),
+            ("VPS", self._fetch_vps_instances),
+        ):
+            try:
+                instances.extend(fetch())
+            except Exception as exc:
+                logger.error(f"Failed to fetch OVH {name} catalog: {exc}")
+                failed.append(name)
 
-        try:
-            instances.extend(self._fetch_bm_instances())
-        except Exception as exc:
-            logger.error(f"Failed to fetch OVH bare-metal catalog: {exc}")
-
-        try:
-            instances.extend(self._fetch_eco_instances())
-        except Exception as exc:
-            logger.error(f"Failed to fetch OVH eco catalog: {exc}")
-
-        try:
-            instances.extend(self._fetch_vps_instances())
-        except Exception as exc:
-            logger.error(f"Failed to fetch OVH VPS catalog: {exc}")
+        if failed:
+            # Publishing the remaining catalogs would silently drop whole
+            # product lines; fail so the pipeline keeps the last good data.
+            raise RuntimeError(f"OVH catalog(s) failed: {', '.join(failed)}")
 
         logger.info(f"Total OVH instances fetched: {len(instances)}")
         return instances

@@ -202,7 +202,7 @@ _DEDIBOX_START_SPECS: Dict[str, Dict[str, Any]] = {
 
 def _extract_price_eur(product: Dict[str, Any]) -> float:
     """Extract EUR hourly price from the Google Money format."""
-    rp = product.get("price", {}).get("retail_price", {})
+    rp = (product.get("price") or {}).get("retail_price", {})
     units = rp.get("units", 0)
     nanos = rp.get("nanos", 0)
     return units + nanos / 1_000_000_000
@@ -257,12 +257,12 @@ def _extract_specs(
     legacy instances that don't include hardware metadata.
     Returns None if specs cannot be determined.
     """
-    hw = product.get("properties", {}).get("hardware", {})
+    hw = (product.get("properties") or {}).get("hardware", {})
     if hw:
-        vcpu: int = hw.get("cpu", {}).get("virtual", {}).get("count", 0)
-        ram_bytes: int = hw.get("ram", {}).get("size", 0)
+        vcpu: int = ((hw.get("cpu") or {}).get("virtual") or {}).get("count", 0)
+        ram_bytes: int = (hw.get("ram") or {}).get("size", 0)
         ram_gib = ram_bytes / (1024 ** 3)
-        api_arch: str = hw.get("cpu", {}).get("arch", "x64")
+        api_arch: str = (hw.get("cpu") or {}).get("arch", "x64")
         arch = "arm64" if "arm" in api_arch.lower() else "x86_64"
         if vcpu > 0 and ram_gib > 0:
             return vcpu, ram_gib, arch
@@ -334,7 +334,7 @@ def _process_elastic_metal_products(
     em_products = [
         p for p in all_products
         if p.get("product_category") == _ELASTIC_METAL_CATEGORY
-        and p.get("unit_of_measure", {}).get("unit") == "hour"
+        and (p.get("unit_of_measure") or {}).get("unit") == "hour"
         and _extract_price_eur(p) > 0
         and p.get("status") != "end_of_sale"
         and (p.get("locality") or {}).get("zone")
@@ -461,7 +461,7 @@ def _process_dedibox_products(
     dedibox_products = [
         p for p in all_products
         if p.get("product_category") == "Dedibox"
-        and p.get("unit_of_measure", {}).get("unit") == "month"
+        and (p.get("unit_of_measure") or {}).get("unit") == "month"
         and _extract_price_eur(p) > 0
         and p.get("status") != "end_of_sale"
     ]
@@ -647,9 +647,9 @@ class ScalewayFetcher:
         instance_products = [
             p for p in products
             if p.get("product_category") == "Instance"
-            and p.get("unit_of_measure", {}).get("unit") == "hour"
+            and (p.get("unit_of_measure") or {}).get("unit") == "hour"
             and _extract_price_eur(p) > 0
-            and p.get("locality", {}).get("zone")  # skip global entries
+            and (p.get("locality") or {}).get("zone")  # skip global entries
         ]
         logger.info(
             f"Filtered to {len(instance_products)} hourly instance products "
@@ -660,7 +660,7 @@ class ScalewayFetcher:
         grouped: Dict[str, Dict[str, Any]] = {}
         skipped_deprecated: Dict[str, set[str]] = {}  # range → set of offer_ids
         for p in instance_products:
-            inst_props = p.get("properties", {}).get("instance", {})
+            inst_props = (p.get("properties") or {}).get("instance", {})
             offer_id = inst_props.get("offer_id") or p.get("product", "")
             if not offer_id:
                 continue

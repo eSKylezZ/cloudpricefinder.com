@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -100,14 +101,40 @@ def _fetch_all_pages(
 # ---------------------------------------------------------------------------
 
 _GPU_ID_MAP = {
-    "a100": "NVIDIA A100",
-    "a40":  "NVIDIA A40",
-    "a16":  "NVIDIA A16",
-    "l40s": "NVIDIA L40S",
-    "l40":  "NVIDIA L40",
-    "h100": "NVIDIA H100",
-    "v100": "NVIDIA V100",
-    "t4":   "NVIDIA T4",
+    "a100":   "NVIDIA A100",
+    "a40":    "NVIDIA A40",
+    "a16":    "NVIDIA A16",
+    "l40s":   "NVIDIA L40S",
+    "l40":    "NVIDIA L40",
+    "h100":   "NVIDIA H100",
+    "h200":   "NVIDIA H200",
+    "b200":   "NVIDIA B200",
+    "gh200":  "NVIDIA GH200",
+    "v100":   "NVIDIA V100",
+    "t4":     "NVIDIA T4",
+    "mi300x": "AMD MI300X",
+    "mi325x": "AMD MI325X",
+    "mi355x": "AMD MI355X",
+}
+
+# Memory per GPU (GiB). The API omits gpu_count for most plans and the plan ID
+# only encodes total VRAM (e.g. "640vram" = 8x A100 80 GB), so the count is
+# derived from total / per-GPU memory.
+_GPU_MEMORY_GIB = {
+    "NVIDIA A100": 80,
+    "NVIDIA A40": 48,
+    "NVIDIA A16": 16,
+    "NVIDIA L40S": 48,
+    "NVIDIA L40": 48,
+    "NVIDIA H100": 80,
+    "NVIDIA H200": 141,
+    "NVIDIA B200": 192,
+    "NVIDIA GH200": 96,
+    "NVIDIA V100": 16,
+    "NVIDIA T4": 16,
+    "AMD MI300X": 192,
+    "AMD MI325X": 256,
+    "AMD MI355X": 288,
 }
 
 
@@ -144,31 +171,51 @@ def _build_location_details(
     return details
 
 
+def _is_metal(plan: Dict[str, Any]) -> bool:
+    # The plans-metal endpoint reports cpu_threads instead of vcpu_count, and
+    # its "type" field is the disk type ("NVMe"/"SSD"), not the plan type.
+    return plan.get("id", "").startswith("vbm") or ("vcpu_count" not in plan and "cpu_threads" in plan)
+
+
+def _plan_vcpu(plan: Dict[str, Any]) -> int:
+    return int(plan.get("vcpu_count") or plan.get("cpu_threads") or 0)
+
+
 def _build_instance(
     plan: Dict[str, Any],
     region_lookup: Dict[str, Dict[str, Any]],
+    fetched_at: Optional[str] = None,
 ) -> Dict[str, Any]:
-    plan_type = plan.get("type") or ("vbm" if "metal" in plan.get("id", "").lower() else "vc2")
+    is_metal = _is_metal(plan)
+    plan_type = "vbm" if is_metal else (plan.get("type") or "vc2")
     family = FAMILY_MAP.get(plan_type, plan_type)
 
     monthly_cost = float(plan.get("monthly_cost", 0))
-    hourly = round(monthly_cost / HOURS_PER_MONTH, 6)
+    # Vultr bills hourly up to a monthly cap, so monthly/730 is not the hourly
+    # rate; use the published hourly_cost when present.
+    hourly_cost = float(plan.get("hourly_cost") or 0)
+    hourly = round(hourly_cost if hourly_cost > 0 else monthly_cost / HOURS_PER_MONTH, 6)
     memory_gib = plan["ram"] / 1024
     region_codes: List[str] = plan.get("locations", [])
+    vcpu = _plan_vcpu(plan)
+    is_arm = "ampere" in str(plan.get("cpu_manufacturer", "") or plan.get("cpu_vendor", "")).lower()
 
     desc_parts = [f"Vultr {plan['id']}"]
-    if plan.get("vcpu_count"):
-        desc_parts.append(f"{plan['vcpu_count']} vCPU")
-    desc_parts.append(f"{memory_gib:.0f} GiB RAM")
+    if vcpu:
+        desc_parts.append(f"{vcpu} {'threads' if is_metal else 'vCPU'}")
+    if is_metal and plan.get("cpu_model"):
+        desc_parts.append(str(plan["cpu_model"]))
+    desc_parts.append(f"{memory_gib:g} GiB RAM")
     if plan.get("disk"):
-        desc_parts.append(f"{plan['disk']} GB disk")
+        disks = f"{plan['disk_count']}× " if (plan.get("disk_count") or 1) > 1 else ""
+        desc_parts.append(f"{disks}{plan['disk']} GB disk")
 
     instance: Dict[str, Any] = {
         "provider": "vultr",
-        "type": "cloud-server",
+        "type": "dedicated-server" if is_metal else "cloud-server",
         "instanceType": plan["id"],
-        "architecture": "x86_64",
-        "vCPU": plan["vcpu_count"],
+        "architecture": "arm64" if is_arm else "x86_64",
+        "vCPU": vcpu,
         "memoryGiB": memory_gib,
         "diskSizeGB": plan.get("disk", 0),
         "priceUSD_hourly": hourly,
@@ -179,22 +226,25 @@ def _build_instance(
         "commitments": [],
         "source": "vultr_public_api",
         "description": " — ".join(desc_parts),
-        "lastUpdated": datetime.now(timezone.utc).isoformat(),
+        "lastUpdated": fetched_at or datetime.now(timezone.utc).isoformat(),
         "raw": dict(plan),
     }
 
     if plan_type in ("vcg", "vdm"):
         gpu_type = plan.get("gpu_type") or _infer_gpu_type(plan["id"])
         if gpu_type:
-            vram_gib = plan.get("gpu_vram_mb", 0) / 1024
+            gpu_type = str(gpu_type).replace("_", " ")  # API returns e.g. "NVIDIA_L40S"
+            vram_gib = (plan.get("gpu_vram_gb") or 0) or (plan.get("gpu_vram_mb", 0) / 1024)
             if not vram_gib:
-                # vdm plans encode total VRAM in the plan ID as e.g. "256vram"
-                import re as _re
-                m = _re.search(r"(\d+)vram", plan["id"])
+                # Plan IDs encode total VRAM, e.g. "vcg-a100-96c-960g-640vram"
+                m = re.search(r"(\d+)vram", plan["id"])
                 if m:
                     vram_gib = int(m.group(1))
-            gpu_count = int(plan.get("gpu_count") or 1)
-            instance["gpu"] = {"count": gpu_count, "type": gpu_type, "memoryGiB": vram_gib}
+            gpu_count = int(plan.get("gpu_count") or 0)
+            per_gpu = _GPU_MEMORY_GIB.get(gpu_type)
+            if not gpu_count and per_gpu and vram_gib:
+                gpu_count = max(1, round(vram_gib / per_gpu))
+            instance["gpu"] = {"count": gpu_count or 1, "type": gpu_type, "memoryGiB": vram_gib}
 
     return instance
 
@@ -245,15 +295,16 @@ class VultrFetcher:
         all_plans = list(plan_by_id.values())
         logger.info(f"Processing {len(all_plans)} unique Vultr plans")
 
+        # One timestamp per run, so records only change when prices do.
+        fetched_at = datetime.now(timezone.utc).isoformat()
         instances: List[Dict[str, Any]] = []
         for plan in all_plans:
             monthly_cost = plan.get("monthly_cost", 0)
-            vcpu = plan.get("vcpu_count", 0)
-            if monthly_cost <= 0 or vcpu <= 0:
+            if monthly_cost <= 0 or _plan_vcpu(plan) <= 0:
                 logger.debug(f"Skipping plan {plan.get('id')}: no price or no vCPU")
                 continue
 
-            instances.append(_build_instance(plan, region_lookup))
+            instances.append(_build_instance(plan, region_lookup, fetched_at))
 
         logger.info(f"Built {len(instances)} Vultr instances")
         return instances

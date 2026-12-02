@@ -32,6 +32,7 @@ import argparse
 import json
 import logging
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -60,6 +61,24 @@ logger = logging.getLogger("fetch_vast")
 # ---------------------------------------------------------------------------
 
 VAST_API_URL = "https://cloud.vast.ai/api/v0/bundles/"
+
+# GPU models searched individually (see VastFetcher.fetch_all). New models are
+# picked up automatically by discovery searches; this list just guarantees
+# coverage of models that are never among the very cheapest or dearest offers.
+KNOWN_GPU_NAMES = frozenset({
+    'A100 PCIE', 'A100 SXM4', 'A40', 'A800 PCIE', 'B200', 'GTX 1050 Ti', 'GTX 1060',
+    'GTX 1070', 'GTX 1080', 'GTX 1080 Ti', 'GTX 1650', 'GTX 1650 S', 'GTX 1660',
+    'GTX 1660 S', 'GTX 1660 Ti', 'H100 SXM', 'H200 NVL', 'L4', 'L40', 'L40S',
+    'Q RTX 4000', 'Q RTX 6000', 'Quadro P4000', 'RTX 2000Ada', 'RTX 2060', 'RTX 2060S',
+    'RTX 2070', 'RTX 2070S', 'RTX 2080 Ti', 'RTX 2080S', 'RTX 3060', 'RTX 3060 Ti',
+    'RTX 3060 laptop', 'RTX 3070', 'RTX 3070 Ti', 'RTX 3080', 'RTX 3080 Ti', 'RTX 3090',
+    'RTX 3090 Ti', 'RTX 4000Ada', 'RTX 4060', 'RTX 4060 Ti', 'RTX 4070', 'RTX 4070 Ti',
+    'RTX 4070S', 'RTX 4070S Ti', 'RTX 4080', 'RTX 4080S', 'RTX 4090', 'RTX 4090D',
+    'RTX 5000Ada', 'RTX 5060', 'RTX 5060 Ti', 'RTX 5070', 'RTX 5070 Ti', 'RTX 5080',
+    'RTX 5090', 'RTX 6000Ada', 'RTX A2000', 'RTX A4000', 'RTX A5000', 'RTX A6000',
+    'RTX PRO 4000', 'RTX PRO 5000', 'RTX PRO 6000 S', 'RTX PRO 6000 WS', 'Tesla P4',
+    'Tesla T4', 'Tesla V100', 'Titan V', 'Titan Xp',
+})
 REQUEST_TIMEOUT = 60
 MAX_RETRIES = 3
 RETRY_BACKOFF = 5
@@ -150,6 +169,10 @@ def _build_instance(offer: Dict[str, Any], timestamp: str) -> Dict[str, Any]:
             "memoryGiB": gpu_ram,
         },
         "regions": [geo],
+        # Offers for the same GPU config in different locations are merged
+        # into one row by aggregate.py (priced at the cheapest location);
+        # regionPricing keeps every location's own price for the detail view.
+        "regionPricing": {geo: dph},
         "locationDetails": [
             {
                 "code": geo,
@@ -185,26 +208,40 @@ class VastFetcher:
     def __init__(self) -> None:
         self.session = make_session()
 
+    def _search(self, extra: Dict[str, Any], order: str = "asc") -> List[Dict[str, Any]]:
+        query = json.dumps(
+            {"rentable": {"eq": True}, **extra, "order": [["dph_total", order]], "limit": 5000},
+            separators=(",", ":"),
+        )
+        raw = get_json(self.session, VAST_API_URL, {"q": query})
+        if not isinstance(raw, dict) or "offers" not in raw:
+            raise ValueError(f"Unexpected API response shape: {list(raw.keys()) if isinstance(raw, dict) else type(raw)}")
+        return raw["offers"]
+
     def fetch_all(self) -> List[Dict[str, Any]]:
         """Fetch and de-duplicate Vast.ai GPU marketplace offers."""
         logger.info("Fetching Vast.ai marketplace offers...")
 
-        query = json.dumps(
-            {
-                "rentable": {"eq": True},
-                "order": [["dph_total", "asc"]],
-                "limit": 5000,
-            },
-            separators=(",", ":"),
-        )
-        params = {"q": query}
+        # Unauthenticated searches are capped at 64 offers whatever "limit"
+        # says, so a single search only sees the 64 cheapest cards on the
+        # whole marketplace. Search once per GPU model instead (cheapest
+        # first); new models are discovered from unfiltered searches.
+        discovery = self._search({}, "asc") + self._search({}, "desc")
+        gpu_names = sorted(KNOWN_GPU_NAMES | {o["gpu_name"] for o in discovery if o.get("gpu_name")})
+        logger.info(f"Searching {len(gpu_names)} GPU models...")
 
-        raw = get_json(self.session, VAST_API_URL, params)
-        if not isinstance(raw, dict) or "offers" not in raw:
-            raise ValueError(f"Unexpected API response shape: {list(raw.keys()) if isinstance(raw, dict) else type(raw)}")
+        by_id: Dict[Any, Dict[str, Any]] = {o["id"]: o for o in discovery}
+        for name in gpu_names:
+            for offer in self._search({"gpu_name": {"eq": name}}):
+                by_id[offer["id"]] = offer
+            time.sleep(0.5)  # be polite to a public, unauthenticated API
 
-        offers: List[Dict[str, Any]] = raw["offers"]
-        logger.info(f"Received {len(offers)} raw offers from Vast.ai API")
+        offers: List[Dict[str, Any]] = sorted(by_id.values(), key=lambda o: float(o.get("dph_total") or 0))
+        logger.info(f"Received {len(offers)} unique offers from Vast.ai API")
+        if len(offers) < 100:
+            # The old single-search approach silently returned 64 offers;
+            # fail loudly so the pipeline keeps the last good data instead.
+            raise RuntimeError(f"Only {len(offers)} Vast.ai offers found — API may have changed")
 
         # Filter: rentable AND full GPU only
         filtered = [
