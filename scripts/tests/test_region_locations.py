@@ -66,9 +66,9 @@ def test_every_location_is_used(mapping):
 
 
 def test_file_is_canonical(mapping):
-    text = MAPPING_PATH.read_bytes().decode("utf-8")
-    assert "\r" not in text
-    assert text == json.dumps(mapping, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    # Line endings are left to git (core.autocrlf may check it out as CRLF on Windows).
+    text = MAPPING_PATH.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    assert text ==json.dumps(mapping, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
 @pytest.mark.parametrize(
