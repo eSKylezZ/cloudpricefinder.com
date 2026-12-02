@@ -113,7 +113,7 @@ cloudpricefinder/
 │   └── equivalents.json        # Cross-provider family matches
 ├── .github/workflows/
 │   ├── build.yml               # PR lint/type-check/tests/build
-│   └── data-refresh.yml        # Weekly price refresh → auto-merged PR
+│   └── data-refresh.yml        # Nightly price refresh → auto-merged PR
 └── public/                     # Static assets copied to dist/
     └── robots.txt
 ```
@@ -133,9 +133,9 @@ cloudpricefinder/
 
 ### Automated data refresh
 
-`.github/workflows/data-refresh.yml` runs every Sunday at 04:00 UTC (or on demand from the Actions tab, optionally for specific providers). It fetches, aggregates, runs the data-quality gate, tests and a full site build, then opens a PR from `automation/pricing-data` and squash-merges it when everything passes. If a check fails, the PR stays open with the report and the run fails, so GitHub emails you.
+`.github/workflows/data-refresh.yml` runs nightly at 04:00 UTC (or on demand from the Actions tab, optionally for specific providers). It fetches, aggregates, runs the data-quality gate, tests and a full site build, then opens a PR from `automation/pricing-data` and squash-merges it when everything passes. If a check fails, the PR stays open with the report and the run fails, so GitHub emails you.
 
-AWS only publishes new EC2 prices about once a month, so the job checks AWS's version first and skips the ~11 GB download when nothing has changed; most weeks the whole run takes a few minutes.
+AWS only publishes new EC2 prices about once a month, so the job checks AWS's version first and skips the ~11 GB download when nothing has changed; most nights the whole run takes a few minutes.
 
 One-time setup:
 

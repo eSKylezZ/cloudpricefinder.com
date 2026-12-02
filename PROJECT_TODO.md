@@ -15,7 +15,7 @@
 - Free, ad-free, no-upselling cloud price comparison site.
 - Big-4 only for v1: **AWS, Azure, GCP, OCI**. Compute (VMs) including on-demand + 1yr/3yr reserved/committed pricing.
 - All standard regions, all instance families incl. GPU/specialty.
-- Static site on Cloudflare Pages free tier; data refreshed weekly via GitHub Actions.
+- Static site on Cloudflare Pages free tier; data refreshed nightly via GitHub Actions (`data-refresh.yml`).
 - Browser-side filtering with **lazy-loaded** family/instance JSON files.
 
 ---

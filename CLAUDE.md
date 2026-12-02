@@ -61,7 +61,7 @@ data/
 ### CI/CD
 
 - `.github/workflows/build.yml` — PR type-check + lint + Vitest + pytest + build (runs on all non-main branches and PRs targeting main)
-- `.github/workflows/data-refresh.yml` — weekly (Sun 04:00 UTC) + manual: fetch → aggregate → `check_data.py` → tests + build → PR from `automation/pricing-data`, squash-merged automatically when all checks pass. Needs `GCP_API_KEY` secret and "Allow GitHub Actions to create and approve pull requests"
+- `.github/workflows/data-refresh.yml` — nightly (04:00 UTC) + manual: fetch → aggregate → `check_data.py` → tests + build → PR from `automation/pricing-data`, squash-merged automatically when all checks pass. Needs `GCP_API_KEY` secret and "Allow GitHub Actions to create and approve pull requests"
 - Node version comes from `.node-version` (used by CI and Cloudflare Pages)
 
 ## Development Commands

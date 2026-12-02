@@ -1,6 +1,6 @@
 name: Pricing Data Refresh
 
-# Weekly: fetch fresh prices from every provider, rebuild data/, run the
+# Nightly: fetch fresh prices from every provider, rebuild data/, run the
 # data-quality gate + tests + site build, then open a PR with the new data
 # and merge it automatically when everything passes. Cloudflare Pages
 # deploys the merge to main.
@@ -16,7 +16,7 @@ name: Pricing Data Refresh
 
 on:
   schedule:
-    - cron: '0 4 * * 0' # Sundays 04:00 UTC
+    - cron: '0 4 * * *' # daily 04:00 UTC (AWS is skipped unless it published new prices)
   workflow_dispatch:
     inputs:
       providers:
