@@ -30,6 +30,7 @@ FALLBACK_RATES = {
     'CAD': 0.73,
     'AUD': 0.64,
     'CHF': 1.12,
+    'CNY': 0.14,  # AWS China partition
     'USD': 1.0
 }
 

@@ -47,7 +47,8 @@ if str(_REPO_ROOT) not in sys.path:
 
 from scripts.utils.data_normalizer import normalize_commitments
 from scripts.utils.data_validator import validate_commitments, validate_instance_data
-from scripts.utils.http_client import HOURS_PER_MONTH, get_json, make_session
+from scripts.utils.currency_converter import convert_currency
+from scripts.utils.http_client import HOURS_PER_MONTH, get_json, make_session, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -63,10 +64,38 @@ PRICING_BASE = "https://pricing.us-east-1.amazonaws.com"
 OFFER_INDEX_URL = f"{PRICING_BASE}/offers/v1.0/aws/index.json"
 EC2_REGION_INDEX_PATH = "/offers/v1.0/aws/AmazonEC2/current/region_index.json"
 
-# Regions excluded from v1 — separate pricing API endpoints.
-# Kept here for documentation; discovery is now fully dynamic from the live
-# EC2 region index. Any region code starting with these prefixes is skipped.
-_EXCLUDED_REGION_PREFIXES = ("cn-", "us-gov-")
+# EC2 price lists per AWS partition. The commercial index also lists the
+# GovCloud (US) regions. The European Sovereign Cloud (priced in EUR) and China
+# (priced in CNY) publish the same file format on their own documented hosts;
+# their prices are converted to USD when parsed (see _price_usd).
+EC2_PARTITIONS: List[Dict[str, Any]] = [
+    {"name": "aws", "base": PRICING_BASE, "index": EC2_REGION_INDEX_PATH, "required": True},
+    {"name": "aws-eusc", "base": "https://pricing.eusc-de-east-1.amazonaws.eu",
+     "index": "/offers/v1.0/aws-eusc/AmazonEC2/current/region_index.json", "required": False},
+    {"name": "aws-cn", "base": "https://pricing.cn-north-1.amazonaws.com.cn",
+     "index": "/offers/v1.0/cn/AmazonEC2/current/region_index.json", "required": False},
+]
+
+# No regions are excluded any more (GovCloud, EUSC and China are included).
+_EXCLUDED_REGION_PREFIXES: Tuple[str, ...] = ()
+
+
+def _price_usd(price_per_unit: Dict[str, Any]) -> float:
+    """USD price from an offer-file pricePerUnit dict ({"USD": "0.096"} or
+    {"EUR": "..."} / {"CNY": "..."} in the sovereign and China partitions)."""
+    if not price_per_unit:
+        return 0.0
+    if "USD" in price_per_unit:
+        try:
+            return float(price_per_unit["USD"])
+        except (TypeError, ValueError):
+            return 0.0
+    currency, value = next(iter(price_per_unit.items()))
+    try:
+        amount = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    return convert_currency(amount, currency, "USD") if amount else 0.0
 
 # OS filter — Linux, Windows, RHEL, and macOS on-demand/reserved
 INCLUDED_OS = {"Linux", "Windows", "RHEL", "macOS"}
@@ -356,7 +385,7 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
             continue
         for _term_code, term in offer_terms.items():
             for _dim_code, dim in term.get("priceDimensions", {}).items():
-                usd_str = dim.get("pricePerUnit", {}).get("USD", "0")
+                usd_str = _price_usd(dim.get("pricePerUnit", {}))
                 try:
                     price = float(usd_str)
                 except (ValueError, TypeError):
@@ -413,7 +442,7 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
             upfront_usd = 0.0
             for _dim_code, dim in term.get("priceDimensions", {}).items():
                 desc = dim.get("description", "").lower()
-                usd_str = dim.get("pricePerUnit", {}).get("USD", "0")
+                usd_str = _price_usd(dim.get("pricePerUnit", {}))
                 try:
                     amount = float(usd_str)
                 except (ValueError, TypeError):
@@ -521,7 +550,7 @@ def _extract_ebs_records(
         for _, term in offer_terms.items():
             for _, dim in term.get("priceDimensions", {}).items():
                 try:
-                    price = float(dim.get("pricePerUnit", {}).get("USD", "0"))
+                    price = _price_usd(dim.get("pricePerUnit", {}))
                 except (ValueError, TypeError):
                     price = 0.0
                 if price <= 0:
@@ -713,9 +742,19 @@ def _version_from_url(url: str, service: str) -> Optional[str]:
 
 
 def _current_source_version(session: requests.Session, region_url_map: Dict[str, str]) -> Optional[str]:
-    """Return 'ec2-<ver>+sp-<ver>' for the currently published AWS pricing, or
-    None if either version can't be determined (then a full fetch runs)."""
-    ec2_versions = {_version_from_url(u, "AmazonEC2") for u in region_url_map.values()}
+    """Return e.g. 'ec2-<ver>+aws-eusc-<ver>+aws-cn-<ver>+sp-<ver>' for the
+    currently published AWS pricing (one EC2 version per partition), or None if
+    any version can't be determined (then a full fetch runs)."""
+    by_partition: Dict[str, set] = {}
+    for url in region_url_map.values():
+        partition = next((p["name"] for p in EC2_PARTITIONS if url.startswith(p["base"])), "aws")
+        by_partition.setdefault(partition, set()).add(_version_from_url(url, "AmazonEC2"))
+    if any(len(v) != 1 or None in v for v in by_partition.values()):
+        return None
+    ec2_part = "+".join(
+        ("ec2-" if name == "aws" else f"{name}-") + next(iter(by_partition[name]))
+        for name in [p["name"] for p in EC2_PARTITIONS] if name in by_partition
+    )
     try:
         sp_index = get_json(session, SP_INDEX_URL, timeout=REQUEST_TIMEOUT)
     except Exception as exc:
@@ -724,9 +763,9 @@ def _current_source_version(session: requests.Session, region_url_map: Dict[str,
     sp_versions = {
         _version_from_url(r.get("versionUrl", ""), "AWSComputeSavingsPlan") for r in sp_index.get("regions", [])
     }
-    if len(ec2_versions) != 1 or len(sp_versions) != 1 or None in ec2_versions | sp_versions:
+    if len(sp_versions) != 1 or None in sp_versions:
         return None  # mixed or unknown versions: don't risk skipping
-    return f"ec2-{ec2_versions.pop()}+sp-{sp_versions.pop()}"
+    return f"{ec2_part}+sp-{sp_versions.pop()}"
 
 
 def _published_source_version() -> Optional[str]:
@@ -1018,25 +1057,30 @@ def fetch_aws_data(
         logger.error(f"Failed to fetch offer index: {exc}")
         raise
 
-    # Step 2: Fetch EC2 region index
-    logger.info("Fetching EC2 region index …")
-    ec2_region_index_url = PRICING_BASE + EC2_REGION_INDEX_PATH
-    try:
-        region_index = get_json(session, ec2_region_index_url, timeout=REQUEST_TIMEOUT)
-    except Exception as exc:
-        logger.error(f"Failed to fetch EC2 region index: {exc}")
-        raise
-
-    # Build region code → pricing URL map
+    # Step 2: Fetch the EC2 region index of every partition (commercial incl.
+    # GovCloud, European Sovereign Cloud, China). The commercial index is
+    # required; the others are best-effort so an outage there never blocks
+    # the main data.
     region_url_map: Dict[str, str] = {}
-    for _display_name, region_data in region_index.get("regions", {}).items():
-        region_code = region_data.get("regionCode", "")
-        current_version_url = region_data.get("currentVersionUrl", "")
-        if region_code and current_version_url:
-            # currentVersionUrl is relative, e.g. "/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.json"
-            region_url_map[region_code] = PRICING_BASE + current_version_url
+    for partition in EC2_PARTITIONS:
+        index_url = partition["base"] + partition["index"]
+        logger.info(f"Fetching EC2 region index ({partition['name']}) …")
+        try:
+            region_index = get_json(session, index_url, timeout=REQUEST_TIMEOUT)
+        except Exception as exc:
+            if partition["required"]:
+                logger.error(f"Failed to fetch EC2 region index: {exc}")
+                raise
+            logger.warning(f"Skipping AWS partition {partition['name']}: {redact(exc)}")
+            continue
+        for _display_name, region_data in region_index.get("regions", {}).items():
+            region_code = region_data.get("regionCode", "")
+            current_version_url = region_data.get("currentVersionUrl", "")
+            if region_code and current_version_url:
+                # currentVersionUrl is relative, e.g. "/offers/v1.0/aws/AmazonEC2/<version>/us-east-1/index.json"
+                region_url_map[region_code] = partition["base"] + current_version_url
 
-    logger.info(f"EC2 region index has {len(region_url_map)} regions")
+    logger.info(f"EC2 region indexes list {len(region_url_map)} regions")
 
     # AWS publishes EC2 and Savings Plan prices as one version for all regions,
     # roughly monthly. If the published data already came from these versions,
@@ -1061,7 +1105,7 @@ def fetch_aws_data(
             code for code in region_url_map
             if not any(code.startswith(pfx) for pfx in _EXCLUDED_REGION_PREFIXES)
         )
-        logger.info(f"Dynamically discovered {len(regions)} standard commercial regions from EC2 region index")
+        logger.info(f"Discovered {len(regions)} regions across {len(EC2_PARTITIONS)} AWS partitions")
     else:
         regions = []
         for r in explicit_regions:
