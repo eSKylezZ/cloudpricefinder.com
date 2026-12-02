@@ -43,7 +43,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts.utils.http_client import HOURS_PER_MONTH, make_session
+from scripts.utils.http_client import HOURS_PER_MONTH, make_session, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -363,7 +363,7 @@ def _gcp_get_json(
             wait = 2.0 * (2 ** attempt)
             logger.warning(
                 "GET %s failed (attempt %d/4): %s — retrying in %.1fs",
-                url, attempt + 1, type(exc).__name__, wait,
+                redact(url), attempt + 1, type(exc).__name__, wait,
             )
             time.sleep(wait)
     raise RuntimeError("Unreachable")
@@ -504,7 +504,7 @@ def fetch_gcp_object_storage(
         )
         service_id = _GCS_SERVICE_ID_FALLBACK
 
-    logger.info("Cloud Storage service ID: %s", service_id)
+    logger.info("Found Cloud Storage service")
     logger.info("Fetching Cloud Storage SKUs…")
     all_skus = _gcp_paginate_skus(session, service_id, api_key=api_key)
     logger.info("Total Cloud Storage SKUs: %d", len(all_skus))

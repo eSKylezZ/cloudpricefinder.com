@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from typing import Any
 
@@ -11,6 +12,19 @@ import requests
 HOURS_PER_MONTH = 730.44  # 365.25 * 24 / 12
 
 USER_AGENT = "CloudPriceFinder/3.0 (cloudpricefinder.com)"
+
+
+_SECRET_PARAM_RE = re.compile(r"(?i)([?&](?:key|api_key|apikey|access_token|token|signature|sig)=)[^&\s'\"]+")
+
+
+def redact(text: object) -> str:
+    """Mask credential query parameters (e.g. ?key=...) in URLs and error text.
+
+    requests' exception messages include the fully prepared URL, query string
+    and all, so anything logged from a failed keyed request must pass through
+    here first. CI logs for this public repo are public.
+    """
+    return _SECRET_PARAM_RE.sub(r"\1REDACTED", str(text))
 
 
 def make_session(user_agent: str = USER_AGENT) -> requests.Session:
@@ -37,7 +51,7 @@ def get_json(
                 raise
             wait = backoff * (2 ** (attempt - 1))
             logging.getLogger(__name__).warning(
-                f"Attempt {attempt}/{max_retries} failed for {url}: {exc}. "
+                f"Attempt {attempt}/{max_retries} failed for {redact(url)}: {redact(exc)}. "
                 f"Retrying in {wait:.1f}s..."
             )
             time.sleep(wait)

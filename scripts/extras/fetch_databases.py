@@ -665,7 +665,7 @@ def fetch_gcp_databases(
             display = svc.get("displayName", "").lower()
             if any(display.startswith(prefix) for prefix in _CLOUD_SQL_DISPLAY_PREFIXES):
                 sql_service_id = svc["name"].split("/")[-1]
-                logger.info(f"Found Cloud SQL service: {svc['displayName']} ({sql_service_id})")
+                logger.info("Found Cloud SQL service")
                 break
         next_token = services_data.get("nextPageToken")
         if sql_service_id or not next_token:

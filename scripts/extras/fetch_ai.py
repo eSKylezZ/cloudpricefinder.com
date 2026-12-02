@@ -643,7 +643,7 @@ def fetch_gcp_vertex() -> List[Dict[str, Any]]:
     for svc in services_data.get("services", []):
         if VERTEX_AI_SERVICE_NAME in svc.get("displayName", ""):
             vertex_service_id = svc["name"].split("/")[-1]
-            logger.info("Found Vertex AI service: %s", svc["name"])
+            logger.info("Found Vertex AI service")
             break
 
     if vertex_service_id is None:
@@ -655,7 +655,7 @@ def fetch_gcp_vertex() -> List[Dict[str, Any]]:
         logger.warning("Vertex AI service not found in GCP Billing Catalog")
         return []
 
-    logger.info("GCP Vertex AI: fetching SKUs for service %s...", vertex_service_id)
+    logger.info("GCP Vertex AI: fetching SKUs...")
     try:
         all_skus = list(_gcp_paginate_skus(session, vertex_service_id, api_key))
     except Exception as exc:

@@ -63,7 +63,7 @@ for _p in [str(_REPO_ROOT), str(_SCRIPTS_DIR)]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from scripts.utils.http_client import get_json, make_session
+from scripts.utils.http_client import get_json, make_session, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -143,7 +143,7 @@ def _gcp_get_json(
             wait = _GCP_RETRY_SLEEP * (2 ** attempt)
             logger.warning(
                 "GCP GET %s failed (attempt %d): %s — retry in %.1fs",
-                url, attempt + 1, type(exc).__name__, wait,
+                redact(url), attempt + 1, type(exc).__name__, wait,
             )
             time.sleep(wait)
     raise RuntimeError(f"All retries exhausted for {url}")
@@ -207,7 +207,7 @@ def fetch_gcp_storage(api_key: Optional[str] = None) -> List[Dict[str, Any]]:
         if _GCP_COMPUTE_SERVICE_NAME in svc.get("displayName", ""):
             service_id = svc["name"].split("/")[-1]
             break
-    logger.info("Using GCP service ID: %s", service_id)
+    logger.info("Found GCP Compute Engine service for storage SKUs")
 
     # Fetch all Compute Engine SKUs.
     logger.info("Fetching GCP SKUs…")

@@ -231,3 +231,12 @@ class TestValidatorContinuesAfterIncompleteEntry(unittest.TestCase):
         ok, errors = validate_commitments(commitments, 0.096)
         self.assertFalse(ok)
         self.assertTrue(any('commitments[1]: invalid term' in e for e in errors), errors)
+
+
+class TestRedact(unittest.TestCase):
+    def test_masks_credentials_in_urls_and_errors(self):
+        from scripts.utils.http_client import redact
+        msg = "401 for url: https://cloudbilling.googleapis.com/v1/services?key=AIzaSECRET&pageSize=5000"
+        self.assertNotIn("AIzaSECRET", redact(msg))
+        self.assertIn("pageSize=5000", redact(msg))
+        self.assertEqual(redact("https://x.test/a?access_token=t0k&b=1"), "https://x.test/a?access_token=REDACTED&b=1")

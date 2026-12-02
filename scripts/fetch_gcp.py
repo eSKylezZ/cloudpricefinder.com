@@ -62,7 +62,7 @@ if str(_REPO_ROOT) not in sys.path:
 
 from scripts.utils.data_normalizer import normalize_commitments
 from scripts.utils.data_validator import validate_commitments, validate_instance_data
-from scripts.utils.http_client import HOURS_PER_MONTH
+from scripts.utils.http_client import HOURS_PER_MONTH, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -610,7 +610,7 @@ def _get_json(session: requests.Session, url: str, params: Optional[Dict] = None
             # query parameters (e.g. ?key=...) which must not appear in logs.
             logger.warning(
                 "GET %s failed (attempt %d/%d): %s — retrying in %.1fs",
-                url, attempt + 1, _MAX_RETRIES, type(exc).__name__, wait,
+                redact(url), attempt + 1, _MAX_RETRIES, type(exc).__name__, wait,
             )
             time.sleep(wait)
     raise RuntimeError(f"Unreachable: all retries exhausted for {url}")
@@ -1412,7 +1412,7 @@ def fetch_gcp_data(
     for svc in services_data.get("services", []):
         if COMPUTE_SERVICE_NAME in svc.get("displayName", ""):
             compute_service_id = svc["name"].split("/")[-1]
-            logger.debug("Found Compute Engine service: %s", svc["name"])
+            logger.debug("Found Compute Engine service")
             break
 
     if compute_service_id is None:
@@ -1423,7 +1423,7 @@ def fetch_gcp_data(
         compute_service_id = COMPUTE_SERVICE_ID_FALLBACK
 
     # --- Step 2: Fetch all SKUs ---
-    logger.debug("Fetching all SKUs for service %s...", compute_service_id)
+    logger.debug("Fetching all Compute Engine SKUs...")
     all_skus: List[Dict[str, Any]] = list(_paginate_skus(session, compute_service_id, api_key=api_key))
     logger.info(f"Total SKUs fetched: {len(all_skus)}")
 
