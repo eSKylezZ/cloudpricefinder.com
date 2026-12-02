@@ -14,6 +14,9 @@ PROVIDER_MODULES: Dict[str, str] = {
     "linode": "linode_products",
     "scaleway": "scaleway_products",
     "ovh": "ovh_products",
+    "oci": "oci_products",        # AI + object storage (block storage stays in fetch_storage.py)
+    "verda": "verda_products",    # AI inference
+    "hetzner": "hetzner_products",
 }
 
 

@@ -94,6 +94,7 @@ CATEGORY_CONFIG: dict = {
             "linode": {"enabled": True, "description": "Akamai (Linode) Object Storage"},
             "ovh":    {"enabled": True, "description": "OVHcloud Object Storage"},
             "scaleway": {"enabled": True, "description": "Scaleway Object Storage"},
+            "oci":   {"enabled": True,  "description": "OCI Object Storage"},
         },
     },
     "databases": {
@@ -119,6 +120,8 @@ CATEGORY_CONFIG: dict = {
             "azure": {"enabled": True,  "description": "Azure OpenAI"},
             "ovh":   {"enabled": True,  "description": "OVHcloud AI Endpoints"},
             "scaleway": {"enabled": True, "description": "Scaleway Generative APIs"},
+            "oci":   {"enabled": True,  "description": "OCI Generative AI"},
+            "verda": {"enabled": True,  "description": "Verda Inference"},
         },
     },
     "ai_vendors": {

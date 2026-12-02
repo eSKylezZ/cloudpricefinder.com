@@ -1,0 +1,625 @@
+{
+ "lastUpdated": "2026-11-02T14:49:49.342Z",
+ "items": [
+  {
+   "partNumber": "B107951",
+   "displayName": "Oracle Exadata Exascale VM Filesystem Storage",
+   "metricName": "Gigabyte (GB) Storage Capacity Per Month",
+   "serviceCategory": "Exadata Exascale Infrastructure",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B108030",
+   "displayName": "MySQL Database - ECPU",
+   "metricName": "ECPU Per Hour",
+   "serviceCategory": "MySQL",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0366
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B108077",
+   "displayName": "OCI Generative AI - Large Cohere",
+   "metricName": "10,000 Transactions",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0156
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B110517",
+   "displayName": "OCI Generative AI - Meta Llama 3.1 405B",
+   "metricName": "10,000 Transactions",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0267
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111015",
+   "displayName": "OCI Generative AI - Cohere Rerank - Dedicated",
+   "metricName": "Cluster Hour",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111847",
+   "displayName": "OCI Generative AI - Google - Gemini 2.5 Pro - Input Tokens - Text, Image, Audio, and Video less than 200K input tokens",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 1.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111848",
+   "displayName": "OCI Generative AI - Google -Gemini 2.5 Pro - Input Tokens - Text, Image, Audio, and Video greater than 200K input tokens",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111849",
+   "displayName": "OCI Generative AI - Google - Gemini 2.5 Pro - Output Tokens - Text Output less than 200K input tokens",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111850",
+   "displayName": "OCI Generative AI - Google - Gemini 2.5 Pro - Output Tokens - Text Output greater than 200K input tokens",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111851",
+   "displayName": "OCI Generative AI - Google - Gemini 2.5 Flash GA - Input Tokens - Text, Image, and Video",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111852",
+   "displayName": "OCI Generative AI - Google - Gemini 2.5 Flash GA - Input Tokens - Audio",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B111853",
+   "displayName": "OCI Generative AI - Google - Gemini 2.5 Flash GA - Output Tokens - Text",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112004",
+   "displayName": "OCI Generative AI - OpenAI - gpt-oss-120b - Input Tokens",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112005",
+   "displayName": "OCI Generative AI - OpenAI - gpt-oss-120b - Output Tokens",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112008",
+   "displayName": "OCI Generative AI - OpenAI - Dedicated",
+   "metricName": "AI Unit Per Hour",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112086",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 - Input Tokens Short Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112087",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 - Cached Input Tokens Short Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112423",
+   "displayName": "OCI Generative AI - Rerank 4 Pro",
+   "metricName": "1000 Search Units",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112517",
+   "displayName": "OCI Generative AI - xAI - Grok Imagine Image",
+   "metricName": "Image",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112589",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 - Output Tokens Short Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112590",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 - Input Tokens Long Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112591",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 - Cached Input Tokens Long Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112592",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 - Output Tokens Long Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112593",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 Priority - Input Tokens Short Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112594",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 Priority - Cached Input Tokens Short Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112595",
+   "displayName": "OCI - Generative AI - xAI - Grok 4.6 Priority - Output Tokens Short Context",
+   "metricName": "1,000,000 Tokens",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B112608",
+   "displayName": "OCI Generative AI - xAI - Grok Text to Speech",
+   "metricName": "1,000,000 Characters",
+   "serviceCategory": "OCI Generative AI - Models",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B91627",
+   "displayName": "Object Storage - Requests",
+   "description": "Example: Qty 8 = 80,000 Requests",
+   "metricName": "10,000 Requests per Month (first 50,000 free)",
+   "serviceCategory": "Storage - Object Storage",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0,
+       "rangeMin": 0,
+       "rangeMax": 5
+      },
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0034,
+       "rangeMin": 5,
+       "rangeMax": 999999999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B91628",
+   "displayName": "Object Storage - Storage",
+   "metricName": "Gigabyte Storage Capacity Per Month",
+   "serviceCategory": "Storage - Object Storage",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0,
+       "rangeMin": 0,
+       "rangeMax": 10
+      },
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0255,
+       "rangeMin": 10,
+       "rangeMax": 999999999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B91633",
+   "displayName": "Archive Storage - Storage",
+   "metricName": "Gigabyte Storage Capacity Per Month",
+   "serviceCategory": "Storage - Object Storage",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0,
+       "rangeMin": 0,
+       "rangeMax": 10
+      },
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0026,
+       "rangeMin": 10,
+       "rangeMax": 999999999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B93000",
+   "displayName": "Infrequent Access Storage - Storage",
+   "metricName": "Gigabyte Storage Capacity Per Month",
+   "serviceCategory": "Storage - Object Storage",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0,
+       "rangeMin": 0,
+       "rangeMax": 10
+      },
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.01,
+       "rangeMin": 10,
+       "rangeMax": 999999999999999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B93001",
+   "displayName": "Infrequent Access Storage - Data Retrieval",
+   "metricName": "GB Storage Retrieved Per Month",
+   "serviceCategory": "Storage - Object Storage",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0,
+       "rangeMin": 0,
+       "rangeMax": 10
+      },
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.01,
+       "rangeMin": 10,
+       "rangeMax": 999999999999999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B98217",
+   "displayName": "Oracle Cloud Infrastructure Cache with Redis - Low Memory (up to 10 GB per node)",
+   "description": "Oracle Cloud Infrastructure (OCI) Cache with Redis is a comprehensive, managed in-memory caching solution built on the foundation of open source Redis. This fully managed service accelerates data reads and writes, significantly enhancing application response times and database performance to provide an improved customer experience.",
+   "metricName": "Redis Memory Gigabyte per Hour",
+   "serviceCategory": "Cache with Redis",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.0194
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "partNumber": "B99060",
+   "displayName": "Database with PostgreSQL - X86",
+   "metricName": "OCPU Per Hour",
+   "serviceCategory": "Database with PostgreSQL",
+   "currencyCodeLocalizations": [
+    {
+     "currencyCode": "USD",
+     "prices": [
+      {
+       "model": "PAY_AS_YOU_GO",
+       "value": 0.098
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
