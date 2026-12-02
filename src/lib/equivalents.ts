@@ -107,7 +107,7 @@ export function findEquivalents(src: V3Instance, all: readonly V3Instance[]): Eq
   }
   return [...best.values()]
     .sort((a, b) => a.score - b.score || a.instance.priceUSD_hourly - b.instance.priceUSD_hourly)
-    .map(({ score: _score, ...e }) => e);
+    .map((e) => ({ instance: e.instance, distance: e.distance, archMatch: e.archMatch, burstableMatch: e.burstableMatch }));
 }
 
 const HYPERSCALERS = ['aws', 'azure', 'gcp', 'oci'];
