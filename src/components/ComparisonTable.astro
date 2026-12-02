@@ -1810,18 +1810,26 @@
       : [];
 
     const cheapestRegional = allRegionEntries[0]?.[1].priceUSD_hourly ?? 0;
+    // Sub-cent prices get 5 decimals so close regional prices stay distinguishable.
+    const hourlyText = (n: number) => n.toFixed(n < 0.01 ? 5 : 4);
     const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => {
       const kind = regionKind(detail.provider, region);
       const badge = kind
         ? ` <span class="region-kind region-kind-${kind} ml-1 px-1 rounded text-[10px] font-medium whitespace-nowrap" title="${escapeHtml(REGION_KIND_TITLE[kind])}">${REGION_KIND_LABEL[kind]}</span>`
         : '';
-      const pct = cheapestRegional > 0 ? Math.round((pricing.priceUSD_hourly / cheapestRegional - 1) * 100) : 0;
-      const vs = pct === 0 ? '<span class="text-emerald-700">cheapest</span>' : `+${pct}%`;
+      // Compare the prices as displayed, so the % always agrees with the
+      // Hourly column (e.g. a CNY-converted $0.002769 vs $0.0028).
+      const shown = Number(hourlyText(pricing.priceUSD_hourly));
+      const base = Number(hourlyText(cheapestRegional));
+      const pct = base > 0 ? Math.round((shown / base - 1) * 100) : 0;
+      const vs = shown === base
+        ? '<span class="text-emerald-700">cheapest</span>'
+        : pct === 0 ? '+&lt;1%' : `+${pct}%`;
       const picked = activeRegions.includes(region);
       return `
       <tr class="border-b border-gray-100${picked ? ' bg-primary-50' : ''}">
         <td class="pr-4 py-1 font-medium text-gray-700 whitespace-nowrap"><span class="font-mono">${escapeHtml(region)}</span>${badge}${picked ? ' <span class="sr-only">(selected)</span>' : ''}</td>
-        <td class="pr-4 py-1 text-gray-900">${fmt(pricing.priceUSD_hourly)}/hr</td>
+        <td class="pr-4 py-1 text-gray-900">$${hourlyText(pricing.priceUSD_hourly)}/hr</td>
         <td class="pr-4 py-1 text-gray-600">${fmt(pricing.priceUSD_monthly, 2)}/mo</td>
         <td class="py-1 text-gray-600 tabular-nums">${vs}</td>
       </tr>
