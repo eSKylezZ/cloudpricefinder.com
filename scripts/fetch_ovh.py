@@ -2,9 +2,22 @@
 """
 OVHcloud Fetcher for CloudPriceFinder v3.
 
-Uses the public OVH catalog API (no authentication required):
-    Compute VMs:  https://eu.api.ovh.com/v1/order/catalog/public/cloud?ovhSubsidiary=IE
-    Bare Metal:   https://eu.api.ovh.com/v1/order/catalog/public/baremetalServers?ovhSubsidiary=IE
+Uses the public OVH catalog API (no authentication required), once per
+catalog source (host + subsidiary):
+    EU (required):    https://eu.api.ovh.com/v1/order/catalog/public/<catalog>?ovhSubsidiary=IE
+    US (best-effort): https://api.us.ovhcloud.com/v1/order/catalog/public/<catalog>?ovhSubsidiary=US
+where <catalog> is cloud, baremetalServers, eco or vps.
+
+The price currency is read from each catalog's locale.currencyCode (EUR for
+IE, USD for US) and converted to USD only when needed. OVHcloud US is a
+separate legal entity: from the US catalogs only offers located in US
+datacenters (Vint Hill VA, Hillsboro OR) are kept — the US catalogs also
+resell EU/CA/APAC datacenters, which the EU catalogs already cover.
+
+Every record carries regionPricing {region: hourly_usd} for the regions it
+covers, so when aggregate.merge_instances folds an EU and a US record of the
+same instance type together, each region keeps its own price. EU records are
+emitted first, so the headline price stays the EU one.
 
 API structure note:
     Despite the task description referencing a "plans[]" array with per-plan pricings
@@ -14,8 +27,11 @@ API structure note:
       - blobs.technical.name: canonical instance name, e.g. "b3-8"
       - blobs.technical.cpu.cores: vCPU count
       - blobs.technical.memory.size: RAM in GiB
-      - pricings[].intervalUnit: "hour" (on-demand) or "month" (monthly)
-      - pricings[].price: in 1/100,000,000 EUR units
+      - pricings[].intervalUnit: "hour" (on-demand) or "month" (monthly); the US
+        catalog uses "none" with description "hourly prices" / "monthly prices"
+      - pricings[].price: in 1/100,000,000 units of locale.currencyCode
+      - configurations[name=region].values: Public Cloud regions (US catalog;
+        absent on some addons, which are then sold in every catalog region)
 
     OVH does not publish per-instance commitment/reserved pricing via this API.
     On-demand (hourly/monthly) pricing only.
@@ -33,7 +49,8 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from typing import Any, Dict, FrozenSet, Iterable, List, Optional, Tuple
 
 import requests
 
@@ -61,15 +78,40 @@ _RUN_TIMESTAMP = datetime.now(timezone.utc).isoformat()
 # Constants
 # ---------------------------------------------------------------------------
 
-OVH_CLOUD_URL = "https://eu.api.ovh.com/v1/order/catalog/public/cloud?ovhSubsidiary=IE"
-OVH_BM_URL = "https://eu.api.ovh.com/v1/order/catalog/public/baremetalServers?ovhSubsidiary=IE"
-OVH_ECO_URL = "https://eu.api.ovh.com/v1/order/catalog/public/eco?ovhSubsidiary=IE"
-OVH_VPS_URL = "https://eu.api.ovh.com/v1/order/catalog/public/vps?ovhSubsidiary=IE"
-REQUEST_TIMEOUT = 60
-MAX_RETRIES = 3
-RETRY_BACKOFF = 5
+@dataclass(frozen=True)
+class CatalogSource:
+    """One OVH catalog API host + subsidiary."""
+    key: str                 # "eu" / "us" — used in logs and raw.catalogSource
+    host: str                # API base, without trailing slash
+    subsidiary: str          # ovhSubsidiary query parameter
+    default_currency: str    # used only if the catalog omits locale.currencyCode
+    required: bool           # failure aborts the run (EU) or is logged and skipped (US)
+    # Keep only offers located in these region codes (None = keep everything).
+    region_filter: Optional[FrozenSet[str]] = None
 
-# OVH API: prices are in 1/100,000,000 EUR units
+    def url(self, catalog: str) -> str:
+        return f"{self.host}/v1/order/catalog/public/{catalog}?ovhSubsidiary={self.subsidiary}"
+
+
+US_REGION_CODES: FrozenSet[str] = frozenset({"US-EAST-VA", "US-WEST-OR"})
+
+EU_SOURCE = CatalogSource(
+    key="eu", host="https://eu.api.ovh.com", subsidiary="IE",
+    default_currency="EUR", required=True,
+)
+US_SOURCE = CatalogSource(
+    key="us", host="https://api.us.ovhcloud.com", subsidiary="US",
+    default_currency="USD", required=False, region_filter=US_REGION_CODES,
+)
+CATALOG_SOURCES: Tuple[CatalogSource, ...] = (EU_SOURCE, US_SOURCE)
+
+# Back-compat aliases (EU catalog URLs)
+OVH_CLOUD_URL = EU_SOURCE.url("cloud")
+OVH_BM_URL = EU_SOURCE.url("baremetalServers")
+OVH_ECO_URL = EU_SOURCE.url("eco")
+OVH_VPS_URL = EU_SOURCE.url("vps")
+
+# OVH API: prices are in 1/100,000,000 units of the catalog currency
 PRICE_FACTOR = 100_000_000
 
 # Plan code prefixes to skip entirely (not compute instances)
@@ -129,6 +171,24 @@ _VPS_DC_LOCATIONS: Dict[str, Dict[str, str]] = {
     "BHS": {"code": "BHS", "name": "Beauharnois (BHS)", "country": "Canada",         "countryCode": "CA"},
     "SGP": {"code": "SGP", "name": "Singapore (SGP)",   "country": "Singapore",      "countryCode": "SG"},
     "SYD": {"code": "SYD", "name": "Sydney (SYD)",      "country": "Australia",      "countryCode": "AU"},
+    # OVHcloud US VPS datacenters
+    "US-EAST-VA": {"code": "US-EAST-VA", "name": "Vint Hill (US-EAST-VA)", "country": "United States", "countryCode": "US"},
+    "US-WEST-OR": {"code": "US-WEST-OR", "name": "Hillsboro (US-WEST-OR)", "country": "United States", "countryCode": "US"},
+}
+
+# US region metadata (OVHcloud US). Public Cloud names them US-EAST-VA-1 /
+# US-WEST-OR-1; dedicated servers use the datacenter codes vin / hil.
+_US_REGIONS: Dict[str, Dict[str, str]] = {
+    "US-EAST-VA": _VPS_DC_LOCATIONS["US-EAST-VA"],
+    "US-WEST-OR": _VPS_DC_LOCATIONS["US-WEST-OR"],
+}
+_US_REGION_ALIASES: Dict[str, str] = {
+    "US-EAST-VA-1": "US-EAST-VA",
+    "US-WEST-OR-1": "US-WEST-OR",
+    "vin": "US-EAST-VA",
+    "hil": "US-WEST-OR",
+    "US-EAST-VA": "US-EAST-VA",
+    "US-WEST-OR": "US-WEST-OR",
 }
 
 # VPS product name prefix → family (first match wins)
@@ -169,7 +229,10 @@ _ECO_FAMILY_MAP: List[Tuple[str, str]] = [
     ("SYS-",        "high-performance"),
 ]
 
-# OVH Public Cloud regions — pricing is uniform across all regions
+# OVH Public Cloud regions sold by the EU (IE) subsidiary — pricing is uniform
+# across them. US regions are sold only by OVHcloud US (separate catalog, USD
+# prices), so they are not listed here: otherwise the EU price would claim
+# US-EAST-VA in regionPricing and shadow the real US price on merge.
 OVH_REGIONS: List[Dict[str, str]] = [
     {"code": "GRA", "name": "Gravelines (GRA)",    "country": "France",         "countryCode": "FR"},
     {"code": "SBG", "name": "Strasbourg (SBG)",     "country": "France",         "countryCode": "FR"},
@@ -181,18 +244,12 @@ OVH_REGIONS: List[Dict[str, str]] = [
     {"code": "YYZ", "name": "Toronto (YYZ)",         "country": "Canada",         "countryCode": "CA"},
     {"code": "SGP", "name": "Singapore (SGP)",       "country": "Singapore",      "countryCode": "SG"},
     {"code": "SYD", "name": "Sydney (SYD)",          "country": "Australia",      "countryCode": "AU"},
-    {"code": "US-EAST-VA",       "name": "Vint Hill (US-EAST-VA)",         "country": "United States", "countryCode": "US"},
     {"code": "AP-SOUTHEAST-SIN", "name": "Singapore (AP-SOUTHEAST-SIN)",   "country": "Singapore",     "countryCode": "SG"},
     {"code": "CA-EAST-BHS",      "name": "Beauharnois (CA-EAST-BHS)",      "country": "Canada",        "countryCode": "CA"},
     {"code": "EU-WEST-PAR",      "name": "Paris (EU-WEST-PAR)",            "country": "France",        "countryCode": "FR"},
 ]
 
 _REGION_CODES = [r["code"] for r in OVH_REGIONS]
-
-# ---------------------------------------------------------------------------
-# HTTP helpers
-# ---------------------------------------------------------------------------
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -226,33 +283,134 @@ def _detect_os(plan_code: str, tech: Dict[str, Any]) -> str:
     return "Linux"
 
 
-def _get_hourly_price_eur(pricings: List[Dict[str, Any]]) -> Optional[float]:
-    """Extract hourly on-demand EUR price from pricings list."""
+def _catalog_currency(data: Dict[str, Any], default: str) -> str:
+    """Currency of a catalog's prices, from locale.currencyCode (e.g. EUR, USD)."""
+    code = ((data.get("locale") or {}).get("currencyCode") or "").strip().upper()
+    return code or default
+
+
+def _to_usd(amount: float, currency: str) -> float:
+    """Convert a catalog amount to USD; a no-op for USD catalogs."""
+    if currency == "USD":
+        return amount
+    return convert_currency(amount, currency, "USD")
+
+
+def _is_hourly_pricing(p: Dict[str, Any]) -> bool:
+    """
+    True for an hourly consumption price.
+
+    EU catalogs mark them intervalUnit="hour"; the US catalog uses
+    intervalUnit="none" with description "hourly prices" (its monthly
+    consumption prices are also "none", so the description decides).
+    """
+    if p.get("price", 0) <= 0:
+        return False
+    unit = p.get("intervalUnit")
+    if unit == "hour":
+        return True
+    return (
+        unit == "none"
+        and "consumption" in (p.get("capacities") or [])
+        and "hour" in (p.get("description") or "").lower()
+    )
+
+
+def _is_monthly_pricing(p: Dict[str, Any]) -> bool:
+    if p.get("price", 0) <= 0:
+        return False
+    unit = p.get("intervalUnit")
+    if unit == "month":
+        return True
+    return (
+        unit == "none"
+        and "consumption" in (p.get("capacities") or [])
+        and "month" in (p.get("description") or "").lower()
+    )
+
+
+def _get_hourly_price(pricings: List[Dict[str, Any]]) -> Optional[float]:
+    """Extract the hourly on-demand price (catalog currency) from pricings."""
     for p in pricings:
-        if p.get("intervalUnit") == "hour" and p.get("price", 0) > 0:
+        if _is_hourly_pricing(p):
             return p["price"] / PRICE_FACTOR
     return None
 
 
-def _get_monthly_price_eur(pricings: List[Dict[str, Any]]) -> Optional[float]:
-    """Extract monthly EUR price from pricings list."""
+def _get_monthly_price(pricings: List[Dict[str, Any]]) -> Optional[float]:
+    """Extract the monthly price (catalog currency) from pricings."""
     for p in pricings:
-        if p.get("intervalUnit") == "month" and p.get("price", 0) > 0:
+        if _is_monthly_pricing(p):
             return p["price"] / PRICE_FACTOR
     return None
 
 
-def _build_location_details() -> List[Dict[str, Any]]:
-    return [
-        {
-            "code": r["code"],
-            "city": r["name"],
-            "country": r["country"],
-            "countryCode": r["countryCode"],
-            "region": r["code"],
-        }
-        for r in OVH_REGIONS
+# Back-compat names
+_get_hourly_price_eur = _get_hourly_price
+_get_monthly_price_eur = _get_monthly_price
+
+
+def _location_detail(info: Dict[str, str]) -> Dict[str, Any]:
+    return {
+        "code": info["code"],
+        "city": info["name"],
+        "country": info["country"],
+        "countryCode": info["countryCode"],
+        "region": info["code"],
+    }
+
+
+def _build_location_details(regions: Optional[Iterable[Dict[str, str]]] = None) -> List[Dict[str, Any]]:
+    return [_location_detail(r) for r in (OVH_REGIONS if regions is None else regions)]
+
+
+def _us_region_codes(values: Iterable[str]) -> List[str]:
+    """Map catalog region/datacenter values to US region codes (others dropped)."""
+    out: List[str] = []
+    for v in values:
+        code = _US_REGION_ALIASES.get(v)
+        if code and code not in out:
+            out.append(code)
+    return sorted(out)
+
+
+def _config_values(item: Dict[str, Any], *names: str) -> List[str]:
+    """Values of the configuration on a plan/addon, trying `names` in order."""
+    cfgs = {c.get("name"): c for c in item.get("configurations") or []}
+    for name in names:
+        if name in cfgs:
+            return list(cfgs[name].get("values") or [])
+    return []
+
+
+# Location configurations, most specific first. On dedicated servers and VPS
+# "region" is a macro area (e.g. "united_states"); on Public Cloud addons it
+# lists the actual regions (e.g. "US-EAST-VA-1").
+_LOCATION_CONFIGS = ("dedicated_datacenter", "vps_datacenter", "region")
+
+
+def _set_regions(record: Dict[str, Any], codes: List[str]) -> None:
+    """Replace a record's regions/locationDetails with the given US codes."""
+    record["regions"] = list(codes)
+    record["locationDetails"] = [_location_detail(_US_REGIONS[c]) for c in codes]
+
+
+def _restrict_regions(record: Dict[str, Any], allowed: FrozenSet[str]) -> Optional[Dict[str, Any]]:
+    """Keep only allowed regions; None when nothing is left."""
+    regions = [r for r in record.get("regions") or [] if r in allowed]
+    if not regions:
+        return None
+    record["regions"] = regions
+    record["locationDetails"] = [
+        d for d in record.get("locationDetails") or [] if d.get("region") in allowed
     ]
+    return record
+
+
+def _add_region_pricing(record: Dict[str, Any]) -> Dict[str, Any]:
+    """regionPricing = this record's hourly USD price in every region it covers."""
+    record["regionPricing"] = {r: record["priceUSD_hourly"] for r in record.get("regions") or []}
+    return record
 
 
 def _eco_family(commercial_name: str) -> str:
@@ -275,7 +433,7 @@ def _parse_ram_from_addon(addon_name: str) -> Optional[float]:
     return float(m.group(1)) if m else None
 
 
-def _get_eco_monthly_price_eur(pricings: List[Dict[str, Any]]) -> Optional[float]:
+def _get_eco_monthly_price(pricings: List[Dict[str, Any]]) -> Optional[float]:
     for p in pricings:
         if (
             p.get("mode") == "default"
@@ -288,7 +446,7 @@ def _get_eco_monthly_price_eur(pricings: List[Dict[str, Any]]) -> Optional[float
 
 
 def _get_eco_commitments(
-    pricings: List[Dict[str, Any]], od_hourly_usd: float
+    pricings: List[Dict[str, Any]], od_hourly_usd: float, currency: str = "EUR"
 ) -> List[Dict[str, Any]]:
     result = []
     for p in pricings:
@@ -297,12 +455,12 @@ def _get_eco_commitments(
             continue
         if "renew" not in (p.get("capacities") or []):
             continue
-        total_eur = p.get("price", 0) / PRICE_FACTOR
+        total = p.get("price", 0) / PRICE_FACTOR
         interval = p.get("interval", 0)
-        if total_eur <= 0 or interval <= 0:
+        if total <= 0 or interval <= 0:
             continue
         effective_hourly_usd = round(
-            convert_currency(total_eur / interval / HOURS_PER_MONTH, "EUR", "USD"), 6
+            _to_usd(total / interval / HOURS_PER_MONTH, currency), 6
         )
         savings = round((1 - effective_hourly_usd / od_hourly_usd) * 100, 1) if od_hourly_usd > 0 else 0
         result.append({
@@ -319,6 +477,7 @@ def _get_eco_commitments(
 def _parse_eco_plan(
     plan: Dict[str, Any],
     products_map: Dict[str, Dict[str, Any]],
+    currency: str = "EUR",
 ) -> Optional[Dict[str, Any]]:
     plan_code = (plan.get("planCode") or "").strip()
     if not plan_code:
@@ -342,13 +501,13 @@ def _parse_eco_plan(
     if memory_gib is None:
         return None
 
-    monthly_eur = _get_eco_monthly_price_eur(plan.get("pricings") or [])
-    if monthly_eur is None or monthly_eur <= 0:
+    monthly_orig = _get_eco_monthly_price(plan.get("pricings") or [])
+    if monthly_orig is None or monthly_orig <= 0:
         return None
 
-    monthly_usd = round(convert_currency(monthly_eur, "EUR", "USD"), 4)
-    hourly_eur = monthly_eur / HOURS_PER_MONTH
-    hourly_usd = round(convert_currency(hourly_eur, "EUR", "USD"), 6)
+    monthly_usd = round(_to_usd(monthly_orig, currency), 4)
+    hourly_orig = monthly_orig / HOURS_PER_MONTH
+    hourly_usd = round(_to_usd(hourly_orig, currency), 6)
 
     commercial = ((plan.get("blobs") or {}).get("commercial") or {})
     commercial_name = (commercial.get("name") or "").strip()
@@ -369,9 +528,9 @@ def _parse_eco_plan(
         "priceUSD_hourly": hourly_usd,
         "priceUSD_monthly": monthly_usd,
         "originalPrice": {
-            "hourly": round(hourly_eur, 8),
-            "monthly": round(monthly_eur, 6),
-            "currency": "EUR",
+            "hourly": round(hourly_orig, 8),
+            "monthly": round(monthly_orig, 6),
+            "currency": currency,
         },
         "regions": [loc["code"]],
         "locationDetails": [{
@@ -381,7 +540,7 @@ def _parse_eco_plan(
             "countryCode": loc["countryCode"],
             "region": loc["code"],
         }],
-        "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd),
+        "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd, currency),
         "source": "ovh_eco_catalog_api",
         "description": invoice_name or f"OVHcloud {commercial_name or plan_code} ({cpu_model})",
         "lastUpdated": _RUN_TIMESTAMP,
@@ -405,6 +564,7 @@ def _vps_family(product_name: str) -> str:
 def _parse_vps_plan(
     plan: Dict[str, Any],
     products_map: Dict[str, Dict[str, Any]],
+    currency: str = "EUR",
 ) -> Optional[Dict[str, Any]]:
     """
     Parse a single VPS plan into a CloudInstance record.
@@ -434,13 +594,13 @@ def _parse_vps_plan(
     disk_size_gb = float(disks[0]["capacity"]) if disks else None
     disk_tech = (disks[0].get("technology") or "").lower() if disks else None
 
-    monthly_eur = _get_eco_monthly_price_eur(plan.get("pricings") or [])
-    if monthly_eur is None or monthly_eur <= 0:
+    monthly_orig = _get_eco_monthly_price(plan.get("pricings") or [])
+    if monthly_orig is None or monthly_orig <= 0:
         return None
 
-    monthly_usd = round(convert_currency(monthly_eur, "EUR", "USD"), 4)
-    hourly_eur = monthly_eur / HOURS_PER_MONTH
-    hourly_usd = round(convert_currency(hourly_eur, "EUR", "USD"), 6)
+    monthly_usd = round(_to_usd(monthly_orig, currency), 4)
+    hourly_orig = monthly_orig / HOURS_PER_MONTH
+    hourly_usd = round(_to_usd(hourly_orig, currency), 6)
 
     # Regions from vps_datacenter configuration
     dc_cfg = next(
@@ -483,13 +643,13 @@ def _parse_vps_plan(
         "priceUSD_hourly": hourly_usd,
         "priceUSD_monthly": monthly_usd,
         "originalPrice": {
-            "hourly": round(hourly_eur, 8),
-            "monthly": round(monthly_eur, 6),
-            "currency": "EUR",
+            "hourly": round(hourly_orig, 8),
+            "monthly": round(monthly_orig, 6),
+            "currency": currency,
         },
         "regions": region_codes,
         "locationDetails": location_details,
-        "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd),
+        "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd, currency),
         "source": "ovh_vps_catalog_api",
         "description": invoice_name or f"OVHcloud VPS {plan_code}",
         "lastUpdated": _RUN_TIMESTAMP,
@@ -509,6 +669,7 @@ def _parse_vps_plan(
 def _parse_cloud_addon(
     addon: Dict[str, Any],
     monthly_addon: Optional[Dict[str, Any]],
+    currency: str = "EUR",
 ) -> Optional[Dict[str, Any]]:
     """
     Parse a single OVH cloud addon into a v3 CloudInstance record.
@@ -569,19 +730,19 @@ def _parse_cloud_addon(
             gpu_info = entry
 
     # Pricing
-    od_eur = _get_hourly_price_eur(addon.get("pricings") or [])
-    if od_eur is None or od_eur <= 0:
+    od_orig = _get_hourly_price(addon.get("pricings") or [])
+    if od_orig is None or od_orig <= 0:
         return None
 
-    od_usd = round(convert_currency(od_eur, "EUR", "USD"), 6)
+    od_usd = round(_to_usd(od_orig, currency), 6)
 
     # Monthly price: from dedicated monthly addon if available, else derive
-    monthly_eur: Optional[float] = None
+    monthly_orig: Optional[float] = None
     if monthly_addon:
-        monthly_eur = _get_monthly_price_eur(monthly_addon.get("pricings") or [])
-    if monthly_eur is None:
-        monthly_eur = od_eur * HOURS_PER_MONTH
-    monthly_usd = round(convert_currency(monthly_eur, "EUR", "USD"), 4)
+        monthly_orig = _get_monthly_price(monthly_addon.get("pricings") or [])
+    if monthly_orig is None:
+        monthly_orig = od_orig * HOURS_PER_MONTH
+    monthly_usd = round(_to_usd(monthly_orig, currency), 4)
 
     os_type = _detect_os(plan_code, tech)
     family = _map_family(instance_name)
@@ -601,11 +762,11 @@ def _parse_cloud_addon(
         "priceUSD_hourly": od_usd,
         "priceUSD_monthly": monthly_usd,
         "originalPrice": {
-            "hourly": round(od_eur, 8),
-            "monthly": round(monthly_eur, 6),
-            "currency": "EUR",
+            "hourly": round(od_orig, 8),
+            "monthly": round(monthly_orig, 6),
+            "currency": currency,
         },
-        "regions": _REGION_CODES,
+        "regions": list(_REGION_CODES),
         "locationDetails": _build_location_details(),
         "commitments": [],
         "source": "ovh_cloud_catalog_api",
@@ -630,6 +791,7 @@ def _parse_cloud_addon(
 def _parse_bm_plan(
     plan: Dict[str, Any],
     products_map: Dict[str, Dict[str, Any]],
+    currency: str = "EUR",
 ) -> Optional[Dict[str, Any]]:
     """
     Parse a bare-metal server plan. Returns None if required specs are missing.
@@ -659,13 +821,13 @@ def _parse_bm_plan(
     if memory_gib is None:
         return None
 
-    monthly_eur = _get_eco_monthly_price_eur(plan.get("pricings") or [])
-    if monthly_eur is None or monthly_eur <= 0:
+    monthly_orig = _get_eco_monthly_price(plan.get("pricings") or [])
+    if monthly_orig is None or monthly_orig <= 0:
         return None
 
-    monthly_usd = round(convert_currency(monthly_eur, "EUR", "USD"), 4)
-    hourly_eur = monthly_eur / HOURS_PER_MONTH
-    hourly_usd = round(convert_currency(hourly_eur, "EUR", "USD"), 6)
+    monthly_usd = round(_to_usd(monthly_orig, currency), 4)
+    hourly_orig = monthly_orig / HOURS_PER_MONTH
+    hourly_usd = round(_to_usd(hourly_orig, currency), 6)
 
     family = _map_family(plan_code)
     generation = _extract_generation(plan_code)
@@ -684,13 +846,13 @@ def _parse_bm_plan(
         "priceUSD_hourly": hourly_usd,
         "priceUSD_monthly": monthly_usd,
         "originalPrice": {
-            "hourly": round(hourly_eur, 8),
-            "monthly": round(monthly_eur, 6),
-            "currency": "EUR",
+            "hourly": round(hourly_orig, 8),
+            "monthly": round(monthly_orig, 6),
+            "currency": currency,
         },
-        "regions": _REGION_CODES,
+        "regions": list(_REGION_CODES),
         "locationDetails": _build_location_details(),
-        "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd),
+        "commitments": _get_eco_commitments(plan.get("pricings") or [], hourly_usd, currency),
         "source": "ovh_baremetal_catalog_api",
         "description": invoice_name or f"OVHcloud {plan_code} ({cpu_model})",
         "lastUpdated": _RUN_TIMESTAMP,
@@ -707,225 +869,282 @@ def _parse_bm_plan(
 # Main fetcher class
 # ---------------------------------------------------------------------------
 
+def _catalog_region_codes(items: Iterable[Dict[str, Any]], source: CatalogSource) -> List[str]:
+    """Every allowed region a catalog's items list — the subsidiary's region list."""
+    if source.region_filter is None:
+        return []
+    seen: List[str] = []
+    for item in items:
+        for code in _us_region_codes(_config_values(item, *_LOCATION_CONFIGS)):
+            if code not in seen:
+                seen.append(code)
+    return sorted(c for c in seen if c in source.region_filter)
+
+
+def _finalize(
+    record: Optional[Dict[str, Any]],
+    item: Dict[str, Any],
+    source: CatalogSource,
+    default_regions: Optional[List[str]] = None,
+) -> Optional[Dict[str, Any]]:
+    """
+    Apply a source's region rules and add regionPricing.
+
+    EU records keep the regions their parser assigned. For a region-filtered
+    source (US) the regions come from the item's own region/datacenter
+    configuration (or the catalog-wide list when the item has none), limited
+    to the filter; items located elsewhere are dropped.
+    """
+    if record is None:
+        return None
+    if source.region_filter is not None:
+        values = _config_values(item, *_LOCATION_CONFIGS)
+        codes = [c for c in _us_region_codes(values) if c in source.region_filter]
+        if not codes and not values and default_regions:
+            codes = list(default_regions)
+        if not codes:
+            return None
+        _set_regions(record, codes)
+        record.setdefault("raw", {})["ovhSubsidiary"] = source.subsidiary
+    return _add_region_pricing(record)
+
+
+def _products_map(data: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    return {p.get("name"): p for p in data.get("products") or []}
+
+
+def parse_cloud_catalog(data: Dict[str, Any], source: CatalogSource = EU_SOURCE) -> List[Dict[str, Any]]:
+    """
+    Build instance records from a Public Cloud catalog.
+
+    Instances live in addons[], not plans[]. We deduplicate by tech.name,
+    preferring the canonical '{name}.consumption' planCode for each type.
+    """
+    currency = _catalog_currency(data, source.default_currency)
+    addons = data.get("addons") or []
+    logger.info(f"  [{source.key}] Cloud catalog: {len(addons)} total addons ({currency})")
+
+    # Build lookup: (instance_name, os) -> {planCode -> addon}
+    # Only include addons with tech.cpu + tech.memory + hourly pricing.
+    # Windows variants share hardware with Linux; they are keyed separately.
+    by_name: Dict[Tuple[str, str], Dict[str, Dict[str, Any]]] = {}
+    monthly_by_name: Dict[Tuple[str, str], Dict[str, Any]] = {}
+
+    for addon in addons:
+        plan_code = (addon.get("planCode") or "").strip()
+        if not plan_code or _should_skip(plan_code):
+            continue
+
+        blobs = addon.get("blobs") or {}
+        tech = blobs.get("technical") or {}
+        if not tech.get("cpu") or not tech.get("memory"):
+            continue
+
+        instance_name = (tech.get("name") or "").strip()
+        if not instance_name:
+            continue
+        if _should_skip(instance_name):
+            continue
+
+        os_type = _detect_os(plan_code, tech)
+        key: Tuple[str, str] = (instance_name, os_type)
+        pricings = addon.get("pricings") or []
+
+        # Collect hourly-priced addons
+        if any(_is_hourly_pricing(p) for p in pricings):
+            by_name.setdefault(key, {})[plan_code] = addon
+
+        # Collect monthly-priced addons (for better monthly price accuracy)
+        if any(_is_monthly_pricing(p) for p in pricings):
+            # Prefer the .monthly.postpaid canonical form
+            existing = monthly_by_name.get(key)
+            if existing is None or ".monthly.postpaid" in plan_code:
+                monthly_by_name[key] = addon
+
+    logger.info(f"  [{source.key}] Cloud catalog: {len(by_name)} unique instance types found")
+
+    default_regions = _catalog_region_codes(addons, source)
+    if source.region_filter is not None:
+        logger.info(f"  [{source.key}] Cloud catalog regions: {default_regions}")
+
+    # For each unique (instance_name, os), pick the most canonical hourly addon.
+    # Priority: exact '{name}.consumption' > any '.consumption' > shortest planCode
+    instances: List[Dict[str, Any]] = []
+    skipped = 0
+    for (instance_name, os_type), code_map in by_name.items():
+        canonical = f"{instance_name}.consumption"
+        if canonical in code_map:
+            chosen_addon = code_map[canonical]
+        else:
+            # Pick the shortest planCode that contains '.consumption'
+            consumption_codes = [c for c in code_map if ".consumption" in c]
+            if consumption_codes:
+                chosen_code = min(consumption_codes, key=len)
+            else:
+                chosen_code = min(code_map, key=len)
+            chosen_addon = code_map[chosen_code]
+
+        monthly_addon = monthly_by_name.get((instance_name, os_type))
+        record = _finalize(
+            _parse_cloud_addon(chosen_addon, monthly_addon, currency),
+            chosen_addon, source, default_regions,
+        )
+        if record is None:
+            skipped += 1
+        else:
+            instances.append(record)
+
+    logger.info(f"  [{source.key}] Cloud catalog: built {len(instances)} instances, skipped {skipped} (unparseable or outside region filter)")
+    return instances
+
+
+def _parse_plan_catalog(
+    data: Dict[str, Any],
+    source: CatalogSource,
+    label: str,
+    parser: Any,
+    plans: Optional[List[Dict[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    currency = _catalog_currency(data, source.default_currency)
+    all_plans = data.get("plans") or []
+    products_map = _products_map(data)
+    logger.info(
+        f"  [{source.key}] {label} catalog: {len(all_plans)} plans, "
+        f"{len(products_map)} products ({currency})"
+    )
+    instances: List[Dict[str, Any]] = []
+    skipped = 0
+    for plan in all_plans if plans is None else plans:
+        record = _finalize(parser(plan, products_map, currency), plan, source)
+        if record is None:
+            skipped += 1
+        else:
+            instances.append(record)
+    logger.info(f"  [{source.key}] {label} catalog: built {len(instances)} instances, skipped {skipped} (unparseable or outside region filter)")
+    return instances
+
+
+def parse_bm_catalog(data: Dict[str, Any], source: CatalogSource = EU_SOURCE) -> List[Dict[str, Any]]:
+    """
+    Bare-metal dedicated server plans. Specs are in products[] linked via
+    plan.product; plans missing memory data are skipped.
+    """
+    return _parse_plan_catalog(data, source, "Bare-metal", _parse_bm_plan)
+
+
+def parse_eco_catalog(data: Dict[str, Any], source: CatalogSource = EU_SOURCE) -> List[Dict[str, Any]]:
+    """
+    Eco-server plans (Kimsufi / RISE / ADVANCE / SYS lines). CPU lives in the
+    linked product, RAM in the plan's default memory addon name. Monthly +
+    1yr/2yr upfront commitment pricing are both captured.
+    """
+    return _parse_plan_catalog(data, source, "Eco", _parse_eco_plan)
+
+
+_VPS_PROMO_MARKERS = ("-10percent", "degressivity", "vps-2020v2")
+
+
+def parse_vps_catalog(data: Dict[str, Any], source: CatalogSource = EU_SOURCE) -> List[Dict[str, Any]]:
+    """
+    VPS plans. Many plans are promotional variants of the same product; we
+    pick one canonical plan per product (preferring planCode == productName,
+    then the shortest non-promotional code). 'vps-2020v2-' products are
+    promotional bundles of legacy plan codes and are skipped.
+
+    For a region-filtered source, plans not sold in an allowed datacenter
+    are dropped before the canonical choice (the US catalog also lists
+    -ca / -eu variants of each product).
+    """
+    candidates = data.get("plans") or []
+    if source.region_filter is not None:
+        allowed = source.region_filter
+        candidates = [
+            p for p in candidates
+            if any(c in allowed for c in _us_region_codes(_config_values(p, "vps_datacenter")))
+        ]
+
+    canonical: Dict[str, Dict[str, Any]] = {}
+    for plan in candidates:
+        prod_name = plan.get("product") or ""
+        plan_code = (plan.get("planCode") or "").strip()
+        if not plan_code or not prod_name:
+            continue
+        if any(m in plan_code for m in _VPS_PROMO_MARKERS) or any(m in prod_name for m in _VPS_PROMO_MARKERS):
+            continue
+        existing = canonical.get(prod_name)
+        if existing is None:
+            canonical[prod_name] = plan
+        elif plan_code == prod_name:
+            # Exact match wins immediately
+            canonical[prod_name] = plan
+        elif plan_code != prod_name and len(plan_code) < len(existing.get("planCode", "")):
+            canonical[prod_name] = plan
+
+    return _parse_plan_catalog(data, source, "VPS", _parse_vps_plan, list(canonical.values()))
+
+
+# (catalog API name, log label, parser)
+_CATALOGS: Tuple[Tuple[str, str, Any], ...] = (
+    ("cloud", "cloud", parse_cloud_catalog),
+    ("baremetalServers", "bare-metal", parse_bm_catalog),
+    ("eco", "eco", parse_eco_catalog),
+    ("vps", "VPS", parse_vps_catalog),
+)
+
+
 class OVHFetcher:
-    def __init__(self) -> None:
+    def __init__(self, sources: Tuple[CatalogSource, ...] = CATALOG_SOURCES) -> None:
         self.session = make_session()
+        self.sources = sources
 
-    def _fetch_cloud_instances(self) -> List[Dict[str, Any]]:
-        """
-        Fetch compute instances from the OVH public cloud catalog.
-
-        Instances live in addons[], not plans[]. We deduplicate by tech.name,
-        preferring the canonical '{name}.consumption' planCode for each type.
-        """
-        logger.info(f"Fetching OVH cloud catalog from {OVH_CLOUD_URL}...")
-        data = get_json(self.session, OVH_CLOUD_URL)
+    def _get_catalog(self, source: CatalogSource, catalog: str) -> Dict[str, Any]:
+        url = source.url(catalog)
+        logger.info(f"Fetching OVH [{source.key}] {catalog} catalog from {url}...")
+        data = get_json(self.session, url)
         if not isinstance(data, dict):
             raise ValueError(f"Unexpected response type: {type(data)}")
+        return data
 
-        addons = data.get("addons") or []
-        logger.info(f"  Cloud catalog: {len(addons)} total addons")
-
-        # Build lookup: (instance_name, os) -> {planCode -> addon}
-        # Only include addons with tech.cpu + tech.memory + hourly pricing.
-        # Windows variants share hardware with Linux; they are keyed separately.
-        by_name: Dict[Tuple[str, str], Dict[str, Dict[str, Any]]] = {}
-        monthly_by_name: Dict[Tuple[str, str], Dict[str, Any]] = {}
-
-        for addon in addons:
-            plan_code = (addon.get("planCode") or "").strip()
-            if not plan_code or _should_skip(plan_code):
-                continue
-
-            blobs = addon.get("blobs") or {}
-            tech = blobs.get("technical") or {}
-            if not tech.get("cpu") or not tech.get("memory"):
-                continue
-
-            instance_name = (tech.get("name") or "").strip()
-            if not instance_name:
-                continue
-            if _should_skip(instance_name):
-                continue
-
-            os_type = _detect_os(plan_code, tech)
-            key: Tuple[str, str] = (instance_name, os_type)
-            pricings = addon.get("pricings") or []
-
-            # Collect hourly-priced addons
-            if any(p.get("intervalUnit") == "hour" and p.get("price", 0) > 0 for p in pricings):
-                by_name.setdefault(key, {})[plan_code] = addon
-
-            # Collect monthly-priced addons (for better monthly price accuracy)
-            if any(p.get("intervalUnit") == "month" and p.get("price", 0) > 0 for p in pricings):
-                # Prefer the .monthly.postpaid canonical form
-                existing = monthly_by_name.get(key)
-                if existing is None or ".monthly.postpaid" in plan_code:
-                    monthly_by_name[key] = addon
-
-        logger.info(f"  Cloud catalog: {len(by_name)} unique instance types found")
-
-        # For each unique (instance_name, os), pick the most canonical hourly addon.
-        # Priority: exact '{name}.consumption' > any '.consumption' > shortest planCode
-        instances: List[Dict[str, Any]] = []
-        skipped = 0
-        for (instance_name, _os_type), code_map in by_name.items():
-            canonical = f"{instance_name}.consumption"
-            if canonical in code_map:
-                chosen_addon = code_map[canonical]
-            else:
-                # Pick the shortest planCode that contains '.consumption'
-                consumption_codes = [c for c in code_map if ".consumption" in c]
-                if consumption_codes:
-                    chosen_code = min(consumption_codes, key=len)
-                else:
-                    chosen_code = min(code_map, key=len)
-                chosen_addon = code_map[chosen_code]
-
-            monthly_addon = monthly_by_name.get((instance_name, _os_type))
-            record = _parse_cloud_addon(chosen_addon, monthly_addon)
-            if record is None:
-                skipped += 1
-            else:
-                instances.append(record)
-
-        logger.info(f"  Cloud catalog: built {len(instances)} instances, skipped {skipped}")
-        return instances
-
-    def _fetch_bm_instances(self) -> List[Dict[str, Any]]:
-        """
-        Fetch bare-metal dedicated server plans.
-
-        Technical specs are stored in products[] linked via plan.product.
-        Most plans lack memory data so yield is low; missing-memory plans
-        are silently skipped.
-        """
-        logger.info(f"Fetching OVH bare-metal catalog from {OVH_BM_URL}...")
-        data = get_json(self.session, OVH_BM_URL)
-        if not isinstance(data, dict):
-            raise ValueError(f"Unexpected response type: {type(data)}")
-
-        plans = data.get("plans") or []
-        products = data.get("products") or []
-        products_map = {p.get("name"): p for p in products}
-        logger.info(f"  Bare-metal catalog: {len(plans)} plans, {len(products)} products")
-
-        instances: List[Dict[str, Any]] = []
-        skipped = 0
-        for plan in plans:
-            record = _parse_bm_plan(plan, products_map)
-            if record is None:
-                skipped += 1
-            else:
-                instances.append(record)
-
-        logger.info(f"  Bare-metal catalog: built {len(instances)} instances, skipped {skipped}")
-        return instances
-
-    def _fetch_eco_instances(self) -> List[Dict[str, Any]]:
-        """
-        Fetch eco-server plans (Kimsufi / RISE / ADVANCE / SYS lines).
-
-        Technical specs are split: CPU lives in the linked product, RAM in the
-        plan's default memory addon name (parsed via regex). Monthly + 1yr/2yr
-        upfront commitment pricing are both captured.
-        """
-        logger.info(f"Fetching OVH eco catalog from {OVH_ECO_URL}...")
-        data = get_json(self.session, OVH_ECO_URL)
-        if not isinstance(data, dict):
-            raise ValueError(f"Unexpected response type: {type(data)}")
-
-        plans = data.get("plans") or []
-        products = data.get("products") or []
-        products_map = {p.get("name"): p for p in products}
-        logger.info(f"  Eco catalog: {len(plans)} plans, {len(products)} products")
-
-        instances: List[Dict[str, Any]] = []
-        skipped = 0
-        for plan in plans:
-            record = _parse_eco_plan(plan, products_map)
-            if record is None:
-                skipped += 1
-            else:
-                instances.append(record)
-
-        logger.info(f"  Eco catalog: built {len(instances)} instances, skipped {skipped}")
-        return instances
-
-    def _fetch_vps_instances(self) -> List[Dict[str, Any]]:
-        """
-        Fetch VPS plans from the OVH VPS catalog.
-
-        The catalog has 190+ plans, many of which are promotional variants of
-        the same product. We pick one canonical plan per product (preferring
-        planCode == productName, then shortest non-promotional code).
-        Products prefixed with 'vps-2020v2-' are promotional bundles of legacy
-        plan codes with newer hardware and are skipped to avoid duplication.
-        """
-        logger.info(f"Fetching OVH VPS catalog from {OVH_VPS_URL}...")
-        data = get_json(self.session, OVH_VPS_URL)
-        if not isinstance(data, dict):
-            raise ValueError(f"Unexpected response type: {type(data)}")
-
-        plans = data.get("plans") or []
-        products = data.get("products") or []
-        products_map = {p.get("name"): p for p in products}
-        logger.info(f"  VPS catalog: {len(plans)} plans, {len(products)} products")
-
-        # One canonical plan per product — skip promotional variants
-        _PROMO_MARKERS = ("-10percent", "degressivity", "vps-2020v2")
-        canonical: Dict[str, Dict[str, Any]] = {}
-        for plan in plans:
-            prod_name = plan.get("product") or ""
-            plan_code = (plan.get("planCode") or "").strip()
-            if not plan_code or not prod_name:
-                continue
-            if any(m in plan_code for m in _PROMO_MARKERS) or any(m in prod_name for m in _PROMO_MARKERS):
-                continue
-            existing = canonical.get(prod_name)
-            if existing is None:
-                canonical[prod_name] = plan
-            elif plan_code == prod_name:
-                # Exact match wins immediately
-                canonical[prod_name] = plan
-            elif plan_code != prod_name and len(plan_code) < len(existing.get("planCode", "")):
-                canonical[prod_name] = plan
-
-        instances: List[Dict[str, Any]] = []
-        skipped = 0
-        for plan in canonical.values():
-            record = _parse_vps_plan(plan, products_map)
-            if record is None:
-                skipped += 1
-            else:
-                instances.append(record)
-
-        logger.info(f"  VPS catalog: built {len(instances)} instances, skipped {skipped}")
-        return instances
+    def _fetch(self, source: CatalogSource, catalog: str, parser: Any) -> List[Dict[str, Any]]:
+        return parser(self._get_catalog(source, catalog), source)
 
     def fetch_all(self) -> List[Dict[str, Any]]:
-        """Fetch cloud, bare-metal, eco, and VPS catalogs and combine."""
+        """
+        Fetch every catalog from every source and combine.
+
+        Required sources (EU) are fetched first so their records — and their
+        headline prices — come first when aggregate merges same-type records.
+        A failed required catalog aborts the run; a failed optional (US)
+        catalog is logged and skipped so it never blocks EU data.
+        """
         instances: List[Dict[str, Any]] = []
         failed: List[str] = []
 
-        for name, fetch in (
-            ("cloud", self._fetch_cloud_instances),
-            ("bare-metal", self._fetch_bm_instances),
-            ("eco", self._fetch_eco_instances),
-            ("VPS", self._fetch_vps_instances),
-        ):
-            try:
-                instances.extend(fetch())
-            except Exception as exc:
-                logger.error(f"Failed to fetch OVH {name} catalog: {exc}")
-                failed.append(name)
+        for source in self.sources:
+            if failed and not source.required:
+                break  # the run is going to fail anyway
+            for catalog, label, parser in _CATALOGS:
+                try:
+                    instances.extend(self._fetch(source, catalog, parser))
+                except Exception as exc:
+                    if source.required:
+                        logger.error(f"Failed to fetch OVH [{source.key}] {label} catalog: {exc}")
+                        failed.append(label)
+                    else:
+                        logger.warning(
+                            f"Skipping OVH [{source.key}] {label} catalog (best-effort): {exc}"
+                        )
 
         if failed:
             # Publishing the remaining catalogs would silently drop whole
             # product lines; fail so the pipeline keeps the last good data.
             raise RuntimeError(f"OVH catalog(s) failed: {', '.join(failed)}")
 
-        logger.info(f"Total OVH instances fetched: {len(instances)}")
+        by_source: Dict[str, int] = {}
+        for inst in instances:
+            key = (inst.get("raw") or {}).get("ovhSubsidiary", EU_SOURCE.subsidiary)
+            by_source[key] = by_source.get(key, 0) + 1
+        logger.info(f"Total OVH instances fetched: {len(instances)} {by_source}")
         return instances
 
 

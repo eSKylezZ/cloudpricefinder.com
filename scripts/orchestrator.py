@@ -160,12 +160,16 @@ class CloudDataOrchestrator:
         for pid, (module_name, func_name) in MODULE_FETCHERS.items():
             self.providers[pid] = self._module_fetcher(module_name, func_name)
         self.results = {}
+        self.fetched: set = set()  # providers fetched fresh this run (only these are written back)
         self.errors = {}
         
     def _load_existing_data(self, provider: str) -> List[Dict[str, Any]]:
         """Load existing data for a provider from JSON file."""
-        provider_file = PROVIDERS_DIR / f"{provider}.json"
-        
+        # Same rule as aggregate.load_raw: a fetcher run from the CLI writes
+        # {provider}.raw.json, so use whichever file is newer.
+        candidates = [p for p in (PROVIDERS_DIR / f"{provider}.raw.json", PROVIDERS_DIR / f"{provider}.json") if p.exists()]
+        provider_file = max(candidates, key=lambda p: p.stat().st_mtime) if candidates else PROVIDERS_DIR / f"{provider}.json"
+
         if provider_file.exists():
             try:
                 with open(provider_file, 'r', encoding='utf-8') as f:
@@ -454,6 +458,7 @@ class CloudDataOrchestrator:
                             self.results[provider] = self._load_existing_data(provider)
                         else:
                             self.results[provider] = data
+                            self.fetched.add(provider)
                 except concurrent.futures.TimeoutError:
                     # Collect any futures that finished but weren't iterated yet, then fall back for the rest
                     for future, provider in future_to_provider.items():
@@ -467,6 +472,7 @@ class CloudDataOrchestrator:
                                     self.results[provider] = self._load_existing_data(provider)
                                 else:
                                     self.results[provider] = data
+                                    self.fetched.add(provider)
                             except Exception as e:
                                 self.errors[provider] = str(e)
                                 self.results[provider] = self._load_existing_data(provider)
@@ -569,7 +575,10 @@ class CloudDataOrchestrator:
             # Save provider-specific data files
             provider_files = {}
             for provider, data in self.results.items():
-                if data:  # Only save if we have data
+                # Only write providers fetched this run. Rewriting loaded data
+                # would bump the file's mtime and let a stale {provider}.json
+                # shadow a newer {provider}.raw.json in the aggregator.
+                if data and provider in self.fetched:
                     provider_file = PROVIDERS_DIR / f"{provider}.json"
                     with open(provider_file, 'w', encoding='utf-8') as f:
                         json.dump(data, f, indent=2, ensure_ascii=False)
