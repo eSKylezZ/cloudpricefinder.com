@@ -170,3 +170,21 @@ def test_deepseek_peak_is_standard():
     assert (flash["pricePerMInputTokensOffPeak"], flash["pricePerMOutputTokensOffPeak"]) == (0.15, 0.6)
     assert flash["pricePerMCachedInputTokens"] == 0.006
     assert flash["contextWindowK"] == 1000
+
+
+def test_context_window_parsers():
+    from scripts.extras.fetch_ai_vendors import parse_anthropic_context, parse_google_context
+    anth = """
+| Model | Capabilities: Context window | Capabilities: Max output | Base tokens: Input | Base tokens: Output |
+| :---- | :---- | :---- | :---- | :---- |
+| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
+| Claude Haiku 4.5 | 200K tokens | 64K tokens | $1 / MTok | $5 / MTok |
+"""
+    assert parse_anthropic_context(anth) == {"claude-sonnet-5-5": 1000, "claude-haiku-4-5": 200}
+    gem = """
+  *   *Model code* **gemini-4-carbon**
+  *   *Context* **1M tokens**
+  *   *Model code* **gemini-4-live**
+  *   *Context* **128K tokens**
+"""
+    assert parse_google_context(gem) == {"gemini-4-carbon": 1000, "gemini-4-live": 128}

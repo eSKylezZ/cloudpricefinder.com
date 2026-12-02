@@ -323,6 +323,74 @@ PARSERS: Dict[str, Callable[..., List[Dict[str, Any]]]] = {
 
 
 # ---------------------------------------------------------------------------
+# Context windows (pricing pages don't list them; the official models pages do)
+# ---------------------------------------------------------------------------
+
+CONTEXT_SOURCES: Dict[str, str] = {
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/models/overview.md",
+    "google": "https://ai.google.dev/gemini-api/docs/models.md.txt",
+}
+
+
+def parse_anthropic_context(md: str) -> Dict[str, int]:
+    """{model slug: context K} from the 'Model | Capabilities: Context window' table."""
+    out: Dict[str, int] = {}
+    for _h, header, rows in _md_tables(md):
+        if not header or header[0] != "Model":
+            continue
+        ctx_col = next((i for i, h in enumerate(header) if "Context window" in h), None)
+        if ctx_col is None:
+            continue
+        for r in rows:
+            k = _context_k(r[ctx_col])
+            if k:
+                out[_slug(_clean_name(r[0]))] = k
+    return out
+
+
+def parse_google_context(md: str) -> Dict[str, int]:
+    """{model id: context K} from '*Model code* **id**' followed by '*Context* **1M tokens**'."""
+    out: Dict[str, int] = {}
+    current = None
+    for line in md.splitlines():
+        m = re.search(r"\*Model code\*\s+\*\*([a-z0-9.\-]+)\*\*", line)
+        if m:
+            current = m.group(1)
+            continue
+        m = re.search(r"\*Context\*\s+\*\*([0-9.,]+\s*[KkMm])", line)
+        if m and current:
+            out[current] = _context_k(m.group(1)) or 0
+            current = None
+    return {k: v for k, v in out.items() if v}
+
+
+CONTEXT_PARSERS: Dict[str, Callable[[str], Dict[str, int]]] = {
+    "anthropic": parse_anthropic_context,
+    "google": parse_google_context,
+}
+
+
+def add_context_windows(vendor: str, records: List[Dict[str, Any]], session: Any) -> None:
+    """Fill contextWindowK from the vendor's models page. Never fails the fetch."""
+    url = CONTEXT_SOURCES.get(vendor)
+    if not url:
+        return
+    try:
+        resp = session.get(url, timeout=60)
+        resp.raise_for_status()
+        contexts = CONTEXT_PARSERS[vendor](resp.text)
+    except Exception as exc:  # pricing still publishes without context windows
+        logger.warning(f"{vendor}: context windows unavailable ({exc})")
+        return
+    filled = 0
+    for rec in records:
+        if rec.get("contextWindowK") is None and rec["instanceType"] in contexts:
+            rec["contextWindowK"] = contexts[rec["instanceType"]]
+            filled += 1
+    logger.info(f"{vendor}: context window for {filled}/{len(records)} models")
+
+
+# ---------------------------------------------------------------------------
 # Fetch + entry points
 # ---------------------------------------------------------------------------
 
@@ -335,6 +403,7 @@ def fetch_vendor(vendor: str) -> List[Dict[str, Any]]:
         raise RuntimeError(f"{vendor}: expected Markdown from {url}, got {resp.headers.get('Content-Type')}")
     fetched_at = datetime.now(timezone.utc).isoformat()
     records = PARSERS[vendor](resp.text, fetched_at, url)
+    add_context_windows(vendor, records, session)
     if len(records) < MIN_MODELS[vendor]:
         raise RuntimeError(
             f"{vendor}: parsed only {len(records)} models from {url} — page layout may have changed"
