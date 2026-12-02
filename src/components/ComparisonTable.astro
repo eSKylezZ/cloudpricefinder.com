@@ -1295,13 +1295,15 @@
         ${regionCount > 0 ? `${regionCount} region${regionCount !== 1 ? 's' : ''}` : '—'}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-500" data-col="gpu">${gpuText}</td>
-      <td class="px-3 py-2.5 text-center">
+      <td class="px-1 py-1 text-center">
+        <label class="inline-flex h-8 w-8 items-center justify-center cursor-pointer" title="Add to compare (up to ${MAX_COMPARE})">
         <input type="checkbox"
           class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
           data-key="${escapeHtml(selKey)}"
           ${isSelected ? 'checked' : ''}
           ${!isSelected && isFull ? 'disabled' : ''}
-          title="Add to compare (up to ${MAX_COMPARE})" />
+          aria-label="Add ${escapeHtml(inst.instanceType)} (${escapeHtml(providerLabel(inst.provider))}) to comparison" />
+        </label>
       </td>
     `;
     return tr;
@@ -1366,12 +1368,14 @@
                 <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
               </svg>
             </button>
+            <label class="inline-flex h-8 w-8 items-center justify-center cursor-pointer" title="Add to compare (up to ${MAX_COMPARE})">
             <input type="checkbox"
               class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
               data-key="${escapeHtml(cardSelKey)}"
               ${isSelected ? 'checked' : ''}
               ${!isSelected && isFull ? 'disabled' : ''}
-              title="Add to compare (up to ${MAX_COMPARE})" />
+              aria-label="Add ${escapeHtml(inst.instanceType)} (${escapeHtml(providerLabel(inst.provider))}) to comparison" />
+            </label>
           </div>
         </div>
       </div>

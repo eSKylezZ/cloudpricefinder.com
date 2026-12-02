@@ -753,7 +753,7 @@
       for (const id of Object.keys(providerCounts).sort()) {
         if (existing.has(id)) continue;
         const label = document.createElement('label');
-        label.className = 'flex items-center';
+        label.className = 'flex items-center min-h-6 cursor-pointer';
         label.dataset.productOnly = 'true';
         label.innerHTML = `
           <input type="checkbox" name="provider" value="${escapeHtml(id)}" checked
@@ -794,7 +794,7 @@
     container.innerHTML = '';
     index.providers.forEach((provider) => {
       const label = document.createElement('label');
-      label.className = 'flex items-center';
+      label.className = 'flex items-center min-h-6 cursor-pointer';
       label.innerHTML = `
         <input type="checkbox" name="provider" value="${escapeHtml(provider.id)}" checked
           class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
@@ -835,10 +835,10 @@
 
       provider.families.forEach((family) => {
         const label = document.createElement('label');
-        label.className = 'flex items-center ml-2 cursor-pointer';
+        label.className = 'flex items-center ml-2 min-h-6 cursor-pointer';
         label.innerHTML = `
           <input type="checkbox" name="family" value="${escapeHtml(`${provider.id}:${family.id}`)}" checked
-            class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
+            class="h-4 w-4 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
           <span class="ml-2 text-sm text-gray-600">${escapeHtml(family.id)}</span>
           <span class="ml-1 text-xs text-gray-400">(${family.count})</span>
         `;
@@ -877,12 +877,12 @@
 
       [...provider.regions].sort().forEach((region) => {
         const label = document.createElement('label');
-        label.className = 'region-item flex items-center ml-2 py-0.5 cursor-pointer';
+        label.className = 'region-item flex items-center ml-2 min-h-6 cursor-pointer';
         label.dataset.region = region;
         label.dataset.provider = provider.id;
         label.innerHTML = `
           <input type="checkbox" name="region" value="${escapeHtml(region)}"
-            class="h-3 w-3 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
+            class="h-4 w-4 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
           <span class="ml-1.5 text-xs text-gray-600 font-mono">${escapeHtml(region)}</span>
         `;
         container.appendChild(label);
