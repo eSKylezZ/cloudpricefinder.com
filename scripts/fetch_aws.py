@@ -302,6 +302,14 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
         if not _is_standard_ondemand_sku(attributes):
             continue
 
+        # Dedicated Host tenancy: the host itself is billed separately, so the
+        # per-instance "price" on these SKUs is only the OS licence fee (e.g.
+        # t3.xlarge Windows on a host at $0.0736/hr vs $0.24 shared). Listing
+        # them as instance prices is misleading. Mac instances are the
+        # exception: their host price is injected below and is the real price.
+        if attributes.get("tenancy") == "Host" and not instance_type.startswith("mac"):
+            continue
+
         products[sku] = attributes
 
     logger.info(f"  Collected {len(products)} product SKUs")
