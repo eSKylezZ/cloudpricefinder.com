@@ -66,6 +66,11 @@ export function buildListing(dataDir) {
       for (const rec of JSON.parse(readFileSync(join(dir, file), 'utf-8'))) {
         const row = {};
         for (const k of FIELDS) if (rec[k] !== undefined && rec[k] !== null) row[k] = rec[k];
+        // Only the exceptions, to keep the file small: dedicated (bare-metal)
+        // servers and specs guessed from a size name. Absent = cloud server
+        // with exact specs. Used by the "closest equivalents" matcher.
+        if (rec.type && rec.type !== 'cloud-server') row.type = rec.type;
+        if (rec.specsSource === 'inferred') row.specsSource = 'inferred';
         const commitments = bestPerTerm(rec.commitments);
         if (commitments.length) row.commitments = commitments;
         row.r = (rec.regions ?? []).map((reg) => {

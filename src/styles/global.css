@@ -141,7 +141,10 @@ body {
 [data-theme="dark"] .bg-blue-100.text-blue-700       { background-color: #172554; color: #93c5fd; }
 [data-theme="dark"] .bg-purple-100.text-purple-700   { background-color: #2e1065; color: #d8b4fe; }
 [data-theme="dark"] .bg-yellow-100.text-yellow-700   { background-color: #422006; color: #fde68a; }
+/* IBM chip: slate-200 is remapped dark, slate-800 text isn't */
+[data-theme="dark"] .bg-slate-200.text-slate-800     { background-color: #334155; color: #e2e8f0; }
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bg-slate-200.text-slate-800     { background-color: #334155; color: #e2e8f0; }
   :root:not([data-theme="light"]) .bg-emerald-100.text-emerald-700 { background-color: #022c22; color: #6ee7b7; }
   :root:not([data-theme="light"]) .bg-blue-100.text-blue-700       { background-color: #172554; color: #93c5fd; }
   :root:not([data-theme="light"]) .bg-purple-100.text-purple-700   { background-color: #2e1065; color: #d8b4fe; }

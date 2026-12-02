@@ -502,20 +502,9 @@
   import { loadIndex, loadInstance, loadInstanceForOS, loadRegionPrices } from '../lib/data-loader';
   import { hasRegionFile, pickRegionalPrice, type RegionPriceFile, type RegionalPick } from '../lib/region-prices';
   import { regionKind, REGION_KIND_LABEL, REGION_KIND_TITLE } from '../lib/regions';
+  import { findEquivalents, matchLabel, sideBySidePicks } from '../lib/equivalents';
   import { escapeHtml } from '../lib/html';
   import { providerBadge, providerDisplayName, providerLabel } from '../lib/providers';
-
-  // ---------------------------------------------------------------------------
-  // Equivalents data shape
-  // ---------------------------------------------------------------------------
-  interface EquivEntry {
-    distance: number;
-    family: string;
-    instanceType?: string;
-  }
-  interface EquivRecord {
-    equivalents?: Record<string, EquivEntry>;
-  }
 
   // ---------------------------------------------------------------------------
   // State
@@ -1490,18 +1479,6 @@
   // ---------------------------------------------------------------------------
   // Row expand — desktop table
   // ---------------------------------------------------------------------------
-  let equivalentsData: Record<string, EquivRecord> | null = null;
-
-  async function loadEquivalents(): Promise<Record<string, EquivRecord>> {
-    if (equivalentsData) return equivalentsData;
-    try {
-      const res = await fetch('/data/equivalents.json');
-      if (res.ok) equivalentsData = await res.json() as Record<string, EquivRecord>;
-    } catch {
-      equivalentsData = {};
-    }
-    return equivalentsData ?? {};
-  }
 
   /** Reflect expander state for assistive tech (label + aria-expanded). */
   function setExpanded(btn: HTMLButtonElement, open: boolean) {
@@ -1545,14 +1522,11 @@
     const rowOS  = btn.dataset.os ?? 'Linux';
     const rowTenancy = btn.dataset.tenancy ?? 'shared';
     try {
-      const [detail, equivMap] = await Promise.all([
-        loadInstance(provider, instanceId, rowOS, rowTenancy) as Promise<V3InstanceFile>,
-        loadEquivalents(),
-      ]);
+      const detail = await loadInstance(provider, instanceId, rowOS, rowTenancy) as V3InstanceFile;
       const defaultRegion = activeRegions.length > 0
         ? activeRegions[0]
         : PROVIDER_PRIMARY[provider] ?? 'us-east-1';
-      renderDetail(detailRow.querySelector('.detail-content') as HTMLElement, detail, equivMap, rowOS, defaultRegion, activeRegions);
+      renderDetail(detailRow.querySelector('.detail-content') as HTMLElement, detail, rowOS, defaultRegion, activeRegions);
     } catch (err) {
       const dc = detailRow.querySelector('.detail-content') as HTMLElement;
       if (dc) dc.textContent = `Failed to load detail: ${err}`;
@@ -1595,14 +1569,11 @@
     const cardBtnOS      = btn.dataset.os ?? 'Linux';
     const cardBtnTenancy = btn.dataset.tenancy ?? 'shared';
     try {
-      const [detail, equivMap] = await Promise.all([
-        loadInstance(provider, instanceId, cardBtnOS, cardBtnTenancy) as Promise<V3InstanceFile>,
-        loadEquivalents(),
-      ]);
+      const detail = await loadInstance(provider, instanceId, cardBtnOS, cardBtnTenancy) as V3InstanceFile;
       const defaultRegion = activeRegions.length > 0
         ? activeRegions[0]
         : PROVIDER_PRIMARY[provider] ?? 'us-east-1';
-      renderDetail(detailDiv.querySelector('.detail-content') as HTMLElement, detail, equivMap, cardBtnOS, defaultRegion, activeRegions);
+      renderDetail(detailDiv.querySelector('.detail-content') as HTMLElement, detail, cardBtnOS, defaultRegion, activeRegions);
     } catch (err) {
       const dc = detailDiv.querySelector('.detail-content') as HTMLElement;
       if (dc) dc.textContent = `Failed to load detail: ${err}`;
@@ -1776,7 +1747,7 @@
   // ---------------------------------------------------------------------------
   // Render detail (shared by table row and mobile card)
   // ---------------------------------------------------------------------------
-  function renderDetail(container: HTMLElement, detail: V3InstanceFile, equivMap: Record<string, EquivRecord>, currentOS = 'Linux', comparisonRegion = 'us-east-1', availableRegions: string[] = []) {
+  function renderDetail(container: HTMLElement, detail: V3InstanceFile, currentOS = 'Linux', comparisonRegion = 'us-east-1', availableRegions: string[] = []) {
     const fmt    = (n: number | undefined | null, d = 4) => (n != null && !isNaN(n) ? `$${n.toFixed(d)}` : '—');
     const fmtPct = (n: number | undefined | null, d = 1) => (n != null && !isNaN(n) ? `${n.toFixed(d)}%` : '—');
 
@@ -1943,46 +1914,48 @@
         </div>`;
     }
 
-    const equivKey   = `${detail.provider}/${detail.family}`;
-    const equivEntry = equivMap[equivKey];
+    // Closest equivalents on other providers, matched to this exact instance
+    // (vCPU, RAM, architecture, burstable CPU, GPU) — see lib/equivalents.
     let equivHtml = '';
-    const equivEquivalents = equivEntry?.equivalents;
-    if (equivEquivalents) {
-      const providerOrder = ['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vultr', 'vast'].filter((p) => p !== detail.provider);
-      const equivCells = providerOrder.map((p) => {
-        const eq = equivEquivalents[p];
-        if (!eq) return `<div class="text-xs text-gray-400">${p.toUpperCase()}: —</div>`;
-        const distLabel = eq.distance < 0.1 ? 'Very close' : eq.distance < 0.5 ? 'Close' : 'Approximate';
-        const eqId = eq.instanceType || eq.family;
-        const compareUrl = `/compare?items=${detail.provider}:${encodeURIComponent(detail.instanceType)},${p}:${encodeURIComponent(eqId)}`;
+    const source = allInstances.find((i) =>
+      i.provider === detail.provider && i.instanceType === detail.instanceType
+      && (i.operatingSystem ?? 'Linux') === (detail.operatingSystem ?? 'Linux')
+      && (i.tenancy ?? 'shared') === (detail.tenancy ?? 'shared')) ?? detail;
+    const equivalents = findEquivalents(source, allInstances);
+    if (equivalents.length) {
+      const fmtGiB = (g: number) => `${Number.isInteger(g) ? g : g.toFixed(1)} GiB`;
+      const equivRows = equivalents.map((e) => {
+        const c = e.instance;
+        const href = `/compare?items=${detail.provider}:${encodeURIComponent(detail.instanceType)},${c.provider}:${encodeURIComponent(c.instanceType)}`;
         return `
-          <div class="flex items-center space-x-1">
-            <span class="text-xs font-medium text-gray-600">${escapeHtml(providerLabel(p))}:</span>
-            <a href="${compareUrl}" class="text-xs text-primary-600 hover:underline font-mono">${eqId}</a>
-            <span class="text-xs text-gray-400">(${distLabel})</span>
-          </div>
-        `;
-      });
-
+          <tr class="border-b border-gray-100">
+            <td class="pr-3 py-1 whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${providerColor(c.provider)}">${escapeHtml(providerLabel(c.provider))}</span></td>
+            <td class="pr-3 py-1 font-mono whitespace-nowrap"><a href="${href}" class="text-primary-600 hover:underline" title="Compare with ${escapeHtml(detail.instanceType)}">${escapeHtml(c.instanceType)}</a></td>
+            <td class="pr-3 py-1 tabular-nums whitespace-nowrap text-gray-700">${c.vCPU} vCPU · ${fmtGiB(c.memoryGiB)}${c.architecture === 'arm64' ? ' · Arm' : ''}</td>
+            <td class="pr-3 py-1 tabular-nums whitespace-nowrap text-gray-900">${fmt(c.priceUSD_hourly)}/hr</td>
+            <td class="py-1 text-gray-600 whitespace-nowrap">${escapeHtml(matchLabel(e))}</td>
+          </tr>`;
+      }).join('');
+      // The compare page holds 4: this instance plus the 3 closest. Among
+      // equally close matches the hyperscalers go first (the usual comparison).
       const allItems = [
         `${detail.provider}:${encodeURIComponent(detail.instanceType)}`,
-        ...providerOrder
-          .filter((p) => equivEquivalents[p])
-          .map((p) => {
-            const eq = equivEquivalents[p]!;
-            return `${p}:${encodeURIComponent(eq.instanceType || eq.family)}`;
-          }),
+        ...sideBySidePicks(equivalents, 3).map((e) => `${e.instance.provider}:${encodeURIComponent(e.instance.instanceType)}`),
       ].join(',');
-
       equivHtml = `
         <div class="mt-4 pt-4 border-t border-gray-200">
-          <h4 class="font-semibold text-gray-800 mb-2 text-sm">Closest Equivalents (by family)</h4>
-          <div class="flex flex-wrap gap-4">${equivCells.join('')}</div>
-          <p class="text-xs text-gray-400 mt-1">Matched by closest vCPU + RAM ratio.
-            <a href="/compare?items=${allItems}" class="text-primary-600 hover:underline">Compare all side-by-side →</a>
-          </p>
+          <h4 class="font-semibold text-gray-800 mb-1 text-sm">Closest equivalents</h4>
+          <p class="text-xs text-gray-600 mb-2">Nearest ${source.vCPU} vCPU · ${fmtGiB(source.memoryGiB)}${source.architecture === 'arm64' ? ' Arm' : ''} match on each provider (primary-region prices).
+            <a href="/compare?items=${allItems}" class="text-primary-600 hover:underline whitespace-nowrap">Compare the 3 closest side-by-side →</a></p>
+          <div class="overflow-x-auto"><table class="text-xs"><tbody>${equivRows}</tbody></table></div>
         </div>
       `;
+    } else if (source.vCPU > 0 && source.memoryGiB > 0) {
+      equivHtml = `
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <h4 class="font-semibold text-gray-800 mb-1 text-sm">Closest equivalents</h4>
+          <p class="text-xs text-gray-600">No other provider has a close ${source.vCPU} vCPU · ${source.memoryGiB} GiB${source.architecture === 'arm64' ? ' Arm' : ''}${source.gpu ? ' GPU' : ''} match.</p>
+        </div>`;
     }
 
     // Tenancy comparison (AWS only — shared vs dedicated-instance vs dedicated-host)
