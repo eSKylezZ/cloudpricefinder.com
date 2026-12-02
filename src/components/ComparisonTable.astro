@@ -102,6 +102,9 @@
         data-term="3yr">3-Year</button>
     </div>
 
+    <!-- Regional pricing note (shown when regions are selected) -->
+    <p id="region-price-note" class="hidden text-xs text-gray-600" aria-live="polite"></p>
+
     <!-- Search — full width -->
     <div class="relative w-full">
       <label for="search-input" class="sr-only">Search instances</label>
@@ -495,8 +498,10 @@
 </style>
 
 <script>
-  import type { V3Instance, V3InstanceFile } from '../types';
-  import { loadInstance, loadInstanceForOS } from '../lib/data-loader';
+  import type { V3Instance, V3InstanceFile, V3ProviderEntry } from '../types';
+  import { loadIndex, loadInstance, loadInstanceForOS, loadRegionPrices } from '../lib/data-loader';
+  import { hasRegionFile, pickRegionalPrice, type RegionPriceFile, type RegionalPick } from '../lib/region-prices';
+  import { regionKind, REGION_KIND_LABEL, REGION_KIND_TITLE } from '../lib/regions';
   import { escapeHtml } from '../lib/html';
   import { providerBadge, providerDisplayName, providerLabel } from '../lib/providers';
 
@@ -558,6 +563,72 @@
   let searchTerm = '';
   let activeCommitmentTerm: 'on-demand' | '1yr' | '3yr' = 'on-demand';
   let activeRegions: string[] = [];
+
+  // Regional pricing: when regions are selected, each row is priced at the
+  // cheapest selected region it's offered in (see lib/region-prices).
+  const regionFiles = new Map<string, RegionPriceFile>(); // "provider:region"
+  let providerEntries: Map<string, V3ProviderEntry> | null = null;
+  let regionalPick = new Map<V3Instance, RegionalPick>();
+  let regionalSeq = 0;
+  // Beyond this many selected regions (e.g. "All") rows keep headline prices,
+  // so ticking every region never downloads every region file.
+  const MAX_REGIONAL = 20;
+  const regionalRegions = () => (activeRegions.length <= MAX_REGIONAL ? activeRegions : []);
+
+  async function loadRegionalPrices(regions: string[]): Promise<void> {
+    if (!providerEntries) {
+      const idx = await loadIndex();
+      providerEntries = new Map(idx.providers.map((p) => [p.id, p]));
+    }
+    const jobs: Promise<void>[] = [];
+    for (const [pid, entry] of providerEntries) {
+      for (const r of regions) {
+        const k = `${pid}:${r}`;
+        if (regionFiles.has(k) || !hasRegionFile(entry, r)) continue;
+        // A failed file falls back to headline prices rather than blocking the table.
+        jobs.push(loadRegionPrices(pid, r).then((f) => { regionFiles.set(k, f); }, () => { regionFiles.set(k, {}); }));
+      }
+    }
+    await Promise.all(jobs);
+  }
+
+  function regionalReady(regions: string[]): boolean {
+    if (!providerEntries) return false;
+    for (const [pid, entry] of providerEntries) {
+      for (const r of regions) if (hasRegionFile(entry, r) && !regionFiles.has(`${pid}:${r}`)) return false;
+    }
+    return true;
+  }
+
+  function computeRegionalPicks(regions: string[]) {
+    regionalPick = new Map();
+    if (regions.length) {
+      const fileFor = (pv: string, r: string) => regionFiles.get(`${pv}:${r}`);
+      for (const inst of allInstances) {
+        const pick = pickRegionalPrice(inst, regions, fileFor);
+        if (pick) regionalPick.set(inst, pick);
+      }
+    }
+    updateRegionNote();
+  }
+
+  function updateRegionNote() {
+    const note = document.getElementById('region-price-note');
+    if (!note) return;
+    if (!activeRegions.length) { note.classList.add('hidden'); note.textContent = ''; return; }
+    if (activeRegions.length > MAX_REGIONAL) {
+      note.textContent = `Showing each provider's primary-region prices. Select up to ${MAX_REGIONAL} regions (or pick a location) to see regional prices.`;
+      note.classList.remove('hidden');
+      return;
+    }
+    const where = activeRegions.length === 1
+      ? `in ${activeRegions[0]}`
+      : `at the cheapest of your ${activeRegions.length} selected regions (shown under each price)`;
+    note.textContent = activeCommitmentTerm === 'on-demand'
+      ? `On-demand prices ${where}.`
+      : `Prices ${where}. Commitment rates are estimated by applying each instance's primary-region discount to the regional on-demand price.`;
+    note.classList.remove('hidden');
+  }
 
   const PROVIDER_PRIMARY: Record<string, string> = {
     aws: 'us-east-1', azure: 'eastus', gcp: 'us-central1',
@@ -672,6 +743,7 @@
       btn.classList.remove('text-gray-600');
 
       activeCommitmentTerm = term;
+      updateRegionNote();
 
       if (priceColHeader) {
         priceColHeader.textContent =
@@ -903,6 +975,16 @@
     }
 
     activeRegions = filters.regions ?? [];
+    const seq = ++regionalSeq;
+    const priced = regionalRegions();
+    if (priced.length && !regionalReady(priced)) {
+      if (resultCount) resultCount.textContent = 'Loading regional prices…';
+      void loadRegionalPrices(priced).then(() => {
+        if (seq === regionalSeq) window.dispatchEvent(new CustomEvent('filtersChanged', { detail: filters }));
+      });
+      return;
+    }
+    computeRegionalPicks(priced);
 
     panelFilteredInstances = allInstances.filter((inst) => {
       if (filters.providers.length && !filters.providers.includes(inst.provider)) return false;
@@ -965,11 +1047,16 @@
   // Helpers
   // ---------------------------------------------------------------------------
   function getEffectivePrice(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
-    if (term === 'on-demand') return inst.priceUSD_hourly ?? 0;
-    if (!inst.commitments?.length) return inst.priceUSD_hourly ?? 0;
+    const headline = inst.priceUSD_hourly ?? 0;
+    const pick = regionalPick.get(inst);
+    const onDemand = pick ? pick.hourly : headline;
+    if (term === 'on-demand' || !inst.commitments?.length) return onDemand;
     const matches = inst.commitments.filter((c) => c.term === term);
-    if (!matches.length) return inst.priceUSD_hourly ?? 0;
-    return Math.min(...matches.map((c) => c.effectiveHourlyUSD));
+    if (!matches.length) return onDemand;
+    const committed = Math.min(...matches.map((c) => c.effectiveHourlyUSD));
+    // Commitments are published for the primary region; scale them to the
+    // selected region by the on-demand ratio (same % discount).
+    return pick && headline > 0 ? committed * (onDemand / headline) : committed;
   }
 
   function formatUSD(n: number | undefined | null, decimals = 4): string {
@@ -1059,8 +1146,16 @@
    * hourly × 730); commitment rates are effective hourly × 730.
    */
   function monthlyPrice(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
-    if (term === 'on-demand' && inst.priceUSD_monthly > 0) return inst.priceUSD_monthly;
+    const pick = regionalPick.get(inst);
+    const regional = pick && pick.hourly !== inst.priceUSD_hourly;
+    if (term === 'on-demand' && inst.priceUSD_monthly > 0 && !regional) return inst.priceUSD_monthly;
     return getEffectivePrice(inst, term) * 730;
+  }
+
+  /** Region the row is priced in, when regions are selected. */
+  function regionLine(inst: V3Instance): string {
+    const pick = regionalPick.get(inst);
+    return pick ? `<div class="text-[11px] font-normal text-gray-600 font-mono">${escapeHtml(pick.region)}</div>` : '';
   }
 
   function providerColor(provider: string): string {
@@ -1288,7 +1383,7 @@
         </span>
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm font-semibold text-gray-900 tabular-nums font-mono transition-colors duration-200" data-price-heat>
-        ${formatUSD(effectivePrice)}
+        ${formatUSD(effectivePrice)}${regionLine(inst)}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono" data-col="monthly">
         ${formatUSD(monthlyPrice(inst, activeCommitmentTerm), 2)}
@@ -1361,7 +1456,7 @@
         </div>
         <div class="flex flex-col items-end gap-2 shrink-0">
           <div class="text-right">
-            <div class="text-base font-bold text-gray-900 tabular-nums leading-tight">${formatUSD(effectivePrice)}</div>
+            <div class="text-base font-bold text-gray-900 tabular-nums leading-tight">${formatUSD(effectivePrice)}</div>${regionLine(inst)}
             <div class="text-[11px] text-gray-400">/hr</div>
           </div>
           <div class="flex items-center gap-2">
@@ -1714,13 +1809,24 @@
           .sort((a, b) => a[1].priceUSD_hourly - b[1].priceUSD_hourly) // cheapest first
       : [];
 
-    const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => `
-      <tr class="border-b border-gray-100">
-        <td class="pr-4 py-1 font-medium text-gray-700">${escapeHtml(region)}</td>
+    const cheapestRegional = allRegionEntries[0]?.[1].priceUSD_hourly ?? 0;
+    const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => {
+      const kind = regionKind(detail.provider, region);
+      const badge = kind
+        ? ` <span class="region-kind region-kind-${kind} ml-1 px-1 rounded text-[10px] font-medium whitespace-nowrap" title="${escapeHtml(REGION_KIND_TITLE[kind])}">${REGION_KIND_LABEL[kind]}</span>`
+        : '';
+      const pct = cheapestRegional > 0 ? Math.round((pricing.priceUSD_hourly / cheapestRegional - 1) * 100) : 0;
+      const vs = pct === 0 ? '<span class="text-emerald-700">cheapest</span>' : `+${pct}%`;
+      const picked = activeRegions.includes(region);
+      return `
+      <tr class="border-b border-gray-100${picked ? ' bg-primary-50' : ''}">
+        <td class="pr-4 py-1 font-medium text-gray-700 whitespace-nowrap"><span class="font-mono">${escapeHtml(region)}</span>${badge}${picked ? ' <span class="sr-only">(selected)</span>' : ''}</td>
         <td class="pr-4 py-1 text-gray-900">${fmt(pricing.priceUSD_hourly)}/hr</td>
         <td class="pr-4 py-1 text-gray-600">${fmt(pricing.priceUSD_monthly, 2)}/mo</td>
+        <td class="py-1 text-gray-600 tabular-nums">${vs}</td>
       </tr>
     `;
+    };
 
     const regionPricingRows   = allRegionEntries.slice(0, 10).map(mkRegionRow).join('');
     const hiddenRegionRows    = allRegionEntries.slice(10).map(mkRegionRow).join('');
@@ -2025,13 +2131,14 @@
 
       ${regionPricingRows ? `
       <div class="mt-4">
-        <h4 class="font-semibold text-gray-800 mb-2 text-sm">Regional Pricing <span class="font-normal text-gray-400 text-xs">(${Math.min(10, totalRegionCount)} cheapest)</span></h4>
+        <h4 class="font-semibold text-gray-800 mb-2 text-sm">Price by region <span class="font-normal text-gray-600 text-xs">(on-demand, cheapest first${hasMoreRegions ? `, ${Math.min(10, totalRegionCount)} of ${totalRegionCount} shown` : ''})</span></h4>
         <table class="text-xs">
           <thead>
             <tr class="text-gray-500 border-b border-gray-200">
               <th class="pr-4 pb-1 text-left font-medium">Region</th>
               <th class="pr-4 pb-1 text-left font-medium">Hourly</th>
-              <th class="pb-1 text-left font-medium">Monthly</th>
+              <th class="pr-4 pb-1 text-left font-medium">Monthly</th>
+              <th class="pb-1 text-left font-medium">vs cheapest</th>
             </tr>
           </thead>
           <tbody>${regionPricingRows}</tbody>

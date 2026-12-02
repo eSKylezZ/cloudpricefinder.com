@@ -37,8 +37,16 @@ data/
 ├── index.json              # < 100 KB — provider list, family list, instance counts
 ├── families/{provider}/    # < 320 KB each — all instances in a family
 ├── instances/{provider}/   # < 20 KB each — single instance detail
+├── regions/{provider}/{region}.json  # on-demand $/hr per "type|os|tenancy", only for providers that price by region
+├── locations.json          # metro areas → each provider's regions there (from scripts/data/region_locations.json)
 └── equivalents.json        # cross-provider family matches; each entry has instanceType (representative slug)
 ```
+
+Region compare: when regions are selected (or a location is picked in the filter), the table
+lazy-loads those region files and prices each row at the cheapest selected region
+(`src/lib/region-prices.ts`). Providers with no region files charge the same everywhere.
+When a provider adds regions, add them to `scripts/data/region_locations.json`
+(`scripts/tests/test_region_locations.py` fails until every region is mapped).
 
 ### Frontend (Astro 7 + TypeScript + Tailwind 4)
 

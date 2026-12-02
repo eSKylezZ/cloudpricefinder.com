@@ -219,6 +219,18 @@ def check_os_premiums(
     return problems, "\n".join(lines) + "\n"
 
 
+def unmapped_regions(index: dict[str, Any], mapping_path: Path) -> list[str]:
+    """Regions with no entry in the location map (they can't be picked by location)."""
+    mapping = _load(mapping_path) or {}
+    regions = mapping.get("regions", {})
+    return [
+        f"{p['id']}:{r}"
+        for p in index.get("providers", [])
+        for r in p.get("regions") or []
+        if r not in regions.get(p["id"], {})
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX, help="new index.json (default: data/index.json)")
@@ -252,6 +264,15 @@ def main() -> int:
         if p_problems:
             ok = False
             report += "\n### ❌ Product checks failed\n" + "".join(f"- {p}\n" for p in p_problems)
+
+    # Informational only: a provider launching a region must not block fresh prices.
+    unmapped = unmapped_regions(new_index, Path(__file__).resolve().parent / "data" / "region_locations.json")
+    if unmapped:
+        report += (
+            "\n### ℹ️ Regions without a location\n"
+            "Add these to `scripts/data/region_locations.json` so they appear in the location picker:\n"
+            + "".join(f"- `{r}`\n" for r in unmapped[:50])
+        )
 
     print(report)
     if args.report:

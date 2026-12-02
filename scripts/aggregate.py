@@ -30,6 +30,8 @@ PROVIDERS_DIR = DATA_DIR / "providers"
 FAMILIES_DIR = DATA_DIR / "families"
 INSTANCES_DIR = DATA_DIR / "instances"
 PRODUCTS_DIR = DATA_DIR / "products"
+REGION_PRICES_DIR = DATA_DIR / "regions"
+LOCATIONS_SRC = REPO_ROOT / "scripts" / "data" / "region_locations.json"
 
 PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
 
@@ -627,6 +629,62 @@ def slim_for_instance(inst: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def region_price_key(inst: dict[str, Any]) -> str:
+    """Key of an instance inside a region price file (mirrored in the site)."""
+    return f"{inst.get('instanceType', '')}|{inst.get('operatingSystem') or 'Linux'}|{inst.get('tenancy') or 'shared'}"
+
+
+def write_region_prices(all_raw: dict[str, list[dict[str, Any]]]) -> dict[str, list[str]]:
+    """
+    Write data/regions/{provider}/{region}.json = {region_price_key: hourly USD}
+    for every provider that prices regions differently. Family files drop
+    regionPricing to stay small, so the site lazy-loads one of these per
+    selected region instead. Providers with one price everywhere get no files
+    (their headline price applies in every region they list).
+
+    Returns {provider: [regions with a file]} for index.json.
+    """
+    written: dict[str, list[str]] = {}
+    for provider, instances in all_raw.items():
+        per_region: dict[str, dict[str, float]] = defaultdict(dict)
+        for inst in instances:
+            rp = _normalize_region_pricing(inst.get("regionPricing"))
+            if not rp:
+                continue
+            key = region_price_key(inst)
+            for region, prices in rp.items():
+                per_region[region][key] = prices["priceUSD_hourly"]
+        if not per_region:
+            continue
+        for region, prices in per_region.items():
+            write_json(REGION_PRICES_DIR / provider / f"{safe_id(region)}.json",
+                       dict(sorted(prices.items())), compact=True)
+        written[provider] = sorted(per_region)
+    return written
+
+
+def build_locations(index: dict[str, Any]) -> dict[str, Any] | None:
+    """
+    data/locations.json: metro areas with the regions each provider has there,
+    from the curated scripts/data/region_locations.json. Only regions present
+    in this build are listed; locations with no regions are dropped.
+    """
+    if not LOCATIONS_SRC.exists():
+        return None
+    src = json.loads(LOCATIONS_SRC.read_text(encoding="utf-8"))
+    mapping: dict[str, dict[str, str | None]] = src.get("regions", {})
+    out: dict[str, Any] = {}
+    for prov in index.get("providers", []):
+        pid = prov["id"]
+        for region in prov.get("regions") or []:
+            slug = (mapping.get(pid) or {}).get(region)
+            if not slug or slug not in src["locations"]:
+                continue
+            loc = out.setdefault(slug, {**src["locations"][slug], "regions": {}})
+            loc["regions"].setdefault(pid, []).append(region)
+    return {"locations": dict(sorted(out.items(), key=lambda kv: kv[1]["name"]))}
+
+
 # ---------------------------------------------------------------------------
 # Main aggregation
 # ---------------------------------------------------------------------------
@@ -648,10 +706,10 @@ def latest_timestamp(all_raw: dict[str, list[dict]]) -> str:
 
 def clean_output_dirs() -> None:
     """Delete all previously generated output so stale files never accumulate."""
-    for path in (FAMILIES_DIR, INSTANCES_DIR, PRODUCTS_DIR):
+    for path in (FAMILIES_DIR, INSTANCES_DIR, PRODUCTS_DIR, REGION_PRICES_DIR):
         if path.exists():
             shutil.rmtree(path)
-    for path in (DATA_DIR / "index.json", DATA_DIR / "equivalents.json"):
+    for path in (DATA_DIR / "index.json", DATA_DIR / "equivalents.json", DATA_DIR / "locations.json"):
         if path.exists():
             path.unlink()
 
@@ -941,6 +999,12 @@ def aggregate() -> bool:
             print(f"    {s}")
     print(f"  ({time.perf_counter() - t0:.1f}s)")
 
+    # 5b. Per-region price files
+    t0 = time.perf_counter()
+    region_price_files = write_region_prices(all_raw)
+    print(f"  Wrote region price files for {len(region_price_files)} provider(s): "
+          f"{sum(len(v) for v in region_price_files.values())} files ({time.perf_counter() - t0:.1f}s)")
+
     # 6. Build and write equivalents
     print("\nBuilding cross-provider equivalents ...")
     t0 = time.perf_counter()
@@ -953,6 +1017,17 @@ def aggregate() -> bool:
     print("\nBuilding index ...")
     t0 = time.perf_counter()
     index = build_index(all_families, family_metrics, instance_counts, now)
+    for prov_entry in index["providers"]:
+        # true = every listed region has a price file; otherwise the list of
+        # regions that do (the rest use the headline price).
+        files = region_price_files.get(prov_entry["id"])
+        if files:
+            listed = set(prov_entry.get("regions") or [])
+            prov_entry["regionPrices"] = True if listed <= set(files) else sorted(listed & set(files))
+    locations = build_locations(index)
+    if locations is not None:
+        write_json(DATA_DIR / "locations.json", locations, compact=True)
+        print(f"  locations.json: {len(locations['locations'])} locations")
     index_path = DATA_DIR / "index.json"
     index_size = write_json(index_path, index)
     print(f"  index.json: {index_size // 1024} KB")

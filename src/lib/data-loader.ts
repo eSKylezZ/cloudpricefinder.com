@@ -14,7 +14,8 @@
  * the data files exist locally.
  */
 
-import type { V3Index, V3FamilyFile, V3InstanceFile } from '../types';
+import type { V3Index, V3FamilyFile, V3InstanceFile, V3Location } from '../types';
+import { regionSlug, type RegionPriceFile } from './region-prices';
 
 // ---------------------------------------------------------------------------
 // In-memory cache keyed by URL string
@@ -45,6 +46,20 @@ async function _fetchJSON<T>(url: string): Promise<T> {
  */
 export async function loadIndex(): Promise<V3Index> {
   return _fetchJSON<V3Index>('/data/index.json');
+}
+
+/** On-demand hourly prices for one provider region (see lib/region-prices). */
+export async function loadRegionPrices(provider: string, region: string): Promise<RegionPriceFile> {
+  return _fetchJSON<RegionPriceFile>(`/data/regions/${provider}/${regionSlug(region)}.json`);
+}
+
+/** Metro areas and the regions each provider has there (empty if not built). */
+export async function loadLocations(): Promise<Record<string, V3Location>> {
+  try {
+    return (await _fetchJSON<{ locations: Record<string, V3Location> }>('/data/locations.json')).locations;
+  } catch {
+    return {};
+  }
 }
 
 /**

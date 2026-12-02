@@ -91,6 +91,8 @@ jobs:
       - name: Tests and site build
         id: build
         continue-on-error: true
+        env:
+          DATA_REFRESH: '1' # new regions missing from the location map are reported, not fatal
         run: |
           npm test
           npm run test:py

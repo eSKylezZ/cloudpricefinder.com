@@ -119,6 +119,16 @@
           <button type="button" id="region-clear-all" class="text-gray-700 hover:underline">None</button>
         </div>
       </div>
+      <!-- Location: selects every provider's regions in one metro area -->
+      <div id="location-picker" class="mb-2 hidden">
+        <label for="location-select" class="block text-xs font-medium text-gray-600 mb-1">Compare a location</label>
+        <select
+          id="location-select"
+          class="w-full px-2 py-2 text-sm border border-gray-300 rounded-md bg-white text-gray-800 outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+        >
+          <option value="">Any location</option>
+        </select>
+      </div>
       <!-- Prominent search input -->
       <div class="relative mb-2">
         <label for="region-search" class="sr-only">Search regions</label>
@@ -334,8 +344,9 @@
 </div>
 
 <script>
-  import type { V3Index, V3ProviderEntry } from '../types';
+  import type { V3Index, V3Location, V3ProviderEntry } from '../types';
   import { escapeHtml } from '../lib/html';
+  import { loadLocations } from '../lib/data-loader';
   import { providerLabel } from '../lib/providers';
   import { regionKind, REGION_KIND_LABEL, REGION_KIND_TITLE } from '../lib/regions';
 
@@ -737,6 +748,81 @@
     populateRegions(index.providers);
     updateBadges();
     readURLState();
+    void populateLocations();
+  });
+
+  // ── Location picker ──────────────────────────────────────────────────────────
+  // A location (metro area) maps to each provider's regions there, so picking
+  // "London" ticks AWS eu-west-2, Azure uksouth, GCP europe-west2 and so on,
+  // and the table prices every row in those regions.
+
+  let locations: Record<string, V3Location> = {};
+
+  async function populateLocations() {
+    locations = await loadLocations();
+    const picker = document.getElementById('location-picker');
+    const select = document.getElementById('location-select') as HTMLSelectElement | null;
+    if (!picker || !select) return;
+
+    // Only places at least two providers share: that's where comparing helps.
+    const byContinent = new Map<string, [string, V3Location][]>();
+    for (const [slug, loc] of Object.entries(locations)) {
+      if (Object.keys(loc.regions).length < 2) continue;
+      const list = byContinent.get(loc.continent) ?? [];
+      list.push([slug, loc]);
+      byContinent.set(loc.continent, list);
+    }
+    if (!byContinent.size) return;
+
+    select.innerHTML = '<option value="">Any location</option>' + [...byContinent.keys()].sort().map((continent) => {
+      const opts = byContinent.get(continent)!
+        .sort((a, b) => a[1].name.localeCompare(b[1].name))
+        .map(([slug, loc]) => {
+          const n = Object.keys(loc.regions).length;
+          const place = loc.name.includes(loc.country) ? loc.name : `${loc.name}, ${loc.country}`;
+          return `<option value="${escapeHtml(slug)}">${escapeHtml(place)} (${n} providers)</option>`;
+        }).join('');
+      return `<optgroup label="${escapeHtml(continent)}">${opts}</optgroup>`;
+    }).join('');
+    picker.classList.remove('hidden');
+    syncLocationSelect();
+  }
+
+  /** Show the location whose regions match the ticked regions exactly, if any. */
+  function syncLocationSelect() {
+    const select = document.getElementById('location-select') as HTMLSelectElement | null;
+    if (!select) return;
+    const ticked = new Set(
+      Array.from(document.querySelectorAll<HTMLInputElement>('input[name="region"]:checked')).map((el) => el.value),
+    );
+    let match = '';
+    if (ticked.size) {
+      for (const [slug, loc] of Object.entries(locations)) {
+        const regions = locationRegionsShown(loc);
+        if (regions.size === ticked.size && [...regions].every((r) => ticked.has(r))) { match = slug; break; }
+      }
+    }
+    select.value = select.querySelector(`option[value="${CSS.escape(match)}"]`) ? match : '';
+  }
+
+  /** The location's regions that are in the region list right now (selected providers only). */
+  function locationRegionsShown(loc: V3Location): Set<string> {
+    const shown = new Set(
+      Array.from(document.querySelectorAll<HTMLInputElement>('input[name="region"]')).map((el) => el.value),
+    );
+    return new Set(Object.values(loc.regions).flat().filter((r) => shown.has(r)));
+  }
+
+  document.getElementById('location-select')?.addEventListener('change', (e) => {
+    const loc = locations[(e.target as HTMLSelectElement).value];
+    const wanted = loc ? locationRegionsShown(loc) : new Set<string>();
+    checkedRegions.clear();
+    document.querySelectorAll<HTMLInputElement>('input[name="region"]').forEach((cb) => {
+      cb.checked = wanted.has(cb.value);
+      if (cb.checked) checkedRegions.add(cb.value);
+    });
+    applyFilters();
+    updateBadges();
   });
 
   window.addEventListener('productProvidersLoaded', (event: Event) => {
@@ -905,10 +991,12 @@
       cb.addEventListener('change', () => {
         if (cb.checked) checkedRegions.add(cb.value);
         else checkedRegions.delete(cb.value);
+        syncLocationSelect();
         applyFilters();
         updateBadges();
       });
     });
+    syncLocationSelect();
   }
 
   // ── Region search ────────────────────────────────────────────────────────────
@@ -942,6 +1030,7 @@
       cb.checked = true;
       checkedRegions.add(cb.value);
     });
+    syncLocationSelect();
     applyFilters();
     updateBadges();
   });
@@ -951,6 +1040,7 @@
       cb.checked = false;
       checkedRegions.delete(cb.value);
     });
+    syncLocationSelect();
     applyFilters();
     updateBadges();
   });
@@ -1028,6 +1118,8 @@
     document.querySelectorAll<HTMLInputElement>('input[name="region"]').forEach((el) => {
       el.checked = false;
     });
+    const locSelect = document.getElementById('location-select') as HTMLSelectElement | null;
+    if (locSelect) locSelect.value = '';
     const gpuCb = document.getElementById('gpu-only') as HTMLInputElement;
     if (gpuCb) gpuCb.checked = false;
 

@@ -64,6 +64,21 @@ export interface V3ProviderEntry {
   ramRange: [number, number];
   commitmentTerms: string[];
   families: V3FamilySummary[];
+  /**
+   * Per-region price files under /data/regions/{id}/: true = one for every
+   * listed region, a list = only those regions. Absent = same price everywhere.
+   */
+  regionPrices?: true | string[];
+}
+
+/** Shape of /data/locations.json */
+export interface V3Location {
+  name: string;
+  country: string;
+  countryCode: string;
+  continent: string;
+  /** provider id → region codes in this location */
+  regions: Record<string, string[]>;
 }
 
 /** Shape of /data/index.json */
