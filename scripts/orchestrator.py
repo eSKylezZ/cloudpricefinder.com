@@ -45,8 +45,14 @@ DATA_DIR = Path("data")
 OUTPUT_FILE = DATA_DIR / "all_instances.json"  # Keep for backward compatibility
 SUMMARY_FILE = DATA_DIR / "summary.json"
 PROVIDERS_DIR = DATA_DIR / "providers"
-MAX_WORKERS = 4
-TIMEOUT_SECONDS = 1200  # 20 minutes total — AWS alone can take 700+ seconds
+# Every provider fetch is network-bound, so run them all at once (AWS
+# parallelises its own regions in worker processes).
+MAX_WORKERS = 8
+# Soft limit: a provider still running after this is reported as timed out
+# and falls back to published data, but its thread cannot be killed, so this
+# is not a hard stop — the CI job's timeout-minutes is. A full AWS run takes
+# ~45 min on a ~35 Mbit/s line and much less on a CI runner.
+TIMEOUT_SECONDS = 2 * 60 * 60
 
 # Provider Configuration - CENTRAL CONTROL FOR DATA FETCHING
 # Set 'enabled': False to skip fetching and use existing data files

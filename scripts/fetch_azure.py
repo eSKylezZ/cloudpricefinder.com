@@ -15,6 +15,8 @@ import json
 import os
 import re
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -45,6 +47,8 @@ API_VERSION = "2023-01-01-preview"
 # We only care about Virtual Machines for v3 (compute-only scope).
 # Database and other service fetchers are deferred to v3.1.
 VM_SERVICE_NAME = "Virtual Machines"
+AZURE_PAGE_SIZE = 1000      # items per Retail API page
+AZURE_PAGE_WORKERS = 4      # pages fetched concurrently (8 triggers frequent 429s)
 
 # Reservation term strings as returned by the API
 TERM_MAP = {
@@ -206,30 +210,39 @@ def _page_items(price_type_filter: str) -> List[Dict[str, Any]]:
     Fetch all pages from the Azure Retail Prices API for Virtual Machines
     with the given priceType filter, returning the combined list of items.
     """
-    params = {
-        "$filter": (
-            f"serviceName eq '{VM_SERVICE_NAME}' and priceType eq '{price_type_filter}'"
-        ),
-        "api-version": API_VERSION,
-    }
-    items: List[Dict[str, Any]] = []
-    url: Optional[str] = RETAIL_PRICES_URL
-    page = 0
-    session = requests.Session()
+    base_filter = f"serviceName eq '{VM_SERVICE_NAME}' and priceType eq '{price_type_filter}'"
+    sessions = threading.local()
 
-    while url:
-        page += 1
+    def fetch_page(skip: int) -> List[Dict[str, Any]]:
+        if not hasattr(sessions, "s"):
+            sessions.s = requests.Session()
+        params = {"$filter": base_filter, "api-version": API_VERSION, "$skip": str(skip)}
         # get_json retries with backoff and raises once retries are exhausted.
         # Returning a partial list here would silently publish incomplete
         # Azure data, so a failure must propagate to the orchestrator, which
         # then falls back to the last good data.
-        body = get_json(session, url, params=params if page == 1 else None)
-        batch = body.get('Items', []) if isinstance(body, dict) else body
-        items.extend(batch)
-        url = body.get('NextPageLink') if isinstance(body, dict) else None
-        if page % 5 == 0:
-            print(f"  ... fetched {len(items)} {price_type_filter} records so far "
-                  f"(page {page})", flush=True)
+        body = get_json(sessions.s, RETAIL_PRICES_URL, params=params, max_retries=6)
+        return body.get('Items', []) if isinstance(body, dict) else body
+
+    # The API pages with $skip in steps of PAGE_SIZE and deep offsets are as
+    # fast as shallow ones, so pages are fetched concurrently in windows; the
+    # first short page marks the end. ~550 pages: ~5 min instead of ~15.
+    items: List[Dict[str, Any]] = []
+    next_skip = 0
+    with ThreadPoolExecutor(max_workers=AZURE_PAGE_WORKERS) as pool:
+        while True:
+            skips = [next_skip + i * AZURE_PAGE_SIZE for i in range(AZURE_PAGE_WORKERS)]
+            pages = list(pool.map(fetch_page, skips))  # preserves order
+            done = False
+            for page in pages:
+                items.extend(page)
+                if len(page) < AZURE_PAGE_SIZE:
+                    done = True
+                    break
+            if done:
+                break
+            next_skip = skips[-1] + AZURE_PAGE_SIZE
+            print(f"  ... fetched {len(items)} {price_type_filter} records so far", flush=True)
 
     print(f"  Total {price_type_filter} records fetched: {len(items)}", flush=True)
     return items

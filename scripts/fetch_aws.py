@@ -29,6 +29,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Tuple
@@ -87,6 +88,11 @@ TERM_RESERVED = "Reserved"
 # Savings Plans index path (from top-level offer index)
 SP_BASE = "https://pricing.us-east-1.amazonaws.com"
 SP_INDEX_URL = f"{SP_BASE}/savingsPlan/v1.0/aws/AWSComputeSavingsPlan/current/region_index.json"
+
+# Regions whose prices are published as an instance's headline price (first
+# match wins). Commitments are taken from the same region (_merge_regions),
+# so Savings Plan files — 100–420 MB each — are only downloaded for these.
+PRIMARY_PRICE_REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1"]
 
 # HTTP session config
 REQUEST_TIMEOUT = 120  # seconds per HTTP request
@@ -642,6 +648,29 @@ def _fetch_savings_plans_for_region(
 # Per-region processing
 # ---------------------------------------------------------------------------
 
+def _region_worker(job: Tuple[str, str]) -> Tuple[str, Any, Optional[str]]:
+    """Process one region in a worker process: (region, result, error)."""
+    region, region_url = job
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+    try:
+        session = make_session()
+        logger.info(f"Processing region {region} …")
+        # Savings Plans only matter where the published price comes from.
+        savings_plans = (
+            _fetch_savings_plans_for_region(session, region) if region in PRIMARY_PRICE_REGIONS else {}
+        )
+        return region, _process_region(session, region, region_url, savings_plans), None
+    except Exception as exc:  # reported by the parent; other regions continue
+        return region, None, f"{type(exc).__name__}: {exc}"
+
+
+def _collect_region(per_region: Dict[str, Any], region: str, result: Any, error: Optional[str]) -> None:
+    if error:
+        logger.error(f"Failed to process region {region}: {error}")
+    else:
+        per_region[region] = result
+
+
 def _process_region(
     session: requests.Session,
     region: str,
@@ -837,12 +866,11 @@ def _merge_regions(
     # Commitments are taken from the same region as the on-demand price, so
     # effectiveHourlyUSD and savingsVsOnDemandPct are consistent with the
     # priceUSD_hourly shown next to them.
-    _PRIMARY_PRICE_REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1"]
     for record in merged.values():
         rp = record.get("regionPricing", {})
         region_commitments = record.pop("_regionCommitments", {})
         price_region = record["regions"][0]
-        for candidate in _PRIMARY_PRICE_REGIONS:
+        for candidate in PRIMARY_PRICE_REGIONS:
             if candidate in rp:
                 price = float(rp[candidate])
                 if price > 0:
@@ -924,26 +952,44 @@ def fetch_aws_data(
             else:
                 regions.append(r)
 
-    # Step 3: Process each requested region
-    per_region: Dict[str, List[Dict[str, Any]]] = {}
-
+    # Step 3: Process regions in parallel. Each region is independent and the
+    # work is a mix of large downloads and CPU-bound JSON parsing, so separate
+    # processes (not threads) are used. Memory per worker peaks at roughly
+    # 1–2 GB for the largest regions (~425 MB offer files), hence the
+    # conservative default; set AWS_FETCH_WORKERS to tune.
+    per_region: Dict[str, Tuple[List[Dict[str, Any]], Dict[str, Dict[str, Any]]]] = {}
+    jobs = []
     for region in regions:
         region_pricing_url = region_url_map.get(region)
         if not region_pricing_url:
             logger.warning(f"No pricing URL found for region {region} — skipping")
             continue
+        jobs.append((region, region_pricing_url))
 
-        logger.info(f"Processing region {region} …")
+    workers = max(1, min(int(os.environ.get("AWS_FETCH_WORKERS", "4")), len(jobs) or 1))
+    logger.info(f"Processing {len(jobs)} regions with {workers} worker process(es) …")
+    t_regions = time.time()
+    if workers == 1:
+        results = (_region_worker(job) for job in jobs)
+        for region, result, error in results:
+            _collect_region(per_region, region, result, error)
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_region_worker, job) for job in jobs]
+            for done, future in enumerate(as_completed(futures), start=1):
+                region, result, error = future.result()
+                _collect_region(per_region, region, result, error)
+                logger.info(f"  [{done}/{len(jobs)}] {region} done ({time.time() - t_regions:.0f}s elapsed)")
+    logger.info(f"Processed {len(per_region)}/{len(jobs)} regions in {time.time() - t_regions:.0f}s")
+    # Restore alphabetical region order (completion order is nondeterministic
+    # and downstream merging picks "first region" fallbacks).
+    per_region = dict(sorted(per_region.items()))
 
-        # Fetch savings plans for this region
-        savings_plans = _fetch_savings_plans_for_region(session, region)
-
-        try:
-            region_instances, ebs_vol_map = _process_region(session, region, region_pricing_url, savings_plans)
-            per_region[region] = (region_instances, ebs_vol_map)
-        except Exception as exc:
-            logger.error(f"Failed to process region {region}: {exc}")
-            # Continue with other regions — don't fail the entire run
+    failed_regions = len(jobs) - len(per_region)
+    if jobs and failed_regions > max(2, len(jobs) // 10):
+        # A handful of failed edge zones is tolerable; losing many regions
+        # (throttling, API change) should fail so the last good data is kept.
+        raise RuntimeError(f"{failed_regions}/{len(jobs)} AWS regions failed")
 
     if not per_region:
         raise RuntimeError("No regions were successfully processed. Aborting.")
