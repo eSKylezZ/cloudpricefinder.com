@@ -70,3 +70,26 @@ def test_products_missing_category_fails():
     assert any("aws/ai" in p and "missing" in p for p in problems)
     assert "🆕 new" in report  # anthropic/ai is new, not a problem
     assert len(problems) == 1
+
+
+def test_os_premium_check_catches_licence_missing(tmp_path):
+    import json as _json
+    from check_data import check_os_premiums
+    fam = tmp_path / "aws"
+    fam.mkdir()
+    rows = []
+    for n in range(40):
+        rows.append({"instanceType": f"m{n}.large", "operatingSystem": "Linux", "tenancy": "shared", "priceUSD_hourly": 0.1})
+        # Windows priced like Linux for half the types (licence missing)
+        rows.append({"instanceType": f"m{n}.large", "operatingSystem": "Windows", "tenancy": "shared",
+                     "priceUSD_hourly": 0.1 if n % 2 else 0.19})
+    (fam / "m.json").write_text(_json.dumps(rows), encoding="utf-8")
+    problems, report = check_os_premiums(tmp_path)
+    assert problems and "priced exactly like Linux" in problems[0]
+
+    for r in rows:
+        if r["operatingSystem"] == "Windows":
+            r["priceUSD_hourly"] = 0.19
+    (fam / "m.json").write_text(_json.dumps(rows), encoding="utf-8")
+    problems, _ = check_os_premiums(tmp_path)
+    assert problems == []

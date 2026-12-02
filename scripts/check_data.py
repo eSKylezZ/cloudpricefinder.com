@@ -166,6 +166,59 @@ def check_products(
     return problems, "\n".join(lines) + "\n"
 
 
+def check_os_premiums(
+    families_dir: Path, max_cheaper_share: float = 0.01, max_equal_share: float = 0.05
+) -> tuple[list[str], str]:
+    """Price sanity: a Windows/RHEL/SUSE row should never be cheaper than the
+    Linux row for the same instance type and tenancy, and Windows should
+    (almost) never cost exactly the same as Linux — both signal that a fetcher
+    picked a partial SKU (licence-only or infrastructure-only)."""
+    if not families_dir.is_dir():
+        return [], ""
+    problems: list[str] = []
+    rows = []
+    for prov_dir in sorted(p for p in families_dir.iterdir() if p.is_dir()):
+        recs = []
+        for f in prov_dir.glob("*.json"):
+            with open(f, encoding="utf-8") as fh:
+                recs.extend(json.load(fh))
+        linux = {(r.get("instanceType"), r.get("tenancy", "shared")): r.get("priceUSD_hourly")
+                 for r in recs if r.get("operatingSystem", "Linux") == "Linux"}
+        other = [r for r in recs if r.get("operatingSystem") not in (None, "Linux", "macOS")]
+        if not other:
+            continue
+        cheaper, windows_equal, windows_total = [], 0, 0
+        for r in other:
+            base = linux.get((r.get("instanceType"), r.get("tenancy", "shared")))
+            price = r.get("priceUSD_hourly") or 0
+            if not base:
+                continue
+            if price < base * 0.99:
+                cheaper.append(f"{r.get('instanceType')} {r.get('operatingSystem')} ${price} < Linux ${base}")
+            if r.get("operatingSystem") == "Windows":
+                windows_total += 1
+                if abs(price - base) < 1e-9:
+                    windows_equal += 1
+        equal_share = windows_equal / windows_total if windows_total else 0.0
+        status = "✅"
+        if len(cheaper) > max(2, max_cheaper_share * len(other)):
+            status = "❌"
+            problems.append(f"`{prov_dir.name}`: {len(cheaper)} non-Linux rows cheaper than Linux, e.g. {cheaper[0]}")
+        if windows_total >= 20 and equal_share > max_equal_share:
+            status = "❌"
+            problems.append(
+                f"`{prov_dir.name}`: {windows_equal}/{windows_total} Windows rows priced exactly like Linux "
+                f"({equal_share:.0%}) — licence missing?"
+            )
+        rows.append(f"| {prov_dir.name} | {len(other)} | {len(cheaper)} | {windows_equal}/{windows_total} | {status} |")
+    if not rows:
+        return problems, ""
+    lines = ["### OS price sanity", "",
+             "| Provider | Non-Linux rows | Cheaper than Linux | Windows = Linux | Status |",
+             "|---|---:|---:|---:|---|", *rows, ""]
+    return problems, "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX, help="new index.json (default: data/index.json)")
@@ -187,6 +240,12 @@ def main() -> int:
     ok, _problems, report = check(
         new_index, _load(args.baseline), args.max_drop, args.stale_days, fetch_errors=errors
     )
+    os_problems, os_report = check_os_premiums(args.index.parent / "families")
+    if os_report:
+        report += "\n" + os_report
+    if os_problems:
+        ok = False
+        report += "\n### ❌ OS price checks failed\n" + "".join(f"- {p}\n" for p in os_problems)
     if args.products_baseline:
         p_problems, p_report = check_products(_load(args.products_index), _load(args.products_baseline), args.max_drop)
         report += "\n" + p_report
