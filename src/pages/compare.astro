@@ -51,7 +51,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <!-- Error state -->
-    <div id="compare-error" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm"></div>
+    <div id="compare-error" role="alert" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm"></div>
 
     <!-- Empty state -->
     <div id="compare-empty" class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-12 text-center">
@@ -212,7 +212,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <input type="text" id="add-instance-input"
               placeholder="e.g. aws:m7i.xlarge"
               class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 w-52 sm:w-64"
-              autocomplete="off" spellcheck="false" aria-label="Instance to add (format: provider:type)" aria-autocomplete="list" aria-controls="suggest-dropdown" />
+              autocomplete="off" spellcheck="false" aria-label="Instance to add (format: provider:type)"
+              role="combobox" aria-autocomplete="list" aria-controls="suggest-dropdown" aria-expanded="false" />
+            <div id="suggest-status" class="sr-only" aria-live="polite"></div>
             <div id="suggest-dropdown" role="listbox" aria-label="Instance suggestions"
               class="hidden absolute top-full left-0 mt-1 w-72 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-52 overflow-y-auto text-sm">
             </div>
@@ -232,19 +234,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         // ── Typeahead ──────────────────────────────────────────────
         const provBadge = providerBadge;
 
+        // ARIA combobox: focus stays in the input; Arrow keys move the
+        // highlighted option (aria-activedescendant); Enter picks it.
+        let activeIndex = -1;
+        let pickValue: ((opt: HTMLButtonElement) => string) | null = null;
+        const status = document.getElementById('suggest-status') as HTMLDivElement;
+        const options = () => Array.from(dropdown.querySelectorAll<HTMLButtonElement>('.suggest-opt'));
+
+        function showList(show: boolean) {
+          dropdown.classList.toggle('hidden', !show);
+          input.setAttribute('aria-expanded', String(show));
+          if (!show) setActive(-1);
+        }
+
+        function setActive(i: number) {
+          const opts = options();
+          activeIndex = opts.length ? Math.max(-1, Math.min(i, opts.length - 1)) : -1;
+          opts.forEach((o, idx) => o.setAttribute('aria-selected', String(idx === activeIndex)));
+          const active = opts[activeIndex];
+          if (active) {
+            input.setAttribute('aria-activedescendant', active.id);
+            active.scrollIntoView({ block: 'nearest' });
+          } else {
+            input.removeAttribute('aria-activedescendant');
+          }
+        }
+
+        function choose(opt: HTMLButtonElement) {
+          if (!pickValue) return;
+          input.value = pickValue(opt);
+          showList(false);
+          input.focus();
+          // A full instance id is ready to add; a family prefix needs a size typed next.
+          if (opt.dataset.value) void doAdd();
+          else void renderSuggestions(input.value.trim());
+        }
+
         function bindSuggestOpts(selectValue: (opt: HTMLButtonElement) => string) {
-          dropdown.querySelectorAll<HTMLButtonElement>('.suggest-opt').forEach(opt => {
+          pickValue = selectValue;
+          const opts = options();
+          opts.forEach((opt, i) => {
+            opt.id = `suggest-opt-${i}`;
+            opt.setAttribute('aria-selected', 'false');
             opt.addEventListener('mousedown', e => {
               e.preventDefault();
-              input.value = selectValue(opt);
-              dropdown.classList.add('hidden');
-              input.focus();
+              choose(opt);
             });
           });
+          activeIndex = -1;
+          status.textContent = `${opts.length} suggestion${opts.length === 1 ? '' : 's'} available. Use up and down arrows to choose.`;
         }
 
         async function renderSuggestions(q: string) {
-          if (!q || q.length < 2) { dropdown.classList.add('hidden'); return; }
+          if (!q || q.length < 2) { showList(false); return; }
           const thisQ = q;
           const ql = q.toLowerCase();
           const ci = q.indexOf(':');
@@ -262,7 +304,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               const k = `${prov}/${matchedFamily.family}`;
               if (!instanceSuggestCache.has(k)) {
                 dropdown.innerHTML = '<div class="px-3 py-2 text-xs text-gray-400 italic">Loading instances…</div>';
-                dropdown.classList.remove('hidden');
+                showList(true);
               }
               const instances = await getFamilyInstances(prov, matchedFamily.family);
               if (input.value.trim() !== thisQ) return; // stale — user has typed more
@@ -276,14 +318,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 const pc = provBadge(prov);
                 dropdown.innerHTML = hits.map(i => `
                   <button type="button" role="option"
-                    class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
+                    tabindex="-1" class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 aria-selected:bg-primary-100 focus:outline-none"
                     data-value="${escapeHtml(`${prov}:${i.instanceType}`)}">
                     <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${pc}">${escapeHtml(prov)}</span>
                     <span class="flex-1 font-mono text-gray-800 text-xs">${escapeHtml(i.instanceType)}</span>
                     <span class="shrink-0 text-xs text-gray-500 tabular-nums">$${i.priceUSD_hourly.toFixed(4)}/hr</span>
                   </button>
                 `).join('');
-                dropdown.classList.remove('hidden');
+                showList(true);
                 bindSuggestOpts(opt => opt.dataset.value!);
                 return;
               }
@@ -297,7 +339,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             if (famMatches.length) {
               dropdown.innerHTML = famMatches.map(m => `
                 <button type="button" role="option"
-                  class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
+                  tabindex="-1" class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 aria-selected:bg-primary-100 focus:outline-none"
                   data-prefix="${escapeHtml(m.prefix)}" data-family="${escapeHtml(m.family)}">
                   <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${provBadge(m.provider)}">${escapeHtml(m.provider)}</span>
                   <span class="flex-1 font-mono text-gray-800 text-xs">${escapeHtml(m.family)}</span>
@@ -307,7 +349,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               `<div class="px-3 py-1.5 border-t border-gray-100 text-[11px] text-gray-400">
                  Select a family, then type the instance size (e.g. ${escapeHtml(famMatches[0]?.family ?? '')}<em>.xlarge</em>)
                </div>`;
-              dropdown.classList.remove('hidden');
+              showList(true);
               bindSuggestOpts(opt => opt.dataset.prefix! + opt.dataset.family! + '.');
               return;
             }
@@ -319,11 +361,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             s.family.toLowerCase().startsWith(ql.replace(/^[^:]+:/, ''))
           ).slice(0, 10);
 
-          if (!matches.length) { dropdown.classList.add('hidden'); return; }
+          if (!matches.length) { showList(false); status.textContent = 'No suggestions.'; return; }
 
           dropdown.innerHTML = matches.map(m => `
             <button type="button" role="option"
-              class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
+              tabindex="-1" class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 aria-selected:bg-primary-100 focus:outline-none"
               data-prefix="${escapeHtml(m.prefix)}" data-family="${escapeHtml(m.family)}">
               <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${provBadge(m.provider)}">${escapeHtml(m.provider)}</span>
               <span class="flex-1 font-mono text-gray-800 text-xs">${escapeHtml(m.family)}</span>
@@ -333,19 +375,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           `<div class="px-3 py-1.5 border-t border-gray-100 text-[11px] text-gray-400">
              Type full instance name to compare (e.g. ${escapeHtml(matches[0]?.prefix ?? '')}m7i.xlarge)
            </div>`;
-          dropdown.classList.remove('hidden');
+          showList(true);
           bindSuggestOpts(opt => opt.dataset.prefix! + opt.dataset.family! + '.');
         }
 
         input.addEventListener('input', () => renderSuggestions(input.value.trim()));
         input.addEventListener('keydown', e => {
-          if (e.key === 'Escape') dropdown.classList.add('hidden');
+          const open = !dropdown.classList.contains('hidden');
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!open) { void renderSuggestions(input.value.trim()); return; }
+            setActive(activeIndex + 1);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (open) setActive(activeIndex - 1);
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const active = options()[activeIndex];
+            if (open && active) choose(active);
+            else void doAdd();
+          } else if (e.key === 'Escape') {
+            showList(false);
+          } else if (e.key === 'Tab') {
+            showList(false);
+          }
         });
         input.addEventListener('blur', () => {
-          setTimeout(() => dropdown.classList.add('hidden'), 180);
+          setTimeout(() => showList(false), 180);
         });
 
-        const doAdd = async () => {
+        async function doAdd() {
           const val = input.value.trim();
           if (!val) return;
           const colonIdx = val.indexOf(':');
@@ -355,14 +414,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           }
           const provider = val.slice(0, colonIdx).toLowerCase();
           const instanceType = val.slice(colonIdx + 1).trim();
+          showList(false);
           await addItem(provider, instanceType);
           input.value = '';
-        };
+        }
 
         btn.addEventListener('click', doAdd);
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') doAdd();
-        });
       }
 
       // Wire up remove buttons
@@ -388,6 +445,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       }
       // De-duplicate
       if (pickedItems.some((p) => p.provider === provider && p.instanceType === instanceType)) return;
+      clearError();
 
       const item: PickedInstance = { provider, instanceType, detail: null };
       pickedItems.push(item);
@@ -400,9 +458,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       try {
         item.detail = await loadInstance(provider, instanceType) as V3InstanceFile;
-      } catch (err) {
-        item.error = String(err);
-        showError(`Could not load ${provider}:${instanceType}. Check that the instance type is correct.`);
+      } catch {
+        pickedItems.splice(pickedItems.indexOf(item), 1);
+        updateURL();
+        showError(`Could not find ${provider}:${instanceType}. Pick an instance from the suggestions, or check the spelling.`);
       }
 
       compareLoading.classList.add('hidden');
@@ -416,7 +475,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     function showError(msg: string) {
       compareError.textContent = msg;
       compareError.classList.remove('hidden');
-      setTimeout(() => compareError.classList.add('hidden'), 6000);
+    }
+
+    function clearError() {
+      compareError.textContent = '';
+      compareError.classList.add('hidden');
     }
 
     // -------------------------------------------------------------------------
