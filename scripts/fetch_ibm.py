@@ -24,6 +24,19 @@ Not covered:
       plus per-GB-hour rates and do not list the profiles themselves, so they
       are skipped (as are research-*, *-dedicated-host and plans with no
       deployments).
+      Investigated 2026-12-02 and deliberately left out because the prices
+      cannot be verified: gen2-instance carries two conflicting price sets.
+      Its 42 'pricing_catalog' deployments (effective 2026-12-01) give one
+      vCPU rate and one GB rate per region (e.g. us-south 1.7626/63 vCPU-h,
+      2.0054/450 GB-h), while its 876 undated 'global_catalog' deployments
+      (effective 2023-12-01, qty 1) are unnamed per-profile totals whose
+      implied rates differ by family (us-south GB-h: mx2 0.004456, bx2
+      0.005675, cx2 0.008444; mx2 vCPU-h 0.02989 vs 0.02798). For bx2-2x8
+      in us-south that is 0.0916 vs 0.1014 USD/h, and no official public
+      per-profile price list exists to arbitrate. gen2-amd-instance and
+      gen2-zvsi-instance contain only (or mostly) the unnamed per-profile
+      totals. The profile list itself is not in the catalog (it is in the
+      public ibm-cloud-docs/vpc Markdown sources, vsi-profile-details-*.md).
     - Bare metal (is.bare-metal-server).
     - Commitment pricing: IBM reservations are not priced per profile in the
       catalog (the reservation metric is a 0-priced placeholder).
