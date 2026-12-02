@@ -328,11 +328,12 @@ def fetch_object_storage(session: Optional[requests.Session] = None) -> List[Dic
     session = session or make_session(USER_AGENT)
     page = _object_storage_page(_get_text(session, OBJECT_STORAGE_URL))
     products: Dict[str, Dict[str, Any]] = {}
-    for key in page["keys"]:
+    # Hetzner product IDs (e.g. CLOUD_84) — public identifiers, not credentials.
+    for product_id in page["keys"]:
         try:
-            products[key] = get_json(session, f"{PRICE_API}/products/{key}")
+            products[product_id] = get_json(session, f"{PRICE_API}/products/{product_id}")
         except (requests.RequestException, ValueError) as exc:
-            raise RuntimeError(f"Hetzner Price API {key} failed: {redact(exc)}") from None
+            raise RuntimeError(f"Hetzner Price API {product_id} failed: {redact(exc)}") from None
     return build_object_storage(page, products, _now())
 
 
