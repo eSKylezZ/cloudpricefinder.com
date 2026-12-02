@@ -4,21 +4,27 @@ import ComparisonTable from '../components/ComparisonTable.astro';
 import FilterPanel from '../components/FilterPanel.astro';
 import PresetBar from '../components/PresetBar.astro';
 import ServiceCategoryBar from '../components/ServiceCategoryBar.astro';
+import { PROVIDERS } from '../lib/providers';
+
+// Provider names/count come from the registry so copy never goes stale.
+const names = PROVIDERS.map((p) => p.displayName);
+const providerList = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+const metaDescription = `Compare cloud compute prices from ${PROVIDERS.length} providers side by side — ${names.slice(0, 6).join(', ')} and more — plus AI API, storage and database pricing. On-demand and commitment pricing, checked nightly. Free, no ads.`;
 ---
 
 <BaseLayout
   title="CloudPriceFinder — Compare Cloud Instance Costs"
-  description="Compare AWS, Azure, GCP, OCI, OVH, Scaleway, Vultr and Vast.ai cloud compute prices side-by-side, plus AI API, storage and database pricing. On-demand and 1yr/3yr commitment pricing. Free, no ads, updated daily."
+  description={metaDescription}
 >
   <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pt-4 sm:pt-8 pb-8 flex-1">
     <!-- Hero: compact so the table starts near the top of the screen -->
     <section class="mb-6 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-100 via-blue-50 to-slate-50 px-5 sm:px-8 py-6 sm:py-7 shadow-sm" aria-labelledby="hero-title">
       <h1 id="hero-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
-        Compare cloud prices across 8 providers
+        Compare cloud prices across {PROVIDERS.length} providers
       </h1>
       <p class="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed">
-        Compute instances from AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Scaleway, Vultr and Vast.ai —
-        plus AI model API, storage and database pricing. Free, open source, no ads, no sign-up.
+        Compute instances from {providerList} — plus AI model API, storage and database
+        pricing. Free, open source, no ads, no sign-up.
       </p>
 
       <!-- Data summary (populated client-side after index.json loads) -->

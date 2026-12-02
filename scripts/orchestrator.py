@@ -13,7 +13,7 @@ import asyncio
 import concurrent.futures
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, Tuple
 
 # Import individual fetchers
 try:
@@ -61,6 +61,18 @@ TIMEOUT_SECONDS = 2 * 60 * 60
 #
 # v3 launch providers (Big-4 only):
 PROVIDER_CONFIG = {
+    'ibm': {
+        'enabled': True,
+        'description': 'IBM Cloud VPC'
+    },
+    'verda': {
+        'enabled': True,
+        'description': 'Verda (DataCrunch) GPU cloud'
+    },
+    'cherry': {
+        'enabled': True,
+        'description': 'Cherry Servers'
+    },
     'aws': {
         'enabled': True,
         'description': 'Amazon Web Services'
@@ -95,8 +107,8 @@ PROVIDER_CONFIG = {
         'description': 'DigitalOcean'
     },
     'linode': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
-        'description': 'Linode / Akamai Cloud'
+        'enabled': True,
+        'description': 'Akamai (Linode)'
     },
     'scaleway': {
         'enabled': True,  # v3.1 — disabled for v1 launch
@@ -116,6 +128,16 @@ PROVIDER_CONFIG = {
     },
 }
 
+# Providers whose fetcher is a standalone scripts/fetch_<x>.py module exposing
+# a fetch function (registered automatically in CloudDataOrchestrator).
+MODULE_FETCHERS: Dict[str, Tuple[str, str]] = {
+    'ibm': ('fetch_ibm', 'fetch_ibm_data'),
+    'verda': ('fetch_verda', 'fetch_verda_data'),
+    'cherry': ('fetch_cherry', 'fetch_cherry_data'),
+    'linode': ('fetch_linode', 'fetch_linode_data'),
+}
+
+
 class CloudDataOrchestrator:
     """Orchestrates data collection from all cloud providers."""
     
@@ -132,6 +154,8 @@ class CloudDataOrchestrator:
             'vast': self._fetch_vast,
             'scaleway': self._fetch_scaleway,
         }
+        for pid, (module_name, func_name) in MODULE_FETCHERS.items():
+            self.providers[pid] = self._module_fetcher(module_name, func_name)
         self.results = {}
         self.errors = {}
         
@@ -258,6 +282,14 @@ class CloudDataOrchestrator:
         except Exception as e:
             logger.error(f"OVH fetch failed: {e}")
             raise
+
+    @staticmethod
+    def _module_fetcher(module_name: str, func_name: str):
+        """Lazy wrapper calling scripts/<module_name>.py:<func_name>()."""
+        def run() -> List[Dict[str, Any]]:
+            import importlib
+            return getattr(importlib.import_module(module_name), func_name)()
+        return run
 
     def _fetch_vultr(self) -> List[Dict[str, Any]]:
         """Fetch Vultr data using Vultr fetcher."""

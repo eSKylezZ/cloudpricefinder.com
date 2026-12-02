@@ -27,6 +27,10 @@ export const PROVIDERS: readonly ProviderMeta[] = [
   { id: 'scaleway', slug: 'scaleway', label: 'Scaleway', displayName: 'Scaleway', badge: 'bg-purple-100 text-purple-800' },
   { id: 'vultr', slug: 'vultr', label: 'Vultr', displayName: 'Vultr', badge: 'bg-cyan-100 text-cyan-800' },
   { id: 'vast', slug: 'vast-ai', label: 'Vast.ai', displayName: 'Vast.ai', badge: 'bg-pink-100 text-pink-800' },
+  { id: 'linode', slug: 'akamai-linode', label: 'Linode', displayName: 'Akamai (Linode)', badge: 'bg-teal-100 text-teal-800' },
+  { id: 'cherry', slug: 'cherry-servers', label: 'Cherry', displayName: 'Cherry Servers', badge: 'bg-rose-100 text-rose-800' },
+  { id: 'verda', slug: 'verda', label: 'Verda', displayName: 'Verda (DataCrunch)', badge: 'bg-lime-100 text-lime-800' },
+  { id: 'ibm', slug: 'ibm-cloud', label: 'IBM', displayName: 'IBM Cloud', badge: 'bg-slate-200 text-slate-800' },
 ];
 
 export const PROVIDER_IDS: readonly string[] = PROVIDERS.map((p) => p.id);

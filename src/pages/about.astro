@@ -1,5 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROVIDERS } from '../lib/providers';
+
+const names = PROVIDERS.map((p) => p.displayName);
+const providerList = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+// Providers added after the original eight (the cards below describe those).
+const ORIGINAL = new Set(['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vultr', 'vast']);
+const MORE_NOTES: Record<string, string> = {
+  linode: 'Shared, dedicated, high-memory and GPU plans — on-demand pricing from the public Linode API',
+  cherry: 'Bare-metal servers and VPS — on-demand pricing from the public Cherry Servers API (EUR, converted)',
+  verda: 'GPU and CPU instances — per-location on-demand pricing from the public Verda API',
+  ibm: 'VPC virtual server profiles — per-region on-demand pricing from the public IBM Global Catalog',
+  hetzner: 'Cloud servers — Hetzner Cloud API, or its public pricing page when no API token is configured',
+  digitalocean: 'Droplets — DigitalOcean API, or its public pricing page when no API token is configured',
+  upcloud: 'Cloud servers — UpCloud API, or its public pricing page when no API token is configured',
+  civo: 'Cloud instances — Civo API, or its public pricing page when no API token is configured',
+  kamatera: 'Cloud servers — from Kamatera’s public pricing page',
+  netcup: 'VPS and root servers — from netcup’s public pricing pages (EUR, converted)',
+  contabo: 'VPS, VDS and dedicated servers — from Contabo’s public pricing pages',
+};
+const more = PROVIDERS.filter((p) => !ORIGINAL.has(p.id));
 ---
 
 <BaseLayout
@@ -34,8 +54,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         About CloudPriceFinder
       </h1>
       <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-        Free, open-source price comparison for cloud compute across
-        <strong class="font-medium text-gray-700">AWS, Azure, Google Cloud, Oracle Cloud,</strong> and <strong class="font-medium text-gray-700">OVHcloud, Scaleway, Vultr, Vast.ai</strong>
+        Free, open-source price comparison for cloud compute across {PROVIDERS.length} providers
         — plus AI APIs, storage and databases. No ads, no upselling, no tracking.
       </p>
     </div>
@@ -50,8 +69,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </h2>
       <p class="text-gray-600 leading-relaxed mb-3">
         CloudPriceFinder is a free, open-source tool for comparing cloud prices. It covers compute
-        instances from eight providers — AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Scaleway,
-        Vultr and Vast.ai — with on-demand and, where providers publish them, 1-year and 3-year
+        instances from {PROVIDERS.length} providers — {providerList} — with on-demand and, where providers publish them, 1-year and 3-year
         commitment prices. It also compares AI model API prices, block and object storage, and
         managed databases. Instead of checking each provider's pricing pages, you get the numbers
         normalised side by side.
@@ -130,6 +148,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
+
+    {more.length > 0 && (
+      <div class="bg-white rounded-2xl border border-gray-200 px-6 sm:px-8 py-7">
+        <h2 class="text-xl font-bold text-gray-900 mb-5">More providers</h2>
+        <ul class="grid sm:grid-cols-2 gap-4">
+          {more.map((p) => (
+            <li class="p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <p class="font-semibold text-gray-800 text-sm">{p.displayName}</p>
+              <p class="text-gray-600 text-sm mt-0.5">{MORE_NOTES[p.id] ?? 'On-demand pricing from the provider’s public pricing source'}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
 
     <!-- Beyond compute -->
     <div class="bg-white rounded-2xl border border-gray-200 px-6 sm:px-8 py-7">

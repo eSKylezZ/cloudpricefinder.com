@@ -1,0 +1,752 @@
+{
+ "offset": 0,
+ "limit": 50,
+ "count": 3,
+ "resource_count": 3,
+ "resources": [
+  {
+   "deployment_id": "6bed29d7-67ba-43ca-83d0-9576a379a1ce:au-syd72445",
+   "deployment_location": "au-syd",
+   "deployment_region": "au-syd",
+   "effective_from": "2026-12-01T00:00:00Z",
+   "metrics": [
+    {
+     "metric_id": "part-is.rhel-ai",
+     "charge_unit_name": "RHELAI_GPU_HOURS",
+     "charge_unit": "GPU_Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.2565
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.23357464560000002
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.367423425
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.instance-hours-dh-gx3-16x80x1l4",
+     "charge_unit_name": "INSTANCE_HOURS_DEDICATED_HOST",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.instance-hours-gx3-16x80x1l4",
+     "charge_unit_name": "INSTANCE_HOURS_MULTI_TENANT",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 1.898
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 1.7283613152
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 2.7187900999999997
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.SW.MSSQL-GEN3",
+     "charge_unit_name": "MSSQL_CORE_HOURS",
+     "charge_unit": "Virtual Processor Core-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.01717
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.015635386608000002
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.0245951665
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.rhelOS",
+     "charge_unit_name": "RHEL_INSTANCE_HOURS",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.0606
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.1212
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.05518371744
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.11036743488
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.08680647
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.17361294
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.windowsOS",
+     "charge_unit_name": "WINDOWS_VCPU_HOURS",
+     "charge_unit": "Virtual Processor Core-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.05151
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.046906159824
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.0737854995
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deployment_id": "6bed29d7-67ba-43ca-83d0-9576a379a1ce:us-east17171",
+   "deployment_location": "us-east",
+   "deployment_region": "us-east",
+   "effective_from": "2026-12-01T00:00:00Z",
+   "metrics": [
+    {
+     "metric_id": "part-is.rhel-ai",
+     "charge_unit_name": "RHELAI_GPU_HOURS",
+     "charge_unit": "GPU_Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.2565
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.23357464560000002
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.367423425
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.instance-hours-dh-gx3-16x80x1l4",
+     "charge_unit_name": "INSTANCE_HOURS_DEDICATED_HOST",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.instance-hours-gx3-16x80x1l4",
+     "charge_unit_name": "INSTANCE_HOURS_MULTI_TENANT",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 1.56
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 1.420570944
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 2.234622
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.SW.MSSQL-GEN3",
+     "charge_unit_name": "MSSQL_CORE_HOURS",
+     "charge_unit": "Virtual Processor Core-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.01717
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.015635386608000002
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.0245951665
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.rhelOS",
+     "charge_unit_name": "RHEL_INSTANCE_HOURS",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.0606
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.1212
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.05518371744
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.11036743488
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.08680647
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.17361294
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.windowsOS",
+     "charge_unit_name": "WINDOWS_VCPU_HOURS",
+     "charge_unit": "Virtual Processor Core-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.05151
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.046906159824
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.0737854995
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deployment_id": "6bed29d7-67ba-43ca-83d0-9576a379a1ce:us-south40537",
+   "deployment_location": "us-south",
+   "deployment_region": "us-south",
+   "effective_from": "2026-12-01T00:00:00Z",
+   "metrics": [
+    {
+     "metric_id": "part-is.rhel-ai",
+     "charge_unit_name": "RHELAI_GPU_HOURS",
+     "charge_unit": "GPU_Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.2565
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.23357464560000002
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.367423425
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.instance-hours-dh-gx3-16x80x1l4",
+     "charge_unit_name": "INSTANCE_HOURS_DEDICATED_HOST",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.instance-hours-gx3-16x80x1l4",
+     "charge_unit_name": "INSTANCE_HOURS_MULTI_TENANT",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 1.56
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 1.420570944
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 2.234622
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.SW.MSSQL-GEN3",
+     "charge_unit_name": "MSSQL_CORE_HOURS",
+     "charge_unit": "Virtual Processor Core-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.01717
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.015635386608000002
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.0245951665
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.rhelOS",
+     "charge_unit_name": "RHEL_INSTANCE_HOURS",
+     "charge_unit": "Instance-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.0606
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.1212
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.05518371744
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.11036743488
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 4,
+         "price": 0.08680647
+        },
+        {
+         "quantity_tier": 10000,
+         "price": 0.17361294
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "metric_id": "part-is.windowsOS",
+     "charge_unit_name": "WINDOWS_VCPU_HOURS",
+     "charge_unit": "Virtual Processor Core-Hour",
+     "charge_unit_quantity": 1,
+     "amounts": [
+      {
+       "country": "USA",
+       "currency": "USD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.05151
+        }
+       ]
+      },
+      {
+       "country": "EURO",
+       "currency": "EUR",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.046906159824
+        }
+       ]
+      },
+      {
+       "country": "CAN",
+       "currency": "CAD",
+       "prices": [
+        {
+         "quantity_tier": 1,
+         "price": 0.0737854995
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
