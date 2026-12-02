@@ -404,6 +404,16 @@
     if (hadFocus && drawerMQ.matches) fab?.focus();
   }
 
+  // Keep the Filters button above the compare bar when the bar is showing.
+  window.addEventListener('compareCountChanged', (e: Event) => {
+    const { count } = (e as CustomEvent<{ count: number }>).detail;
+    requestAnimationFrame(() => {
+      const bar = document.getElementById('compare-bar');
+      if (!fab) return;
+      fab.style.bottom = count > 0 && bar ? `${bar.offsetHeight + 16}px` : '';
+    });
+  });
+
   fab?.addEventListener('click', openDrawer);
   closeBtn?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
