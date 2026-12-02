@@ -191,14 +191,19 @@ def safe_id(text: str) -> str:
 def azure_family_id(inst: dict[str, Any]) -> str:
     """
     Derive a granular Azure family ID.  The raw `family` field uses single
-    letters (d, e, m, ...) which produce files > 250 KB.  Split the two
-    largest families (d, e) by version.
+    letters (d, e, m, ...) which produce files > 250 KB.  Split by version,
+    then by CPU the way Azure names its series: an 'a' in the size suffix is
+    AMD (Easv5), a 'p' is Arm (Dpsv6), e.g. Standard_E20as_v5 -> e-v5-amd.
     """
     base: str = inst.get("family", "other")
+    instance_type = inst.get("instanceType", "")
     if base in ("d", "e", "m", "f"):
-        m = re.search(r"_v(\d+)", inst.get("instanceType", ""))
+        m = re.search(r"_v(\d+)", instance_type)
         if m:
-            return f"{base}-v{m.group(1)}"
+            feat = re.match(r"Standard_[A-Za-z]+?\d+(?:-\d+)?([a-z]*)_", instance_type)
+            letters = feat.group(1) if feat else ""
+            cpu = "-arm" if "p" in letters else ("-amd" if "a" in letters else "")
+            return f"{base}-v{m.group(1)}{cpu}"
     return base
 
 
@@ -731,7 +736,8 @@ def aggregate() -> bool:
 
     # Warn if raw files exist for providers not in PROVIDERS
     discovered = {p.stem.replace(".raw", "") for p in PROVIDERS_DIR.glob("*.raw.json")}
-    unknown = discovered - set(PROVIDERS)
+    product_sources = {src for srcs in PRODUCT_SOURCES.values() for src in srcs}
+    unknown = discovered - set(PROVIDERS) - product_sources
     if unknown:
         print(f"  WARNING: raw files found for unlisted providers: {', '.join(sorted(unknown))}")
 
