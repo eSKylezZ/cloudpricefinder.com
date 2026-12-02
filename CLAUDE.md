@@ -22,6 +22,7 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
   - `fetch_scaleway.py` — Scaleway Instance API; on-demand; includes ARM (Ampere) instances
   - `fetch_vast.py` — Vast.ai marketplace API; GPU-only; consumer and professional GPU cards
   - `fetch_vultr.py` — Vultr Plans API; on-demand; cloud compute, high-frequency, optimized, GPU tiers
+- `scripts/extras/` — product fetchers (storage, object storage, databases, AI) run by `scripts/extras/orchestrator.py` (`npm run fetch-extras`, and nightly in CI); `fetch_ai_vendors.py` parses the official Markdown pricing pages of Anthropic, OpenAI, Google Gemini API, xAI and DeepSeek (no vendor has a pricing API); AI vendors live in `AI_VENDORS` in `src/lib/providers.ts` (no compute landing pages)
 - `scripts/orchestrator.py` — runs fetchers in parallel; `PROVIDER_CONFIG` controls which are enabled
 - `scripts/aggregate.py` — consumes the newer of `data/providers/{p}.json` / `{p}.raw.json`, produces three-tier output; providers with no fresh data reuse their published `data/instances/{p}` (never dropped); records are sorted with a stable key so output is deterministic; `build_equivalents` stores a representative `instanceType` per family match
 - `scripts/check_data.py` — data-quality gate: fails if a provider vanished or shrank > 30% vs the previous index; flags providers whose fetch failed this run (or older than 45 days) as stale
