@@ -9,16 +9,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8 flex-1">
 
     <!-- Page header -->
-    <div class="mb-6 flex items-start justify-between gap-4">
-      <div>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div class="min-w-0">
         <h1 class="text-3xl font-bold text-gray-900 mb-2">Side-by-Side Comparison</h1>
         <p class="text-gray-600">
           Compare up to 4 instances across providers. Use the search boxes to add instances, or
-          follow a <span class="font-mono text-sm bg-gray-100 px-1 rounded-sm">?items=aws:m7i.xlarge,azure:Standard_D4s_v5</span> deep-link.
+          follow a <span class="font-mono text-sm bg-gray-100 px-1 rounded-sm break-all">?items=aws:m7i.xlarge,azure:Standard_D4s_v5</span> deep-link.
         </p>
       </div>
       <button id="print-btn"
-        class="no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 hidden"
+        class="no-print shrink-0 self-start inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 hidden"
         title="Print or save as PDF">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -211,10 +211,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="relative">
             <input type="text" id="add-instance-input"
               placeholder="e.g. aws:m7i.xlarge"
-              class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 w-64"
+              class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 w-52 sm:w-64"
               autocomplete="off" spellcheck="false" aria-label="Instance to add (format: provider:type)" aria-autocomplete="list" aria-controls="suggest-dropdown" />
             <div id="suggest-dropdown" role="listbox" aria-label="Instance suggestions"
-              class="hidden absolute top-full left-0 mt-1 w-72 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-52 overflow-y-auto text-sm">
+              class="hidden absolute top-full left-0 mt-1 w-72 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-52 overflow-y-auto text-sm">
             </div>
           </div>
           <button id="add-instance-btn"

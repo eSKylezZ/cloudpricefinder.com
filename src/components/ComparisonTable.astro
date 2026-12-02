@@ -448,7 +448,7 @@
 <!-- Sticky compare tray — slides up from bottom via CSS transform -->
 <div id="compare-bar"
   class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 shadow-2xl z-50 transition-transform duration-300 ease-in-out translate-y-full"
-  role="region" aria-label="Selected instances for comparison" aria-hidden="true">
+  role="region" aria-label="Selected instances for comparison" aria-hidden="true" inert>
   <div class="w-full max-w-[800px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-2">
     <div class="flex flex-wrap gap-1.5 min-w-0 flex-1" id="compare-bar-chips"></div>
     <div class="flex items-center gap-3 shrink-0">
@@ -775,6 +775,11 @@
     if (resultCount) resultCount.textContent = 'Loading...';
   });
 
+  // Latest compute filters from the panel. They can arrive before the data
+  // (defaults, or ?providers=/?gpu=/?arch= deep links), so they're replayed
+  // once the data is loaded instead of being overwritten by an unfiltered render.
+  let lastComputeFilters: unknown = null;
+
   window.addEventListener('dataLoaded', (event: Event) => {
     const { instances } = (event as CustomEvent<{ instances: V3Instance[] }>).detail;
     allInstances = instances;
@@ -785,6 +790,11 @@
       } else {
         showComingSoon(activeServiceCategory);
       }
+      return;
+    }
+
+    if (lastComputeFilters) {
+      window.dispatchEvent(new CustomEvent('filtersChanged', { detail: lastComputeFilters }));
       return;
     }
 
@@ -876,6 +886,9 @@
       sortField?: string;
       sortDir?: 'asc' | 'desc';
     };
+
+    lastComputeFilters = filters;
+    if (allInstances.length === 0) return; // data not loaded yet: replayed on dataLoaded
 
     if (filters.sortField) {
       currentSortField = filters.sortField;
@@ -1214,7 +1227,8 @@
 
     const instOS     = inst.operatingSystem ?? 'Linux';
     const instKey    = `${inst.provider}:${inst.instanceType}:${instOS}`;
-    const isSelected = selectedInstances.has(instKey);
+    const selKey     = selectionKey(inst);
+    const isSelected = selectedInstances.has(selKey);
     const isFull     = selectedInstances.size >= MAX_COMPARE;
     const badgeHtml  = buildBadgeHtml(instKey);
     const osBadgeHtml = instOS !== 'Linux'
@@ -1233,6 +1247,7 @@
           data-instance="${escapeHtml(inst.instanceType)}"
           data-os="${instOS}"
           data-tenancy="${inst.tenancy ?? 'shared'}"
+          aria-expanded="false"
           aria-label="Expand ${escapeHtml(inst.instanceType)} details">
           <svg class="w-4 h-4 expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -1282,7 +1297,7 @@
       <td class="px-3 py-2.5 text-center">
         <input type="checkbox"
           class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
-          data-key="${escapeHtml(`${inst.provider}:${inst.instanceType}`)}"
+          data-key="${escapeHtml(selKey)}"
           ${isSelected ? 'checked' : ''}
           ${!isSelected && isFull ? 'disabled' : ''}
           title="Add to compare (up to ${MAX_COMPARE})" />
@@ -1302,7 +1317,8 @@
     const savings        = bestSavings(inst, activeCommitmentTerm);
     const cardOS         = inst.operatingSystem ?? 'Linux';
     const cardKey        = `${inst.provider}:${inst.instanceType}:${cardOS}`;
-    const isSelected     = selectedInstances.has(cardKey);
+    const cardSelKey     = selectionKey(inst);
+    const isSelected     = selectedInstances.has(cardSelKey);
     const isFull         = selectedInstances.size >= MAX_COMPARE;
     const cardBadgeHtml  = buildBadgeHtml(cardKey);
     const cardOsBadge    = cardOS !== 'Linux'
@@ -1343,14 +1359,15 @@
               data-instance="${escapeHtml(inst.instanceType)}"
               data-os="${cardOS}"
               data-tenancy="${inst.tenancy ?? 'shared'}"
-              aria-label="Expand ${escapeHtml(inst.instanceType)} details">
+              aria-expanded="false"
+          aria-label="Expand ${escapeHtml(inst.instanceType)} details">
               <svg class="w-4 h-4 expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
               </svg>
             </button>
             <input type="checkbox"
               class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
-              data-key="${cardKey}"
+              data-key="${escapeHtml(cardSelKey)}"
               ${isSelected ? 'checked' : ''}
               ${!isSelected && isFull ? 'disabled' : ''}
               title="Add to compare (up to ${MAX_COMPARE})" />
@@ -1377,9 +1394,17 @@
     return equivalentsData ?? {};
   }
 
+  /** Reflect expander state for assistive tech (label + aria-expanded). */
+  function setExpanded(btn: HTMLButtonElement, open: boolean) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${btn.dataset.instance ?? ''} details`);
+    const p = btn.querySelector('.expand-path');
+    if (p) p.setAttribute('d', open ? 'M19 9l-7 7-7-7' : 'M9 5l7 7-7 7');
+  }
+
   tableBody.addEventListener('click', async (e: MouseEvent) => {
     const btn = (e.target as Element).closest('.expand-btn') as HTMLButtonElement | null;
-    if (!btn) return;
+    if (!btn || btn.dataset.busy) return;
 
     const provider   = btn.dataset.provider!;
     const instanceId = btn.dataset.instance!;
@@ -1388,21 +1413,22 @@
     const existingDetail = tr.nextElementSibling;
     if (existingDetail?.classList.contains('detail-row')) {
       existingDetail.remove();
-      const path = btn.querySelector('.expand-path');
-      if (path) path.setAttribute('d', 'M9 5l7 7-7 7');
+      setExpanded(btn, false);
       return;
     }
 
-    const path = btn.querySelector('.expand-path');
-    if (path) path.setAttribute('d', 'M19 9l-7 7-7-7');
-    btn.disabled = true;
+    setExpanded(btn, true);
+    // A busy flag rather than `disabled`: disabling the focused button would
+    // drop keyboard focus to <body>.
+    btn.dataset.busy = '1';
+    btn.setAttribute('aria-busy', 'true');
 
     const detailRow = document.createElement('tr');
     detailRow.className = 'detail-row bg-slate-50';
     detailRow.innerHTML = `
       <td></td>
       <td colspan="20" class="px-6 py-4">
-        <div class="detail-content text-sm text-gray-500 italic">Loading detail...</div>
+        <div class="detail-content text-sm text-gray-500 italic" aria-live="polite">Loading detail...</div>
       </td>
     `;
     tr.insertAdjacentElement('afterend', detailRow);
@@ -1422,7 +1448,8 @@
       const dc = detailRow.querySelector('.detail-content') as HTMLElement;
       if (dc) dc.textContent = `Failed to load detail: ${err}`;
     } finally {
-      btn.disabled = false;
+      delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy');
     }
   });
 
@@ -1431,7 +1458,7 @@
   // ---------------------------------------------------------------------------
   mobileCards?.addEventListener('click', async (e: MouseEvent) => {
     const btn = (e.target as Element).closest('.expand-btn') as HTMLButtonElement | null;
-    if (!btn) return;
+    if (!btn || btn.dataset.busy) return;
 
     const provider   = btn.dataset.provider!;
     const instanceId = btn.dataset.instance!;
@@ -1441,18 +1468,19 @@
     const existingDetail = card.nextElementSibling;
     if (existingDetail?.classList.contains('card-detail')) {
       existingDetail.remove();
-      const path = btn.querySelector('.expand-path');
-      if (path) path.setAttribute('d', 'M9 5l7 7-7 7');
+      setExpanded(btn, false);
       return;
     }
 
-    const path = btn.querySelector('.expand-path');
-    if (path) path.setAttribute('d', 'M19 9l-7 7-7-7');
-    btn.disabled = true;
+    setExpanded(btn, true);
+    // A busy flag rather than `disabled`: disabling the focused button would
+    // drop keyboard focus to <body>.
+    btn.dataset.busy = '1';
+    btn.setAttribute('aria-busy', 'true');
 
     const detailDiv = document.createElement('div');
     detailDiv.className = 'card-detail bg-slate-50 border-t border-gray-200 px-4 py-4';
-    detailDiv.innerHTML = '<div class="detail-content text-sm text-gray-500 italic">Loading detail...</div>';
+    detailDiv.innerHTML = '<div class="detail-content text-sm text-gray-500 italic" aria-live="polite">Loading detail...</div>';
     card.insertAdjacentElement('afterend', detailDiv);
 
     const cardBtnOS      = btn.dataset.os ?? 'Linux';
@@ -1470,7 +1498,8 @@
       const dc = detailDiv.querySelector('.detail-content') as HTMLElement;
       if (dc) dc.textContent = `Failed to load detail: ${err}`;
     } finally {
-      btn.disabled = false;
+      delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy');
     }
   });
 
@@ -1490,12 +1519,18 @@
     handleSelectChange(checkbox);
   });
 
+  /** Compare-selection key: one variant = provider + type + OS + tenancy. */
+  function selectionKey(inst: V3Instance): string {
+    return `${inst.provider}:${inst.instanceType}:${inst.operatingSystem ?? 'Linux'}:${inst.tenancy ?? 'shared'}`;
+  }
+
   function handleSelectChange(checkbox: HTMLInputElement) {
     const key = checkbox.dataset.key!;
     const parts = key.split(':');
     const provider     = parts[0];
     const instanceType = parts[1];
     const keyOS        = parts[2] ?? 'Linux';
+    const keyTenancy   = parts[3] ?? 'shared';
 
     if (checkbox.checked) {
       if (selectedInstances.size >= MAX_COMPARE) {
@@ -1505,7 +1540,8 @@
       const inst = allInstances.find((i) =>
         i.provider === provider &&
         i.instanceType === instanceType &&
-        (i.operatingSystem ?? 'Linux') === keyOS
+        (i.operatingSystem ?? 'Linux') === keyOS &&
+        (i.tenancy ?? 'shared') === keyTenancy
       );
       if (inst) selectedInstances.set(key, inst);
     } else {
@@ -1557,6 +1593,7 @@
       bar.classList.add('translate-y-full');
       bar.classList.remove('translate-y-0');
       bar.setAttribute('aria-hidden', 'true');
+      bar.inert = true; // off-screen: keep its links/buttons out of the tab order
       tableWrapper.style.paddingBottom = '';
       return;
     }
@@ -1564,6 +1601,7 @@
     bar.classList.remove('translate-y-full');
     bar.classList.add('translate-y-0');
     bar.setAttribute('aria-hidden', 'false');
+    bar.inert = false;
     tableWrapper.style.paddingBottom = `${bar.offsetHeight}px`;
 
     if (chipsEl) {
@@ -1584,7 +1622,7 @@
           const k = btn.dataset.key!;
           selectedInstances.delete(k);
           [tableBody, mobileCards].forEach((container) => {
-            const cb = container?.querySelector<HTMLInputElement>(`.select-row-check[data-key="${k}"]`);
+            const cb = container?.querySelector<HTMLInputElement>(`.select-row-check[data-key="${CSS.escape(k)}"]`);
             if (cb) { cb.checked = false; cb.disabled = false; }
           });
           updateCompareBar();

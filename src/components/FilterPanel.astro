@@ -358,24 +358,80 @@
   const wrapper   = document.getElementById('filter-panel-wrapper');
   const closeBtn  = document.getElementById('filter-close');
 
+  // Below 1024px the panel is an off-canvas drawer. While closed it must be
+  // inert — otherwise its ~700 controls stay in the tab order off-screen —
+  // and while open it behaves as a modal dialog with a focus trap.
+  const drawerMQ = window.matchMedia('(max-width: 1023px)');
+  const isDrawerOpen = () => wrapper?.classList.contains('drawer-open') ?? false;
+
+  function syncDrawerA11y() {
+    if (!wrapper) return;
+    if (drawerMQ.matches) {
+      wrapper.setAttribute('role', 'dialog');
+      wrapper.setAttribute('aria-modal', 'true');
+      wrapper.setAttribute('aria-label', 'Filters');
+      wrapper.inert = !isDrawerOpen();
+    } else {
+      wrapper.removeAttribute('role');
+      wrapper.removeAttribute('aria-modal');
+      wrapper.removeAttribute('aria-label');
+      wrapper.inert = false;
+    }
+  }
+
+  function focusableIn(el: HTMLElement): HTMLElement[] {
+    return Array.from(
+      el.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+    ).filter((n) => !n.hasAttribute('disabled') && n.offsetParent !== null);
+  }
+
   function openDrawer() {
     wrapper?.classList.add('drawer-open');
     backdrop?.classList.remove('hidden');
-    if (window.innerWidth < 1024) document.body.style.overflow = 'hidden';
+    if (drawerMQ.matches) document.body.style.overflow = 'hidden';
     fab?.setAttribute('aria-expanded', 'true');
+    syncDrawerA11y();
+    (closeBtn ?? (wrapper && focusableIn(wrapper)[0]))?.focus();
   }
 
   function closeDrawer() {
+    const hadFocus = wrapper?.contains(document.activeElement) ?? false;
     wrapper?.classList.remove('drawer-open');
     backdrop?.classList.add('hidden');
     document.body.style.overflow = '';
     fab?.setAttribute('aria-expanded', 'false');
+    syncDrawerA11y();
+    if (hadFocus && drawerMQ.matches) fab?.focus();
   }
 
   fab?.addEventListener('click', openDrawer);
   closeBtn?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (!isDrawerOpen() || !drawerMQ.matches || !wrapper) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = focusableIn(wrapper);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  drawerMQ.addEventListener('change', () => {
+    if (!drawerMQ.matches && isDrawerOpen()) closeDrawer();
+    syncDrawerA11y();
+  });
+  syncDrawerA11y();
 
   // ── Filter count badge ───────────────────────────────────────────────────────
 
@@ -536,7 +592,9 @@
 
   function readURLState() {
     const params = new URLSearchParams(window.location.search);
-    if (!params.toString()) return;
+    // Always emit the initial filter state (defaults or URL) so the table
+    // never shows an unfiltered first render.
+    if (!params.toString()) { applyFilters(); return; }
 
     const providers = params.get('providers');
     if (providers) {

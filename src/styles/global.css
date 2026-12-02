@@ -187,9 +187,16 @@ body {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
-/* Suppress duplicate outline on elements that already use Tailwind focus:ring (box-shadow ring) */
-[class*="focus:ring"]:focus-visible,
-[class*="focus-visible:ring"]:focus-visible {
+/* Suppress the duplicate outline only where a Tailwind ring is actually drawn.
+   A colour-only class such as focus:ring-primary-500 draws nothing, so
+   matching any "focus:ring" left checkboxes and radios with no focus
+   indicator at all (WCAG 2.4.7). */
+[class*="focus:ring-1"]:focus-visible,
+[class*="focus:ring-2"]:focus-visible,
+[class*="focus:ring-4"]:focus-visible,
+[class*="focus-visible:ring-1"]:focus-visible,
+[class*="focus-visible:ring-2"]:focus-visible,
+[class*="focus-visible:ring-4"]:focus-visible {
   outline: none;
 }
 
