@@ -276,7 +276,7 @@
                 title="Select up to 4 instances to compare side-by-side on the Compare page">
                 <span class="flex flex-col items-center leading-tight whitespace-nowrap">
                   <span class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Compare</span>
-                  <span class="text-[10px] font-normal text-gray-500 normal-case tracking-normal">up to 4</span>
+                  <span class="text-[11px] font-normal text-gray-600 normal-case tracking-normal">up to 4</span>
                 </span>
               </th>
             </tr>
@@ -335,12 +335,12 @@
       <div class="flex flex-wrap items-center gap-3">
         <div class="flex-1 min-w-0">
           <p class="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-0.5">Cost Estimator</p>
-          <p class="text-xs text-gray-500">Enter a volume size to calculate the estimated monthly cost for each volume type.</p>
+          <p class="text-xs text-gray-600">Enter a volume size to calculate the estimated monthly cost for each volume type.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <label class="text-sm text-gray-600 whitespace-nowrap font-medium" for="storage-gib-input">Volume size</label>
           <input type="number" id="storage-gib-input" min="1" max="65536" value="100"
-            class="w-24 border border-blue-300 rounded-lg px-2 py-1.5 text-sm text-right font-mono focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-white" />
+            class="w-24 border border-blue-500 rounded-lg px-2 py-1.5 text-sm text-right font-mono focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-white" />
           <span class="text-sm text-gray-600 font-medium">GiB</span>
         </div>
       </div>
@@ -433,19 +433,19 @@
     <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
       <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider shrink-0">Badges (current results):</span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700">Best Value</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-emerald-100 text-emerald-700">Best Value</span>
         Lowest $/vCPU/hr
       </span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-blue-100 text-blue-700">Cheapest</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-blue-100 text-blue-700">Cheapest</span>
         Lowest price/hr
       </span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-purple-100 text-purple-700">Best Memory/$/hr</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-purple-100 text-purple-700">Best Memory/$/hr</span>
         Lowest $/GiB RAM/hr
       </span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-yellow-100 text-yellow-700">Most Regions</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-yellow-100 text-yellow-700">Most Regions</span>
         Most geographic regions
       </span>
     </div>
@@ -489,7 +489,7 @@
   #instances-table.hide-col-savings [data-col="savings"] { display: none; }
 
   /* Zebra stripes (JS-created rows need global styles) */
-  #table-body tr.row-even { background-color: #f8fafc; }
+  #table-body tr.row-even { background-color: #f1f5f9; }
   #table-body tr.row-even:hover { background-color: #eff6ff; }
   #table-body tr.row-odd:hover { background-color: #eff6ff; }
 
@@ -1159,13 +1159,13 @@
   function buildBadgeHtml(key: string): string {
     const badges: string[] = [];
     if (badgeBestValue.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 cursor-help whitespace-nowrap" title="Lowest $/vCPU/hr in current filtered results">Best Value</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-emerald-100 text-emerald-700 cursor-help whitespace-nowrap" title="Lowest $/vCPU/hr in current filtered results">Best Value</span>');
     if (badgeCheapest.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-blue-100 text-blue-700 cursor-help whitespace-nowrap" title="Lowest on-demand price/hr in current filtered results">Cheapest</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-blue-100 text-blue-700 cursor-help whitespace-nowrap" title="Lowest on-demand price/hr in current filtered results">Cheapest</span>');
     if (badgeBestMemory.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-purple-100 text-purple-700 cursor-help whitespace-nowrap" title="Lowest $/GiB RAM per hour in current filtered results">Best Memory/$/hr</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-purple-100 text-purple-700 cursor-help whitespace-nowrap" title="Lowest $/GiB RAM per hour in current filtered results">Best Memory/$/hr</span>');
     if (badgeMostRegions.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-yellow-100 text-yellow-700 cursor-help whitespace-nowrap" title="Available in the most regions in current filtered results">Most Regions</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-yellow-100 text-yellow-700 cursor-help whitespace-nowrap" title="Available in the most regions in current filtered results">Most Regions</span>');
     return badges.join('');
   }
 
@@ -1209,6 +1209,24 @@
   // ---------------------------------------------------------------------------
   // Price heatmap — continuous HSL sweep: green (cheapest) → yellow → orange (most expensive)
   // ---------------------------------------------------------------------------
+  /**
+   * Heat colour for t in [0, 1] (0 = cheapest). Light theme: pastel cells with
+   * dark text; dark theme: deep cells with light text (each at least 5:1).
+   * Reads the theme the same way BaseLayout's toggle does (data-theme).
+   */
+  function heatColours(t: number): { bg: string; fg: string } {
+    const hue = Math.round(130 - t * 102);
+    return document.documentElement.getAttribute('data-theme') === 'dark'
+      ? { bg: `hsl(${hue},45%,28%)`, fg: '#f1f5f9' }
+      : { bg: `hsl(${hue},62%,72%)`, fg: '#1f2937' };
+  }
+
+  // Re-colour the heat cells when the theme is toggled.
+  new MutationObserver(() => {
+    applyPriceHeatmap();
+    if (activeServiceCategory !== 'compute' && document.getElementById('products-tbody')?.children.length) renderProductsPage();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   function applyPriceHeatmap() {
     const rows = Array.from(tableBody.querySelectorAll<HTMLTableRowElement>('tr.instance-row'));
     if (rows.length < 3) return;
@@ -1232,9 +1250,9 @@
 
       const t = (n - min) / (max - min); // 0 = cheapest, 1 = most expensive
       // Hue: 130° (green) → 28° (orange), sweeping through yellow at 65°
-      const hue = Math.round(130 - t * 102);
-      cell.style.backgroundColor = `hsl(${hue}, 62%, 72%)`;
-      cell.style.color = '#1f2937'; // force dark text regardless of color scheme
+      const heat = heatColours(t);
+      cell.style.backgroundColor = heat.bg;
+      cell.style.color = heat.fg;
     });
   }
 
@@ -1405,11 +1423,11 @@
     const isFull     = selectedInstances.size >= MAX_COMPARE;
     const badgeHtml  = buildBadgeHtml(instKey);
     const osBadgeHtml = instOS !== 'Linux'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${instOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${instOS}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${instOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${instOS}</span>`
       : '';
     const instTenancy = inst.tenancy ?? 'shared';
     const tenancyBadgeHtml = instTenancy !== 'shared'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${instTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${instTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${instTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${instTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
       : '';
 
     tr.innerHTML = `
@@ -1463,10 +1481,10 @@
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono" data-col="pricePerGiB">
         ${isFinite(pgib) ? formatSmall(pgib) : '—'}
       </td>
-      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-500" data-col="regions">
+      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-600" data-col="regions">
         ${regionCount > 0 ? `${regionCount} region${regionCount !== 1 ? 's' : ''}` : '—'}
       </td>
-      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-500" data-col="gpu">${gpuText}</td>
+      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-600" data-col="gpu">${gpuText}</td>
       <td class="px-1 py-1 text-center">
         <label class="inline-flex h-8 w-8 items-center justify-center cursor-pointer" title="Add to compare (up to ${MAX_COMPARE})">
         <input type="checkbox"
@@ -1497,11 +1515,11 @@
     const isFull         = selectedInstances.size >= MAX_COMPARE;
     const cardBadgeHtml  = buildBadgeHtml(cardKey);
     const cardOsBadge    = cardOS !== 'Linux'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${cardOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${cardOS}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${cardOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${cardOS}</span>`
       : '';
     const cardTenancy = inst.tenancy ?? 'shared';
     const cardTenancyBadge = cardTenancy !== 'shared'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${cardTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${cardTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${cardTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${cardTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
       : '';
 
     div.innerHTML = `
@@ -1511,7 +1529,7 @@
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(inst.provider)}">${escapeHtml(providerLabel(inst.provider))}</span>
             ${cardOsBadge}
             ${cardTenancyBadge}
-            ${savings !== '-' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-100 text-green-800">Save ${savings}</span>` : ''}
+            ${savings !== '-' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-green-100 text-green-800">Save ${savings}</span>` : ''}
           </div>
           <div class="font-medium text-sm text-gray-900 font-mono truncate" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</div>
           <div class="text-xs text-gray-600 mt-0.5">${escapeHtml(inst.family)}</div>
@@ -1771,7 +1789,7 @@
         chip.innerHTML = `
           <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${providerColor(inst.provider)}">${escapeHtml(providerLabel(inst.provider))}</span>
           <span class="font-mono text-gray-800 max-w-[10rem] truncate" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</span>
-          <button class="remove-chip inline-flex h-6 w-6 items-center justify-center text-gray-500 hover:text-red-600 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 rounded leading-none" data-key="${escapeHtml(key)}" aria-label="Remove ${escapeHtml(inst.instanceType)} from comparison">×</button>
+          <button class="remove-chip inline-flex h-6 w-6 items-center justify-center text-gray-600 hover:text-red-600 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 rounded leading-none" data-key="${escapeHtml(key)}" aria-label="Remove ${escapeHtml(inst.instanceType)} from comparison">×</button>
         `;
         chipsEl.appendChild(chip);
       });
@@ -1827,6 +1845,9 @@
   // Render detail (shared by table row and mobile card)
   // ---------------------------------------------------------------------------
   function renderDetail(container: HTMLElement, detail: V3InstanceFile, currentOS = 'Linux', comparisonRegion = 'us-east-1', availableRegions: string[] = []) {
+    // The container is the "Loading detail..." placeholder; drop its muted
+    // italic styling so the rendered detail isn't grey italic text.
+    container.classList.remove('italic', 'text-gray-500');
     const fmt    = (n: number | undefined | null, d = 4) => (n != null && !isNaN(n) ? `$${n.toFixed(d)}` : '—');
     const fmtPct = (n: number | undefined | null, d = 1) => (n != null && !isNaN(n) ? `${n.toFixed(d)}%` : '—');
 
@@ -1876,7 +1897,7 @@
     const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => {
       const kind = regionKind(detail.provider, region);
       const badge = kind
-        ? ` <span class="region-kind region-kind-${kind} ml-1 px-1 rounded text-[10px] font-medium whitespace-nowrap" title="${escapeHtml(REGION_KIND_TITLE[kind])}">${REGION_KIND_LABEL[kind]}</span>`
+        ? ` <span class="region-kind region-kind-${kind} ml-1 px-1 rounded text-[11px] font-medium whitespace-nowrap" title="${escapeHtml(REGION_KIND_TITLE[kind])}">${REGION_KIND_LABEL[kind]}</span>`
         : '';
       // Compare the prices as displayed, so the % always agrees with the
       // Hourly column (e.g. a CNY-converted $0.002769 vs $0.0028).
@@ -1928,10 +1949,10 @@
         const isActive = os === activeOS;
         const { hourly: price, monthly } = priceMap[os] ?? { hourly: 0, monthly: 0 };
         const premium = (linuxPrice > 0 && os !== 'Linux') ? ((price - linuxPrice) / linuxPrice * 100) : null;
-        const osBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-          os === 'Windows' ? 'bg-blue-50 text-blue-700' :
-          os === 'RHEL'    ? 'bg-red-50 text-red-700' :
-          os === 'macOS'   ? 'bg-stone-100 text-stone-700' :
+        const osBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold ${
+          os === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' :
+          os === 'RHEL'    ? 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300' :
+          os === 'macOS'   ? 'bg-stone-100 text-stone-700 dark:bg-stone-400/20 dark:text-stone-200' :
                              'bg-gray-100 text-gray-700'
         }">${os}</span>`;
         const premiumText = premium == null ? '—'
@@ -1943,7 +1964,7 @@
           : premium < -1 ? 'text-green-700 font-medium'
           :                'text-gray-400';
         return `<tr class="border-b border-gray-100${isActive ? ' bg-primary-50' : ''}">
-            <td class="pr-4 py-1.5">${osBadge}${isActive ? ' <span class="text-[10px] text-primary-600 font-medium">current</span>' : ''}</td>
+            <td class="pr-4 py-1.5">${osBadge}${isActive ? ' <span class="text-[11px] text-primary-600 font-medium">current</span>' : ''}</td>
             <td class="pr-4 py-1.5 font-mono text-gray-900${isActive ? ' font-semibold' : ''}">${price > 0 ? fmt(price) + '/hr' : '—'}</td>
             <td class="pr-4 py-1.5 font-mono text-gray-600">${monthly > 0 ? fmt(monthly, 2) + '/mo' : '—'}</td>
             <td class="py-1.5 text-xs ${premiumClass}">${premiumText}</td>
@@ -2019,7 +2040,7 @@
         const href = `/compare?items=${detail.provider}:${encodeURIComponent(detail.instanceType)},${c.provider}:${encodeURIComponent(c.instanceType)}`;
         return `
           <tr class="border-b border-gray-100">
-            <td class="pr-3 py-1 whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${providerColor(c.provider)}">${escapeHtml(providerLabel(c.provider))}</span></td>
+            <td class="pr-3 py-1 whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${providerColor(c.provider)}">${escapeHtml(providerLabel(c.provider))}</span></td>
             <td class="pr-3 py-1 font-mono whitespace-nowrap"><a href="${href}" class="text-primary-600 hover:underline" title="Compare with ${escapeHtml(detail.instanceType)}">${escapeHtml(c.instanceType)}</a></td>
             <td class="pr-3 py-1 tabular-nums whitespace-nowrap text-gray-700">${c.vCPU} vCPU · ${fmtGiB(c.memoryGiB)}${c.architecture === 'arm64' ? ' · Arm' : ''}</td>
             <td class="pr-3 py-1 tabular-nums whitespace-nowrap text-gray-900">${fmt(c.priceUSD_hourly)}/hr</td>
@@ -2036,7 +2057,7 @@
         <div class="mt-4 pt-4 border-t border-gray-200">
           <h4 class="font-semibold text-gray-800 mb-1 text-sm">Closest equivalents</h4>
           <p class="text-xs text-gray-600 mb-2">Nearest ${source.vCPU} vCPU · ${fmtGiB(source.memoryGiB)}${source.architecture === 'arm64' ? ' Arm' : ''} match on each provider (primary-region prices).
-            <a href="/compare?items=${allItems}" class="text-primary-600 hover:underline whitespace-nowrap">Compare the 3 closest side-by-side →</a></p>
+            <a href="/compare?items=${allItems}" class="text-primary-600 underline underline-offset-2 whitespace-nowrap">Compare the 3 closest side-by-side →</a></p>
           <div class="overflow-x-auto"><table class="text-xs"><tbody>${equivRows}</tbody></table></div>
         </div>
       `;
@@ -2081,7 +2102,7 @@
         return `<tr class="border-b border-gray-100${isCurrent ? ' bg-primary-50' : ''}">
           <td class="pr-4 py-1.5 font-medium text-gray-700">
             ${TENANCY_LABELS[tenancy] ?? tenancy}
-            ${isCurrent ? '<span class="ml-1 text-[10px] text-primary-600 font-medium">current</span>' : ''}
+            ${isCurrent ? '<span class="ml-1 text-[11px] text-primary-600 font-medium">current</span>' : ''}
           </td>
           <td class="pr-4 py-1.5 font-mono text-gray-900${isCurrent ? ' font-semibold' : ''}">${price > 0 ? fmt(price) + '/hr' : '—'}</td>
           <td class="pr-4 py-1.5 font-mono text-gray-600">${monthly > 0 ? fmt(monthly, 2) + '/mo' : '—'}</td>
@@ -2874,9 +2895,8 @@
         if (col.key === heatKey && heatMax > heatMin && val != null) {
           const n = Number(val);
           if (!isNaN(n) && n > 0) {
-            const t = (n - heatMin) / (heatMax - heatMin);
-            const hue = Math.round(130 - t * 102);
-            heatStyle = ` style="background-color:hsl(${hue},62%,72%);color:#1f2937;"`;
+            const heat = heatColours((n - heatMin) / (heatMax - heatMin));
+            heatStyle = ` style="background-color:${heat.bg};color:${heat.fg};"`;
           }
         }
         const cls = `px-3 py-2.5 whitespace-nowrap${col.extraClass ? ' ' + col.extraClass : ''}`;
@@ -2915,9 +2935,8 @@
 
     function heatInline(val: number | null | undefined): string {
       if (val == null || isNaN(val) || val <= 0 || heatMax <= heatMin) return '';
-      const t = (val - heatMin) / (heatMax - heatMin);
-      const hue = Math.round(130 - t * 102);
-      return ` style="background-color:hsl(${hue},62%,72%);color:#1f2937;padding:2px 6px;border-radius:4px;"`;
+      const heat = heatColours((val - heatMin) / (heatMax - heatMin));
+      return ` style="background-color:${heat.bg};color:${heat.fg};padding:2px 6px;border-radius:4px;"`;
     }
 
     if (category === 'block-storage') {

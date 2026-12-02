@@ -55,7 +55,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <!-- Empty state -->
     <div id="compare-empty" class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-12 text-center">
-      <svg class="mx-auto h-12 w-12 text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
           d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
       </svg>
@@ -534,14 +534,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <span class="font-mono text-gray-800 text-sm">${name}</span>
               </div>
               <div class="flex items-center gap-0.5 shrink-0">
-                <button class="col-move-btn p-1 rounded text-gray-300 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isFirst ? 'invisible' : ''}"
+                <button class="col-move-btn p-1 rounded text-gray-500 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isFirst ? 'invisible' : ''}"
                   data-col-idx="${colIdx}" data-dir="left"
                   title="Move column left" aria-label="Move ${name} left">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
                   </svg>
                 </button>
-                <button class="col-move-btn p-1 rounded text-gray-300 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isLast ? 'invisible' : ''}"
+                <button class="col-move-btn p-1 rounded text-gray-500 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isLast ? 'invisible' : ''}"
                   data-col-idx="${colIdx}" data-dir="right"
                   title="Move column right" aria-label="Move ${name} right">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

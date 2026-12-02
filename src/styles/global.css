@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow the site theme, not just the OS setting. The head
+   script in BaseLayout always sets data-theme (stored choice, else the system
+   preference); the media branch covers visitors without JavaScript, matching
+   the CSS-only fallback further down. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
@@ -65,6 +80,23 @@ body {
   --color-indigo-700: #a5b4fc;
   --color-indigo-800: #c7d2fe;
   --color-primary-50: #1e3a5f;
+  /* Light tints (badge, card and row backgrounds; -200 borders) go dark. */
+  --color-red-50: #450a0a; --color-red-100: #7f1d1d; --color-red-200: #991b1b;
+  --color-orange-50: #431407; --color-orange-100: #7c2d12; --color-orange-200: #9a3412;
+  --color-amber-50: #451a03; --color-amber-100: #78350f; --color-amber-200: #92400e;
+  --color-yellow-50: #422006; --color-yellow-100: #713f12; --color-yellow-200: #854d0e;
+  --color-lime-50: #1a2e05; --color-lime-100: #365314; --color-lime-200: #3f6212;
+  --color-green-50: #052e16; --color-green-100: #14532d; --color-green-200: #166534;
+  --color-emerald-50: #022c22; --color-emerald-100: #064e3b; --color-emerald-200: #065f46;
+  --color-teal-50: #042f2e; --color-teal-100: #134e4a; --color-teal-200: #115e59;
+  --color-cyan-50: #083344; --color-cyan-100: #164e63; --color-cyan-200: #155e75;
+  --color-sky-50: #082f49; --color-sky-100: #0c4a6e; --color-sky-200: #075985;
+  --color-violet-50: #2e1065; --color-violet-100: #4c1d95; --color-violet-200: #5b21b6;
+  --color-purple-50: #3b0764; --color-purple-100: #581c87; --color-purple-200: #6b21a8;
+  --color-fuchsia-50: #4a044e; --color-fuchsia-100: #701a75; --color-fuchsia-200: #86198f;
+  --color-pink-50: #500724; --color-pink-100: #831843; --color-pink-200: #9d174d;
+  --color-rose-50: #4c0519; --color-rose-100: #881337; --color-rose-200: #9f1239;
+  --color-blue-200: #1e40af;
   color-scheme: dark;
 }
 
@@ -88,6 +120,44 @@ body {
   :root:not([data-theme="light"]) .text-emerald-800 { color: #6ee7b7; }
   :root:not([data-theme="light"]) .text-green-700 { color: #86efac; }
 }
+
+/* ── Dark mode: coloured text utilities ──────────────────────────
+   The light tints above go dark, so the -600…-900 text shades that sit on
+   them (and on the dark surfaces) are lightened to the -100…-300 shades.
+   Text utilities rather than variables, because the same shades are also
+   solid backgrounds behind white text. Elements that carry their own
+   dark:text-* class keep it. */
+:is(.text-red-600, .text-red-700, .hover\:text-red-500:hover, .hover\:text-red-600:hover):not([class*="dark:text-"]) { @variant dark { color: #fca5a5; } }
+:is(.text-red-800):not([class*="dark:text-"]) { @variant dark { color: #fecaca; } }
+:is(.text-orange-600, .text-orange-700):not([class*="dark:text-"]) { @variant dark { color: #fdba74; } }
+:is(.text-orange-800):not([class*="dark:text-"]) { @variant dark { color: #fed7aa; } }
+:is(.text-amber-600, .text-amber-700):not([class*="dark:text-"]) { @variant dark { color: #fcd34d; } }
+:is(.text-amber-800):not([class*="dark:text-"]) { @variant dark { color: #fde68a; } }
+:is(.text-amber-900):not([class*="dark:text-"]) { @variant dark { color: #fef3c7; } }
+:is(.text-yellow-600, .text-yellow-700):not([class*="dark:text-"]) { @variant dark { color: #fde047; } }
+:is(.text-yellow-800):not([class*="dark:text-"]) { @variant dark { color: #fef08a; } }
+:is(.text-lime-700):not([class*="dark:text-"]) { @variant dark { color: #bef264; } }
+:is(.text-lime-800):not([class*="dark:text-"]) { @variant dark { color: #d9f99d; } }
+:is(.text-green-800):not([class*="dark:text-"]) { @variant dark { color: #bbf7d0; } }
+:is(.text-teal-700):not([class*="dark:text-"]) { @variant dark { color: #5eead4; } }
+:is(.text-teal-800):not([class*="dark:text-"]) { @variant dark { color: #99f6e4; } }
+:is(.text-cyan-700):not([class*="dark:text-"]) { @variant dark { color: #67e8f9; } }
+:is(.text-cyan-800):not([class*="dark:text-"]) { @variant dark { color: #a5f3fc; } }
+:is(.text-sky-700):not([class*="dark:text-"]) { @variant dark { color: #7dd3fc; } }
+:is(.text-sky-800):not([class*="dark:text-"]) { @variant dark { color: #bae6fd; } }
+:is(.text-blue-600, .text-blue-700):not([class*="dark:text-"]) { @variant dark { color: #93c5fd; } }
+:is(.text-violet-700):not([class*="dark:text-"]) { @variant dark { color: #c4b5fd; } }
+:is(.text-violet-800):not([class*="dark:text-"]) { @variant dark { color: #ddd6fe; } }
+:is(.text-purple-700):not([class*="dark:text-"]) { @variant dark { color: #d8b4fe; } }
+:is(.text-purple-800):not([class*="dark:text-"]) { @variant dark { color: #e9d5ff; } }
+:is(.text-fuchsia-700):not([class*="dark:text-"]) { @variant dark { color: #f0abfc; } }
+:is(.text-fuchsia-800):not([class*="dark:text-"]) { @variant dark { color: #f5d0fe; } }
+:is(.text-pink-700):not([class*="dark:text-"]) { @variant dark { color: #f9a8d4; } }
+:is(.text-pink-800):not([class*="dark:text-"]) { @variant dark { color: #fbcfe8; } }
+:is(.text-rose-700):not([class*="dark:text-"]) { @variant dark { color: #fda4af; } }
+:is(.text-rose-800):not([class*="dark:text-"]) { @variant dark { color: #fecdd3; } }
+:is(.text-zinc-800):not([class*="dark:text-"]) { @variant dark { color: #e4e4e7; } }
+:is(.text-stone-700):not([class*="dark:text-"]) { @variant dark { color: #d6d3d1; } }
 
 /* ── Dark mode: CSS-only fallback for users without JS ───────── */
 @media (prefers-color-scheme: dark) {
@@ -115,6 +185,23 @@ body {
     --color-indigo-700: #a5b4fc;
     --color-indigo-800: #c7d2fe;
     --color-primary-50: #1e3a5f;
+    /* Light tints (badge, card and row backgrounds; -200 borders) go dark. */
+    --color-red-50: #450a0a; --color-red-100: #7f1d1d; --color-red-200: #991b1b;
+    --color-orange-50: #431407; --color-orange-100: #7c2d12; --color-orange-200: #9a3412;
+    --color-amber-50: #451a03; --color-amber-100: #78350f; --color-amber-200: #92400e;
+    --color-yellow-50: #422006; --color-yellow-100: #713f12; --color-yellow-200: #854d0e;
+    --color-lime-50: #1a2e05; --color-lime-100: #365314; --color-lime-200: #3f6212;
+    --color-green-50: #052e16; --color-green-100: #14532d; --color-green-200: #166534;
+    --color-emerald-50: #022c22; --color-emerald-100: #064e3b; --color-emerald-200: #065f46;
+    --color-teal-50: #042f2e; --color-teal-100: #134e4a; --color-teal-200: #115e59;
+    --color-cyan-50: #083344; --color-cyan-100: #164e63; --color-cyan-200: #155e75;
+    --color-sky-50: #082f49; --color-sky-100: #0c4a6e; --color-sky-200: #075985;
+    --color-violet-50: #2e1065; --color-violet-100: #4c1d95; --color-violet-200: #5b21b6;
+    --color-purple-50: #3b0764; --color-purple-100: #581c87; --color-purple-200: #6b21a8;
+    --color-fuchsia-50: #4a044e; --color-fuchsia-100: #701a75; --color-fuchsia-200: #86198f;
+    --color-pink-50: #500724; --color-pink-100: #831843; --color-pink-200: #9d174d;
+    --color-rose-50: #4c0519; --color-rose-100: #881337; --color-rose-200: #9f1239;
+    --color-blue-200: #1e40af;
     color-scheme: dark;
   }
 }
@@ -153,7 +240,7 @@ body {
 
 /* ── Hardcoded-background dark overrides (JS-generated rows) ─── */
 [data-theme="dark"] .commitment-active { background-color: #283548; color: #93c5fd; }
-[data-theme="dark"] #table-body tr.row-even { background-color: #1a2535; }
+[data-theme="dark"] #table-body tr.row-even { background-color: #233044; }
 [data-theme="dark"] #table-body tr.row-even:hover,
 [data-theme="dark"] #table-body tr.row-odd:hover { background-color: #1e3a5f; }
 [data-theme="dark"] .detail-row { background-color: #151e2d; }
@@ -161,7 +248,7 @@ body {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .commitment-active { background-color: #283548; color: #93c5fd; }
-  :root:not([data-theme="light"]) #table-body tr.row-even { background-color: #1a2535; }
+  :root:not([data-theme="light"]) #table-body tr.row-even { background-color: #233044; }
   :root:not([data-theme="light"]) #table-body tr.row-even:hover,
   :root:not([data-theme="light"]) #table-body tr.row-odd:hover { background-color: #1e3a5f; }
   :root:not([data-theme="light"]) .detail-row { background-color: #151e2d; }
@@ -173,15 +260,33 @@ body {
 [data-theme="dark"] select {
   background-color: #1f2937;
   color: #f1f5f9;
-  border-color: #374151;
+  border-color: #6b7280;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) input:not([type="checkbox"]):not([type="radio"]),
   :root:not([data-theme="light"]) select {
     background-color: #1f2937;
     color: #f1f5f9;
-    border-color: #374151;
+    border-color: #6b7280;
   }
+}
+
+/* ── Form control boundaries and placeholders ────────────────────
+   Tailwind's gray-200/300 borders are ~1.5:1 against the page, too faint to
+   find a text box (WCAG 1.4.11 wants 3:1). Not applied while focused, so the
+   focus:border-* utilities still show. */
+:is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):is(.border-gray-200, .border-gray-300):not(:focus) {
+  border-color: #6b7280;
+}
+::placeholder {
+  color: var(--color-gray-500);
+  opacity: 1;
+}
+
+/* The estimator input sits on the blue card, where grey is under 3:1 */
+[data-theme="dark"] #storage-gib-input { border-color: #60a5fa; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #storage-gib-input { border-color: #60a5fa; }
 }
 
 /* ── Critical rendering ──────────────────────────────────────── */
@@ -248,6 +353,13 @@ th[data-sort] {
 th[data-sort]:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: -2px;
+}
+/* #2563eb is under 3:1 on the dark surfaces */
+[data-theme="dark"] :focus-visible,
+[data-theme="dark"] th[data-sort]:focus-visible { outline-color: #60a5fa; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :focus-visible,
+  :root:not([data-theme="light"]) th[data-sort]:focus-visible { outline-color: #60a5fa; }
 }
 
 /* Region filter labels (gov / sovereign / China). Added by script, so they
