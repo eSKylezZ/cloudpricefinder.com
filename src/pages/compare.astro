@@ -78,7 +78,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <script>
     import { loadInstance } from '../lib/data-loader';
     import { escapeHtml } from '../lib/html';
-    import { isKnownProvider, providerBadge } from '../lib/providers';
+    import { isKnownProvider, providerBadge, providerLabel } from '../lib/providers';
     import type { V3InstanceFile } from '../types';
 
     // -------------------------------------------------------------------------
@@ -189,7 +189,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         div.className = 'flex items-center space-x-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2';
         div.innerHTML = `
           <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium ${providerBadge(item.provider)}">
-            ${escapeHtml(item.provider.toUpperCase())}
+            ${escapeHtml(providerLabel(item.provider))}
           </span>
           <span class="text-sm font-mono text-gray-800">${escapeHtml(item.detail?.instanceType ?? item.instanceType)}</span>
           ${item.error ? `<span class="text-xs text-red-600" title="${escapeHtml(item.error)}">!</span>` : ''}
@@ -529,7 +529,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${providerBadge(item.provider)}">
-                  ${escapeHtml(item.provider.toUpperCase())}
+                  ${escapeHtml(providerLabel(item.provider))}
                 </span>
                 <span class="font-mono text-gray-800 text-sm">${name}</span>
               </div>
@@ -716,7 +716,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           const tr2 = document.createElement('tr');
           tr2.className = 'bg-white';
-          let cells2 = `<td class="px-4 py-2 text-xs font-medium text-gray-400 align-top border-b border-gray-100 whitespace-nowrap">${escapeHtml(item.provider.toUpperCase())}: ${escapeHtml(item.detail?.instanceType ?? item.instanceType)}</td>`;
+          let cells2 = `<td class="px-4 py-2 text-xs font-medium text-gray-400 align-top border-b border-gray-100 whitespace-nowrap">${escapeHtml(providerLabel(item.provider))}: ${escapeHtml(item.detail?.instanceType ?? item.instanceType)}</td>`;
           // Fill empty cells for other columns
           for (let i = 0; i < loaded.length; i++) {
             if (loaded[i] !== item) {

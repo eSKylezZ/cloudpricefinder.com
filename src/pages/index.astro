@@ -26,11 +26,11 @@ import ServiceCategoryBar from '../components/ServiceCategoryBar.astro';
         <p id="summary-skeleton" class="text-sm text-gray-500">Loading price data…</p>
         <div id="data-summary" class="hidden"><p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-700">
           <span><strong id="stat-instances" class="font-semibold text-gray-900">-</strong> prices tracked</span>
-          <span aria-hidden="true" class="text-gray-400">·</span>
+          <span aria-hidden="true" class="hidden sm:inline text-gray-400">·</span>
           <span><strong id="stat-providers" class="font-semibold text-gray-900">-</strong> providers</span>
-          <span aria-hidden="true" class="text-gray-400">·</span>
+          <span aria-hidden="true" class="hidden sm:inline text-gray-400">·</span>
           <span><strong id="stat-families" class="font-semibold text-gray-900">-</strong> instance families</span>
-          <span aria-hidden="true" class="text-gray-400">·</span>
+          <span aria-hidden="true" class="hidden sm:inline text-gray-400">·</span>
           <span class="inline-flex items-center gap-1">
             Checked nightly, last update <strong id="stat-updated" class="font-semibold text-gray-900">-</strong>
             <button

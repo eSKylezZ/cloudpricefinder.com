@@ -168,7 +168,23 @@ def parse_anthropic(md: str, fetched_at: str, url: str = SOURCES["anthropic"]) -
             inp, out = _price(r[col["Base input tokens"]]), _price(r[col["Output tokens"]])
             if not name or inp is None or out is None:
                 continue
-            b_in, b_out = batch.get(name, (None, None))
+            # Prompt-size tiers ("Claude Haiku 5.5 (for prompts up to/over 100,000
+            # tokens)") are one model: the lower tier is the standard price, the
+            # higher tier becomes long-context pricing on the same record.
+            tier = re.match(r"^(.*?)\s*\(for prompts (up to|over) [\d,]+ tokens\)$", name, re.I)
+            if tier:
+                base_name, kind = tier.group(1).strip(), tier.group(2).lower()
+                batch_key = name
+                name = base_name
+                if kind == "over":
+                    existing = next((x for x in records if x["modelName"] == base_name), None)
+                    if existing:
+                        existing["pricePerMInputTokensLongContext"] = inp
+                        existing["pricePerMOutputTokensLongContext"] = out
+                    continue
+            else:
+                batch_key = name
+            b_in, b_out = batch.get(batch_key, batch.get(name, (None, None)))
             records.append(_record(
                 "anthropic", name, None, inp, out, fetched_at, url,
                 modality="multimodal",

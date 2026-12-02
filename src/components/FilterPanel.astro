@@ -798,7 +798,7 @@
       label.innerHTML = `
         <input type="checkbox" name="provider" value="${escapeHtml(provider.id)}" checked
           class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
-        <span class="ml-2 text-sm text-gray-600 uppercase">${escapeHtml(provider.id)}</span>
+        <span class="ml-2 text-sm text-gray-600">${escapeHtml(providerLabel(provider.id))}</span>
         <span class="ml-1 text-xs text-gray-400">(${provider.instanceCount.toLocaleString()})</span>
       `;
       container.appendChild(label);

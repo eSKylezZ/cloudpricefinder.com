@@ -188,3 +188,20 @@ def test_context_window_parsers():
   *   *Context* **128K tokens**
 """
     assert parse_google_context(gem) == {"gemini-4-carbon": 1000, "gemini-4-live": 128}
+
+
+def test_anthropic_prompt_size_tiers_fold_into_one_model():
+    md = """
+## Model pricing
+
+| Model | Base input tokens | 5m cache writes | 1h cache writes | Cache hits and refreshes | Output tokens |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.20 / MTok | $0.01 / MTok | $0.50 / MTok |
+| Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.50 / MTok | $0.625 / MTok | $1 / MTok | $0.05 / MTok | $2.50 / MTok |
+"""
+    recs = parse_anthropic(md, TS)
+    assert len(recs) == 1
+    r = recs[0]
+    assert r["instanceType"] == "claude-haiku-5-5" and r["modelName"] == "Claude Haiku 5.5"
+    assert (r["pricePerMInputTokens"], r["pricePerMOutputTokens"]) == (0.10, 0.50)
+    assert (r["pricePerMInputTokensLongContext"], r["pricePerMOutputTokensLongContext"]) == (0.50, 2.50)

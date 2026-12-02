@@ -498,7 +498,7 @@
   import type { V3Instance, V3InstanceFile } from '../types';
   import { loadInstance, loadInstanceForOS } from '../lib/data-loader';
   import { escapeHtml } from '../lib/html';
-  import { providerBadge, providerLabel } from '../lib/providers';
+  import { providerBadge, providerDisplayName, providerLabel } from '../lib/providers';
 
   // ---------------------------------------------------------------------------
   // Equivalents data shape
@@ -533,6 +533,14 @@
       'object-storage': 'Object Storage Comparison',
     };
     if (titleEl) titleEl.textContent = INIT_TITLES[activeServiceCategory] ?? 'Comparison';
+    const initSearch = document.getElementById('search-input') as HTMLInputElement | null;
+    const INIT_PLACEHOLDERS: Record<string, string> = {
+      'block-storage':  'Search volumes (e.g. gp3, ssd, premium...)',
+      'databases':      'Search databases (e.g. mysql, postgres, db.r5...)',
+      'ai-ml':          'Search models (e.g. claude, gpt, gemini...)',
+      'object-storage': 'Search storage classes (e.g. standard, glacier...)',
+    };
+    if (initSearch && INIT_PLACEHOLDERS[activeServiceCategory]) initSearch.placeholder = INIT_PLACEHOLDERS[activeServiceCategory];
     if (commitmentToggle) commitmentToggle.style.display = 'none';
     const colToggleContainer = document.getElementById('col-toggle-container');
     if (colToggleContainer) colToggleContainer.style.display = 'none';
@@ -1258,7 +1266,7 @@
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap">
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(inst.provider)}">
-          ${inst.provider.toUpperCase()}
+          ${escapeHtml(providerLabel(inst.provider))}
         </span>
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap">
@@ -1337,7 +1345,7 @@
       <div class="flex items-start justify-between gap-3">
         <div class="flex-1 min-w-0">
           <div class="flex items-center flex-wrap gap-1.5 mb-1.5">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(inst.provider)}">${inst.provider.toUpperCase()}</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(inst.provider)}">${escapeHtml(providerLabel(inst.provider))}</span>
             ${cardOsBadge}
             ${cardTenancyBadge}
             ${savings !== '-' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-100 text-green-800">Save ${savings}</span>` : ''}
@@ -1835,7 +1843,7 @@
         const compareUrl = `/compare?items=${detail.provider}:${encodeURIComponent(detail.instanceType)},${p}:${encodeURIComponent(eqId)}`;
         return `
           <div class="flex items-center space-x-1">
-            <span class="text-xs font-medium text-gray-600 uppercase">${p}:</span>
+            <span class="text-xs font-medium text-gray-600">${escapeHtml(providerLabel(p))}:</span>
             <a href="${compareUrl}" class="text-xs text-primary-600 hover:underline font-mono">${eqId}</a>
             <span class="text-xs text-gray-400">(${distLabel})</span>
           </div>
@@ -1976,7 +1984,7 @@
           <h4 class="font-semibold text-gray-800 mb-2">Specifications</h4>
           <table class="text-xs w-full">
             <tbody>
-              <tr><td class="pr-4 py-0.5 text-gray-500">Provider</td><td class="text-gray-800">${detail.provider.toUpperCase()}</td></tr>
+              <tr><td class="pr-4 py-0.5 text-gray-500">Provider</td><td class="text-gray-800">${escapeHtml(providerDisplayName(detail.provider))}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Instance Type</td><td class="text-gray-800 font-mono">${escapeHtml(detail.instanceType)}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Family</td><td class="text-gray-800">${escapeHtml(detail.family)}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Architecture</td><td class="text-gray-800">${detail.architecture}</td></tr>
@@ -2576,7 +2584,7 @@
     if (v == null || v === '') return '—';
     const n = Number(v);
     if (!isFinite(n)) return '—';
-    return n >= 1 ? `$${n.toFixed(2)}` : `$${Number(n.toPrecision(2))}`;
+    return n >= 1 ? `$${n.toFixed(2)}` : `$${n.toPrecision(2)}`;
   }
 
   // In the AI tab the cloud rows are the providers' hosted model services.
