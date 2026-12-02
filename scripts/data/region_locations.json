@@ -432,6 +432,12 @@
       "countryCode": "RO",
       "name": "Romania (country)"
     },
+    "country-rs": {
+      "continent": "Europe",
+      "country": "Serbia",
+      "countryCode": "RS",
+      "name": "Serbia (country)"
+    },
     "country-se": {
       "continent": "Europe",
       "country": "Sweden",
@@ -1068,6 +1074,12 @@
       "countryCode": "CN",
       "name": "Yunnan (province, CN)"
     },
+    "state-ru-lip": {
+      "continent": "Europe",
+      "country": "Russia",
+      "countryCode": "RU",
+      "name": "Lipetsk Oblast (region, RU)"
+    },
     "state-ru-ros": {
       "continent": "Europe",
       "country": "Russia",
@@ -1409,6 +1421,7 @@
       "ca-central-1-wl1-yto1": "toronto",
       "ca-west-1": "calgary",
       "cn-north-1": "beijing",
+      "cn-north-1-pkx-1": "beijing",
       "cn-northwest-1": "ningxia",
       "eu-central-1": "frankfurt",
       "eu-central-1-ath-1": "athens",
@@ -1841,6 +1854,7 @@
       "Jiangxi, CN": "state-cn-jx",
       "Kentucky, US": "state-us-ky",
       "Latvia, LV": "country-lv",
+      "Lipetskaya oblast', RU": "state-ru-lip",
       "Lithuania, LT": "country-lt",
       "Louisiana, US": "state-us-la",
       "Luxembourg, LU": "luxembourg",
@@ -1874,6 +1888,7 @@
       "Quebec, CA": "state-ca-qc",
       "Romania, RO": "country-ro",
       "Rostovskaya oblast', RU": "state-ru-ros",
+      "Serbia, RS": "country-rs",
       "Singapore, SG": "singapore",
       "Slovakia, SK": "country-sk",
       "Slovenia, SI": "country-si",
