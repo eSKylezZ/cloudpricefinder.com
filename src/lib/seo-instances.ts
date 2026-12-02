@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import type { V3Instance } from '../types/index';
+import { PROVIDER_IDS } from './providers';
 
 const FAMILIES_DIR = join(process.cwd(), 'data', 'families');
 
@@ -22,7 +23,7 @@ export function loadProviderInstances(dataId: string): V3Instance[] {
 }
 
 export function loadAllInstances(): V3Instance[] {
-  return ['aws', 'azure', 'gcp', 'oci'].flatMap(loadProviderInstances);
+  return PROVIDER_IDS.flatMap(loadProviderInstances);
 }
 
 export function fmtPrice(price: number): string {

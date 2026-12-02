@@ -1,14 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadAllInstances, fmtPrice } from '../lib/seo-instances';
+import { providerBadge, providerLabel } from '../lib/providers';
 
-const LABEL: Record<string, string> = { aws: 'AWS', azure: 'Azure', gcp: 'GCP', oci: 'OCI' };
-const BADGE: Record<string, string> = {
-  aws: 'bg-orange-50 text-orange-700',
-  azure: 'bg-blue-50 text-blue-700',
-  gcp: 'bg-green-50 text-green-700',
-  oci: 'bg-red-50 text-red-700',
-};
 
 const top20 = loadAllInstances()
   .filter(i => i.gpu != null)
@@ -17,7 +11,7 @@ const top20 = loadAllInstances()
 
 const title = 'GPU Cloud Instances Price Comparison — CloudPriceFinder';
 const description =
-  'Compare GPU cloud instance prices across AWS, Azure, GCP, and Oracle Cloud. Includes NVIDIA A100, V100, H100, and T4. Sorted by on-demand hourly rate. Updated weekly.';
+  'Compare GPU cloud instance prices across AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Vultr and Vast.ai. Includes NVIDIA H100, A100, L4, T4 and consumer RTX cards. Sorted by on-demand hourly rate. Updated weekly.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,7 +22,7 @@ const jsonLd = {
   itemListElement: top20.map((inst, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: `${LABEL[inst.provider] ?? inst.provider} ${inst.instanceType} — ${fmtPrice(inst.priceUSD_hourly)}`,
+    name: `${providerLabel(inst.provider)} ${inst.instanceType} — ${fmtPrice(inst.priceUSD_hourly)}`,
     description: inst.gpu
       ? `${inst.gpu.count}× ${inst.gpu.type}, ${inst.vCPU} vCPU, ${inst.memoryGiB} GiB RAM`
       : '',
@@ -44,7 +38,7 @@ const jsonLd = {
       GPU Cloud Instances — Price Comparison
     </h1>
     <p class="text-gray-600 mb-6 max-w-2xl">
-      Top 20 cheapest GPU compute instances across AWS, Azure, Google Cloud, and Oracle Cloud,
+      Top 20 cheapest GPU compute instances across AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Vultr and Vast.ai,
       sorted by on-demand hourly price.
     </p>
 
@@ -66,8 +60,8 @@ const jsonLd = {
             <tr class="hover:bg-gray-50 transition-colors">
               <td class="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
               <td class="px-4 py-3">
-                <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${BADGE[inst.provider] ?? 'bg-gray-100 text-gray-700'}`}>
-                  {LABEL[inst.provider] ?? inst.provider}
+                <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(inst.provider)}`}>
+                  {providerLabel(inst.provider)}
                 </span>
               </td>
               <td class="px-4 py-3 font-mono font-medium text-gray-900">{inst.instanceType}</td>

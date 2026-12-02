@@ -42,6 +42,20 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Unit tests (frontend)
+        run: npm test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Unit tests (data pipeline)
+        run: |
+          pip install -r requirements.txt pytest
+          npm run test:py
+
       - name: Create stub data (if real data is absent)
         run: |
           if [ ! -f data/index.json ]; then

@@ -87,7 +87,6 @@ cloudpricefinder/
 │   ├── fetch_vultr.py          # Vultr Plans API
 │   ├── aggregate.py            # Three-tier output builder
 │   ├── orchestrator.py         # Master coordinator
-│   ├── generate-static-pages.js# Post-build SEO pre-render step
 │   └── utils/                  # Validator, normalizer, currency converter
 ├── src/                        # Astro frontend
 │   ├── layouts/BaseLayout.astro

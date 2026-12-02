@@ -1,7 +1,7 @@
 {
   "name": "cloudpricefinder",
   "version": "3.0.0",
-  "description": "CloudPriceFinder — free, open-source cloud instance cost comparison for AWS, Azure, GCP, and OCI",
+  "description": "CloudPriceFinder — free, open-source cloud instance cost comparison for AWS, Azure, GCP, OCI, OVHcloud, Scaleway, Vultr and Vast.ai",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -10,12 +10,13 @@
     "preview": "astro preview",
     "fetch-data": "python3 scripts/orchestrator.py",
     "fetch-extras": "python3 scripts/extras/orchestrator.py",
-    "fetch-hetzner": "python3 scripts/fetch_hetzner.py",
-    "clean": "rm -rf dist .astro data/*.json",
+    "clean": "node -e \"for (const p of ['dist', '.astro']) require('fs').rmSync(p, { recursive: true, force: true })\"",
     "type-check": "astro check",
     "lint": "eslint src",
     "format": "prettier --write src",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:py": "python -m pytest scripts/tests -q",
     "test:ui": "vitest --ui"
   },
   "dependencies": {

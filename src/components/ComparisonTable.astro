@@ -495,6 +495,8 @@
 <script>
   import type { V3Instance, V3InstanceFile } from '../types';
   import { loadInstance, loadInstanceForOS } from '../lib/data-loader';
+  import { escapeHtml } from '../lib/html';
+  import { providerBadge } from '../lib/providers';
 
   // ---------------------------------------------------------------------------
   // Equivalents data shape
@@ -733,7 +735,7 @@
     title.textContent = data.title;
     desc.textContent  = data.description;
     feats.innerHTML   = data.features
-      .map((f) => `<li class="flex items-start gap-2"><span class="mt-0.5 text-primary-500 shrink-0">✓</span><span>${f}</span></li>`)
+      .map((f) => `<li class="flex items-start gap-2"><span class="mt-0.5 text-primary-500 shrink-0">✓</span><span>${escapeHtml(f)}</span></li>`)
       .join('');
 
     tableLoading.classList.add('hidden');
@@ -1060,17 +1062,7 @@
   }
 
   function providerColor(provider: string): string {
-    const map: Record<string, string> = {
-      aws:      'bg-amber-100 text-amber-800',
-      azure:    'bg-blue-100 text-blue-800',
-      gcp:      'bg-green-100 text-green-800',
-      oci:      'bg-red-100 text-red-700',
-      ovh:      'bg-indigo-100 text-indigo-800',
-      scaleway: 'bg-purple-100 text-purple-800',
-      vultr:    'bg-cyan-100 text-cyan-800',
-      vast:     'bg-pink-100 text-pink-800',
-    };
-    return map[provider] ?? 'bg-gray-100 text-gray-700';
+    return providerBadge(provider);
   }
 
   // ---------------------------------------------------------------------------
@@ -1212,7 +1204,7 @@
     const effectivePrice = getEffectivePrice(inst, activeCommitmentTerm);
     const savings        = bestSavings(inst, activeCommitmentTerm);
     const regionCount    = inst.regions?.length ?? 0;
-    const gpuText        = inst.gpu ? `${inst.gpu.count}× ${inst.gpu.type}` : '—';
+    const gpuText        = inst.gpu ? `${inst.gpu.count}× ${escapeHtml(inst.gpu.type)}` : '—';
     const pvcpu          = pricePerVCPU(inst, activeCommitmentTerm);
     const pgib           = pricePerGiB(inst, activeCommitmentTerm);
 
@@ -1238,10 +1230,10 @@
         <button class="expand-btn p-1.5 rounded-md text-gray-400 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors"
           title="Show instance details"
           data-provider="${inst.provider}"
-          data-instance="${inst.instanceType}"
+          data-instance="${escapeHtml(inst.instanceType)}"
           data-os="${instOS}"
           data-tenancy="${inst.tenancy ?? 'shared'}"
-          aria-label="Expand ${inst.instanceType} details">
+          aria-label="Expand ${escapeHtml(inst.instanceType)} details">
           <svg class="w-4 h-4 expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
           </svg>
@@ -1254,11 +1246,11 @@
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap">
         <div class="flex items-center gap-1.5">
-          <div class="max-w-48 truncate text-sm font-medium text-gray-900 font-mono" title="${inst.instanceType}">${inst.instanceType}</div>
+          <div class="max-w-48 truncate text-sm font-medium text-gray-900 font-mono" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</div>
           ${osBadgeHtml}
           ${tenancyBadgeHtml}
         </div>
-        <div class="text-xs text-gray-600 mt-0.5">${inst.family}</div>
+        <div class="text-xs text-gray-600 mt-0.5">${escapeHtml(inst.family)}</div>
         ${badgeHtml ? `<div class="flex flex-wrap gap-1 mt-0.5">${badgeHtml}</div>` : ''}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 tabular-nums">${inst.vCPU ?? '—'}</td>
@@ -1290,7 +1282,7 @@
       <td class="px-3 py-2.5 text-center">
         <input type="checkbox"
           class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
-          data-key="${inst.provider}:${inst.instanceType}"
+          data-key="${escapeHtml(`${inst.provider}:${inst.instanceType}`)}"
           ${isSelected ? 'checked' : ''}
           ${!isSelected && isFull ? 'disabled' : ''}
           title="Add to compare (up to ${MAX_COMPARE})" />
@@ -1330,8 +1322,8 @@
             ${cardTenancyBadge}
             ${savings !== '-' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-100 text-green-800">Save ${savings}</span>` : ''}
           </div>
-          <div class="font-medium text-sm text-gray-900 font-mono truncate" title="${inst.instanceType}">${inst.instanceType}</div>
-          <div class="text-xs text-gray-600 mt-0.5">${inst.family}</div>
+          <div class="font-medium text-sm text-gray-900 font-mono truncate" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</div>
+          <div class="text-xs text-gray-600 mt-0.5">${escapeHtml(inst.family)}</div>
           ${cardBadgeHtml ? `<div class="flex flex-wrap gap-1 mt-1">${cardBadgeHtml}</div>` : ''}
           <div class="flex flex-wrap items-center gap-3 mt-2 text-sm">
             <span class="text-gray-700"><span class="text-[11px] text-gray-400 mr-0.5">vCPU</span>${inst.vCPU ?? '—'}</span>
@@ -1348,10 +1340,10 @@
             <button class="expand-btn p-1.5 rounded-md text-gray-400 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors"
               title="Show instance details"
               data-provider="${inst.provider}"
-              data-instance="${inst.instanceType}"
+              data-instance="${escapeHtml(inst.instanceType)}"
               data-os="${cardOS}"
               data-tenancy="${inst.tenancy ?? 'shared'}"
-              aria-label="Expand ${inst.instanceType} details">
+              aria-label="Expand ${escapeHtml(inst.instanceType)} details">
               <svg class="w-4 h-4 expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
               </svg>
@@ -1581,8 +1573,8 @@
         chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium';
         chip.innerHTML = `
           <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${providerColor(inst.provider)}">${inst.provider.toUpperCase()}</span>
-          <span class="font-mono text-gray-800">${inst.instanceType}</span>
-          <button class="remove-chip ml-0.5 text-gray-400 hover:text-red-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 focus-visible:rounded leading-none" data-key="${key}" aria-label="Remove ${inst.instanceType} from comparison">×</button>
+          <span class="font-mono text-gray-800">${escapeHtml(inst.instanceType)}</span>
+          <button class="remove-chip ml-0.5 text-gray-400 hover:text-red-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 focus-visible:rounded leading-none" data-key="${escapeHtml(key)}" aria-label="Remove ${escapeHtml(inst.instanceType)} from comparison">×</button>
         `;
         chipsEl.appendChild(chip);
       });
@@ -1672,7 +1664,7 @@
 
     const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => `
       <tr class="border-b border-gray-100">
-        <td class="pr-4 py-1 font-medium text-gray-700">${region}</td>
+        <td class="pr-4 py-1 font-medium text-gray-700">${escapeHtml(region)}</td>
         <td class="pr-4 py-1 text-gray-900">${fmt(pricing.priceUSD_hourly)}/hr</td>
         <td class="pr-4 py-1 text-gray-600">${fmt(pricing.priceUSD_monthly, 2)}/mo</td>
       </tr>
@@ -1747,7 +1739,7 @@
 
       const regionSelectHtml = hasRegionalPricing && regionOptionsList.length > 1
         ? `<select id="os-region-select" class="text-xs border border-gray-200 rounded px-1.5 py-0.5 text-gray-600 bg-white focus:ring-1 focus:ring-primary-500">
-            ${regionOptionsList.map(r => `<option value="${r}"${r === comparisonRegion ? ' selected' : ''}>${r}</option>`).join('')}
+            ${regionOptionsList.map(r => `<option value="${escapeHtml(r)}"${r === comparisonRegion ? ' selected' : ''}>${escapeHtml(r)}</option>`).join('')}
           </select>`
         : '';
 
@@ -1781,7 +1773,7 @@
             </thead>
             <tbody id="os-pricing-tbody">${buildOsRows(initialPriceMap, currentOS)}</tbody>
           </table>
-          <p class="text-[11px] text-gray-400 mt-1.5 os-region-note">Prices shown for <span class="font-medium">${comparisonRegion}</span>.</p>
+          <p class="text-[11px] text-gray-400 mt-1.5 os-region-note">Prices shown for <span class="font-medium">${escapeHtml(comparisonRegion)}</span>.</p>
         </div>`;
     }
 
@@ -1907,7 +1899,7 @@
         const tenancyHasRegionalPricing = hasRegionalPricing;
         const tenancyRegionSelectHtml = tenancyHasRegionalPricing && tenancyRegionList.length > 1
           ? `<select id="tenancy-region-select" class="text-xs border border-gray-200 rounded px-1.5 py-0.5 text-gray-600 bg-white focus:ring-1 focus:ring-primary-500">
-              ${tenancyRegionList.map(r => `<option value="${r}"${r === comparisonRegion ? ' selected' : ''}>${r}</option>`).join('')}
+              ${tenancyRegionList.map(r => `<option value="${escapeHtml(r)}"${r === comparisonRegion ? ' selected' : ''}>${escapeHtml(r)}</option>`).join('')}
             </select>`
           : '';
 
@@ -1928,7 +1920,7 @@
               </thead>
               <tbody id="tenancy-pricing-tbody">${buildTenancyRows(initialTenancyPriceMap, currentTenancy)}</tbody>
             </table>
-            <p class="text-[11px] text-gray-400 mt-1.5 tenancy-region-note">Prices shown for <span class="font-medium">${comparisonRegion}</span>.</p>
+            <p class="text-[11px] text-gray-400 mt-1.5 tenancy-region-note">Prices shown for <span class="font-medium">${escapeHtml(comparisonRegion)}</span>.</p>
             <p class="text-[11px] text-gray-400 mt-1">Dedicated instances run on hardware dedicated to your account. Dedicated hosts provide visibility and control over the physical host.</p>
           </div>`;
       }
@@ -1941,14 +1933,14 @@
           <table class="text-xs w-full">
             <tbody>
               <tr><td class="pr-4 py-0.5 text-gray-500">Provider</td><td class="text-gray-800">${detail.provider.toUpperCase()}</td></tr>
-              <tr><td class="pr-4 py-0.5 text-gray-500">Instance Type</td><td class="text-gray-800 font-mono">${detail.instanceType}</td></tr>
-              <tr><td class="pr-4 py-0.5 text-gray-500">Family</td><td class="text-gray-800">${detail.family}</td></tr>
+              <tr><td class="pr-4 py-0.5 text-gray-500">Instance Type</td><td class="text-gray-800 font-mono">${escapeHtml(detail.instanceType)}</td></tr>
+              <tr><td class="pr-4 py-0.5 text-gray-500">Family</td><td class="text-gray-800">${escapeHtml(detail.family)}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Architecture</td><td class="text-gray-800">${detail.architecture}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">vCPU</td><td class="text-gray-800">${detail.vCPU}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Memory</td><td class="text-gray-800">${detail.memoryGiB} GiB</td></tr>
               ${detail.diskSizeGB ? `<tr><td class="pr-4 py-0.5 text-gray-500">Storage</td><td class="text-gray-800">${detail.diskSizeGB} GB ${detail.diskType ?? ''}</td></tr>` : ''}
               ${detail.networkPerformance ? `<tr><td class="pr-4 py-0.5 text-gray-500">Network</td><td class="text-gray-800">${detail.networkPerformance}</td></tr>` : ''}
-              ${detail.gpu ? `<tr><td class="pr-4 py-0.5 text-gray-500">GPU</td><td class="text-gray-800">${detail.gpu.count}× ${detail.gpu.type} (${detail.gpu.memoryGiB} GiB)</td></tr>` : ''}
+              ${detail.gpu ? `<tr><td class="pr-4 py-0.5 text-gray-500">GPU</td><td class="text-gray-800">${detail.gpu.count}× ${escapeHtml(detail.gpu.type)} (${detail.gpu.memoryGiB} GiB)</td></tr>` : ''}
               <tr><td class="pr-4 py-0.5 text-gray-500">On-Demand</td><td class="text-gray-800 font-medium">${fmt(detail.priceUSD_hourly)}/hr</td></tr>
               ${detail.minimumBillingHours ? `<tr><td class="pr-4 py-0.5 text-gray-500">Min. Billing</td><td class="text-gray-800">${detail.minimumBillingHours}h <span class="text-gray-400 text-[11px]">(dedicated host)</span></td></tr>` : ''}
               <tr><td class="pr-4 py-0.5 text-gray-500">$/vCPU/hr</td><td class="text-gray-800">${fmt(detail.priceUSD_hourly != null ? detail.priceUSD_hourly / (detail.vCPU || 1) : null, 5)}</td></tr>
@@ -2039,9 +2031,9 @@
 
           if (Object.keys(priceMap).length > 0) {
             tbody.innerHTML = buildOsRows(priceMap, currentOS);
-            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${selectedRegion}</span>.`;
+            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${escapeHtml(selectedRegion)}</span>.`;
           } else {
-            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${selectedRegion}.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${escapeHtml(selectedRegion)}.</td></tr>`;
           }
         });
       }
@@ -2076,9 +2068,9 @@
 
           if (Object.keys(priceMap).length > 0) {
             tbody.innerHTML = buildTenancyRows(priceMap, currentTenancy);
-            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${selectedRegion}</span>.`;
+            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${escapeHtml(selectedRegion)}</span>.`;
           } else {
-            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${selectedRegion}.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${escapeHtml(selectedRegion)}.</td></tr>`;
           }
         });
       }
@@ -2576,9 +2568,9 @@
         let display: string;
         if (col.key === 'provider') {
           const prov = String(val ?? '').toLowerCase();
-          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(prov)}">${String(val ?? '').toUpperCase()}</span>`;
+          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(prov)}">${escapeHtml(String(val ?? '').toUpperCase())}</span>`;
         } else {
-          display = col.fmt ? col.fmt(val) : (val != null ? String(val) : '—');
+          display = col.fmt ? escapeHtml(col.fmt(val)) : (val != null ? escapeHtml(val) : '—');
         }
         let heatStyle = '';
         if (col.key === heatKey && heatMax > heatMin && val != null) {
@@ -2639,7 +2631,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}</div>
-            <div class="font-medium text-sm text-gray-900 truncate">${item.instanceType ?? '—'}</div>
+            <div class="font-medium text-sm text-gray-900 truncate">${escapeHtml(item.instanceType ?? '—')}</div>
             <div class="flex flex-wrap items-center gap-3 mt-1.5 text-sm">
               ${item.storageMedia ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700">${item.storageMedia}</span>` : ''}
               ${item.maxIops != null ? `<span class="text-gray-600"><span class="text-[11px] text-gray-400 mr-0.5">IOPS</span>${Number(item.maxIops).toLocaleString()}</span>` : ''}
@@ -2664,7 +2656,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}${item.engine ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700">${item.engine}</span>` : ''}</div>
-            <div class="font-medium text-sm text-gray-900 font-mono truncate">${item.instanceType ?? '—'}</div>
+            <div class="font-medium text-sm text-gray-900 font-mono truncate">${escapeHtml(item.instanceType ?? '—')}</div>
             ${item.deploymentOption ? `<div class="text-xs text-gray-500 mt-0.5">${item.deploymentOption}</div>` : ''}
             <div class="flex flex-wrap items-center gap-3 mt-1.5 text-sm">
               ${item.vCPU != null ? `<span class="text-gray-600"><span class="text-[11px] text-gray-400 mr-0.5">vCPU</span>${item.vCPU}</span>` : ''}
@@ -2688,7 +2680,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}${item.modality ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700">${item.modality}</span>` : ''}</div>
-            <div class="font-medium text-sm text-gray-900 font-mono truncate">${item.instanceType ?? '—'}</div>
+            <div class="font-medium text-sm text-gray-900 font-mono truncate">${escapeHtml(item.instanceType ?? '—')}</div>
             ${item.modelName ? `<div class="text-xs text-gray-500 mt-0.5 truncate">${item.modelName}</div>` : ''}
             ${item.contextWindowK != null ? `<div class="text-xs text-gray-500 mt-1"><span class="text-gray-400 mr-0.5">Context</span>${item.contextWindowK}K tokens</div>` : ''}
           </div>

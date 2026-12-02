@@ -1,14 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadAllInstances, fmtPrice } from '../lib/seo-instances';
+import { providerBadge, providerLabel } from '../lib/providers';
 
-const LABEL: Record<string, string> = { aws: 'AWS', azure: 'Azure', gcp: 'GCP', oci: 'OCI' };
-const BADGE: Record<string, string> = {
-  aws: 'bg-orange-50 text-orange-700',
-  azure: 'bg-blue-50 text-blue-700',
-  gcp: 'bg-green-50 text-green-700',
-  oci: 'bg-red-50 text-red-700',
-};
 
 const top20 = loadAllInstances()
   .filter(i => i.architecture === 'arm64' && i.vCPU > 0)
@@ -17,7 +11,7 @@ const top20 = loadAllInstances()
 
 const title = 'ARM64 Cloud Instances Price Comparison — CloudPriceFinder';
 const description =
-  'Compare ARM64 cloud instances across AWS (Graviton), Azure (Ampere Altra), Google Cloud (Tau T2A), and Oracle Cloud (Ampere A1). Sorted by price per vCPU per hour.';
+  'Compare ARM64 cloud instances across AWS (Graviton), Azure (Ampere Altra), Google Cloud (Tau T2A / Axion), Oracle Cloud (Ampere A1) and Scaleway (Ampere). Sorted by price per vCPU per hour.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,7 +22,7 @@ const jsonLd = {
   itemListElement: top20.map((inst, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: `${LABEL[inst.provider] ?? inst.provider} ${inst.instanceType} — $${(inst.priceUSD_hourly / inst.vCPU).toFixed(5)}/vCPU/hr`,
+    name: `${providerLabel(inst.provider)} ${inst.instanceType} — $${(inst.priceUSD_hourly / inst.vCPU).toFixed(5)}/vCPU/hr`,
     description: `${inst.vCPU} vCPU, ${inst.memoryGiB} GiB RAM, ${fmtPrice(inst.priceUSD_hourly)}`,
   })),
 };
@@ -64,8 +58,8 @@ const jsonLd = {
             <tr class="hover:bg-gray-50 transition-colors">
               <td class="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
               <td class="px-4 py-3">
-                <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${BADGE[inst.provider] ?? 'bg-gray-100 text-gray-700'}`}>
-                  {LABEL[inst.provider] ?? inst.provider}
+                <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(inst.provider)}`}>
+                  {providerLabel(inst.provider)}
                 </span>
               </td>
               <td class="px-4 py-3 font-mono font-medium text-gray-900">{inst.instanceType}</td>

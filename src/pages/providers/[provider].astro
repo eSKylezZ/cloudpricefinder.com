@@ -1,17 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadProviderInstances, fmtPrice } from '../../lib/seo-instances';
+import { PROVIDERS } from '../../lib/providers';
 
 export function getStaticPaths() {
-  const PROVIDERS = {
-    aws: { displayName: 'AWS', dataId: 'aws' },
-    azure: { displayName: 'Azure', dataId: 'azure' },
-    gcp: { displayName: 'Google Cloud', dataId: 'gcp' },
-    'oracle-cloud': { displayName: 'Oracle Cloud', dataId: 'oci' },
-  } as const;
-  return Object.entries(PROVIDERS).map(([slug, config]) => ({
-    params: { provider: slug },
-    props: { config },
+  return PROVIDERS.map((p) => ({
+    params: { provider: p.slug },
+    props: { config: { displayName: p.displayName, dataId: p.id } },
   }));
 }
 

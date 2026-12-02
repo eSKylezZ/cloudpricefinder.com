@@ -32,7 +32,9 @@ const distDir = resolve(repoRoot, 'dist');
 // Skip entries that should not be published:
 //   - providers/  (raw .json files — too large, not consumed by frontend)
 //   - providers/_archive/  (v2 secondary-provider data)
-const SKIP_NAMES = new Set(['providers']);
+//   - all_instances.json / summary.json  (legacy v2 orchestrator outputs, ~17 MB,
+//     not read by the v3 frontend)
+const SKIP_NAMES = new Set(['providers', 'all_instances.json', 'summary.json']);
 
 function copyFiltered(src, dest) {
   if (!existsSync(src)) {

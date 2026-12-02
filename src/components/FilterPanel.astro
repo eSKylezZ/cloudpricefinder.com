@@ -335,6 +335,7 @@
 
 <script>
   import type { V3Index, V3ProviderEntry } from '../types';
+  import { escapeHtml } from '../lib/html';
 
   let indexData: V3Index | null = null;
   let currentCategory: string = (() => {
@@ -698,9 +699,9 @@
       const label = document.createElement('label');
       label.className = 'flex items-center';
       label.innerHTML = `
-        <input type="checkbox" name="provider" value="${provider.id}" checked
+        <input type="checkbox" name="provider" value="${escapeHtml(provider.id)}" checked
           class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
-        <span class="ml-2 text-sm text-gray-600 uppercase">${provider.id}</span>
+        <span class="ml-2 text-sm text-gray-600 uppercase">${escapeHtml(provider.id)}</span>
         <span class="ml-1 text-xs text-gray-400">(${provider.instanceCount.toLocaleString()})</span>
       `;
       container.appendChild(label);
@@ -739,9 +740,9 @@
         const label = document.createElement('label');
         label.className = 'flex items-center ml-2 cursor-pointer';
         label.innerHTML = `
-          <input type="checkbox" name="family" value="${provider.id}:${family.id}" checked
+          <input type="checkbox" name="family" value="${escapeHtml(`${provider.id}:${family.id}`)}" checked
             class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
-          <span class="ml-2 text-sm text-gray-600">${family.id}</span>
+          <span class="ml-2 text-sm text-gray-600">${escapeHtml(family.id)}</span>
           <span class="ml-1 text-xs text-gray-400">(${family.count})</span>
         `;
         container.appendChild(label);
@@ -783,9 +784,9 @@
         label.dataset.region = region;
         label.dataset.provider = provider.id;
         label.innerHTML = `
-          <input type="checkbox" name="region" value="${region}"
+          <input type="checkbox" name="region" value="${escapeHtml(region)}"
             class="h-3 w-3 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
-          <span class="ml-1.5 text-xs text-gray-600 font-mono">${region}</span>
+          <span class="ml-1.5 text-xs text-gray-600 font-mono">${escapeHtml(region)}</span>
         `;
         container.appendChild(label);
       });

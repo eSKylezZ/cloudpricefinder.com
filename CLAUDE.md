@@ -24,7 +24,7 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
   - `fetch_vultr.py` — Vultr Plans API; on-demand; cloud compute, high-frequency, optimized, GPU tiers
 - `scripts/orchestrator.py` — runs fetchers in parallel; `PROVIDER_CONFIG` controls which are enabled
 - `scripts/aggregate.py` — consumes `data/providers/*.raw.json`, produces three-tier output; `build_equivalents` stores a representative `instanceType` per family match
-- `scripts/generate-static-pages.js` — post-build SEO step; writes pre-rendered HTML for `/providers/{provider}/`, `/compare/aws-vs-azure/`, `/gpu-instances/`, `/arm-instances/` into `dist/`
+- `scripts/copy-data.mjs` — post-build step; copies `data/` (minus raw provider files and legacy `all_instances.json`/`summary.json`) plus `_headers`/`_redirects` into `dist/`
 - `scripts/utils/` — `data_validator.py`, `data_normalizer.py`, `currency_converter.py`
 
 ### Three-tier Data Output
@@ -47,7 +47,9 @@ data/
 - `src/pages/arm-instances.astro` — filtered view of ARM instances across all providers
 - `src/pages/about.astro` — about + data-source attribution
 - `src/lib/data-loader.ts` — `loadIndex()`, `loadFamily()`, `loadFamilies()`, `loadInstance()` with in-memory cache
-- `src/lib/seo-instances.ts` — helpers for building SEO metadata on static landing pages
+- `src/lib/seo-instances.ts` — build-time loaders for the static SEO landing pages
+- `src/lib/providers.ts` — provider registry (id, slug, label, display name, badge colour); single source of truth for every provider list in the frontend
+- `src/lib/html.ts` — `escapeHtml()`; use it for every data- or URL-derived value interpolated into an `innerHTML` template
 - `src/components/ComparisonTable.astro` — table with commitment toggle, row-expand, multi-select compare bar (max 4), CSV export
 - `src/components/FilterPanel.astro` — driven by index.json; dispatches `filtersChanged` event; includes searchable region filter with All/None shortcuts
 - `src/components/PresetBar.astro` — quick-select filter preset pills (arch, term, GPU-only, vCPU/memory ranges)
@@ -57,7 +59,7 @@ data/
 
 ### CI/CD
 
-- `.github/workflows/build.yml` — PR lint + type-check + build (runs on all non-main branches and PRs targeting main)
+- `.github/workflows/build.yml` — PR type-check + lint + Vitest + pytest + build (runs on all non-main branches and PRs targeting main)
 
 ## Development Commands
 
@@ -67,7 +69,8 @@ npm run build          # Astro build + copy data/ to dist/
 npm run type-check     # astro check (TypeScript)
 npm run lint           # ESLint
 npm run format         # Prettier
-npm test               # Vitest
+npm test               # Vitest (single run)
+npm run test:py        # pytest scripts/tests
 npm run fetch-data     # python scripts/orchestrator.py
 ```
 
