@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import urlparse
 
 import pytest
 
@@ -263,7 +264,7 @@ def test_fetch_raises_when_eu_catalog_fails(clear_cache):
 
 def test_fetch_tolerates_us_failure(clear_cache, eu):
     def fake_get(session, url, **kw):
-        if "api.us.ovhcloud.com" in url:
+        if urlparse(url).hostname == "api.us.ovhcloud.com":
             raise RuntimeError("us down")
         return eu
     with patch.object(ovh_products, "get_json", side_effect=fake_get):
