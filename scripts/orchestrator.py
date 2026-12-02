@@ -13,7 +13,7 @@ import asyncio
 import concurrent.futures
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, Tuple
 
 # Import individual fetchers
 try:
@@ -45,8 +45,14 @@ DATA_DIR = Path("data")
 OUTPUT_FILE = DATA_DIR / "all_instances.json"  # Keep for backward compatibility
 SUMMARY_FILE = DATA_DIR / "summary.json"
 PROVIDERS_DIR = DATA_DIR / "providers"
-MAX_WORKERS = 4
-TIMEOUT_SECONDS = 1200  # 20 minutes total — AWS alone can take 700+ seconds
+# Every provider fetch is network-bound, so run them all at once (AWS
+# parallelises its own regions in worker processes).
+MAX_WORKERS = 8
+# Soft limit: a provider still running after this is reported as timed out
+# and falls back to published data, but its thread cannot be killed, so this
+# is not a hard stop — the CI job's timeout-minutes is. A full AWS run takes
+# ~45 min on a ~35 Mbit/s line and much less on a CI runner.
+TIMEOUT_SECONDS = 2 * 60 * 60
 
 # Provider Configuration - CENTRAL CONTROL FOR DATA FETCHING
 # Set 'enabled': False to skip fetching and use existing data files
@@ -55,6 +61,22 @@ TIMEOUT_SECONDS = 1200  # 20 minutes total — AWS alone can take 700+ seconds
 #
 # v3 launch providers (Big-4 only):
 PROVIDER_CONFIG = {
+    'kamatera': {
+        'enabled': True,
+        'description': 'Kamatera'
+    },
+    'ibm': {
+        'enabled': True,
+        'description': 'IBM Cloud VPC'
+    },
+    'verda': {
+        'enabled': True,
+        'description': 'Verda (DataCrunch) GPU cloud'
+    },
+    'cherry': {
+        'enabled': True,
+        'description': 'Cherry Servers'
+    },
     'aws': {
         'enabled': True,
         'description': 'Amazon Web Services'
@@ -77,20 +99,20 @@ PROVIDER_CONFIG = {
     },
     # v3.1 — disabled for v1 launch
     'hetzner': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
-        'description': 'Hetzner Cloud and Dedicated Servers'
+        'enabled': True,
+        'description': 'Hetzner Cloud'
     },
     'ovh': {
         'enabled': True,  # v3.1 — disabled for v1 launch
         'description': 'OVH Cloud'
     },
-    'digitalocean': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
-        'description': 'DigitalOcean'
-    },
     'linode': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
-        'description': 'Linode / Akamai Cloud'
+        'enabled': True,
+        'description': 'Akamai (Linode)'
+    },
+    'noderings': {
+        'enabled': True,
+        'description': 'NodeRings marketplace (public VPS price index CSV)'
     },
     'scaleway': {
         'enabled': True,  # v3.1 — disabled for v1 launch
@@ -101,7 +123,7 @@ PROVIDER_CONFIG = {
         'description': 'Vultr'
     },
     'contabo': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
+        'enabled': True,
         'description': 'Contabo'
     },
     'vast': {
@@ -109,6 +131,27 @@ PROVIDER_CONFIG = {
         'description': 'Vast.ai GPU Marketplace'
     },
 }
+
+# Providers whose fetcher is a standalone scripts/fetch_<x>.py module exposing
+# a fetch function (registered automatically in CloudDataOrchestrator).
+MODULE_FETCHERS: Dict[str, Tuple[str, str]] = {
+    'hetzner': ('fetch_hetzner_cloud', 'fetch_hetzner_cloud_data'),
+    'contabo': ('fetch_contabo', 'fetch_contabo_data'),
+    'kamatera': ('fetch_kamatera', 'fetch_kamatera_data'),
+    'ibm': ('fetch_ibm', 'fetch_ibm_data'),
+    'verda': ('fetch_verda', 'fetch_verda_data'),
+    'cherry': ('fetch_cherry', 'fetch_cherry_data'),
+    'linode': ('fetch_linode', 'fetch_linode_data'),
+    'noderings': ('fetch_noderings', 'fetch_noderings_data'),  # marketplace (public CSV index)
+}
+
+# Side fetchers that enrich a provider's records instead of producing their
+# own: run whenever that provider is fetched, never fatal (aggregate.py keeps
+# the previously published data when one fails). provider -> (module, func).
+SIDE_FETCHERS: Dict[str, Tuple[str, str]] = {
+    'aws': ('fetch_aws_spot', 'fetch_aws_spot'),  # Spot prices -> aws.spot.raw.json
+}
+
 
 class CloudDataOrchestrator:
     """Orchestrates data collection from all cloud providers."""
@@ -126,13 +169,19 @@ class CloudDataOrchestrator:
             'vast': self._fetch_vast,
             'scaleway': self._fetch_scaleway,
         }
+        for pid, (module_name, func_name) in MODULE_FETCHERS.items():
+            self.providers[pid] = self._module_fetcher(module_name, func_name)
         self.results = {}
+        self.fetched: set = set()  # providers fetched fresh this run (only these are written back)
         self.errors = {}
         
     def _load_existing_data(self, provider: str) -> List[Dict[str, Any]]:
         """Load existing data for a provider from JSON file."""
-        provider_file = PROVIDERS_DIR / f"{provider}.json"
-        
+        # Same rule as aggregate.load_raw: a fetcher run from the CLI writes
+        # {provider}.raw.json, so use whichever file is newer.
+        candidates = [p for p in (PROVIDERS_DIR / f"{provider}.raw.json", PROVIDERS_DIR / f"{provider}.json") if p.exists()]
+        provider_file = max(candidates, key=lambda p: p.stat().st_mtime) if candidates else PROVIDERS_DIR / f"{provider}.json"
+
         if provider_file.exists():
             try:
                 with open(provider_file, 'r', encoding='utf-8') as f:
@@ -172,9 +221,20 @@ class CloudDataOrchestrator:
             raise
     
     def _fetch_azure(self) -> List[Dict[str, Any]]:
-        """Fetch Azure data - placeholder for now."""
-        logger.warning("Azure fetcher not implemented yet - returning empty data")
-        return []
+        """Fetch Azure VM pricing (Consumption + Reservation) from the Retail Prices API."""
+        import sys
+        _scripts_dir = os.path.dirname(os.path.abspath(__file__))
+        _repo_root = os.path.dirname(_scripts_dir)
+        if _repo_root not in sys.path:
+            sys.path.insert(0, _repo_root)
+        from scripts.fetch_azure import fetch_azure_data
+        logger.info("Fetching Azure VM pricing data…")
+        data = fetch_azure_data()
+        if not data:
+            # Raise so the orchestrator falls back to the last good data
+            # instead of publishing an empty provider.
+            raise RuntimeError("Azure fetch returned no instances")
+        return data
     
     def _fetch_gcp(self) -> List[Dict[str, Any]]:
         """Fetch GCP Compute Engine pricing via Cloud Billing Catalog API.
@@ -241,6 +301,14 @@ class CloudDataOrchestrator:
         except Exception as e:
             logger.error(f"OVH fetch failed: {e}")
             raise
+
+    @staticmethod
+    def _module_fetcher(module_name: str, func_name: str):
+        """Lazy wrapper calling scripts/<module_name>.py:<func_name>()."""
+        def run() -> List[Dict[str, Any]]:
+            import importlib
+            return getattr(importlib.import_module(module_name), func_name)()
+        return run
 
     def _fetch_vultr(self) -> List[Dict[str, Any]]:
         """Fetch Vultr data using Vultr fetcher."""
@@ -342,6 +410,20 @@ class CloudDataOrchestrator:
         
         return normalized
     
+    def _run_side_fetchers(self) -> None:
+        """Run SIDE_FETCHERS for enabled providers. Failures are logged only."""
+        import importlib
+        for provider, (module_name, func_name) in SIDE_FETCHERS.items():
+            if not PROVIDER_CONFIG.get(provider, {}).get('enabled'):
+                continue
+            try:
+                logger.info(f"Running {module_name} for {provider}...")
+                getattr(importlib.import_module(module_name), func_name)()
+            except Exception as e:
+                # Non-fatal: aggregate.py reuses the last published data.
+                logger.warning(f"⚠️ {module_name} failed (keeping previous data): {e}")
+                self.errors[f"{provider}:{module_name}"] = str(e)
+
     def _fetch_provider_data(self, provider: str) -> tuple[str, List[Dict[str, Any]], Optional[str]]:
         """Fetch data for a single provider with error handling."""
         try:
@@ -402,6 +484,7 @@ class CloudDataOrchestrator:
                             self.results[provider] = self._load_existing_data(provider)
                         else:
                             self.results[provider] = data
+                            self.fetched.add(provider)
                 except concurrent.futures.TimeoutError:
                     # Collect any futures that finished but weren't iterated yet, then fall back for the rest
                     for future, provider in future_to_provider.items():
@@ -415,6 +498,7 @@ class CloudDataOrchestrator:
                                     self.results[provider] = self._load_existing_data(provider)
                                 else:
                                     self.results[provider] = data
+                                    self.fetched.add(provider)
                             except Exception as e:
                                 self.errors[provider] = str(e)
                                 self.results[provider] = self._load_existing_data(provider)
@@ -503,6 +587,7 @@ class CloudDataOrchestrator:
             # Fetch all provider data
             print(f"\n📡 Fetching data from {len(self.providers)} providers...")
             await self.fetch_all_providers()
+            self._run_side_fetchers()
             
             # Combine all data
             all_data = []
@@ -517,7 +602,10 @@ class CloudDataOrchestrator:
             # Save provider-specific data files
             provider_files = {}
             for provider, data in self.results.items():
-                if data:  # Only save if we have data
+                # Only write providers fetched this run. Rewriting loaded data
+                # would bump the file's mtime and let a stale {provider}.json
+                # shadow a newer {provider}.raw.json in the aggregator.
+                if data and provider in self.fetched:
                     provider_file = PROVIDERS_DIR / f"{provider}.json"
                     with open(provider_file, 'w', encoding='utf-8') as f:
                         json.dump(data, f, indent=2, ensure_ascii=False)

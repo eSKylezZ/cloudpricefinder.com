@@ -22,7 +22,6 @@
             <option value="100">100</option>
             <option value="200">200</option>
             <option value="500">500</option>
-            <option value="all">All</option>
           </select>
         </div>
         <!-- Column visibility toggle -->
@@ -93,6 +92,7 @@
     </div>
 
     <!-- Commitment toggle -->
+    <p id="term-note" class="hidden text-xs text-gray-600" role="status"></p>
     <div id="commitment-toggle" class="flex items-center space-x-1 bg-gray-100 rounded-lg p-1 w-fit" role="group" aria-label="Pricing term">
       <button class="commitment-btn px-3 py-1 text-sm rounded-md font-medium transition-colors commitment-active focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
         data-term="on-demand">On-Demand</button>
@@ -100,7 +100,12 @@
         data-term="1yr">1-Year</button>
       <button class="commitment-btn px-3 py-1 text-sm rounded-md font-medium transition-colors text-gray-600 hover:bg-white hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
         data-term="3yr">3-Year</button>
+      <button class="commitment-btn px-3 py-1 text-sm rounded-md font-medium transition-colors text-gray-600 hover:bg-white hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
+        data-term="spot" title="Spare capacity at a discount; the provider can interrupt it at short notice">Spot</button>
     </div>
+
+    <!-- Regional pricing note (shown when regions are selected) -->
+    <p id="region-price-note" class="hidden text-xs text-gray-600" aria-live="polite"></p>
 
     <!-- Search — full width -->
     <div class="relative w-full">
@@ -209,6 +214,7 @@
     <div class="hidden sm:block relative lg:h-full lg:flex lg:flex-col">
       <div id="table-scroll" class="overflow-x-auto max-h-[70vh] lg:max-h-none lg:flex-1 overflow-y-auto">
         <table class="min-w-full divide-y divide-gray-200 text-sm" id="instances-table">
+          <caption class="sr-only">Cloud instance prices. Column headers with sort buttons reorder the table.</caption>
           <thead>
             <tr class="bg-slate-100 border-b-2 border-slate-200">
               <th scope="col" class="w-10 px-2 py-3 sticky top-0 bg-slate-100 z-10"><span class="sr-only">Details</span></th>
@@ -236,10 +242,11 @@
                 data-sort="priceUSD_hourly" aria-sort="ascending" tabindex="0" id="price-col-header">On-Demand/hr</th>
               <th scope="col" class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider sticky top-0 bg-slate-100 cursor-pointer hover:bg-slate-200 z-10 whitespace-nowrap select-none" data-col="monthly"
                 data-sort="priceUSD_monthly" aria-sort="none" tabindex="0"
-                title="Estimated monthly cost based on 730 hours (hourly × 730)">$/mo</th>
+                title="On-demand: the provider's monthly price (some cap monthly billing); otherwise hourly × 730">$/mo</th>
               <th scope="col" class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider sticky top-0 bg-slate-100 z-10 select-none" data-col="savings"
+                id="savings-col-header"
                 title="Best savings % vs on-demand price for the selected commitment term (1yr or 3yr). Switch the pricing term above to see reserved pricing.">
-                <span class="flex items-center gap-0.5">Savings
+                <span class="flex items-center gap-0.5"><span id="savings-col-label">Savings</span>
                   <svg class="h-3 w-3 text-gray-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" /></svg>
                 </span>
               </th>
@@ -269,7 +276,7 @@
                 title="Select up to 4 instances to compare side-by-side on the Compare page">
                 <span class="flex flex-col items-center leading-tight whitespace-nowrap">
                   <span class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Compare</span>
-                  <span class="text-[10px] font-normal text-gray-500 normal-case tracking-normal">up to 4</span>
+                  <span class="text-[11px] font-normal text-gray-600 normal-case tracking-normal">up to 4</span>
                 </span>
               </th>
             </tr>
@@ -328,12 +335,12 @@
       <div class="flex flex-wrap items-center gap-3">
         <div class="flex-1 min-w-0">
           <p class="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-0.5">Cost Estimator</p>
-          <p class="text-xs text-gray-500">Enter a volume size to calculate the estimated monthly cost for each volume type.</p>
+          <p class="text-xs text-gray-600">Enter a volume size to calculate the estimated monthly cost for each volume type.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <label class="text-sm text-gray-600 whitespace-nowrap font-medium" for="storage-gib-input">Volume size</label>
           <input type="number" id="storage-gib-input" min="1" max="65536" value="100"
-            class="w-24 border border-blue-300 rounded-lg px-2 py-1.5 text-sm text-right font-mono focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-white" />
+            class="w-24 border border-blue-500 rounded-lg px-2 py-1.5 text-sm text-right font-mono focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-white" />
           <span class="text-sm text-gray-600 font-medium">GiB</span>
         </div>
       </div>
@@ -393,7 +400,7 @@
   <!-- Pagination -->
   <div id="pagination-controls" class="hidden px-6 py-4 border-t border-gray-200 lg:shrink-0">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="text-sm text-gray-500" id="pagination-info">Showing 1–25</div>
+      <div class="text-sm text-gray-500" id="pagination-info" aria-live="polite">Showing 1–25</div>
       <div class="flex items-center gap-2">
         <button id="prev-page"
           class="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -426,19 +433,19 @@
     <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
       <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider shrink-0">Badges (current results):</span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700">Best Value</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-emerald-100 text-emerald-700">Best Value</span>
         Lowest $/vCPU/hr
       </span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-blue-100 text-blue-700">Cheapest</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-blue-100 text-blue-700">Cheapest</span>
         Lowest price/hr
       </span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-purple-100 text-purple-700">Best Memory/$/hr</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-purple-100 text-purple-700">Best Memory/$/hr</span>
         Lowest $/GiB RAM/hr
       </span>
       <span class="flex items-center gap-1.5 text-xs text-gray-600">
-        <span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-yellow-100 text-yellow-700">Most Regions</span>
+        <span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-yellow-100 text-yellow-700">Most Regions</span>
         Most geographic regions
       </span>
     </div>
@@ -448,9 +455,10 @@
 <!-- Sticky compare tray — slides up from bottom via CSS transform -->
 <div id="compare-bar"
   class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 shadow-2xl z-50 transition-transform duration-300 ease-in-out translate-y-full"
-  role="region" aria-label="Selected instances for comparison" aria-hidden="true">
+  role="region" aria-label="Selected instances for comparison" aria-hidden="true" inert>
   <div class="w-full max-w-[800px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-2">
-    <div class="flex flex-wrap gap-1.5 min-w-0 flex-1" id="compare-bar-chips"></div>
+    <!-- One scrollable line on phones (chips used to wrap character by character) -->
+    <div class="flex flex-nowrap sm:flex-wrap gap-1.5 min-w-0 flex-1 w-full sm:w-auto overflow-x-auto pb-0.5" id="compare-bar-chips"></div>
     <div class="flex items-center gap-3 shrink-0">
       <button id="compare-bar-clear"
         class="text-sm text-gray-500 hover:text-gray-700 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:rounded focus-visible:ring-offset-1">
@@ -481,7 +489,7 @@
   #instances-table.hide-col-savings [data-col="savings"] { display: none; }
 
   /* Zebra stripes (JS-created rows need global styles) */
-  #table-body tr.row-even { background-color: #f8fafc; }
+  #table-body tr.row-even { background-color: #f1f5f9; }
   #table-body tr.row-even:hover { background-color: #eff6ff; }
   #table-body tr.row-odd:hover { background-color: #eff6ff; }
 
@@ -493,20 +501,14 @@
 </style>
 
 <script>
-  import type { V3Instance, V3InstanceFile } from '../types';
-  import { loadInstance, loadInstanceForOS } from '../lib/data-loader';
-
-  // ---------------------------------------------------------------------------
-  // Equivalents data shape
-  // ---------------------------------------------------------------------------
-  interface EquivEntry {
-    distance: number;
-    family: string;
-    instanceType?: string;
-  }
-  interface EquivRecord {
-    equivalents?: Record<string, EquivEntry>;
-  }
+  import type { V3Instance, V3InstanceFile, V3ProviderEntry } from '../types';
+  import { loadIndex, loadInstance, loadInstanceForOS, loadRegionPrices, loadSpotPrices } from '../lib/data-loader';
+  import { hasRegionFile, pickRegionalPrice, type RegionPriceFile, type RegionalPick } from '../lib/region-prices';
+  import { formatAsOf, hasSpotFile, headlineSpot, pickRegionalSpot, spotSavingPct, type PricingTerm, type SpotPick } from '../lib/spot';
+  import { regionKind, REGION_KIND_LABEL, REGION_KIND_TITLE } from '../lib/regions';
+  import { findEquivalents, matchLabel, sideBySidePicks } from '../lib/equivalents';
+  import { escapeHtml } from '../lib/html';
+  import { providerBadge, providerDisplayName, providerLabel } from '../lib/providers';
 
   // ---------------------------------------------------------------------------
   // State
@@ -529,46 +531,19 @@
       'object-storage': 'Object Storage Comparison',
     };
     if (titleEl) titleEl.textContent = INIT_TITLES[activeServiceCategory] ?? 'Comparison';
+    const initSearch = document.getElementById('search-input') as HTMLInputElement | null;
+    const INIT_PLACEHOLDERS: Record<string, string> = {
+      'block-storage':  'Search volumes (e.g. gp3, ssd, premium...)',
+      'databases':      'Search databases (e.g. mysql, postgres, db.r5...)',
+      'ai-ml':          'Search models (e.g. claude, gpt, gemini...)',
+      'object-storage': 'Search storage classes (e.g. standard, glacier...)',
+    };
+    if (initSearch && INIT_PLACEHOLDERS[activeServiceCategory]) initSearch.placeholder = INIT_PLACEHOLDERS[activeServiceCategory];
     if (commitmentToggle) commitmentToggle.style.display = 'none';
     const colToggleContainer = document.getElementById('col-toggle-container');
     if (colToggleContainer) colToggleContainer.style.display = 'none';
   })();
 
-  const COMING_SOON: Record<string, { icon: string; title: string; description: string; features: string[] }> = {
-    'block-storage': {
-      icon: '💾',
-      title: 'Block Storage Comparison — Coming Soon',
-      description: 'Compare managed block storage across AWS, Azure, GCP, OCI, and more.',
-      features: [
-        'EBS, Azure Managed Disks, GCP Persistent Disks, OCI Block Volumes',
-        '$/GiB/month by storage tier (SSD, HDD, premium)',
-        'IOPS and throughput limits at each price point',
-        'Snapshot and backup pricing',
-      ],
-    },
-    'databases': {
-      icon: '🗄️',
-      title: 'Managed Database Comparison — Coming Soon',
-      description: 'Compare managed relational and NoSQL database instance pricing.',
-      features: [
-        'AWS RDS, Azure SQL Database, Cloud SQL, OCI Autonomous DB',
-        'Multi-AZ / High-Availability premium costs',
-        'Storage-included vs. separately-billed instances',
-        '1-year and 3-year reserved instance discounts',
-      ],
-    },
-    'ai-ml': {
-      icon: '🤖',
-      title: 'AI / ML Compute Comparison — Coming Soon',
-      description: 'Compare instances optimized for AI training and inference.',
-      features: [
-        'SageMaker, Vertex AI, Azure ML, and bare-metal GPU options',
-        'GPU memory, model, and count per instance',
-        'Spot / preemptible pricing for training workloads',
-        'Inference-optimized vs. training-optimized tiers',
-      ],
-    },
-  };
 
   let allInstances: V3Instance[] = [];
   let filteredInstances: V3Instance[] = [];
@@ -579,8 +554,134 @@
   let currentSortField = 'priceUSD_hourly';
   let currentSortDir: 'asc' | 'desc' = 'asc';
   let searchTerm = '';
-  let activeCommitmentTerm: 'on-demand' | '1yr' | '3yr' = 'on-demand';
+  let activeCommitmentTerm: PricingTerm = 'on-demand';
   let activeRegions: string[] = [];
+
+  // Regional pricing: when regions are selected, each row is priced at the
+  // cheapest selected region it's offered in (see lib/region-prices).
+  const regionFiles = new Map<string, RegionPriceFile>(); // "provider:region"
+  let providerEntries: Map<string, V3ProviderEntry> | null = null;
+  let regionalPick = new Map<V3Instance, RegionalPick>();
+  // Spot mode: spot price files (data/regions-spot) and the per-row pick.
+  const spotFiles = new Map<string, RegionPriceFile>(); // "provider:region"
+  let spotPick = new Map<V3Instance, SpotPick>();
+  let regionalSeq = 0;
+  // Beyond this many selected regions (e.g. "All") rows keep headline prices,
+  // so ticking every region never downloads every region file.
+  const MAX_REGIONAL = 20;
+  const regionalRegions = () => (activeRegions.length <= MAX_REGIONAL ? activeRegions : []);
+
+  async function loadRegionalPrices(regions: string[]): Promise<void> {
+    if (!providerEntries) {
+      const idx = await loadIndex();
+      providerEntries = new Map(idx.providers.map((p) => [p.id, p]));
+    }
+    const jobs: Promise<void>[] = [];
+    for (const [pid, entry] of providerEntries) {
+      for (const r of regions) {
+        const k = `${pid}:${r}`;
+        if (!regionFiles.has(k) && hasRegionFile(entry, r)) {
+          // A failed file falls back to headline prices rather than blocking the table.
+          jobs.push(loadRegionPrices(pid, r).then((f) => { regionFiles.set(k, f); }, () => { regionFiles.set(k, {}); }));
+        }
+        // Spot files only in Spot mode; a failed one shows no spot price there.
+        if (activeCommitmentTerm === 'spot' && !spotFiles.has(k) && hasSpotFile(entry, r)) {
+          jobs.push(loadSpotPrices(pid, r).then((f) => { spotFiles.set(k, f); }, () => { spotFiles.set(k, {}); }));
+        }
+      }
+    }
+    await Promise.all(jobs);
+  }
+
+  function regionalReady(regions: string[]): boolean {
+    if (!providerEntries) return false;
+    for (const [pid, entry] of providerEntries) {
+      for (const r of regions) {
+        const k = `${pid}:${r}`;
+        if (hasRegionFile(entry, r) && !regionFiles.has(k)) return false;
+        if (activeCommitmentTerm === 'spot' && hasSpotFile(entry, r) && !spotFiles.has(k)) return false;
+      }
+    }
+    return true;
+  }
+
+  function computeRegionalPicks(regions: string[]) {
+    regionalPick = new Map();
+    spotPick = new Map();
+    if (regions.length) {
+      const fileFor = (pv: string, r: string) => regionFiles.get(`${pv}:${r}`);
+      for (const inst of allInstances) {
+        const pick = pickRegionalPrice(inst, regions, fileFor);
+        if (pick) regionalPick.set(inst, pick);
+      }
+      if (activeCommitmentTerm === 'spot') {
+        const spotFor = (pv: string, r: string) => spotFiles.get(`${pv}:${r}`);
+        for (const inst of allInstances) {
+          const hasFiles = providerHasSpotFiles(inst.provider);
+          if (!hasFiles && !inst.spotPriceUSD_hourly) continue;
+          const pick = pickRegionalSpot(inst, regions, hasFiles, spotFor, fileFor);
+          if (pick) spotPick.set(inst, pick);
+        }
+      }
+    }
+    updateRegionNote();
+  }
+
+  function providerHasSpotFiles(provider: string): boolean {
+    const sp = providerEntries?.get(provider)?.spotRegionPrices;
+    return sp === true || (Array.isArray(sp) && sp.length > 0);
+  }
+
+  /**
+   * Spot price for a row: the cheapest selected region with spot capacity when
+   * regions are selected (see computeRegionalPicks), else the headline price.
+   */
+  function spotPrice(inst: V3Instance): SpotPick | null {
+    return regionalRegions().length ? (spotPick.get(inst) ?? null) : headlineSpot(inst);
+  }
+
+  /** Apply a pricing term to the toggle, price header and savings column. */
+  function applyTermUI(term: PricingTerm) {
+    document.querySelectorAll<HTMLButtonElement>('.commitment-btn').forEach((b) => {
+      const on = b.dataset.term === term;
+      b.classList.toggle('commitment-active', on);
+      b.classList.toggle('text-gray-600', !on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (priceColHeader) {
+      priceColHeader.textContent =
+        term === 'on-demand' ? 'On-Demand/hr' :
+        term === '1yr'       ? '1-Yr Effective/hr' :
+        term === '3yr'       ? '3-Yr Effective/hr' : 'Spot/hr';
+    }
+    // Savings column only for commitments and spot (labelled for spot).
+    instancesTable?.classList.toggle('hide-col-savings', term === 'on-demand');
+    const savingsLabel = document.getElementById('savings-col-label');
+    if (savingsLabel) savingsLabel.textContent = term === 'spot' ? 'Spot saving' : 'Savings';
+    document.getElementById('savings-col-header')?.setAttribute('title', term === 'spot'
+      ? 'Spot discount vs the on-demand price of the same instance (same region)'
+      : 'Best savings % vs on-demand price for the selected commitment term (1yr or 3yr). Switch the pricing term above to see reserved pricing.');
+  }
+
+  function updateRegionNote() {
+    const note = document.getElementById('region-price-note');
+    if (!note) return;
+    if (!activeRegions.length) { note.classList.add('hidden'); note.textContent = ''; return; }
+    if (activeRegions.length > MAX_REGIONAL) {
+      note.textContent = `Showing each provider's primary-region prices. Select up to ${MAX_REGIONAL} regions (or pick a location) to see regional prices.`;
+      note.classList.remove('hidden');
+      return;
+    }
+    const where = activeRegions.length === 1
+      ? `in ${activeRegions[0]}`
+      : `at the cheapest of your ${activeRegions.length} selected regions (shown under each price)`;
+    note.textContent = activeCommitmentTerm === 'on-demand'
+      ? `On-demand prices ${where}.`
+      : activeCommitmentTerm === 'spot'
+        ? `Spot prices ${where}, compared with on-demand in the same region.`
+        : `Prices ${where}. Commitment rates are estimated by applying each instance's primary-region discount to the regional on-demand price.`;
+    note.classList.remove('hidden');
+  }
 
   const PROVIDER_PRIMARY: Record<string, string> = {
     aws: 'us-east-1', azure: 'eastus', gcp: 'us-central1',
@@ -684,57 +785,43 @@
   // ---------------------------------------------------------------------------
   document.querySelectorAll<HTMLButtonElement>('.commitment-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const term = btn.dataset.term as 'on-demand' | '1yr' | '3yr';
+      const term = btn.dataset.term as PricingTerm;
       if (term === activeCommitmentTerm) return;
 
-      document.querySelectorAll('.commitment-btn').forEach((b) => {
-        b.classList.remove('commitment-active');
-        b.classList.add('text-gray-600');
-      });
-      btn.classList.add('commitment-active');
-      btn.classList.remove('text-gray-600');
-
       activeCommitmentTerm = term;
+      applyTermUI(term);
+      updateRegionNote();
 
-      if (priceColHeader) {
-        priceColHeader.textContent =
-          term === 'on-demand' ? 'On-Demand/hr' :
-          term === '1yr'       ? '1-Yr Effective/hr' : '3-Yr Effective/hr';
-      }
-
-      // Show savings column only for commitment terms
-      if (term === 'on-demand') {
-        instancesTable?.classList.add('hide-col-savings');
-      } else {
-        instancesTable?.classList.remove('hide-col-savings');
-      }
-
+      // Go through the filter panel so the term lands in the URL (?term=)
+      // and Spot mode can load regional spot files before rendering.
       const radio = document.querySelector<HTMLInputElement>(`input[name="commitmentTerm"][value="${term}"]`);
-      if (radio) radio.checked = true;
-
-      sortAndRender();
+      if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change'));
+      } else if (lastComputeFilters) {
+        window.dispatchEvent(new CustomEvent('filtersChanged', { detail: { ...(lastComputeFilters as Record<string, unknown>), commitmentTerm: term } }));
+      } else {
+        sortAndRender();
+      }
     });
   });
 
   // ---------------------------------------------------------------------------
   // Service category helpers
   // ---------------------------------------------------------------------------
+  /** Shown when a category's pricing can't be loaded (no data file or a fetch error). */
   function showComingSoon(category: string) {
-    const data = COMING_SOON[category];
-    if (!data) return;
-
     const csDiv  = document.getElementById('service-coming-soon')!;
     const icon   = document.getElementById('cs-icon')!;
     const title  = document.getElementById('cs-title')!;
     const desc   = document.getElementById('cs-desc')!;
     const feats  = document.getElementById('cs-features')!;
 
-    icon.textContent  = data.icon;
-    title.textContent = data.title;
-    desc.textContent  = data.description;
-    feats.innerHTML   = data.features
-      .map((f) => `<li class="flex items-start gap-2"><span class="mt-0.5 text-primary-500 shrink-0">✓</span><span>${f}</span></li>`)
-      .join('');
+    icon.textContent  = '⚠️';
+    title.textContent = `Couldn't load ${(CATEGORY_TITLES[category] ?? 'this').replace(/ Comparison$/, '').toLowerCase()} pricing`;
+    desc.textContent  = 'Please refresh the page or try again in a moment. If it keeps happening, let us know via the Feedback link below.';
+    feats.innerHTML   = '';
+    csDiv.setAttribute('role', 'alert');
 
     tableLoading.classList.add('hidden');
     tableWrapper.classList.add('hidden');
@@ -773,6 +860,22 @@
     if (resultCount) resultCount.textContent = 'Loading...';
   });
 
+  // Lower-cased search text per instance, computed once (regions can be long).
+  const haystackCache = new WeakMap<V3Instance, string>();
+  function searchHaystack(inst: V3Instance): string {
+    let h = haystackCache.get(inst);
+    if (h === undefined) {
+      h = `${inst.instanceType} ${inst.provider} ${inst.family} ${inst.architecture} ${inst.operatingSystem ?? ''} ${(inst.regions ?? []).join(' ')}`.toLowerCase();
+      haystackCache.set(inst, h);
+    }
+    return h;
+  }
+
+  // Latest compute filters from the panel. They can arrive before the data
+  // (defaults, or ?providers=/?gpu=/?arch= deep links), so they're replayed
+  // once the data is loaded instead of being overwritten by an unfiltered render.
+  let lastComputeFilters: unknown = null;
+
   window.addEventListener('dataLoaded', (event: Event) => {
     const { instances } = (event as CustomEvent<{ instances: V3Instance[] }>).detail;
     allInstances = instances;
@@ -783,6 +886,11 @@
       } else {
         showComingSoon(activeServiceCategory);
       }
+      return;
+    }
+
+    if (lastComputeFilters) {
+      window.dispatchEvent(new CustomEvent('filtersChanged', { detail: lastComputeFilters }));
       return;
     }
 
@@ -859,7 +967,7 @@
     const filters = (event as CustomEvent).detail as {
       providers: string[];
       families: { provider: string; family: string }[];
-      commitmentTerm: 'on-demand' | '1yr' | '3yr';
+      commitmentTerm: PricingTerm;
       architecture: string;
       operatingSystem: string;
       tenancy: string;
@@ -875,6 +983,9 @@
       sortDir?: 'asc' | 'desc';
     };
 
+    lastComputeFilters = filters;
+    if (allInstances.length === 0) return; // data not loaded yet: replayed on dataLoaded
+
     if (filters.sortField) {
       currentSortField = filters.sortField;
       currentSortDir   = filters.sortDir ?? 'asc';
@@ -883,28 +994,32 @@
 
     if (filters.commitmentTerm !== activeCommitmentTerm) {
       activeCommitmentTerm = filters.commitmentTerm;
-      document.querySelectorAll<HTMLButtonElement>('.commitment-btn').forEach((b) => {
-        b.classList.remove('commitment-active');
-        b.classList.add('text-gray-600');
-        if (b.dataset.term === filters.commitmentTerm) {
-          b.classList.add('commitment-active');
-          b.classList.remove('text-gray-600');
-        }
+      applyTermUI(filters.commitmentTerm);
+    }
+    // Spot mode needs the index (spot dates, which regions have spot files).
+    if (activeCommitmentTerm === 'spot' && !providerEntries) {
+      const replay = () => window.dispatchEvent(new CustomEvent('filtersChanged', { detail: filters }));
+      void loadIndex().then((idx) => {
+        providerEntries ??= new Map(idx.providers.map((p) => [p.id, p]));
+        replay();
+      }, () => {
+        providerEntries ??= new Map();
+        replay();
       });
-      if (priceColHeader) {
-        priceColHeader.textContent =
-          filters.commitmentTerm === 'on-demand' ? 'On-Demand/hr' :
-          filters.commitmentTerm === '1yr'        ? '1-Yr Effective/hr' : '3-Yr Effective/hr';
-      }
-
-      if (filters.commitmentTerm === 'on-demand') {
-        instancesTable?.classList.add('hide-col-savings');
-      } else {
-        instancesTable?.classList.remove('hide-col-savings');
-      }
+      return;
     }
 
     activeRegions = filters.regions ?? [];
+    const seq = ++regionalSeq;
+    const priced = regionalRegions();
+    if (priced.length && !regionalReady(priced)) {
+      if (resultCount) resultCount.textContent = 'Loading regional prices…';
+      void loadRegionalPrices(priced).then(() => {
+        if (seq === regionalSeq) window.dispatchEvent(new CustomEvent('filtersChanged', { detail: filters }));
+      });
+      return;
+    }
+    computeRegionalPicks(priced);
 
     panelFilteredInstances = allInstances.filter((inst) => {
       if (filters.providers.length && !filters.providers.includes(inst.provider)) return false;
@@ -940,11 +1055,7 @@
     });
 
     baseFilteredInstances = searchTerm
-      ? panelFilteredInstances.filter((inst) => {
-          const haystack =
-            `${inst.instanceType} ${inst.provider} ${inst.family} ${inst.architecture} ${inst.operatingSystem ?? ''} ${(inst.regions ?? []).join(' ')}`.toLowerCase();
-          return haystack.includes(searchTerm);
-        })
+      ? panelFilteredInstances.filter((inst) => searchHaystack(inst).includes(searchTerm))
       : [...panelFilteredInstances];
 
     currentPage = 1;
@@ -970,12 +1081,19 @@
   // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
-  function getEffectivePrice(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
-    if (term === 'on-demand') return inst.priceUSD_hourly ?? 0;
-    if (!inst.commitments?.length) return inst.priceUSD_hourly ?? 0;
+  function getEffectivePrice(inst: V3Instance, term: PricingTerm): number {
+    // No spot price = 0; such rows are hidden in Spot mode (sortAndRender).
+    if (term === 'spot') return spotPrice(inst)?.hourly ?? 0;
+    const headline = inst.priceUSD_hourly ?? 0;
+    const pick = regionalPick.get(inst);
+    const onDemand = pick ? pick.hourly : headline;
+    if (term === 'on-demand' || !inst.commitments?.length) return onDemand;
     const matches = inst.commitments.filter((c) => c.term === term);
-    if (!matches.length) return inst.priceUSD_hourly ?? 0;
-    return Math.min(...matches.map((c) => c.effectiveHourlyUSD));
+    if (!matches.length) return onDemand;
+    const committed = Math.min(...matches.map((c) => c.effectiveHourlyUSD));
+    // Commitments are published for the primary region; scale them to the
+    // selected region by the on-demand ratio (same % discount).
+    return pick && headline > 0 ? committed * (onDemand / headline) : committed;
   }
 
   function formatUSD(n: number | undefined | null, decimals = 4): string {
@@ -990,12 +1108,12 @@
     return `$${n.toFixed(4)}`;
   }
 
-  function pricePerVCPU(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+  function pricePerVCPU(inst: V3Instance, term: PricingTerm): number {
     if (!inst.vCPU || inst.vCPU === 0) return Infinity;
     return getEffectivePrice(inst, term) / inst.vCPU;
   }
 
-  function pricePerGiB(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+  function pricePerGiB(inst: V3Instance, term: PricingTerm): number {
     if (!inst.memoryGiB || inst.memoryGiB === 0) return Infinity;
     return getEffectivePrice(inst, term) / inst.memoryGiB;
   }
@@ -1041,17 +1159,22 @@
   function buildBadgeHtml(key: string): string {
     const badges: string[] = [];
     if (badgeBestValue.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 cursor-help whitespace-nowrap" title="Lowest $/vCPU/hr in current filtered results">Best Value</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-emerald-100 text-emerald-700 cursor-help whitespace-nowrap" title="Lowest $/vCPU/hr in current filtered results">Best Value</span>');
     if (badgeCheapest.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-blue-100 text-blue-700 cursor-help whitespace-nowrap" title="Lowest on-demand price/hr in current filtered results">Cheapest</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-blue-100 text-blue-700 cursor-help whitespace-nowrap" title="Lowest on-demand price/hr in current filtered results">Cheapest</span>');
     if (badgeBestMemory.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-purple-100 text-purple-700 cursor-help whitespace-nowrap" title="Lowest $/GiB RAM per hour in current filtered results">Best Memory/$/hr</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-purple-100 text-purple-700 cursor-help whitespace-nowrap" title="Lowest $/GiB RAM per hour in current filtered results">Best Memory/$/hr</span>');
     if (badgeMostRegions.has(key))
-      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold bg-yellow-100 text-yellow-700 cursor-help whitespace-nowrap" title="Available in the most regions in current filtered results">Most Regions</span>');
+      badges.push('<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold bg-yellow-100 text-yellow-700 cursor-help whitespace-nowrap" title="Available in the most regions in current filtered results">Most Regions</span>');
     return badges.join('');
   }
 
-  function bestSavings(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): string {
+  function bestSavings(inst: V3Instance, term: PricingTerm): string {
+    if (term === 'spot') {
+      const sp = spotPrice(inst);
+      const pct = sp ? spotSavingPct(sp.hourly, sp.onDemand) : null;
+      return pct != null && pct > 0 ? `${pct}%` : '-';
+    }
     if (term === 'on-demand' || !inst.commitments?.length) return '-';
     const matches = inst.commitments.filter((c) => c.term === term);
     if (!matches.length) return '-';
@@ -1059,23 +1182,51 @@
     return `${best.toFixed(0)}%`;
   }
 
+  /**
+   * Monthly cost shown in the table. On-demand uses the provider's own
+   * monthly price when it publishes one (Vultr/OVH cap monthly billing below
+   * hourly × 730); commitment rates are effective hourly × 730.
+   */
+  function monthlyPrice(inst: V3Instance, term: PricingTerm): number {
+    const pick = regionalPick.get(inst);
+    const regional = pick && pick.hourly !== inst.priceUSD_hourly;
+    if (term === 'on-demand' && inst.priceUSD_monthly > 0 && !regional) return inst.priceUSD_monthly;
+    return getEffectivePrice(inst, term) * 730;
+  }
+
+  /** Region the row is priced in, when regions are selected. */
+  function regionLine(inst: V3Instance): string {
+    const region = activeCommitmentTerm === 'spot'
+      ? (regionalRegions().length ? spotPick.get(inst)?.region : undefined)
+      : regionalPick.get(inst)?.region;
+    return region ? `<div class="text-[11px] font-normal text-gray-600 font-mono">${escapeHtml(region)}</div>` : '';
+  }
+
   function providerColor(provider: string): string {
-    const map: Record<string, string> = {
-      aws:      'bg-amber-100 text-amber-800',
-      azure:    'bg-blue-100 text-blue-800',
-      gcp:      'bg-green-100 text-green-800',
-      oci:      'bg-red-100 text-red-700',
-      ovh:      'bg-indigo-100 text-indigo-800',
-      scaleway: 'bg-purple-100 text-purple-800',
-      vultr:    'bg-cyan-100 text-cyan-800',
-      vast:     'bg-pink-100 text-pink-800',
-    };
-    return map[provider] ?? 'bg-gray-100 text-gray-700';
+    return providerBadge(provider);
   }
 
   // ---------------------------------------------------------------------------
   // Price heatmap — continuous HSL sweep: green (cheapest) → yellow → orange (most expensive)
   // ---------------------------------------------------------------------------
+  /**
+   * Heat colour for t in [0, 1] (0 = cheapest). Light theme: pastel cells with
+   * dark text; dark theme: deep cells with light text (each at least 5:1).
+   * Reads the theme the same way BaseLayout's toggle does (data-theme).
+   */
+  function heatColours(t: number): { bg: string; fg: string } {
+    const hue = Math.round(130 - t * 102);
+    return document.documentElement.getAttribute('data-theme') === 'dark'
+      ? { bg: `hsl(${hue},45%,28%)`, fg: '#f1f5f9' }
+      : { bg: `hsl(${hue},62%,72%)`, fg: '#1f2937' };
+  }
+
+  // Re-colour the heat cells when the theme is toggled.
+  new MutationObserver(() => {
+    applyPriceHeatmap();
+    if (activeServiceCategory !== 'compute' && document.getElementById('products-tbody')?.children.length) renderProductsPage();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   function applyPriceHeatmap() {
     const rows = Array.from(tableBody.querySelectorAll<HTMLTableRowElement>('tr.instance-row'));
     if (rows.length < 3) return;
@@ -1099,10 +1250,29 @@
 
       const t = (n - min) / (max - min); // 0 = cheapest, 1 = most expensive
       // Hue: 130° (green) → 28° (orange), sweeping through yellow at 65°
-      const hue = Math.round(130 - t * 102);
-      cell.style.backgroundColor = `hsl(${hue}, 62%, 72%)`;
-      cell.style.color = '#1f2937'; // force dark text regardless of color scheme
+      const heat = heatColours(t);
+      cell.style.backgroundColor = heat.bg;
+      cell.style.color = heat.fg;
     });
+  }
+
+  /** Spot-mode note: interruption caveat, data dates and how many rows are hidden. */
+  function spotNote(hiddenCount: number): string {
+    const withSpot = [...(providerEntries?.values() ?? [])].filter((p) => p.spotCount);
+    const dates = withSpot
+      .map((p) => {
+        const asOf = formatAsOf(p.spotAsOf);
+        return asOf ? `${providerLabel(p.id)} as of ${asOf}` : providerLabel(p.id);
+      })
+      .join(', ');
+    let text = 'Spot capacity can be interrupted by the provider at short notice, and spot prices change frequently'
+      + (dates ? ` (${dates}).` : '.');
+    if (hiddenCount > 0) {
+      const n = hiddenCount.toLocaleString('en-US');
+      text += ` ${n} instance${hiddenCount === 1 ? '' : 's'} without a spot price ${hiddenCount === 1 ? 'is' : 'are'} hidden`
+        + (withSpot.length ? ` (spot prices: ${withSpot.map((p) => providerLabel(p.id)).join(', ')}).` : '.');
+    }
+    return text;
   }
 
   // ---------------------------------------------------------------------------
@@ -1111,14 +1281,36 @@
   function sortAndRender() {
     const termFiltered = activeCommitmentTerm === 'on-demand'
       ? baseFilteredInstances
-      : baseFilteredInstances.filter(inst => inst.commitments?.some(c => c.term === activeCommitmentTerm));
+      : activeCommitmentTerm === 'spot'
+        ? baseFilteredInstances.filter((inst) => spotPrice(inst) != null)
+        : baseFilteredInstances.filter(inst => inst.commitments?.some(c => c.term === activeCommitmentTerm));
+
+    // Say which providers a 1-yr/3-yr term hides instead of dropping them silently.
+    const termNote = document.getElementById('term-note');
+    if (termNote && activeCommitmentTerm === 'spot') {
+      termNote.textContent = spotNote(baseFilteredInstances.length - termFiltered.length);
+      termNote.classList.remove('hidden');
+    } else if (termNote) {
+      const shown = new Set(termFiltered.map((i) => i.provider));
+      const hidden = [...new Set(baseFilteredInstances.map((i) => i.provider))].filter((p) => !shown.has(p));
+      if (activeCommitmentTerm !== 'on-demand' && hidden.length) {
+        const term = activeCommitmentTerm === '1yr' ? '1-year' : '3-year';
+        termNote.textContent = `Not shown: ${hidden.map(providerLabel).join(', ')} — no public ${term} commitment pricing. Switch to On-Demand to include them.`;
+        termNote.classList.remove('hidden');
+      } else {
+        termNote.classList.add('hidden');
+      }
+    }
 
     const sorted = [...termFiltered].sort((a, b) => {
       let av: number | string = 0;
       let bv: number | string = 0;
-      if (currentSortField === 'priceUSD_hourly' || currentSortField === 'priceUSD_monthly') {
+      if (currentSortField === 'priceUSD_hourly') {
         av = getEffectivePrice(a, activeCommitmentTerm);
         bv = getEffectivePrice(b, activeCommitmentTerm);
+      } else if (currentSortField === 'priceUSD_monthly') {
+        av = monthlyPrice(a, activeCommitmentTerm);
+        bv = monthlyPrice(b, activeCommitmentTerm);
       } else if (currentSortField === 'pricePerVCPU') {
         av = pricePerVCPU(a, activeCommitmentTerm);
         bv = pricePerVCPU(b, activeCommitmentTerm);
@@ -1145,6 +1337,10 @@
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
+  // Matches the `sm` breakpoint that swaps the card list for the table.
+  const tableLayoutMQ = window.matchMedia('(min-width: 640px)');
+  tableLayoutMQ.addEventListener('change', () => { if (allInstances.length) renderPage(); });
+
   function renderPage() {
     const total = filteredInstances.length;
     const effectivePageSize = isFinite(pageSize) ? pageSize : total;
@@ -1182,17 +1378,17 @@
     if (prevPageBtn) prevPageBtn.disabled = currentPage === 1;
     if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
 
-    // Table rows (desktop)
-    const fragment = document.createDocumentFragment();
-    slice.forEach((inst, i) => fragment.appendChild(buildRow(inst, i + 1)));
+    // Build only the layout that's visible: table rows at >= 640px, cards
+    // below. Building both doubled the DOM on every render.
     tableBody.innerHTML = '';
-    tableBody.appendChild(fragment);
-
-    // Mobile cards
-    if (mobileCards) {
+    if (mobileCards) mobileCards.innerHTML = '';
+    if (tableLayoutMQ.matches) {
+      const fragment = document.createDocumentFragment();
+      slice.forEach((inst, i) => fragment.appendChild(buildRow(inst, i + 1)));
+      tableBody.appendChild(fragment);
+    } else if (mobileCards) {
       const cardFrag = document.createDocumentFragment();
       slice.forEach((inst, i) => cardFrag.appendChild(buildCard(inst, i % 2 === 0)));
-      mobileCards.innerHTML = '';
       mobileCards.appendChild(cardFrag);
     }
 
@@ -1212,7 +1408,7 @@
     const effectivePrice = getEffectivePrice(inst, activeCommitmentTerm);
     const savings        = bestSavings(inst, activeCommitmentTerm);
     const regionCount    = inst.regions?.length ?? 0;
-    const gpuText        = inst.gpu ? `${inst.gpu.count}× ${inst.gpu.type}` : '—';
+    const gpuText        = inst.gpu ? `${inst.gpu.count}× ${escapeHtml(inst.gpu.type)}` : '—';
     const pvcpu          = pricePerVCPU(inst, activeCommitmentTerm);
     const pgib           = pricePerGiB(inst, activeCommitmentTerm);
 
@@ -1222,15 +1418,16 @@
 
     const instOS     = inst.operatingSystem ?? 'Linux';
     const instKey    = `${inst.provider}:${inst.instanceType}:${instOS}`;
-    const isSelected = selectedInstances.has(instKey);
+    const selKey     = selectionKey(inst);
+    const isSelected = selectedInstances.has(selKey);
     const isFull     = selectedInstances.size >= MAX_COMPARE;
     const badgeHtml  = buildBadgeHtml(instKey);
     const osBadgeHtml = instOS !== 'Linux'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${instOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${instOS}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${instOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${instOS}</span>`
       : '';
     const instTenancy = inst.tenancy ?? 'shared';
     const tenancyBadgeHtml = instTenancy !== 'shared'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${instTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${instTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${instTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${instTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
       : '';
 
     tr.innerHTML = `
@@ -1238,10 +1435,11 @@
         <button class="expand-btn p-1.5 rounded-md text-gray-400 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors"
           title="Show instance details"
           data-provider="${inst.provider}"
-          data-instance="${inst.instanceType}"
+          data-instance="${escapeHtml(inst.instanceType)}"
           data-os="${instOS}"
           data-tenancy="${inst.tenancy ?? 'shared'}"
-          aria-label="Expand ${inst.instanceType} details">
+          aria-expanded="false"
+          aria-label="Expand ${escapeHtml(inst.instanceType)} details">
           <svg class="w-4 h-4 expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
           </svg>
@@ -1249,16 +1447,16 @@
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap">
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(inst.provider)}">
-          ${inst.provider.toUpperCase()}
+          ${escapeHtml(providerLabel(inst.provider))}
         </span>
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap">
         <div class="flex items-center gap-1.5">
-          <div class="max-w-48 truncate text-sm font-medium text-gray-900 font-mono" title="${inst.instanceType}">${inst.instanceType}</div>
+          <div class="max-w-48 truncate text-sm font-medium text-gray-900 font-mono" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</div>
           ${osBadgeHtml}
           ${tenancyBadgeHtml}
         </div>
-        <div class="text-xs text-gray-600 mt-0.5">${inst.family}</div>
+        <div class="text-xs text-gray-600 mt-0.5">${escapeHtml(inst.family)}</div>
         ${badgeHtml ? `<div class="flex flex-wrap gap-1 mt-0.5">${badgeHtml}</div>` : ''}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 tabular-nums">${inst.vCPU ?? '—'}</td>
@@ -1271,10 +1469,10 @@
         </span>
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm font-semibold text-gray-900 tabular-nums font-mono transition-colors duration-200" data-price-heat>
-        ${formatUSD(effectivePrice)}
+        ${formatUSD(effectivePrice)}${regionLine(inst)}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono" data-col="monthly">
-        ${formatUSD(effectivePrice * 730, 2)}
+        ${formatUSD(monthlyPrice(inst, activeCommitmentTerm), 2)}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap" data-col="savings">${savingsHtml}</td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono">
@@ -1283,17 +1481,19 @@
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono" data-col="pricePerGiB">
         ${isFinite(pgib) ? formatSmall(pgib) : '—'}
       </td>
-      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-500" data-col="regions">
+      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-600" data-col="regions">
         ${regionCount > 0 ? `${regionCount} region${regionCount !== 1 ? 's' : ''}` : '—'}
       </td>
-      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-500" data-col="gpu">${gpuText}</td>
-      <td class="px-3 py-2.5 text-center">
+      <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-600" data-col="gpu">${gpuText}</td>
+      <td class="px-1 py-1 text-center">
+        <label class="inline-flex h-8 w-8 items-center justify-center cursor-pointer" title="Add to compare (up to ${MAX_COMPARE})">
         <input type="checkbox"
           class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
-          data-key="${inst.provider}:${inst.instanceType}"
+          data-key="${escapeHtml(selKey)}"
           ${isSelected ? 'checked' : ''}
           ${!isSelected && isFull ? 'disabled' : ''}
-          title="Add to compare (up to ${MAX_COMPARE})" />
+          aria-label="Add ${escapeHtml(inst.instanceType)} (${escapeHtml(providerLabel(inst.provider))}) to comparison" />
+        </label>
       </td>
     `;
     return tr;
@@ -1310,28 +1510,29 @@
     const savings        = bestSavings(inst, activeCommitmentTerm);
     const cardOS         = inst.operatingSystem ?? 'Linux';
     const cardKey        = `${inst.provider}:${inst.instanceType}:${cardOS}`;
-    const isSelected     = selectedInstances.has(cardKey);
+    const cardSelKey     = selectionKey(inst);
+    const isSelected     = selectedInstances.has(cardSelKey);
     const isFull         = selectedInstances.size >= MAX_COMPARE;
     const cardBadgeHtml  = buildBadgeHtml(cardKey);
     const cardOsBadge    = cardOS !== 'Linux'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${cardOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${cardOS}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${cardOS === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' : 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300'}">${cardOS}</span>`
       : '';
     const cardTenancy = inst.tenancy ?? 'shared';
     const cardTenancyBadge = cardTenancy !== 'shared'
-      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[10px] font-semibold ${cardTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${cardTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
+      ? `<span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${cardTenancy === 'host' ? 'bg-purple-50 text-purple-700 dark:bg-purple-400/20 dark:text-purple-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-300'}">${cardTenancy === 'host' ? 'Host' : 'Dedicated'}</span>`
       : '';
 
     div.innerHTML = `
       <div class="flex items-start justify-between gap-3">
         <div class="flex-1 min-w-0">
           <div class="flex items-center flex-wrap gap-1.5 mb-1.5">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(inst.provider)}">${inst.provider.toUpperCase()}</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(inst.provider)}">${escapeHtml(providerLabel(inst.provider))}</span>
             ${cardOsBadge}
             ${cardTenancyBadge}
-            ${savings !== '-' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-100 text-green-800">Save ${savings}</span>` : ''}
+            ${savings !== '-' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-green-100 text-green-800">Save ${savings}</span>` : ''}
           </div>
-          <div class="font-medium text-sm text-gray-900 font-mono truncate" title="${inst.instanceType}">${inst.instanceType}</div>
-          <div class="text-xs text-gray-600 mt-0.5">${inst.family}</div>
+          <div class="font-medium text-sm text-gray-900 font-mono truncate" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</div>
+          <div class="text-xs text-gray-600 mt-0.5">${escapeHtml(inst.family)}</div>
           ${cardBadgeHtml ? `<div class="flex flex-wrap gap-1 mt-1">${cardBadgeHtml}</div>` : ''}
           <div class="flex flex-wrap items-center gap-3 mt-2 text-sm">
             <span class="text-gray-700"><span class="text-[11px] text-gray-400 mr-0.5">vCPU</span>${inst.vCPU ?? '—'}</span>
@@ -1341,27 +1542,30 @@
         </div>
         <div class="flex flex-col items-end gap-2 shrink-0">
           <div class="text-right">
-            <div class="text-base font-bold text-gray-900 tabular-nums leading-tight">${formatUSD(effectivePrice)}</div>
+            <div class="text-base font-bold text-gray-900 tabular-nums leading-tight">${formatUSD(effectivePrice)}</div>${regionLine(inst)}
             <div class="text-[11px] text-gray-400">/hr</div>
           </div>
           <div class="flex items-center gap-2">
             <button class="expand-btn p-1.5 rounded-md text-gray-400 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors"
               title="Show instance details"
               data-provider="${inst.provider}"
-              data-instance="${inst.instanceType}"
+              data-instance="${escapeHtml(inst.instanceType)}"
               data-os="${cardOS}"
               data-tenancy="${inst.tenancy ?? 'shared'}"
-              aria-label="Expand ${inst.instanceType} details">
+              aria-expanded="false"
+          aria-label="Expand ${escapeHtml(inst.instanceType)} details">
               <svg class="w-4 h-4 expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path class="expand-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
               </svg>
             </button>
+            <label class="inline-flex h-8 w-8 items-center justify-center cursor-pointer" title="Add to compare (up to ${MAX_COMPARE})">
             <input type="checkbox"
               class="select-row-check h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
-              data-key="${cardKey}"
+              data-key="${escapeHtml(cardSelKey)}"
               ${isSelected ? 'checked' : ''}
               ${!isSelected && isFull ? 'disabled' : ''}
-              title="Add to compare (up to ${MAX_COMPARE})" />
+              aria-label="Add ${escapeHtml(inst.instanceType)} (${escapeHtml(providerLabel(inst.provider))}) to comparison" />
+            </label>
           </div>
         </div>
       </div>
@@ -1372,22 +1576,18 @@
   // ---------------------------------------------------------------------------
   // Row expand — desktop table
   // ---------------------------------------------------------------------------
-  let equivalentsData: Record<string, EquivRecord> | null = null;
 
-  async function loadEquivalents(): Promise<Record<string, EquivRecord>> {
-    if (equivalentsData) return equivalentsData;
-    try {
-      const res = await fetch('/data/equivalents.json');
-      if (res.ok) equivalentsData = await res.json() as Record<string, EquivRecord>;
-    } catch {
-      equivalentsData = {};
-    }
-    return equivalentsData ?? {};
+  /** Reflect expander state for assistive tech (label + aria-expanded). */
+  function setExpanded(btn: HTMLButtonElement, open: boolean) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${btn.dataset.instance ?? ''} details`);
+    const p = btn.querySelector('.expand-path');
+    if (p) p.setAttribute('d', open ? 'M19 9l-7 7-7-7' : 'M9 5l7 7-7 7');
   }
 
   tableBody.addEventListener('click', async (e: MouseEvent) => {
     const btn = (e.target as Element).closest('.expand-btn') as HTMLButtonElement | null;
-    if (!btn) return;
+    if (!btn || btn.dataset.busy) return;
 
     const provider   = btn.dataset.provider!;
     const instanceId = btn.dataset.instance!;
@@ -1396,21 +1596,22 @@
     const existingDetail = tr.nextElementSibling;
     if (existingDetail?.classList.contains('detail-row')) {
       existingDetail.remove();
-      const path = btn.querySelector('.expand-path');
-      if (path) path.setAttribute('d', 'M9 5l7 7-7 7');
+      setExpanded(btn, false);
       return;
     }
 
-    const path = btn.querySelector('.expand-path');
-    if (path) path.setAttribute('d', 'M19 9l-7 7-7-7');
-    btn.disabled = true;
+    setExpanded(btn, true);
+    // A busy flag rather than `disabled`: disabling the focused button would
+    // drop keyboard focus to <body>.
+    btn.dataset.busy = '1';
+    btn.setAttribute('aria-busy', 'true');
 
     const detailRow = document.createElement('tr');
     detailRow.className = 'detail-row bg-slate-50';
     detailRow.innerHTML = `
       <td></td>
       <td colspan="20" class="px-6 py-4">
-        <div class="detail-content text-sm text-gray-500 italic">Loading detail...</div>
+        <div class="detail-content text-sm text-gray-500 italic" aria-live="polite">Loading detail...</div>
       </td>
     `;
     tr.insertAdjacentElement('afterend', detailRow);
@@ -1418,19 +1619,17 @@
     const rowOS  = btn.dataset.os ?? 'Linux';
     const rowTenancy = btn.dataset.tenancy ?? 'shared';
     try {
-      const [detail, equivMap] = await Promise.all([
-        loadInstance(provider, instanceId, rowOS, rowTenancy) as Promise<V3InstanceFile>,
-        loadEquivalents(),
-      ]);
+      const detail = await loadInstance(provider, instanceId, rowOS, rowTenancy) as V3InstanceFile;
       const defaultRegion = activeRegions.length > 0
         ? activeRegions[0]
         : PROVIDER_PRIMARY[provider] ?? 'us-east-1';
-      renderDetail(detailRow.querySelector('.detail-content') as HTMLElement, detail, equivMap, rowOS, defaultRegion, activeRegions);
+      renderDetail(detailRow.querySelector('.detail-content') as HTMLElement, detail, rowOS, defaultRegion, activeRegions);
     } catch (err) {
       const dc = detailRow.querySelector('.detail-content') as HTMLElement;
       if (dc) dc.textContent = `Failed to load detail: ${err}`;
     } finally {
-      btn.disabled = false;
+      delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy');
     }
   });
 
@@ -1439,7 +1638,7 @@
   // ---------------------------------------------------------------------------
   mobileCards?.addEventListener('click', async (e: MouseEvent) => {
     const btn = (e.target as Element).closest('.expand-btn') as HTMLButtonElement | null;
-    if (!btn) return;
+    if (!btn || btn.dataset.busy) return;
 
     const provider   = btn.dataset.provider!;
     const instanceId = btn.dataset.instance!;
@@ -1449,36 +1648,35 @@
     const existingDetail = card.nextElementSibling;
     if (existingDetail?.classList.contains('card-detail')) {
       existingDetail.remove();
-      const path = btn.querySelector('.expand-path');
-      if (path) path.setAttribute('d', 'M9 5l7 7-7 7');
+      setExpanded(btn, false);
       return;
     }
 
-    const path = btn.querySelector('.expand-path');
-    if (path) path.setAttribute('d', 'M19 9l-7 7-7-7');
-    btn.disabled = true;
+    setExpanded(btn, true);
+    // A busy flag rather than `disabled`: disabling the focused button would
+    // drop keyboard focus to <body>.
+    btn.dataset.busy = '1';
+    btn.setAttribute('aria-busy', 'true');
 
     const detailDiv = document.createElement('div');
     detailDiv.className = 'card-detail bg-slate-50 border-t border-gray-200 px-4 py-4';
-    detailDiv.innerHTML = '<div class="detail-content text-sm text-gray-500 italic">Loading detail...</div>';
+    detailDiv.innerHTML = '<div class="detail-content text-sm text-gray-500 italic" aria-live="polite">Loading detail...</div>';
     card.insertAdjacentElement('afterend', detailDiv);
 
     const cardBtnOS      = btn.dataset.os ?? 'Linux';
     const cardBtnTenancy = btn.dataset.tenancy ?? 'shared';
     try {
-      const [detail, equivMap] = await Promise.all([
-        loadInstance(provider, instanceId, cardBtnOS, cardBtnTenancy) as Promise<V3InstanceFile>,
-        loadEquivalents(),
-      ]);
+      const detail = await loadInstance(provider, instanceId, cardBtnOS, cardBtnTenancy) as V3InstanceFile;
       const defaultRegion = activeRegions.length > 0
         ? activeRegions[0]
         : PROVIDER_PRIMARY[provider] ?? 'us-east-1';
-      renderDetail(detailDiv.querySelector('.detail-content') as HTMLElement, detail, equivMap, cardBtnOS, defaultRegion, activeRegions);
+      renderDetail(detailDiv.querySelector('.detail-content') as HTMLElement, detail, cardBtnOS, defaultRegion, activeRegions);
     } catch (err) {
       const dc = detailDiv.querySelector('.detail-content') as HTMLElement;
       if (dc) dc.textContent = `Failed to load detail: ${err}`;
     } finally {
-      btn.disabled = false;
+      delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy');
     }
   });
 
@@ -1498,12 +1696,18 @@
     handleSelectChange(checkbox);
   });
 
+  /** Compare-selection key: one variant = provider + type + OS + tenancy. */
+  function selectionKey(inst: V3Instance): string {
+    return `${inst.provider}:${inst.instanceType}:${inst.operatingSystem ?? 'Linux'}:${inst.tenancy ?? 'shared'}`;
+  }
+
   function handleSelectChange(checkbox: HTMLInputElement) {
     const key = checkbox.dataset.key!;
     const parts = key.split(':');
     const provider     = parts[0];
     const instanceType = parts[1];
     const keyOS        = parts[2] ?? 'Linux';
+    const keyTenancy   = parts[3] ?? 'shared';
 
     if (checkbox.checked) {
       if (selectedInstances.size >= MAX_COMPARE) {
@@ -1513,7 +1717,8 @@
       const inst = allInstances.find((i) =>
         i.provider === provider &&
         i.instanceType === instanceType &&
-        (i.operatingSystem ?? 'Linux') === keyOS
+        (i.operatingSystem ?? 'Linux') === keyOS &&
+        (i.tenancy ?? 'shared') === keyTenancy
       );
       if (inst) selectedInstances.set(key, inst);
     } else {
@@ -1565,6 +1770,7 @@
       bar.classList.add('translate-y-full');
       bar.classList.remove('translate-y-0');
       bar.setAttribute('aria-hidden', 'true');
+      bar.inert = true; // off-screen: keep its links/buttons out of the tab order
       tableWrapper.style.paddingBottom = '';
       return;
     }
@@ -1572,17 +1778,18 @@
     bar.classList.remove('translate-y-full');
     bar.classList.add('translate-y-0');
     bar.setAttribute('aria-hidden', 'false');
+    bar.inert = false;
     tableWrapper.style.paddingBottom = `${bar.offsetHeight}px`;
 
     if (chipsEl) {
       chipsEl.innerHTML = '';
       selectedInstances.forEach((inst, key) => {
         const chip = document.createElement('span');
-        chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium';
+        chip.className = 'inline-flex shrink-0 items-center gap-1 pl-2 bg-gray-100 text-gray-700 rounded text-xs font-medium whitespace-nowrap';
         chip.innerHTML = `
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${providerColor(inst.provider)}">${inst.provider.toUpperCase()}</span>
-          <span class="font-mono text-gray-800">${inst.instanceType}</span>
-          <button class="remove-chip ml-0.5 text-gray-400 hover:text-red-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 focus-visible:rounded leading-none" data-key="${key}" aria-label="Remove ${inst.instanceType} from comparison">×</button>
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${providerColor(inst.provider)}">${escapeHtml(providerLabel(inst.provider))}</span>
+          <span class="font-mono text-gray-800 max-w-[10rem] truncate" title="${escapeHtml(inst.instanceType)}">${escapeHtml(inst.instanceType)}</span>
+          <button class="remove-chip inline-flex h-6 w-6 items-center justify-center text-gray-600 hover:text-red-600 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 rounded leading-none" data-key="${escapeHtml(key)}" aria-label="Remove ${escapeHtml(inst.instanceType)} from comparison">×</button>
         `;
         chipsEl.appendChild(chip);
       });
@@ -1592,7 +1799,7 @@
           const k = btn.dataset.key!;
           selectedInstances.delete(k);
           [tableBody, mobileCards].forEach((container) => {
-            const cb = container?.querySelector<HTMLInputElement>(`.select-row-check[data-key="${k}"]`);
+            const cb = container?.querySelector<HTMLInputElement>(`.select-row-check[data-key="${CSS.escape(k)}"]`);
             if (cb) { cb.checked = false; cb.disabled = false; }
           });
           updateCompareBar();
@@ -1637,7 +1844,10 @@
   // ---------------------------------------------------------------------------
   // Render detail (shared by table row and mobile card)
   // ---------------------------------------------------------------------------
-  function renderDetail(container: HTMLElement, detail: V3InstanceFile, equivMap: Record<string, EquivRecord>, currentOS = 'Linux', comparisonRegion = 'us-east-1', availableRegions: string[] = []) {
+  function renderDetail(container: HTMLElement, detail: V3InstanceFile, currentOS = 'Linux', comparisonRegion = 'us-east-1', availableRegions: string[] = []) {
+    // The container is the "Loading detail..." placeholder; drop its muted
+    // italic styling so the rendered detail isn't grey italic text.
+    container.classList.remove('italic', 'text-gray-500');
     const fmt    = (n: number | undefined | null, d = 4) => (n != null && !isNaN(n) ? `$${n.toFixed(d)}` : '—');
     const fmtPct = (n: number | undefined | null, d = 1) => (n != null && !isNaN(n) ? `${n.toFixed(d)}%` : '—');
 
@@ -1658,6 +1868,17 @@
       `)
       .join('');
 
+    // Spot price (headline region, like the on-demand price above it).
+    const spotHourly = detail.spotPriceUSD_hourly;
+    const spotPct = spotSavingPct(spotHourly, detail.priceUSD_hourly);
+    const spotAsOf = formatAsOf(providerEntries?.get(detail.provider)?.spotAsOf);
+    const spotRowHtml = spotHourly && spotHourly > 0
+      ? `<tr><td class="pr-4 py-0.5 text-gray-500 align-top">Spot</td><td class="text-gray-800">
+          <span class="font-medium">${fmt(spotHourly)}/hr</span>${spotPct != null && spotPct > 0 ? ` <span class="text-green-700">(save ${spotPct}%)</span>` : ''}
+          <div class="text-[11px] text-gray-500">Interruptible; price changes frequently${spotAsOf ? ` (as of ${spotAsOf})` : ''}</div>
+        </td></tr>`
+      : '';
+
     const availableTerms = new Set((detail.commitments ?? []).map(c => c.term));
     const commitmentNote = (detail.commitments?.length ?? 0) > 0 && !availableTerms.has('3yr')
       ? '<p class="text-[11px] text-amber-700 mt-1.5">Only 1-year reservations are available for this instance type.</p>'
@@ -1670,13 +1891,32 @@
           .sort((a, b) => a[1].priceUSD_hourly - b[1].priceUSD_hourly) // cheapest first
       : [];
 
-    const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => `
-      <tr class="border-b border-gray-100">
-        <td class="pr-4 py-1 font-medium text-gray-700">${region}</td>
-        <td class="pr-4 py-1 text-gray-900">${fmt(pricing.priceUSD_hourly)}/hr</td>
+    const cheapestRegional = allRegionEntries[0]?.[1].priceUSD_hourly ?? 0;
+    // Sub-cent prices get 5 decimals so close regional prices stay distinguishable.
+    const hourlyText = (n: number) => n.toFixed(n < 0.01 ? 5 : 4);
+    const mkRegionRow = ([region, pricing]: [string, { priceUSD_hourly: number; priceUSD_monthly: number }]) => {
+      const kind = regionKind(detail.provider, region);
+      const badge = kind
+        ? ` <span class="region-kind region-kind-${kind} ml-1 px-1 rounded text-[11px] font-medium whitespace-nowrap" title="${escapeHtml(REGION_KIND_TITLE[kind])}">${REGION_KIND_LABEL[kind]}</span>`
+        : '';
+      // Compare the prices as displayed, so the % always agrees with the
+      // Hourly column (e.g. a CNY-converted $0.002769 vs $0.0028).
+      const shown = Number(hourlyText(pricing.priceUSD_hourly));
+      const base = Number(hourlyText(cheapestRegional));
+      const pct = base > 0 ? Math.round((shown / base - 1) * 100) : 0;
+      const vs = shown === base
+        ? '<span class="text-emerald-700">cheapest</span>'
+        : pct === 0 ? '+&lt;1%' : `+${pct}%`;
+      const picked = activeRegions.includes(region);
+      return `
+      <tr class="border-b border-gray-100${picked ? ' bg-primary-50' : ''}">
+        <td class="pr-4 py-1 font-medium text-gray-700 whitespace-nowrap"><span class="font-mono">${escapeHtml(region)}</span>${badge}${picked ? ' <span class="sr-only">(selected)</span>' : ''}</td>
+        <td class="pr-4 py-1 text-gray-900">$${hourlyText(pricing.priceUSD_hourly)}/hr</td>
         <td class="pr-4 py-1 text-gray-600">${fmt(pricing.priceUSD_monthly, 2)}/mo</td>
+        <td class="py-1 text-gray-600 tabular-nums">${vs}</td>
       </tr>
     `;
+    };
 
     const regionPricingRows   = allRegionEntries.slice(0, 10).map(mkRegionRow).join('');
     const hiddenRegionRows    = allRegionEntries.slice(10).map(mkRegionRow).join('');
@@ -1709,10 +1949,10 @@
         const isActive = os === activeOS;
         const { hourly: price, monthly } = priceMap[os] ?? { hourly: 0, monthly: 0 };
         const premium = (linuxPrice > 0 && os !== 'Linux') ? ((price - linuxPrice) / linuxPrice * 100) : null;
-        const osBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-          os === 'Windows' ? 'bg-blue-50 text-blue-700' :
-          os === 'RHEL'    ? 'bg-red-50 text-red-700' :
-          os === 'macOS'   ? 'bg-stone-100 text-stone-700' :
+        const osBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold ${
+          os === 'Windows' ? 'bg-blue-50 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300' :
+          os === 'RHEL'    ? 'bg-red-50 text-red-700 dark:bg-red-400/20 dark:text-red-300' :
+          os === 'macOS'   ? 'bg-stone-100 text-stone-700 dark:bg-stone-400/20 dark:text-stone-200' :
                              'bg-gray-100 text-gray-700'
         }">${os}</span>`;
         const premiumText = premium == null ? '—'
@@ -1724,7 +1964,7 @@
           : premium < -1 ? 'text-green-700 font-medium'
           :                'text-gray-400';
         return `<tr class="border-b border-gray-100${isActive ? ' bg-primary-50' : ''}">
-            <td class="pr-4 py-1.5">${osBadge}${isActive ? ' <span class="text-[10px] text-primary-600 font-medium">current</span>' : ''}</td>
+            <td class="pr-4 py-1.5">${osBadge}${isActive ? ' <span class="text-[11px] text-primary-600 font-medium">current</span>' : ''}</td>
             <td class="pr-4 py-1.5 font-mono text-gray-900${isActive ? ' font-semibold' : ''}">${price > 0 ? fmt(price) + '/hr' : '—'}</td>
             <td class="pr-4 py-1.5 font-mono text-gray-600">${monthly > 0 ? fmt(monthly, 2) + '/mo' : '—'}</td>
             <td class="py-1.5 text-xs ${premiumClass}">${premiumText}</td>
@@ -1747,7 +1987,7 @@
 
       const regionSelectHtml = hasRegionalPricing && regionOptionsList.length > 1
         ? `<select id="os-region-select" class="text-xs border border-gray-200 rounded px-1.5 py-0.5 text-gray-600 bg-white focus:ring-1 focus:ring-primary-500">
-            ${regionOptionsList.map(r => `<option value="${r}"${r === comparisonRegion ? ' selected' : ''}>${r}</option>`).join('')}
+            ${regionOptionsList.map(r => `<option value="${escapeHtml(r)}"${r === comparisonRegion ? ' selected' : ''}>${escapeHtml(r)}</option>`).join('')}
           </select>`
         : '';
 
@@ -1755,7 +1995,7 @@
       const initialPriceMap: Record<string, { hourly: number; monthly: number }> = {};
       if (osPricingData && Object.keys(osPricingData).length > 1) {
         for (const [os, hourly] of Object.entries(osPricingData)) {
-          initialPriceMap[os] = { hourly, monthly: hourly * 730.44 };
+          initialPriceMap[os] = { hourly, monthly: hourly * 730 };
         }
       } else {
         for (const sib of osSiblings) {
@@ -1781,50 +2021,52 @@
             </thead>
             <tbody id="os-pricing-tbody">${buildOsRows(initialPriceMap, currentOS)}</tbody>
           </table>
-          <p class="text-[11px] text-gray-400 mt-1.5 os-region-note">Prices shown for <span class="font-medium">${comparisonRegion}</span>.</p>
+          <p class="text-[11px] text-gray-400 mt-1.5 os-region-note">Prices shown for <span class="font-medium">${escapeHtml(comparisonRegion)}</span>.</p>
         </div>`;
     }
 
-    const equivKey   = `${detail.provider}/${detail.family}`;
-    const equivEntry = equivMap[equivKey];
+    // Closest equivalents on other providers, matched to this exact instance
+    // (vCPU, RAM, architecture, burstable CPU, GPU) — see lib/equivalents.
     let equivHtml = '';
-    const equivEquivalents = equivEntry?.equivalents;
-    if (equivEquivalents) {
-      const providerOrder = ['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vultr', 'vast'].filter((p) => p !== detail.provider);
-      const equivCells = providerOrder.map((p) => {
-        const eq = equivEquivalents[p];
-        if (!eq) return `<div class="text-xs text-gray-400">${p.toUpperCase()}: —</div>`;
-        const distLabel = eq.distance < 0.1 ? 'Very close' : eq.distance < 0.5 ? 'Close' : 'Approximate';
-        const eqId = eq.instanceType || eq.family;
-        const compareUrl = `/compare?items=${detail.provider}:${encodeURIComponent(detail.instanceType)},${p}:${encodeURIComponent(eqId)}`;
+    const source = allInstances.find((i) =>
+      i.provider === detail.provider && i.instanceType === detail.instanceType
+      && (i.operatingSystem ?? 'Linux') === (detail.operatingSystem ?? 'Linux')
+      && (i.tenancy ?? 'shared') === (detail.tenancy ?? 'shared')) ?? detail;
+    const equivalents = findEquivalents(source, allInstances);
+    if (equivalents.length) {
+      const fmtGiB = (g: number) => `${Number.isInteger(g) ? g : g.toFixed(1)} GiB`;
+      const equivRows = equivalents.map((e) => {
+        const c = e.instance;
+        const href = `/compare?items=${detail.provider}:${encodeURIComponent(detail.instanceType)},${c.provider}:${encodeURIComponent(c.instanceType)}`;
         return `
-          <div class="flex items-center space-x-1">
-            <span class="text-xs font-medium text-gray-600 uppercase">${p}:</span>
-            <a href="${compareUrl}" class="text-xs text-primary-600 hover:underline font-mono">${eqId}</a>
-            <span class="text-xs text-gray-400">(${distLabel})</span>
-          </div>
-        `;
-      });
-
+          <tr class="border-b border-gray-100">
+            <td class="pr-3 py-1 whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-px rounded text-[11px] font-semibold ${providerColor(c.provider)}">${escapeHtml(providerLabel(c.provider))}</span></td>
+            <td class="pr-3 py-1 font-mono whitespace-nowrap"><a href="${href}" class="text-primary-600 hover:underline" title="Compare with ${escapeHtml(detail.instanceType)}">${escapeHtml(c.instanceType)}</a></td>
+            <td class="pr-3 py-1 tabular-nums whitespace-nowrap text-gray-700">${c.vCPU} vCPU · ${fmtGiB(c.memoryGiB)}${c.architecture === 'arm64' ? ' · Arm' : ''}</td>
+            <td class="pr-3 py-1 tabular-nums whitespace-nowrap text-gray-900">${fmt(c.priceUSD_hourly)}/hr</td>
+            <td class="py-1 text-gray-600 whitespace-nowrap">${escapeHtml(matchLabel(e))}</td>
+          </tr>`;
+      }).join('');
+      // The compare page holds 4: this instance plus the 3 closest. Among
+      // equally close matches the hyperscalers go first (the usual comparison).
       const allItems = [
         `${detail.provider}:${encodeURIComponent(detail.instanceType)}`,
-        ...providerOrder
-          .filter((p) => equivEquivalents[p])
-          .map((p) => {
-            const eq = equivEquivalents[p]!;
-            return `${p}:${encodeURIComponent(eq.instanceType || eq.family)}`;
-          }),
+        ...sideBySidePicks(equivalents, 3).map((e) => `${e.instance.provider}:${encodeURIComponent(e.instance.instanceType)}`),
       ].join(',');
-
       equivHtml = `
         <div class="mt-4 pt-4 border-t border-gray-200">
-          <h4 class="font-semibold text-gray-800 mb-2 text-sm">Closest Equivalents (by family)</h4>
-          <div class="flex flex-wrap gap-4">${equivCells.join('')}</div>
-          <p class="text-xs text-gray-400 mt-1">Matched by closest vCPU + RAM ratio.
-            <a href="/compare?items=${allItems}" class="text-primary-600 hover:underline">Compare all side-by-side →</a>
-          </p>
+          <h4 class="font-semibold text-gray-800 mb-1 text-sm">Closest equivalents</h4>
+          <p class="text-xs text-gray-600 mb-2">Nearest ${source.vCPU} vCPU · ${fmtGiB(source.memoryGiB)}${source.architecture === 'arm64' ? ' Arm' : ''} match on each provider (primary-region prices).
+            <a href="/compare?items=${allItems}" class="text-primary-600 underline underline-offset-2 whitespace-nowrap">Compare the 3 closest side-by-side →</a></p>
+          <div class="overflow-x-auto"><table class="text-xs"><tbody>${equivRows}</tbody></table></div>
         </div>
       `;
+    } else if (source.vCPU > 0 && source.memoryGiB > 0) {
+      equivHtml = `
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <h4 class="font-semibold text-gray-800 mb-1 text-sm">Closest equivalents</h4>
+          <p class="text-xs text-gray-600">No other provider has a close ${source.vCPU} vCPU · ${source.memoryGiB} GiB${source.architecture === 'arm64' ? ' Arm' : ''}${source.gpu ? ' GPU' : ''} match.</p>
+        </div>`;
     }
 
     // Tenancy comparison (AWS only — shared vs dedicated-instance vs dedicated-host)
@@ -1860,7 +2102,7 @@
         return `<tr class="border-b border-gray-100${isCurrent ? ' bg-primary-50' : ''}">
           <td class="pr-4 py-1.5 font-medium text-gray-700">
             ${TENANCY_LABELS[tenancy] ?? tenancy}
-            ${isCurrent ? '<span class="ml-1 text-[10px] text-primary-600 font-medium">current</span>' : ''}
+            ${isCurrent ? '<span class="ml-1 text-[11px] text-primary-600 font-medium">current</span>' : ''}
           </td>
           <td class="pr-4 py-1.5 font-mono text-gray-900${isCurrent ? ' font-semibold' : ''}">${price > 0 ? fmt(price) + '/hr' : '—'}</td>
           <td class="pr-4 py-1.5 font-mono text-gray-600">${monthly > 0 ? fmt(monthly, 2) + '/mo' : '—'}</td>
@@ -1907,7 +2149,7 @@
         const tenancyHasRegionalPricing = hasRegionalPricing;
         const tenancyRegionSelectHtml = tenancyHasRegionalPricing && tenancyRegionList.length > 1
           ? `<select id="tenancy-region-select" class="text-xs border border-gray-200 rounded px-1.5 py-0.5 text-gray-600 bg-white focus:ring-1 focus:ring-primary-500">
-              ${tenancyRegionList.map(r => `<option value="${r}"${r === comparisonRegion ? ' selected' : ''}>${r}</option>`).join('')}
+              ${tenancyRegionList.map(r => `<option value="${escapeHtml(r)}"${r === comparisonRegion ? ' selected' : ''}>${escapeHtml(r)}</option>`).join('')}
             </select>`
           : '';
 
@@ -1928,7 +2170,7 @@
               </thead>
               <tbody id="tenancy-pricing-tbody">${buildTenancyRows(initialTenancyPriceMap, currentTenancy)}</tbody>
             </table>
-            <p class="text-[11px] text-gray-400 mt-1.5 tenancy-region-note">Prices shown for <span class="font-medium">${comparisonRegion}</span>.</p>
+            <p class="text-[11px] text-gray-400 mt-1.5 tenancy-region-note">Prices shown for <span class="font-medium">${escapeHtml(comparisonRegion)}</span>.</p>
             <p class="text-[11px] text-gray-400 mt-1">Dedicated instances run on hardware dedicated to your account. Dedicated hosts provide visibility and control over the physical host.</p>
           </div>`;
       }
@@ -1940,16 +2182,17 @@
           <h4 class="font-semibold text-gray-800 mb-2">Specifications</h4>
           <table class="text-xs w-full">
             <tbody>
-              <tr><td class="pr-4 py-0.5 text-gray-500">Provider</td><td class="text-gray-800">${detail.provider.toUpperCase()}</td></tr>
-              <tr><td class="pr-4 py-0.5 text-gray-500">Instance Type</td><td class="text-gray-800 font-mono">${detail.instanceType}</td></tr>
-              <tr><td class="pr-4 py-0.5 text-gray-500">Family</td><td class="text-gray-800">${detail.family}</td></tr>
+              <tr><td class="pr-4 py-0.5 text-gray-500">Provider</td><td class="text-gray-800">${escapeHtml(providerDisplayName(detail.provider))}</td></tr>
+              <tr><td class="pr-4 py-0.5 text-gray-500">Instance Type</td><td class="text-gray-800 font-mono">${escapeHtml(detail.instanceType)}</td></tr>
+              <tr><td class="pr-4 py-0.5 text-gray-500">Family</td><td class="text-gray-800">${escapeHtml(detail.family)}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Architecture</td><td class="text-gray-800">${detail.architecture}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">vCPU</td><td class="text-gray-800">${detail.vCPU}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">Memory</td><td class="text-gray-800">${detail.memoryGiB} GiB</td></tr>
               ${detail.diskSizeGB ? `<tr><td class="pr-4 py-0.5 text-gray-500">Storage</td><td class="text-gray-800">${detail.diskSizeGB} GB ${detail.diskType ?? ''}</td></tr>` : ''}
               ${detail.networkPerformance ? `<tr><td class="pr-4 py-0.5 text-gray-500">Network</td><td class="text-gray-800">${detail.networkPerformance}</td></tr>` : ''}
-              ${detail.gpu ? `<tr><td class="pr-4 py-0.5 text-gray-500">GPU</td><td class="text-gray-800">${detail.gpu.count}× ${detail.gpu.type} (${detail.gpu.memoryGiB} GiB)</td></tr>` : ''}
+              ${detail.gpu ? `<tr><td class="pr-4 py-0.5 text-gray-500">GPU</td><td class="text-gray-800">${detail.gpu.count}× ${escapeHtml(detail.gpu.type)} (${detail.gpu.memoryGiB} GiB)</td></tr>` : ''}
               <tr><td class="pr-4 py-0.5 text-gray-500">On-Demand</td><td class="text-gray-800 font-medium">${fmt(detail.priceUSD_hourly)}/hr</td></tr>
+              ${spotRowHtml}
               ${detail.minimumBillingHours ? `<tr><td class="pr-4 py-0.5 text-gray-500">Min. Billing</td><td class="text-gray-800">${detail.minimumBillingHours}h <span class="text-gray-400 text-[11px]">(dedicated host)</span></td></tr>` : ''}
               <tr><td class="pr-4 py-0.5 text-gray-500">$/vCPU/hr</td><td class="text-gray-800">${fmt(detail.priceUSD_hourly != null ? detail.priceUSD_hourly / (detail.vCPU || 1) : null, 5)}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">$/GiB/hr</td><td class="text-gray-800">${fmt(detail.priceUSD_hourly != null ? detail.priceUSD_hourly / (detail.memoryGiB || 1) : null, 5)}</td></tr>
@@ -1981,13 +2224,14 @@
 
       ${regionPricingRows ? `
       <div class="mt-4">
-        <h4 class="font-semibold text-gray-800 mb-2 text-sm">Regional Pricing <span class="font-normal text-gray-400 text-xs">(${Math.min(10, totalRegionCount)} cheapest)</span></h4>
+        <h4 class="font-semibold text-gray-800 mb-2 text-sm">Price by region <span class="font-normal text-gray-600 text-xs">(on-demand, cheapest first${hasMoreRegions ? `, ${Math.min(10, totalRegionCount)} of ${totalRegionCount} shown` : ''})</span></h4>
         <table class="text-xs">
           <thead>
             <tr class="text-gray-500 border-b border-gray-200">
               <th class="pr-4 pb-1 text-left font-medium">Region</th>
               <th class="pr-4 pb-1 text-left font-medium">Hourly</th>
-              <th class="pb-1 text-left font-medium">Monthly</th>
+              <th class="pr-4 pb-1 text-left font-medium">Monthly</th>
+              <th class="pb-1 text-left font-medium">vs cheapest</th>
             </tr>
           </thead>
           <tbody>${regionPricingRows}</tbody>
@@ -2039,9 +2283,9 @@
 
           if (Object.keys(priceMap).length > 0) {
             tbody.innerHTML = buildOsRows(priceMap, currentOS);
-            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${selectedRegion}</span>.`;
+            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${escapeHtml(selectedRegion)}</span>.`;
           } else {
-            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${selectedRegion}.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${escapeHtml(selectedRegion)}.</td></tr>`;
           }
         });
       }
@@ -2076,9 +2320,9 @@
 
           if (Object.keys(priceMap).length > 0) {
             tbody.innerHTML = buildTenancyRows(priceMap, currentTenancy);
-            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${selectedRegion}</span>.`;
+            if (note) note.innerHTML = `Prices shown for <span class="font-medium">${escapeHtml(selectedRegion)}</span>.`;
           } else {
-            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${selectedRegion}.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="4" class="py-2 text-gray-400 italic text-xs">No pricing data for ${escapeHtml(selectedRegion)}.</td></tr>`;
           }
         });
       }
@@ -2135,9 +2379,15 @@
   const searchInput    = document.getElementById('search-input') as HTMLInputElement;
   const clearSearchBtn = document.getElementById('clear-search') as HTMLButtonElement;
 
+  let searchDebounce: ReturnType<typeof setTimeout> | undefined;
   searchInput?.addEventListener('input', () => {
+    clearSearchBtn?.classList.toggle('hidden', !searchInput.value);
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(runSearch, 150);
+  });
+
+  function runSearch() {
     searchTerm = searchInput.value.toLowerCase();
-    clearSearchBtn?.classList.toggle('hidden', !searchTerm);
     currentPage = 1;
 
     if (activeServiceCategory !== 'compute') {
@@ -2146,17 +2396,14 @@
     }
 
     baseFilteredInstances = searchTerm
-      ? panelFilteredInstances.filter((inst) => {
-          const haystack =
-            `${inst.instanceType} ${inst.provider} ${inst.family} ${inst.architecture} ${inst.operatingSystem ?? ''} ${(inst.regions ?? []).join(' ')}`.toLowerCase();
-          return haystack.includes(searchTerm);
-        })
+      ? panelFilteredInstances.filter((inst) => searchHaystack(inst).includes(searchTerm))
       : [...panelFilteredInstances];
 
     sortAndRender();
-  });
+  }
 
   clearSearchBtn?.addEventListener('click', () => {
+    clearTimeout(searchDebounce);
     searchInput.value  = '';
     searchTerm         = '';
     clearSearchBtn.classList.add('hidden');
@@ -2199,7 +2446,9 @@
     }
 
     function csvCell(value: string | number | undefined | null): string {
-      const s = String(value ?? '');
+      let s = String(value ?? '');
+      // Neutralise spreadsheet formulas (=, +, -, @) in text cells (CSV injection).
+      if (typeof value === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
       if (s.includes(',') || s.includes('"') || s.includes('\n')) return `"${s.replace(/"/g, '""')}"`;
       return s;
     }
@@ -2209,9 +2458,9 @@
     for (const inst of rows) {
       const yr1 = bestCommitment(inst, '1yr');
       const yr3 = bestCommitment(inst, '3yr');
-      const spotMatches = (inst.commitments ?? []).filter((c) => (c.term as string) === 'spot');
-      const spotPrice = spotMatches.length
-        ? String(Math.min(...spotMatches.map((c) => c.effectiveHourlyUSD)).toFixed(6))
+      // Headline (primary-region) spot price, like the on-demand column.
+      const spotHourly = inst.spotPriceUSD_hourly != null && inst.spotPriceUSD_hourly > 0
+        ? inst.spotPriceUSD_hourly.toFixed(6)
         : '';
 
       lines.push([
@@ -2225,7 +2474,7 @@
         csvCell(inst.priceUSD_hourly != null ? inst.priceUSD_hourly.toFixed(6) : ''),
         csvCell(yr1.price), csvCell(yr1.savings),
         csvCell(yr3.price), csvCell(yr3.savings),
-        csvCell(spotPrice),
+        csvCell(spotHourly),
         csvCell((inst.regions ?? []).join('|')),
       ].join(','));
     }
@@ -2263,6 +2512,7 @@
         commitment_1yr_savings_pct: best1yr?.savingsVsOnDemandPct ?? null,
         commitment_3yr_hourly: best3yr?.effectiveHourlyUSD ?? null,
         commitment_3yr_savings_pct: best3yr?.savingsVsOnDemandPct ?? null,
+        spot_hourly: inst.spotPriceUSD_hourly ?? null,
         regions: inst.regions ?? [],
       };
     });
@@ -2324,22 +2574,32 @@
     renderPage();
   });
 
+  /** Change page and bring the top of the results back into view. */
+  function goToPage(page: number) {
+    currentPage = page;
+    renderPage();
+    const top = tableWrapper.getBoundingClientRect().top;
+    if (top < 0) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tableWrapper.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
   prevPageBtn?.addEventListener('click', () => {
-    if (currentPage > 1) { currentPage--; renderPage(); }
+    if (currentPage > 1) goToPage(currentPage - 1);
   });
 
   nextPageBtn?.addEventListener('click', () => {
     const effectivePageSize = isFinite(pageSize) ? pageSize : filteredInstances.length;
     const totalPages = Math.ceil(filteredInstances.length / effectivePageSize);
-    if (currentPage < totalPages) { currentPage++; renderPage(); }
+    if (currentPage < totalPages) goToPage(currentPage + 1);
   });
 
   pageInput?.addEventListener('change', () => {
     const effectivePageSize = isFinite(pageSize) ? pageSize : filteredInstances.length;
     const totalPages = Math.max(1, Math.ceil(filteredInstances.length / effectivePageSize));
     const val = parseInt(pageInput.value, 10);
-    currentPage = isNaN(val) ? 1 : Math.max(1, Math.min(val, totalPages));
-    renderPage();
+    goToPage(isNaN(val) ? 1 : Math.max(1, Math.min(val, totalPages)));
   });
 
   // ===========================================================================
@@ -2359,7 +2619,17 @@
     key: string;
     label: string;
     fmt?: (val: unknown) => string;
+    /** Small second line from the whole row (e.g. a minimum monthly fee). */
+    note?: (item: Record<string, unknown>) => string | null;
     extraClass?: string;
+  }
+
+  /** "min $5.00/mo · 1,000 GB transfer incl." for object storage with a base fee. */
+  function objectStorageNote(item: Record<string, unknown>): string | null {
+    const parts: string[] = [];
+    if (Number(item.minimumMonthlyUSD) > 0) parts.push(`min $${Number(item.minimumMonthlyUSD).toFixed(2)}/mo`);
+    if (Number(item.includedTransferGB) > 0) parts.push(`${Number(item.includedTransferGB).toLocaleString('en-US')} GB transfer incl.`);
+    return parts.length ? parts.join(' · ') : null;
   }
 
   interface ProductFileRef { file: string }
@@ -2414,16 +2684,17 @@
     ],
     'ai-ml': [
       { key: 'provider', label: 'Provider', fmt: (v) => String(v ?? '').toUpperCase() },
-      { key: 'instanceType', label: 'Model ID' },
-      { key: 'modelName', label: 'Name', extraClass: 'max-w-xs truncate', fmt: (v) => String(v ?? '—') },
-      { key: 'modality', label: 'Modality', fmt: (v) => String(v ?? '—') },
-      { key: 'pricePerMInputTokens', label: '$/M In', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(2)}` : '—' },
-      { key: 'pricePerMOutputTokens', label: '$/M Out', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(2)}` : '—' },
-      { key: 'contextWindowK', label: 'Context', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `${v}K` : '—' },
+      { key: 'modelName', label: 'Model', extraClass: 'max-w-xs truncate', fmt: (v) => String(v ?? '—') },
+      { key: 'instanceType', label: 'Model ID', extraClass: 'font-mono text-xs text-gray-600' },
+      { key: 'pricePerMInputTokens', label: 'Input $/M', extraClass: 'font-mono tabular-nums', fmt: fmtTokens },
+      { key: 'pricePerMOutputTokens', label: 'Output $/M', extraClass: 'font-mono tabular-nums', fmt: fmtTokens },
+      { key: 'pricePerMCachedInputTokens', label: 'Cached in $/M', extraClass: 'font-mono tabular-nums', fmt: fmtTokens },
+      { key: 'batchDisplay', label: 'Batch in / out', extraClass: 'font-mono tabular-nums whitespace-nowrap', fmt: (v) => String(v ?? '—') },
+      { key: 'contextWindowK', label: 'Context', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? (Number(v) >= 1000 ? `${Number(v) / 1000}M` : `${v}K`) : '—' },
     ],
     'object-storage': [
       { key: 'provider', label: 'Provider', fmt: (v) => String(v ?? '').toUpperCase() },
-      { key: 'storageClass', label: 'Storage Class', fmt: (v) => String(v ?? '—') },
+      { key: 'storageClass', label: 'Storage Class', fmt: (v) => String(v ?? '—'), note: objectStorageNote },
       { key: 'redundancy', label: 'Redundancy', fmt: (v) => v != null ? String(v) : '—' },
       { key: 'minPricePerGiBMonth', label: 'Min $/GiB/mo', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(4)}` : '—' },
       { key: 'maxPricePerGiBMonth', label: 'Max $/GiB/mo', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(4)}` : '—' },
@@ -2468,22 +2739,44 @@
       return;
     }
 
-    if (!productsIndexData) {
-      const resp = await fetch('/data/products/index.json');
-      productsIndexData = (await resp.json()) as ProductsIndex;
+    const items: ProductItem[] = [];
+    try {
+      if (!productsIndexData) {
+        const resp = await fetch('/data/products/index.json');
+        if (!resp.ok) throw new Error(`products index: HTTP ${resp.status}`);
+        productsIndexData = (await resp.json()) as ProductsIndex;
+      }
+      const providers = productsIndexData.providers;
+      await Promise.all(
+        Object.values(providers)
+          .filter((pd) => pd[productKey])
+          .map(async (pd) => {
+            const resp = await fetch(`/data/${pd[productKey].file}`);
+            if (!resp.ok) throw new Error(`${pd[productKey].file}: HTTP ${resp.status}`);
+            const data: ProductItem[] = await resp.json();
+            items.push(...data);
+          })
+      );
+    } catch (err) {
+      console.error('Failed to load product pricing:', err);
+      pLoading.classList.add('hidden');
+      section.classList.add('hidden');
+      showComingSoon(category);
+      return;
     }
 
-    const items: ProductItem[] = [];
-    const providers = productsIndexData.providers;
-    await Promise.all(
-      Object.values(providers)
-        .filter((pd) => pd[productKey])
-        .map(async (pd) => {
-          const resp = await fetch(`/data/${pd[productKey].file}`);
-          const data: ProductItem[] = await resp.json();
-          items.push(...data);
-        })
-    );
+    // Derived display fields + a stable order: provider, then the category's main price.
+    for (const item of items) {
+      const bi = item.pricePerMBatchInputTokens;
+      const bo = item.pricePerMBatchOutputTokens;
+      if (bi != null || bo != null) item.batchDisplay = `${fmtTokens(bi)} / ${fmtTokens(bo)}`;
+    }
+    const priceKey = PRODUCT_PRICE_KEY[category];
+    const num = (v: unknown) => (v == null || v === '' || !isFinite(Number(v)) ? Infinity : Number(v));
+    items.sort((a, b) =>
+      String(a.provider ?? '').localeCompare(String(b.provider ?? '')) ||
+      num(a[priceKey]) - num(b[priceKey]) ||
+      String(a.instanceType ?? '').localeCompare(String(b.instanceType ?? '')));
 
     allProductItems = items;
     productsPage = 1;
@@ -2496,6 +2789,21 @@
     }
     window.dispatchEvent(new CustomEvent('productProvidersLoaded', { detail: { providerCounts } }));
   }
+
+  /** $/M-token prices: 2 decimals from $1, otherwise 2 significant figures ($0.039, $0.0001). */
+  function fmtTokens(v: unknown): string {
+    if (v == null || v === '') return '—';
+    const n = Number(v);
+    if (!isFinite(n)) return '—';
+    return n >= 1 ? `$${n.toFixed(2)}` : `$${n.toPrecision(2)}`;
+  }
+
+  // In the AI tab the cloud rows are the providers' hosted model services.
+  const AI_HOST_LABELS: Record<string, string> = {
+    aws: 'AWS Bedrock', azure: 'Azure OpenAI', gcp: 'Vertex AI',
+    ovh: 'OVHcloud AI Endpoints', scaleway: 'Scaleway Generative APIs',
+    oci: 'OCI Generative AI', verda: 'Verda Inference', hetzner: 'Hetzner Inference API',
+  };
 
   function applyAndRenderProducts(selectedProviders?: string[], selectedRegions?: string[]) {
     filteredProductItems = allProductItems.filter((item) => {
@@ -2576,17 +2884,19 @@
         let display: string;
         if (col.key === 'provider') {
           const prov = String(val ?? '').toLowerCase();
-          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(prov)}">${String(val ?? '').toUpperCase()}</span>`;
+          const label = activeServiceCategory === 'ai-ml' ? (AI_HOST_LABELS[prov] ?? providerLabel(prov)) : providerLabel(prov);
+          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug whitespace-nowrap ${providerColor(prov)}">${escapeHtml(label)}</span>`;
         } else {
-          display = col.fmt ? col.fmt(val) : (val != null ? String(val) : '—');
+          display = col.fmt ? escapeHtml(col.fmt(val)) : (val != null ? escapeHtml(val) : '—');
+          const note = col.note?.(item as Record<string, unknown>);
+          if (note) display += `<div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(note)}</div>`;
         }
         let heatStyle = '';
         if (col.key === heatKey && heatMax > heatMin && val != null) {
           const n = Number(val);
           if (!isNaN(n) && n > 0) {
-            const t = (n - heatMin) / (heatMax - heatMin);
-            const hue = Math.round(130 - t * 102);
-            heatStyle = ` style="background-color:hsl(${hue},62%,72%);color:#1f2937;"`;
+            const heat = heatColours((n - heatMin) / (heatMax - heatMin));
+            heatStyle = ` style="background-color:${heat.bg};color:${heat.fg};"`;
           }
         }
         const cls = `px-3 py-2.5 whitespace-nowrap${col.extraClass ? ' ' + col.extraClass : ''}`;
@@ -2621,13 +2931,12 @@
 
   function buildProductCard(item: ProductItem, category: string, isEven: boolean, heatMin: number, heatMax: number): string {
     const provider = String(item.provider ?? '').toLowerCase();
-    const provBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(provider)}">${provider.toUpperCase()}</span>`;
+    const provBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(provider)}">${escapeHtml(providerLabel(provider))}</span>`;
 
     function heatInline(val: number | null | undefined): string {
       if (val == null || isNaN(val) || val <= 0 || heatMax <= heatMin) return '';
-      const t = (val - heatMin) / (heatMax - heatMin);
-      const hue = Math.round(130 - t * 102);
-      return ` style="background-color:hsl(${hue},62%,72%);color:#1f2937;padding:2px 6px;border-radius:4px;"`;
+      const heat = heatColours((val - heatMin) / (heatMax - heatMin));
+      return ` style="background-color:${heat.bg};color:${heat.fg};padding:2px 6px;border-radius:4px;"`;
     }
 
     if (category === 'block-storage') {
@@ -2639,7 +2948,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}</div>
-            <div class="font-medium text-sm text-gray-900 truncate">${item.instanceType ?? '—'}</div>
+            <div class="font-medium text-sm text-gray-900 truncate">${escapeHtml(item.instanceType ?? '—')}</div>
             <div class="flex flex-wrap items-center gap-3 mt-1.5 text-sm">
               ${item.storageMedia ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700">${item.storageMedia}</span>` : ''}
               ${item.maxIops != null ? `<span class="text-gray-600"><span class="text-[11px] text-gray-400 mr-0.5">IOPS</span>${Number(item.maxIops).toLocaleString()}</span>` : ''}
@@ -2664,7 +2973,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}${item.engine ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700">${item.engine}</span>` : ''}</div>
-            <div class="font-medium text-sm text-gray-900 font-mono truncate">${item.instanceType ?? '—'}</div>
+            <div class="font-medium text-sm text-gray-900 font-mono truncate">${escapeHtml(item.instanceType ?? '—')}</div>
             ${item.deploymentOption ? `<div class="text-xs text-gray-500 mt-0.5">${item.deploymentOption}</div>` : ''}
             <div class="flex flex-wrap items-center gap-3 mt-1.5 text-sm">
               ${item.vCPU != null ? `<span class="text-gray-600"><span class="text-[11px] text-gray-400 mr-0.5">vCPU</span>${item.vCPU}</span>` : ''}
@@ -2688,7 +2997,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}${item.modality ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700">${item.modality}</span>` : ''}</div>
-            <div class="font-medium text-sm text-gray-900 font-mono truncate">${item.instanceType ?? '—'}</div>
+            <div class="font-medium text-sm text-gray-900 font-mono truncate">${escapeHtml(item.instanceType ?? '—')}</div>
             ${item.modelName ? `<div class="text-xs text-gray-500 mt-0.5 truncate">${item.modelName}</div>` : ''}
             ${item.contextWindowK != null ? `<div class="text-xs text-gray-500 mt-1"><span class="text-gray-400 mr-0.5">Context</span>${item.contextWindowK}K tokens</div>` : ''}
           </div>
@@ -2712,6 +3021,7 @@
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}</div>
             <div class="font-medium text-sm text-gray-900 truncate">${item.storageClass ?? '—'}</div>
             ${item.redundancy ? `<div class="text-xs text-gray-500 mt-0.5">${item.redundancy}</div>` : ''}
+            ${objectStorageNote(item as Record<string, unknown>) ? `<div class="text-xs text-gray-600 mt-0.5">${escapeHtml(objectStorageNote(item as Record<string, unknown>) ?? '')}</div>` : ''}
           </div>
           <div class="text-right shrink-0">
             <div class="text-base font-bold tabular-nums leading-tight"${heatInline(price)}>${priceStr}</div>

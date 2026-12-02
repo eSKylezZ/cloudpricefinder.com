@@ -211,3 +211,32 @@ class TestNormalizeCommitments(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestValidatorContinuesAfterIncompleteEntry(unittest.TestCase):
+    """A missing field in one commitment must not skip checks on later ones."""
+
+    def test_later_entries_still_checked(self):
+        commitments = [
+            {'term': '1yr'},  # incomplete
+            {
+                'term': 'bogus-term',
+                'payment': 'no-upfront',
+                'product': 'reserved-standard',
+                'priceUSD_hourly': 0.06,
+                'effectiveHourlyUSD': 0.06,
+                'savingsVsOnDemandPct': 37.5,
+            },
+        ]
+        ok, errors = validate_commitments(commitments, 0.096)
+        self.assertFalse(ok)
+        self.assertTrue(any('commitments[1]: invalid term' in e for e in errors), errors)
+
+
+class TestRedact(unittest.TestCase):
+    def test_masks_credentials_in_urls_and_errors(self):
+        from scripts.utils.http_client import redact
+        msg = "401 for url: https://cloudbilling.googleapis.com/v1/services?key=AIzaSECRET&pageSize=5000"
+        self.assertNotIn("AIzaSECRET", redact(msg))
+        self.assertIn("pageSize=5000", redact(msg))
+        self.assertEqual(redact("https://x.test/a?access_token=t0k&b=1"), "https://x.test/a?access_token=REDACTED&b=1")

@@ -49,7 +49,10 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 MAX_WORKERS = 6
-TIMEOUT_SECONDS = 300  # 5 minutes per task
+# Overall limit for the extras run. AWS RDS alone downloads ~0.55 GB, so this
+# must allow for slow connections; on expiry, unfinished tasks are reported as
+# failed (the aggregator then keeps their published data).
+TIMEOUT_SECONDS = 30 * 60
 
 # ── Category × Provider configuration ────────────────────────────────────────
 # Set enabled: False to skip a category or an individual provider without
@@ -75,6 +78,10 @@ CATEGORY_CONFIG: dict = {
             "gcp":   {"enabled": True,  "description": "GCP Persistent Disk"},
             "azure": {"enabled": True,  "description": "Azure Managed Disks"},
             "oci":   {"enabled": True,  "description": "OCI Block Volumes"},
+            "linode": {"enabled": True, "description": "Akamai (Linode) Block Storage"},
+            "ovh":    {"enabled": True, "description": "OVHcloud Block Storage"},
+            "scaleway": {"enabled": True, "description": "Scaleway Block Storage"},
+            "hetzner": {"enabled": True, "description": "Hetzner Cloud Volumes"},
         },
     },
     "object_storage": {
@@ -85,6 +92,11 @@ CATEGORY_CONFIG: dict = {
             "aws":   {"enabled": True,  "description": "AWS S3"},
             "gcp":   {"enabled": True,  "description": "GCP Cloud Storage"},
             "azure": {"enabled": True,  "description": "Azure Blob Storage"},
+            "linode": {"enabled": True, "description": "Akamai (Linode) Object Storage"},
+            "ovh":    {"enabled": True, "description": "OVHcloud Object Storage"},
+            "scaleway": {"enabled": True, "description": "Scaleway Object Storage"},
+            "oci":   {"enabled": True,  "description": "OCI Object Storage"},
+            "hetzner": {"enabled": True, "description": "Hetzner Object Storage"},
         },
     },
     "databases": {
@@ -95,6 +107,9 @@ CATEGORY_CONFIG: dict = {
             "aws":   {"enabled": True,  "description": "AWS RDS"},
             "gcp":   {"enabled": True,  "description": "GCP Cloud SQL"},
             "azure": {"enabled": True,  "description": "Azure Database"},
+            "linode": {"enabled": True, "description": "Akamai (Linode) Managed Databases"},
+            "ovh":    {"enabled": True, "description": "OVHcloud Managed Databases"},
+            "scaleway": {"enabled": True, "description": "Scaleway Managed Databases"},
         },
     },
     "ai": {
@@ -105,10 +120,27 @@ CATEGORY_CONFIG: dict = {
             "aws":   {"enabled": True,  "description": "AWS Bedrock"},
             "gcp":   {"enabled": True,  "description": "GCP Vertex AI"},
             "azure": {"enabled": True,  "description": "Azure OpenAI"},
+            "ovh":   {"enabled": True,  "description": "OVHcloud AI Endpoints"},
+            "scaleway": {"enabled": True, "description": "Scaleway Generative APIs"},
+            "oci":   {"enabled": True,  "description": "OCI Generative AI"},
+            "verda": {"enabled": True,  "description": "Verda Inference"},
+            "hetzner": {"enabled": True, "description": "Hetzner Inference API"},
+        },
+    },
+    "ai_vendors": {
+        "enabled": True,
+        "description": "First-party LLM API pricing from each vendor's official pricing docs",
+        "module": "fetch_ai_vendors",
+        "providers": {
+            "anthropic": {"enabled": True, "description": "Anthropic (Claude API)"},
+            "openai":    {"enabled": True, "description": "OpenAI API"},
+            "google":    {"enabled": True, "description": "Google Gemini API"},
+            "xai":       {"enabled": True, "description": "xAI (Grok API)"},
+            "deepseek":  {"enabled": True, "description": "DeepSeek API"},
         },
     },
     "oci_baremetal": {
-        "enabled": True,
+        "enabled": False,  # fetch_oci_baremetal.py has not been written yet
         "description": "OCI Bare Metal compute shapes",
         "module": "fetch_oci_baremetal",  # scripts/extras/fetch_oci_baremetal.py
         "providers": {
@@ -124,6 +156,7 @@ _OUTPUT_SUFFIX = {
     "object_storage": ".object-storage.raw.json",
     "databases":      ".databases.raw.json",
     "ai":             ".ai.raw.json",
+    "ai_vendors":     ".ai.raw.json",
     "oci_baremetal":  ".baremetal.raw.json",
 }
 
@@ -305,8 +338,14 @@ def run(
             executor.submit(_run_task, cat, prov): (cat, prov)
             for cat, prov in tasks
         }
-        for future in concurrent.futures.as_completed(future_map, timeout=TIMEOUT_SECONDS):
-            results.append(future.result())
+        try:
+            for future in concurrent.futures.as_completed(future_map, timeout=TIMEOUT_SECONDS):
+                results.append(future.result())
+        except concurrent.futures.TimeoutError:
+            for future, (cat, prov) in future_map.items():
+                if not future.done():
+                    results.append(TaskResult(cat, prov, 0, "", TIMEOUT_SECONDS, "failed", "timed out"))
+                    logger.error("⏱️ %s/%s: timed out after %ss", cat, prov, TIMEOUT_SECONDS)
 
     _print_summary(results)
     return not any(r.status == "failed" for r in results)

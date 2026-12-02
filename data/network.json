@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T20:01:19+00:00",
+  "currency": "USD",
+  "hoursPerMonth": 730.44,
+  "providers": {
+    "aws": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "us-east-1",
+      "regionLabel": "US East (N. Virginia)",
+      "originalCurrency": "USD",
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": 100,
+            "pricePerGB": 0.0
+          },
+          {
+            "fromGB": 100,
+            "toGB": 10340,
+            "pricePerGB": 0.09
+          },
+          {
+            "fromGB": 10340,
+            "toGB": 51300,
+            "pricePerGB": 0.085
+          },
+          {
+            "fromGB": 51300,
+            "toGB": 153700,
+            "pricePerGB": 0.07
+          },
+          {
+            "fromGB": 153700,
+            "toGB": null,
+            "pricePerGB": 0.05
+          }
+        ],
+        "freeGBPerMonth": 100,
+        "perServer": null,
+        "unmetered": false,
+        "notes": [
+          "Tiers are AWS's 'first 10 TB / next 40 TB / next 100 TB / over 150 TB' rates, shifted by the 100 GB account-wide free allowance (applied before the paid tiers).",
+          "Above 500 TB/month AWS asks you to contact sales."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.1,
+        "priceMonthly": 73.04,
+        "freeTier": null,
+        "tiers": [
+          {
+            "name": "EKS standard support",
+            "pricePerHour": 0.1,
+            "priceMonthly": 73.04
+          },
+          {
+            "name": "EKS extended support",
+            "pricePerHour": 0.6,
+            "priceMonthly": 438.26,
+            "note": "cluster fee $0.1/h + extended-support fee $0.5/h"
+          }
+        ],
+        "notes": [
+          "EKS Auto Mode and Fargate add per-node/per-pod charges on top of the cluster fee."
+        ]
+      },
+      "loadBalancer": {
+        "name": "Application Load Balancer",
+        "pricePerHour": 0.0225,
+        "priceMonthly": 16.43,
+        "dataProcessing": {
+          "price": 0.008,
+          "unit": "LCU-hour",
+          "note": "Plus Load Balancer Capacity Units (an LCU is the highest of new connections, active connections, GB processed (1 GB/h) or rule evaluations)."
+        },
+        "alternatives": [
+          {
+            "name": "Network Load Balancer",
+            "pricePerHour": 0.0225,
+            "priceMonthly": 16.43,
+            "dataProcessing": {
+              "price": 0.006,
+              "unit": "NLCU-hour"
+            }
+          }
+        ],
+        "notes": []
+      },
+      "ipv4": {
+        "pricePerHour": 0.005,
+        "priceMonthly": 3.65,
+        "includedWithServer": false,
+        "additional": null,
+        "notes": [
+          "AWS charges every public IPv4 address, in use ($0.005/h) or idle ($0.005/h), including EC2 auto-assigned addresses and those on load balancers and NAT gateways."
+        ]
+      },
+      "staticFacts": [
+        {
+          "key": "aws.egressFreeGB",
+          "value": 100,
+          "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
+          "verified": "2026-12-02",
+          "note": "100 GB/month of internet egress free, aggregated across all AWS services and regions (except China and GovCloud)."
+        }
+      ],
+      "sources": [
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEKS/current/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/us-east-1/index.json"
+      ]
+    },
+    "azure": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "eastus",
+      "regionLabel": "East US",
+      "originalCurrency": "USD",
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": 100,
+            "pricePerGB": 0.0
+          },
+          {
+            "fromGB": 100,
+            "toGB": 10335,
+            "pricePerGB": 0.087
+          },
+          {
+            "fromGB": 10335,
+            "toGB": 51295,
+            "pricePerGB": 0.083
+          },
+          {
+            "fromGB": 51295,
+            "toGB": 153695,
+            "pricePerGB": 0.07
+          },
+          {
+            "fromGB": 153695,
+            "toGB": null,
+            "pricePerGB": 0.05
+          }
+        ],
+        "freeGBPerMonth": 100,
+        "perServer": null,
+        "unmetered": false,
+        "notes": [
+          "Microsoft Global Network routing (the default). Tier breaks are Azure's own GB figures.",
+          "'Routing preference: Internet' egress is cheaper: $0.08/GB for the first paid tier."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "freeTier": "AKS Free tier: no control-plane fee, no financially backed SLA.",
+        "tiers": [
+          {
+            "name": "Free",
+            "pricePerHour": 0.0,
+            "priceMonthly": 0.0,
+            "note": "no meter; only nodes and other resources are billed"
+          },
+          {
+            "name": "Standard",
+            "pricePerHour": 0.1,
+            "priceMonthly": 73.04,
+            "note": "Uptime SLA"
+          },
+          {
+            "name": "Premium",
+            "pricePerHour": 0.6,
+            "priceMonthly": 438.26,
+            "note": "Uptime SLA + Long Term Support (billed on the 'Standard Long Term Support' meter)"
+          }
+        ],
+        "notes": [
+          "AKS Automatic clusters are billed differently (hosted control plane + per-vCPU fees)."
+        ]
+      },
+      "loadBalancer": {
+        "name": "Standard Load Balancer",
+        "pricePerHour": 0.025,
+        "priceMonthly": 18.26,
+        "dataProcessing": {
+          "price": 0.005,
+          "unit": "GB",
+          "note": "data processed (in + out)"
+        },
+        "notes": [
+          "Base price covers the first 5 load-balancing/outbound rules; $0.01/h per extra rule. Basic Load Balancer was retired in September 2025."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.005,
+        "priceMonthly": 3.65,
+        "includedWithServer": false,
+        "additional": null,
+        "notes": [
+          "Standard SKU static public IPv4 (Basic SKU public IPs were retired in September 2025)."
+        ]
+      },
+      "staticFacts": [],
+      "sources": [
+        "https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Bandwidth' and armRegionName eq 'eastus' and type eq 'Consumption'",
+        "https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Azure Kubernetes Service' and armRegionName eq 'eastus' and type eq 'Consumption'",
+        "https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Load Balancer' and armRegionName eq 'Global' and type eq 'Consumption'",
+        "https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Virtual Network' and armRegionName eq 'eastus' and type eq 'Consumption'"
+      ]
+    },
+    "gcp": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "us-east1",
+      "regionLabel": "South Carolina (us-east1)",
+      "originalCurrency": "USD",
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": 1,
+            "pricePerGB": 0.0
+          },
+          {
+            "fromGB": 1,
+            "toGB": 1024,
+            "pricePerGB": 0.12
+          },
+          {
+            "fromGB": 1024,
+            "toGB": 10240,
+            "pricePerGB": 0.11
+          },
+          {
+            "fromGB": 10240,
+            "toGB": null,
+            "pricePerGB": 0.08
+          }
+        ],
+        "freeGBPerMonth": 1,
+        "perServer": null,
+        "unmetered": false,
+        "notes": [
+          "Premium Tier internet egress from the Americas to destinations in the Americas (GiB; other destinations cost more, Standard Tier less)."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.1,
+        "priceMonthly": 73.04,
+        "freeTier": "GKE free tier: $74.40 monthly credit per billing account, i.e. one Autopilot or zonal Standard cluster; not usable for regional clusters.",
+        "tiers": [
+          {
+            "name": "Zonal Standard cluster",
+            "pricePerHour": 0.1,
+            "priceMonthly": 73.04,
+            "note": "covered by the free-tier credit for one cluster"
+          },
+          {
+            "name": "Regional Standard cluster",
+            "pricePerHour": 0.1,
+            "priceMonthly": 73.04
+          },
+          {
+            "name": "Autopilot cluster",
+            "pricePerHour": 0.1,
+            "priceMonthly": 73.04,
+            "note": "plus per-pod resource charges"
+          },
+          {
+            "name": "Extended support period",
+            "pricePerHour": 0.6,
+            "priceMonthly": 438.26,
+            "note": "cluster fee $0.1/h + extended-period fee $0.5/h"
+          }
+        ],
+        "freeTierCreditMonthly": 74.4,
+        "notes": []
+      },
+      "loadBalancer": {
+        "name": "Regional external Application Load Balancer",
+        "pricePerHour": 0.025,
+        "priceMonthly": 18.26,
+        "dataProcessing": {
+          "price": 0.008,
+          "unit": "GiB",
+          "note": "outbound data processed; inbound is also $0.008/GiB"
+        },
+        "notes": [
+          "Base price covers the first 5 forwarding rules; $0.01/h per extra rule."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.005,
+        "priceMonthly": 3.65,
+        "includedWithServer": false,
+        "additional": null,
+        "notes": [
+          "In-use external IPv4 on a standard VM.",
+          "The SKU's first 744 IP-hours per month are free.",
+          "Reserved static IPs that are not in use cost $0.01/h."
+        ]
+      },
+      "staticFacts": [
+        {
+          "key": "gcp.gkeFreeTierCreditUSD",
+          "value": 74.4,
+          "source": "https://cloud.google.com/kubernetes-engine/pricing",
+          "verified": "2026-12-02",
+          "note": "GKE free tier: $74.40 monthly credit per billing account, i.e. one Autopilot or zonal Standard cluster; not usable for regional clusters."
+        }
+      ],
+      "sources": [
+        "https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus",
+        "https://cloudbilling.googleapis.com/v1/services/E505-1604-58F8/skus",
+        "https://cloudbilling.googleapis.com/v1/services/CCD8-9BF1-090E/skus",
+        "https://cloud.google.com/kubernetes-engine/pricing"
+      ]
+    },
+    "oci": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "us-ashburn-1",
+      "regionLabel": "US East (Ashburn)",
+      "originalCurrency": "USD",
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": 10240,
+            "pricePerGB": 0.0
+          },
+          {
+            "fromGB": 10240,
+            "toGB": null,
+            "pricePerGB": 0.0085
+          }
+        ],
+        "freeGBPerMonth": 10240,
+        "perServer": null,
+        "unmetered": false,
+        "notes": [
+          "Rate for traffic originating in North America, Europe and the UK; the first 10 TB per month are free."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "freeTier": "Basic clusters have no control-plane fee.",
+        "tiers": [
+          {
+            "name": "Basic cluster",
+            "pricePerHour": 0.0,
+            "priceMonthly": 0.0,
+            "note": "OCI Kubernetes Engine Basic Cluster is listed as 'Free' (no SKU in the price list API)."
+          },
+          {
+            "name": "Enhanced cluster",
+            "pricePerHour": 0.1,
+            "priceMonthly": 73.04,
+            "note": "SLA-backed, virtual nodes, add-ons"
+          }
+        ],
+        "notes": []
+      },
+      "loadBalancer": {
+        "name": "Flexible Load Balancer",
+        "pricePerHour": 0.0113,
+        "priceMonthly": 8.25,
+        "dataProcessing": {
+          "price": 0.0001,
+          "unit": "Mbps-hour",
+          "note": "configured bandwidth, not data processed"
+        },
+        "notes": [
+          "Flexible LB: base $0.0113/h plus $0.0001 per Mbps-hour of configured bandwidth (minimum shape 10 Mbps).",
+          "The first 744 LB-hours per month are free (one Always Free load balancer)."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "includedWithServer": true,
+        "additional": null,
+        "notes": [
+          "The OCI price list has no public IP SKU: ephemeral and reserved public IPv4 addresses are not charged (up to 50 reserved per region)."
+        ]
+      },
+      "staticFacts": [
+        {
+          "key": "oci.okeBasicClusterFree",
+          "value": 0.0,
+          "source": "https://www.oracle.com/cloud/price-list/#container-engine-kubernetes",
+          "verified": "2026-12-02",
+          "note": "OCI Kubernetes Engine Basic Cluster is listed as 'Free' (no SKU in the price list API)."
+        }
+      ],
+      "sources": [
+        "https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD",
+        "https://www.oracle.com/cloud/price-list/"
+      ]
+    },
+    "linode": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "us-east",
+      "regionLabel": "Newark, NJ (default price; Jakarta and Sao Paulo cost more)",
+      "originalCurrency": "USD",
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "pricePerGB": 0.005
+          }
+        ],
+        "freeGBPerMonth": 0,
+        "perServer": {
+          "includedTB": null,
+          "minTB": 1,
+          "maxTB": 20,
+          "byPlan": true,
+          "pooled": true
+        },
+        "unmetered": false,
+        "notes": [
+          "Each Linode adds its plan's transfer allowance to an account-wide pool; only usage beyond the pool is billed at $0.005/GB. Inbound traffic is free.",
+          "Smallest plan g6-nanode-1: 1000 GB/month included.",
+          "32 plans (some GPU, Accelerated and G8 Dedicated) include no transfer; all their egress is billed. NodeBalancers add no allowance."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "freeTier": "Standard LKE control plane is free.",
+        "tiers": [
+          {
+            "name": "LKE Standard Availability",
+            "pricePerHour": 0.0,
+            "priceMonthly": 0.0
+          },
+          {
+            "name": "LKE High Availability",
+            "pricePerHour": 0.09,
+            "priceMonthly": 60.0,
+            "note": "HA control plane"
+          },
+          {
+            "name": "LKE Enterprise",
+            "pricePerHour": 0.45,
+            "priceMonthly": 300.0
+          }
+        ],
+        "notes": []
+      },
+      "loadBalancer": {
+        "name": "NodeBalancer",
+        "pricePerHour": 0.015,
+        "priceMonthly": 10.0,
+        "dataProcessing": null,
+        "notes": [
+          "Traffic through a NodeBalancer counts against the transfer pool."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "includedWithServer": true,
+        "additional": null,
+        "notes": [
+          "Linodes created without a VPC get one public IPv4 address as part of the plan; additional IPv4s need technical justification and are priced per region (not published)."
+        ]
+      },
+      "staticFacts": [
+        {
+          "key": "linode.ipv4IncludedWithLinode",
+          "value": true,
+          "source": "https://techdocs.akamai.com/cloud-computing/docs/managing-ip-addresses-on-a-compute-instance",
+          "verified": "2026-12-02",
+          "note": "Linodes created without a VPC get one public IPv4 address as part of the plan; additional IPv4s need technical justification and are priced per region (not published)."
+        }
+      ],
+      "sources": [
+        "https://api.linode.com/v4/network-transfer/prices",
+        "https://api.linode.com/v4/lke/types",
+        "https://api.linode.com/v4/nodebalancers/types",
+        "https://api.linode.com/v4/linode/types"
+      ]
+    },
+    "ovh": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "GRA",
+      "regionLabel": "Gravelines, France",
+      "originalCurrency": "EUR",
+      "eurUsdRate": 1.088139,
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "pricePerGB": 0.0
+          }
+        ],
+        "freeGBPerMonth": 0,
+        "perServer": null,
+        "unmetered": true,
+        "notes": [
+          "Public Cloud instance egress is included (not metered) in BHS1, BHS3, BHS5, DE1, GRA1, GRA3, GRA5, SBG1, SBG3, SBG5, UK1, WAW1.",
+          "Exceptions: Singapore/Sydney include 1024 GiB per month, then EUR 0.01/GiB (~$0.010881)."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.0,
+          "priceMonthly": 0.0
+        },
+        "freeTier": "MKS Free plan: no control-plane fee (99.5% SLO, up to 100 nodes).",
+        "tiers": [
+          {
+            "name": "MKS Free",
+            "pricePerHour": 0.0,
+            "priceMonthly": 0.0,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.0,
+              "priceMonthly": 0.0
+            }
+          },
+          {
+            "name": "MKS Standard",
+            "pricePerHour": 0.097933,
+            "priceMonthly": 71.53,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.09,
+              "priceMonthly": 65.74
+            },
+            "note": "99.99% SLA, larger etcd"
+          }
+        ],
+        "notes": []
+      },
+      "loadBalancer": {
+        "name": "Public Cloud Load Balancer S (Octavia)",
+        "pricePerHour": 0.009032,
+        "priceMonthly": 6.53,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.0083,
+          "priceMonthly": 6.0
+        },
+        "dataProcessing": null,
+        "notes": [
+          "Size S: 200 Mbit/s; monthly price is OVHcloud's own monthly plan. Egress through it is free like instance egress."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.0,
+          "priceMonthly": 0.0
+        },
+        "includedWithServer": true,
+        "additional": {
+          "name": "Floating IP",
+          "pricePerHour": 0.002938,
+          "priceMonthly": 2.14,
+          "original": {
+            "currency": "EUR",
+            "pricePerHour": 0.0027,
+            "priceMonthly": 1.97
+          }
+        },
+        "notes": [
+          "Each instance's public IPv4 is included in the instance price."
+        ]
+      },
+      "staticFacts": [],
+      "sources": [
+        "https://eu.api.ovh.com/v1/order/catalog/public/cloud?ovhSubsidiary=IE"
+      ]
+    },
+    "scaleway": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "fr-par-1",
+      "regionLabel": "Paris 1, France",
+      "originalCurrency": "EUR",
+      "eurUsdRate": 1.088139,
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "pricePerGB": 0.0
+          }
+        ],
+        "freeGBPerMonth": 0,
+        "perServer": null,
+        "unmetered": true,
+        "notes": [
+          "Instance bills are made up of the Instance, storage and flexible IP only; public traffic is not billed. Bandwidth is capped per Instance type instead."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.0,
+          "priceMonthly": 0.0
+        },
+        "freeTier": "Kapsule with the mutualized control plane has no fee.",
+        "tiers": [
+          {
+            "name": "Kapsule mutualized",
+            "pricePerHour": 0.0,
+            "priceMonthly": 0.0,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.0,
+              "priceMonthly": 0.0
+            }
+          },
+          {
+            "name": "Kapsule Dedicated-4",
+            "pricePerHour": 0.119695,
+            "priceMonthly": 87.43,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.11,
+              "priceMonthly": 80.35
+            }
+          },
+          {
+            "name": "Kapsule Dedicated-8",
+            "pricePerHour": 0.195865,
+            "priceMonthly": 143.07,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.18,
+              "priceMonthly": 131.48
+            }
+          },
+          {
+            "name": "Kapsule Dedicated-16",
+            "pricePerHour": 0.380849,
+            "priceMonthly": 278.19,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.35,
+              "priceMonthly": 255.65
+            }
+          },
+          {
+            "name": "Kosmos mutualized (multi-cloud)",
+            "pricePerHour": 0.157127,
+            "priceMonthly": 114.77,
+            "original": {
+              "currency": "EUR",
+              "pricePerHour": 0.1444,
+              "priceMonthly": 105.48
+            }
+          }
+        ],
+        "notes": []
+      },
+      "loadBalancer": {
+        "name": "Load Balancer LB-S",
+        "pricePerHour": 0.025027,
+        "priceMonthly": 18.28,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.023,
+          "priceMonthly": 16.8
+        },
+        "dataProcessing": null,
+        "notes": [
+          "LB-S: 200 Mbit/s. Its public IP is billed separately at EUR 0.005/h. Catalog prices are per hour of existence."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.005441,
+        "priceMonthly": 3.97,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.005,
+          "priceMonthly": 3.65
+        },
+        "includedWithServer": false,
+        "additional": null,
+        "notes": [
+          "Instances need a (zonal) flexible IPv4 for a public IPv4; IPv6 is free."
+        ]
+      },
+      "staticFacts": [
+        {
+          "key": "scaleway.instanceEgressUnmetered",
+          "value": true,
+          "source": "https://www.scaleway.com/en/docs/instances/faq/",
+          "verified": "2026-12-02",
+          "note": "Instance bills are made up of the Instance, storage and flexible IP only; public traffic is not billed."
+        }
+      ],
+      "sources": [
+        "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products?zone=fr-par-1",
+        "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products?product_types=kubernetes"
+      ]
+    },
+    "hetzner": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "fsn1",
+      "regionLabel": "Falkenstein, Germany",
+      "originalCurrency": "EUR",
+      "eurUsdRate": 1.088139,
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "pricePerGB": 0.001088
+          }
+        ],
+        "original": {
+          "currency": "EUR",
+          "pricePerTB": 1.0
+        },
+        "freeGBPerMonth": 0,
+        "perServer": {
+          "includedTB": 20,
+          "minTB": null,
+          "maxTB": null,
+          "byPlan": false,
+          "pooled": false
+        },
+        "unmetered": false,
+        "notes": [
+          "Each EU cloud server includes 20 TB/month; overage EUR 1.0 per TB, billed in 100 MB blocks. Only outgoing traffic counts.",
+          "Other locations — AP: 0.5 TB included, EUR 7.4/TB; U.S.: 1 TB included, EUR 1.0/TB."
+        ]
+      },
+      "kubernetesControlPlane": null,
+      "kubernetesControlPlaneNote": "Hetzner has no managed Kubernetes service; clusters are self-managed (e.g. k3s, with the official hcloud cloud-controller-manager).",
+      "loadBalancer": {
+        "name": "Load Balancer LB11",
+        "pricePerHour": 0.013058,
+        "priceMonthly": 8.15,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.012,
+          "priceMonthly": 7.49
+        },
+        "dataProcessing": null,
+        "usdListPrice": {
+          "pricePerHour": 0.0136,
+          "priceMonthly": 8.49
+        },
+        "notes": [
+          "Monthly figure is Hetzner's monthly cap. usdListPrice is Hetzner's own USD price list (what US customers are billed)."
+        ]
+      },
+      "ipv4": {
+        "pricePerHour": 0.000871,
+        "priceMonthly": 0.54,
+        "original": {
+          "currency": "EUR",
+          "pricePerHour": 0.0008,
+          "priceMonthly": 0.5
+        },
+        "includedWithServer": false,
+        "additional": null,
+        "usdListPrice": {
+          "pricePerHour": 0.001,
+          "priceMonthly": 0.6
+        },
+        "notes": [
+          "Primary IPv4 is billed separately from the server (servers can run IPv6-only); monthly figure is Hetzner's cap."
+        ]
+      },
+      "staticFacts": [],
+      "sources": [
+        "https://website-price-api.hetzner.com/api/v1/products/CLOUD_25",
+        "https://website-price-api.hetzner.com/api/v1/products/CLOUD_21",
+        "https://www.hetzner.com/cloud/regular-performance/"
+      ]
+    },
+    "vultr": {
+      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "stale": false,
+      "carriedOver": false,
+      "region": "ewr",
+      "regionLabel": "New Jersey (same price in most locations)",
+      "originalCurrency": "USD",
+      "egress": {
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "pricePerGB": 0.01
+          }
+        ],
+        "freeGBPerMonth": 0,
+        "perServer": {
+          "includedTB": null,
+          "minTB": 0.5,
+          "maxTB": 60,
+          "byPlan": true,
+          "pooled": null
+        },
+        "unmetered": false,
+        "notes": [
+          "Each plan includes a monthly bandwidth quota (smallest paid plan vc2-1c-0.5gb-v6: 512 GB); usage above the quota costs $0.01/GB."
+        ]
+      },
+      "kubernetesControlPlane": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "freeTier": "VKE control plane is free.",
+        "tiers": [
+          {
+            "name": "Vultr Kubernetes Engine",
+            "pricePerHour": 0.0,
+            "priceMonthly": 0.0
+          }
+        ],
+        "notes": []
+      },
+      "loadBalancer": {
+        "name": "Load Balancer",
+        "pricePerHour": 0.015,
+        "priceMonthly": 10.0,
+        "dataProcessing": null,
+        "notes": []
+      },
+      "ipv4": {
+        "pricePerHour": 0.0,
+        "priceMonthly": 0.0,
+        "includedWithServer": true,
+        "additional": null,
+        "notes": [
+          "One public IPv4 is included in each instance's price.",
+          "IPv6-only variants of the same plan are $1.00/month cheaper."
+        ]
+      },
+      "staticFacts": [
+        {
+          "key": "vultr.bandwidthOveragePerGB",
+          "value": 0.01,
+          "source": "https://www.vultr.com/pricing/",
+          "verified": "2026-12-02",
+          "note": "'We charge $0.01 per GB for bandwidth used in excess of your quota.'"
+        },
+        {
+          "key": "vultr.loadBalancer",
+          "value": {
+            "hourly": 0.015,
+            "monthly": 10.0
+          },
+          "source": "https://www.vultr.com/pricing/",
+          "verified": "2026-12-02",
+          "note": "Load Balancers $10.00/mo, $0.015/hr."
+        },
+        {
+          "key": "vultr.vkeControlPlaneFree",
+          "value": 0.0,
+          "source": "https://www.vultr.com/pricing/",
+          "verified": "2026-12-02",
+          "note": "'Vultr Kubernetes Engine provides the control plane free of charge.'"
+        }
+      ],
+      "sources": [
+        "https://api.vultr.com/v2/plans",
+        "https://www.vultr.com/pricing/"
+      ]
+    }
+  }
+}

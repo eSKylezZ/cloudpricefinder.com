@@ -29,6 +29,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Tuple
@@ -46,7 +47,8 @@ if str(_REPO_ROOT) not in sys.path:
 
 from scripts.utils.data_normalizer import normalize_commitments
 from scripts.utils.data_validator import validate_commitments, validate_instance_data
-from scripts.utils.http_client import HOURS_PER_MONTH, get_json, make_session
+from scripts.utils.currency_converter import convert_currency
+from scripts.utils.http_client import HOURS_PER_MONTH, get_json, make_session, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -62,10 +64,38 @@ PRICING_BASE = "https://pricing.us-east-1.amazonaws.com"
 OFFER_INDEX_URL = f"{PRICING_BASE}/offers/v1.0/aws/index.json"
 EC2_REGION_INDEX_PATH = "/offers/v1.0/aws/AmazonEC2/current/region_index.json"
 
-# Regions excluded from v1 — separate pricing API endpoints.
-# Kept here for documentation; discovery is now fully dynamic from the live
-# EC2 region index. Any region code starting with these prefixes is skipped.
-_EXCLUDED_REGION_PREFIXES = ("cn-", "us-gov-")
+# EC2 price lists per AWS partition. The commercial index also lists the
+# GovCloud (US) regions. The European Sovereign Cloud (priced in EUR) and China
+# (priced in CNY) publish the same file format on their own documented hosts;
+# their prices are converted to USD when parsed (see _price_usd).
+EC2_PARTITIONS: List[Dict[str, Any]] = [
+    {"name": "aws", "base": PRICING_BASE, "index": EC2_REGION_INDEX_PATH, "required": True},
+    {"name": "aws-eusc", "base": "https://pricing.eusc-de-east-1.amazonaws.eu",
+     "index": "/offers/v1.0/aws-eusc/AmazonEC2/current/region_index.json", "required": False},
+    {"name": "aws-cn", "base": "https://pricing.cn-north-1.amazonaws.com.cn",
+     "index": "/offers/v1.0/cn/AmazonEC2/current/region_index.json", "required": False},
+]
+
+# No regions are excluded any more (GovCloud, EUSC and China are included).
+_EXCLUDED_REGION_PREFIXES: Tuple[str, ...] = ()
+
+
+def _price_usd(price_per_unit: Dict[str, Any]) -> float:
+    """USD price from an offer-file pricePerUnit dict ({"USD": "0.096"} or
+    {"EUR": "..."} / {"CNY": "..."} in the sovereign and China partitions)."""
+    if not price_per_unit:
+        return 0.0
+    if "USD" in price_per_unit:
+        try:
+            return float(price_per_unit["USD"])
+        except (TypeError, ValueError):
+            return 0.0
+    currency, value = next(iter(price_per_unit.items()))
+    try:
+        amount = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    return convert_currency(amount, currency, "USD") if amount else 0.0
 
 # OS filter — Linux, Windows, RHEL, and macOS on-demand/reserved
 INCLUDED_OS = {"Linux", "Windows", "RHEL", "macOS"}
@@ -87,6 +117,11 @@ TERM_RESERVED = "Reserved"
 # Savings Plans index path (from top-level offer index)
 SP_BASE = "https://pricing.us-east-1.amazonaws.com"
 SP_INDEX_URL = f"{SP_BASE}/savingsPlan/v1.0/aws/AWSComputeSavingsPlan/current/region_index.json"
+
+# Regions whose prices are published as an instance's headline price (first
+# match wins). Commitments are taken from the same region (_merge_regions),
+# so Savings Plan files — 100–420 MB each — are only downloaded for these.
+PRIMARY_PRICE_REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1"]
 
 # HTTP session config
 REQUEST_TIMEOUT = 120  # seconds per HTTP request
@@ -190,19 +225,49 @@ def _extract_family_generation(instance_type: str) -> Tuple[str, Optional[str]]:
     return family, generation
 
 
+# The offer file has GPU count and total GPU memory ("gpuMemory": "640 GB
+# HBM3") but no model name, so the model comes from the instance family
+# (per AWS's accelerated-computing instance documentation). Inferentia,
+# Trainium and Qualcomm AI 100 are accelerators rather than GPUs.
+_AWS_GPU_FAMILY_MODELS: Dict[str, str] = {
+    "p2": "NVIDIA K80",
+    "p3": "NVIDIA V100", "p3dn": "NVIDIA V100",
+    "p4d": "NVIDIA A100 40GB", "p4de": "NVIDIA A100 80GB",
+    "p5": "NVIDIA H100", "p5e": "NVIDIA H200", "p5en": "NVIDIA H200",
+    "p6-b200": "NVIDIA B200", "p6-b300": "NVIDIA B300",
+    "g2": "NVIDIA GRID K520",
+    "g3": "NVIDIA Tesla M60", "g3s": "NVIDIA Tesla M60",
+    "g4dn": "NVIDIA T4", "g4ad": "AMD Radeon Pro V520",
+    "g5": "NVIDIA A10G", "g5g": "NVIDIA T4G",
+    "g6": "NVIDIA L4", "gr6": "NVIDIA L4", "g6e": "NVIDIA L40S",
+    "inf1": "AWS Inferentia", "inf2": "AWS Inferentia2",
+    "trn1": "AWS Trainium", "trn1n": "AWS Trainium",
+    "trn2": "AWS Trainium2", "trn3": "AWS Trainium3",
+    "dl1": "Habana Gaudi", "dl2q": "Qualcomm AI 100",
+}
+
+
+def _parse_gpu_memory_gib(text: str) -> float:
+    """'640 GB HBM3' / '128 GiB' -> 640.0 / 128.0 (total across all GPUs); 0 if unknown."""
+    m = re.match(r"\s*([0-9][0-9.,]*)\s*(GB|GiB)", text or "", re.I)
+    return float(m.group(1).replace(",", "")) if m else 0.0
+
+
 def _parse_gpu_info(
-    gpu_count_str: str, gpu_type_str: str
+    gpu_count_str: str, gpu_memory_str: str, family: str = ""
 ) -> Optional[Dict[str, Any]]:
     """Return a gpu dict or None if the instance has no GPU."""
     count = _parse_gpu_count(gpu_count_str)
     if count == 0:
         return None
-    model_key = (gpu_type_str or "").lower().strip()
-    model_info = _GPU_MODELS.get(model_key, {"type": gpu_type_str or "Unknown", "memoryGiB": 0})
+    model = _AWS_GPU_FAMILY_MODELS.get(family)
+    if model is None:
+        legacy = _GPU_MODELS.get((gpu_memory_str or "").lower().strip())
+        model = legacy["type"] if legacy else f"{family} accelerator" if family else "Unknown"
     return {
         "count": count,
-        "type": model_info["type"],
-        "memoryGiB": model_info["memoryGiB"],
+        "type": model,
+        "memoryGiB": _parse_gpu_memory_gib(gpu_memory_str),
     }
 
 
@@ -293,6 +358,17 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
         if os_name not in INCLUDED_OS:
             continue
 
+        if not _is_standard_ondemand_sku(attributes):
+            continue
+
+        # Dedicated Host tenancy: the host itself is billed separately, so the
+        # per-instance "price" on these SKUs is only the OS licence fee (e.g.
+        # t3.xlarge Windows on a host at $0.0736/hr vs $0.24 shared). Listing
+        # them as instance prices is misleading. Mac instances are the
+        # exception: their host price is injected below and is the real price.
+        if attributes.get("tenancy") == "Host" and not instance_type.startswith("mac"):
+            continue
+
         products[sku] = attributes
 
     logger.info(f"  Collected {len(products)} product SKUs")
@@ -309,7 +385,7 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
             continue
         for _term_code, term in offer_terms.items():
             for _dim_code, dim in term.get("priceDimensions", {}).items():
-                usd_str = dim.get("pricePerUnit", {}).get("USD", "0")
+                usd_str = _price_usd(dim.get("pricePerUnit", {}))
                 try:
                     price = float(usd_str)
                 except (ValueError, TypeError):
@@ -366,7 +442,7 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
             upfront_usd = 0.0
             for _dim_code, dim in term.get("priceDimensions", {}).items():
                 desc = dim.get("description", "").lower()
-                usd_str = dim.get("pricePerUnit", {}).get("USD", "0")
+                usd_str = _price_usd(dim.get("pricePerUnit", {}))
                 try:
                     amount = float(usd_str)
                 except (ValueError, TypeError):
@@ -474,7 +550,7 @@ def _extract_ebs_records(
         for _, term in offer_terms.items():
             for _, dim in term.get("priceDimensions", {}).items():
                 try:
-                    price = float(dim.get("pricePerUnit", {}).get("USD", "0"))
+                    price = _price_usd(dim.get("pricePerUnit", {}))
                 except (ValueError, TypeError):
                     price = 0.0
                 if price <= 0:
@@ -629,6 +705,115 @@ def _fetch_savings_plans_for_region(
 # Per-region processing
 # ---------------------------------------------------------------------------
 
+def _is_standard_ondemand_sku(attributes: Dict[str, Any]) -> bool:
+    """True for the one SKU per instance/OS/tenancy that carries the real
+    on-demand price.
+
+    The offer file lists many SKUs for the same instanceType/operatingSystem,
+    and whichever matched first used to set the published price:
+      - capacity-reservation lines (capacitystatus != "Used", often $0)
+      - OS images with pre-installed SQL Server (preInstalledSw != "NA")
+      - BYOL (Windows priced like Linux)
+      - "License Included - Infrastructure" (:box) lines: the infrastructure
+        part of a licence-included price, i.e. Windows priced like Linux
+      - EC2 Capacity Blocks for ML (marketoption "CapacityBlock"): the
+        instance fee is billed up front, so the hourly line is only the OS
+        licence surcharge (p5.4xlarge Windows "$0.736/hr" vs real $7.616)
+    """
+    if attributes.get("marketoption", "OnDemand") != "OnDemand":
+        return False
+    if attributes.get("capacitystatus", "Used") != "Used":
+        return False
+    if attributes.get("preInstalledSw", "NA") != "NA":
+        return False
+    license_model = attributes.get("licenseModel", "")
+    if license_model == "Bring your own license" or license_model.startswith("License Included - Infrastructure"):
+        return False
+    if str(attributes.get("operation", "")).endswith((":box", ":CB")):
+        return False
+    return True
+
+
+def _version_from_url(url: str, service: str) -> Optional[str]:
+    """Extract the publication version id from a pricing URL, e.g.
+    /offers/v1.0/aws/AmazonEC2/20261201195509/us-east-1/index.json -> 20261201195509."""
+    m = re.search(rf"/{service}/(\d{{8,}})/", url)
+    return m.group(1) if m else None
+
+
+def _current_source_version(session: requests.Session, region_url_map: Dict[str, str]) -> Optional[str]:
+    """Return e.g. 'ec2-<ver>+aws-eusc-<ver>+aws-cn-<ver>+sp-<ver>' for the
+    currently published AWS pricing (one EC2 version per partition), or None if
+    any version can't be determined (then a full fetch runs)."""
+    by_partition: Dict[str, set] = {}
+    for url in region_url_map.values():
+        partition = next((p["name"] for p in EC2_PARTITIONS if url.startswith(p["base"])), "aws")
+        by_partition.setdefault(partition, set()).add(_version_from_url(url, "AmazonEC2"))
+    if any(len(v) != 1 or None in v for v in by_partition.values()):
+        return None
+    ec2_part = "+".join(
+        ("ec2-" if name == "aws" else f"{name}-") + next(iter(by_partition[name]))
+        for name in [p["name"] for p in EC2_PARTITIONS] if name in by_partition
+    )
+    try:
+        sp_index = get_json(session, SP_INDEX_URL, timeout=REQUEST_TIMEOUT)
+    except Exception as exc:
+        logger.warning(f"Could not read Savings Plan index for version check: {exc}")
+        return None
+    sp_versions = {
+        _version_from_url(r.get("versionUrl", ""), "AWSComputeSavingsPlan") for r in sp_index.get("regions", [])
+    }
+    if len(sp_versions) != 1 or None in sp_versions:
+        return None  # mixed or unknown versions: don't risk skipping
+    return f"{ec2_part}+sp-{sp_versions.pop()}"
+
+
+def _published_source_version() -> Optional[str]:
+    """The AWS sourceVersion recorded in the published data/index.json, if any."""
+    index_path = _REPO_ROOT / "data" / "index.json"
+    try:
+        with open(index_path, encoding="utf-8") as f:
+            index = json.load(f)
+    except (OSError, ValueError):
+        return None
+    for provider in index.get("providers", []):
+        if provider.get("id") == "aws":
+            return provider.get("sourceVersion")
+    return None
+
+
+def _load_published_aws_records() -> List[Dict[str, Any]]:
+    """Previously published AWS instance records (data/instances/aws/*.json)."""
+    records = []
+    for path in sorted((_REPO_ROOT / "data" / "instances" / "aws").glob("*.json")):
+        with open(path, encoding="utf-8") as f:
+            records.append(json.load(f))
+    return records
+
+
+def _region_worker(job: Tuple[str, str]) -> Tuple[str, Any, Optional[str]]:
+    """Process one region in a worker process: (region, result, error)."""
+    region, region_url = job
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+    try:
+        session = make_session()
+        logger.info(f"Processing region {region} …")
+        # Savings Plans only matter where the published price comes from.
+        savings_plans = (
+            _fetch_savings_plans_for_region(session, region) if region in PRIMARY_PRICE_REGIONS else {}
+        )
+        return region, _process_region(session, region, region_url, savings_plans), None
+    except Exception as exc:  # reported by the parent; other regions continue
+        return region, None, f"{type(exc).__name__}: {exc}"
+
+
+def _collect_region(per_region: Dict[str, Any], region: str, result: Any, error: Optional[str]) -> None:
+    if error:
+        logger.error(f"Failed to process region {region}: {error}")
+    else:
+        per_region[region] = result
+
+
 def _process_region(
     session: requests.Session,
     region: str,
@@ -668,8 +853,8 @@ def _process_region(
         memory_gib = _parse_memory_gib(attrs.get("memory", "0 GiB"))
         processor = attrs.get("physicalProcessor", "")
         architecture = _detect_architecture(processor)
-        gpu_info = _parse_gpu_info(attrs.get("gpu", "0"), attrs.get("gpuMemory", ""))
         family, generation = _extract_family_generation(instance_type)
+        gpu_info = _parse_gpu_info(attrs.get("gpu", "0"), attrs.get("gpuMemory", ""), family)
 
         instances_by_type[key] = {
             "instance_type": instance_type,
@@ -785,7 +970,7 @@ def _merge_regions(
     - Keep the on-demand price from the first region encountered (prices vary
       by region; we store the primary record per instance type and tag all
       regions; the aggregator (Stage 6) will split by region later)
-    - Union the `commitments` list (deduped by term+payment+product)
+    - Keep `commitments` from the same region the on-demand price is taken from
 
     We keep one record per (instanceType, operatingSystem, tenancy) across all regions,
     with the `regions` list populated. The per-region price variation is captured in a
@@ -806,39 +991,37 @@ def _merge_regions(
                 record = dict(inst)
                 record["regions"] = [region]
                 record["regionPricing"] = {region: od}
+                record["_regionCommitments"] = {region: list(inst.get("commitments", []))}
                 merged[merge_key] = record
             else:
                 existing = merged[merge_key]
                 if region not in existing["regions"]:
                     existing["regions"].append(region)
                 existing.setdefault("regionPricing", {})[region] = od
-
-                # Merge commitments (dedup by term+payment+product)
-                existing_keys = {
-                    (c["term"], c["payment"], c["product"])
-                    for c in existing.get("commitments", [])
-                }
-                for c in inst.get("commitments", []):
-                    key = (c["term"], c["payment"], c["product"])
-                    if key not in existing_keys:
-                        existing.setdefault("commitments", []).append(c)
-                        existing_keys.add(key)
+                existing["_regionCommitments"][region] = list(inst.get("commitments", []))
 
     # Normalize priceUSD_hourly / priceUSD_monthly to the primary region so all
     # OS variants use the same reference price.  Without this, each OS variant
     # inherits the price from whichever region was processed first (alphabetical
     # order), which can vary wildly across OS variants and makes cross-OS
     # comparison in the UI meaningless (e.g. Linux $0.71 vs Windows $0.07).
-    _PRIMARY_PRICE_REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1"]
+    #
+    # Commitments are taken from the same region as the on-demand price, so
+    # effectiveHourlyUSD and savingsVsOnDemandPct are consistent with the
+    # priceUSD_hourly shown next to them.
     for record in merged.values():
         rp = record.get("regionPricing", {})
-        for candidate in _PRIMARY_PRICE_REGIONS:
+        region_commitments = record.pop("_regionCommitments", {})
+        price_region = record["regions"][0]
+        for candidate in PRIMARY_PRICE_REGIONS:
             if candidate in rp:
                 price = float(rp[candidate])
                 if price > 0:
                     record["priceUSD_hourly"] = round(price, 6)
                     record["priceUSD_monthly"] = round(price * HOURS_PER_MONTH, 4)
+                    price_region = candidate
                     break
+        record["commitments"] = region_commitments.get(price_region, [])
 
     return list(merged.values())
 
@@ -874,25 +1057,47 @@ def fetch_aws_data(
         logger.error(f"Failed to fetch offer index: {exc}")
         raise
 
-    # Step 2: Fetch EC2 region index
-    logger.info("Fetching EC2 region index …")
-    ec2_region_index_url = PRICING_BASE + EC2_REGION_INDEX_PATH
-    try:
-        region_index = get_json(session, ec2_region_index_url, timeout=REQUEST_TIMEOUT)
-    except Exception as exc:
-        logger.error(f"Failed to fetch EC2 region index: {exc}")
-        raise
-
-    # Build region code → pricing URL map
+    # Step 2: Fetch the EC2 region index of every partition (commercial incl.
+    # GovCloud, European Sovereign Cloud, China). The commercial index is
+    # required; the others are best-effort so an outage there never blocks
+    # the main data.
     region_url_map: Dict[str, str] = {}
-    for _display_name, region_data in region_index.get("regions", {}).items():
-        region_code = region_data.get("regionCode", "")
-        current_version_url = region_data.get("currentVersionUrl", "")
-        if region_code and current_version_url:
-            # currentVersionUrl is relative, e.g. "/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.json"
-            region_url_map[region_code] = PRICING_BASE + current_version_url
+    for partition in EC2_PARTITIONS:
+        index_url = partition["base"] + partition["index"]
+        logger.info(f"Fetching EC2 region index ({partition['name']}) …")
+        try:
+            region_index = get_json(session, index_url, timeout=REQUEST_TIMEOUT)
+        except Exception as exc:
+            if partition["required"]:
+                logger.error(f"Failed to fetch EC2 region index: {exc}")
+                raise
+            logger.warning(f"Skipping AWS partition {partition['name']}: {redact(exc)}")
+            continue
+        for _display_name, region_data in region_index.get("regions", {}).items():
+            region_code = region_data.get("regionCode", "")
+            current_version_url = region_data.get("currentVersionUrl", "")
+            if region_code and current_version_url:
+                # currentVersionUrl is relative, e.g. "/offers/v1.0/aws/AmazonEC2/<version>/us-east-1/index.json"
+                region_url_map[region_code] = partition["base"] + current_version_url
 
-    logger.info(f"EC2 region index has {len(region_url_map)} regions")
+    logger.info(f"EC2 region indexes list {len(region_url_map)} regions")
+
+    # AWS publishes EC2 and Savings Plan prices as one version for all regions,
+    # roughly monthly. If the published data already came from these versions,
+    # reuse it instead of downloading ~11 GB of identical files.
+    source_version = _current_source_version(session, region_url_map)
+    logger.info(f"AWS source version: {source_version}")
+    if explicit_regions is None and os.environ.get("AWS_FORCE_FETCH") != "1":
+        published_version = _published_source_version()
+        if source_version and source_version == published_version:
+            published = _load_published_aws_records()
+            if published:
+                logger.info(
+                    f"AWS pricing unchanged since last publish ({source_version}) — "
+                    f"reusing {len(published)} published records, nothing downloaded. "
+                    "Set AWS_FORCE_FETCH=1 to fetch anyway."
+                )
+                return published
 
     # Determine which regions to process — discover dynamically when no --regions flag given.
     if explicit_regions is None:
@@ -900,7 +1105,7 @@ def fetch_aws_data(
             code for code in region_url_map
             if not any(code.startswith(pfx) for pfx in _EXCLUDED_REGION_PREFIXES)
         )
-        logger.info(f"Dynamically discovered {len(regions)} standard commercial regions from EC2 region index")
+        logger.info(f"Discovered {len(regions)} regions across {len(EC2_PARTITIONS)} AWS partitions")
     else:
         regions = []
         for r in explicit_regions:
@@ -912,26 +1117,44 @@ def fetch_aws_data(
             else:
                 regions.append(r)
 
-    # Step 3: Process each requested region
-    per_region: Dict[str, List[Dict[str, Any]]] = {}
-
+    # Step 3: Process regions in parallel. Each region is independent and the
+    # work is a mix of large downloads and CPU-bound JSON parsing, so separate
+    # processes (not threads) are used. Memory per worker peaks at roughly
+    # 1–2 GB for the largest regions (~425 MB offer files), hence the
+    # conservative default; set AWS_FETCH_WORKERS to tune.
+    per_region: Dict[str, Tuple[List[Dict[str, Any]], Dict[str, Dict[str, Any]]]] = {}
+    jobs = []
     for region in regions:
         region_pricing_url = region_url_map.get(region)
         if not region_pricing_url:
             logger.warning(f"No pricing URL found for region {region} — skipping")
             continue
+        jobs.append((region, region_pricing_url))
 
-        logger.info(f"Processing region {region} …")
+    workers = max(1, min(int(os.environ.get("AWS_FETCH_WORKERS", "4")), len(jobs) or 1))
+    logger.info(f"Processing {len(jobs)} regions with {workers} worker process(es) …")
+    t_regions = time.time()
+    if workers == 1:
+        results = (_region_worker(job) for job in jobs)
+        for region, result, error in results:
+            _collect_region(per_region, region, result, error)
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_region_worker, job) for job in jobs]
+            for done, future in enumerate(as_completed(futures), start=1):
+                region, result, error = future.result()
+                _collect_region(per_region, region, result, error)
+                logger.info(f"  [{done}/{len(jobs)}] {region} done ({time.time() - t_regions:.0f}s elapsed)")
+    logger.info(f"Processed {len(per_region)}/{len(jobs)} regions in {time.time() - t_regions:.0f}s")
+    # Restore alphabetical region order (completion order is nondeterministic
+    # and downstream merging picks "first region" fallbacks).
+    per_region = dict(sorted(per_region.items()))
 
-        # Fetch savings plans for this region
-        savings_plans = _fetch_savings_plans_for_region(session, region)
-
-        try:
-            region_instances, ebs_vol_map = _process_region(session, region, region_pricing_url, savings_plans)
-            per_region[region] = (region_instances, ebs_vol_map)
-        except Exception as exc:
-            logger.error(f"Failed to process region {region}: {exc}")
-            # Continue with other regions — don't fail the entire run
+    failed_regions = len(jobs) - len(per_region)
+    if jobs and failed_regions > max(2, len(jobs) // 10):
+        # A handful of failed edge zones is tolerable; losing many regions
+        # (throttling, API change) should fail so the last good data is kept.
+        raise RuntimeError(f"{failed_regions}/{len(jobs)} AWS regions failed")
 
     if not per_region:
         raise RuntimeError("No regions were successfully processed. Aborting.")
@@ -988,6 +1211,14 @@ def fetch_aws_data(
         else:
             invalid_count += 1
     logger.info(f"Validation: {valid_count} valid, {invalid_count} invalid records")
+
+    # Record which AWS publication this data came from, so the next run can
+    # skip downloading if nothing changed. Only complete runs are stamped.
+    if explicit_regions is None and source_version:
+        for rec in merged:
+            rec["sourceVersion"] = source_version
+        for rec in ebs_records:
+            rec["sourceVersion"] = source_version
 
     # Step 6: Write output
     if output_path is None:

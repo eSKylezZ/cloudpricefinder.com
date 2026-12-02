@@ -96,6 +96,10 @@ OCI_REGIONS: List[Dict[str, str]] = [
     {"code": "eu-milan-1",      "name": "Italy Northwest (Milan)",        "country": "Italy",         "countryCode": "IT"},
     {"code": "eu-paris-1",      "name": "France Central (Paris)",         "country": "France",        "countryCode": "FR"},
     {"code": "eu-madrid-1",     "name": "Spain Central (Madrid)",         "country": "Spain",         "countryCode": "ES"},
+    # EU Sovereign Cloud — Oracle states pricing is identical to commercial
+    # regions (https://www.oracle.com/cloud/eu-sovereign-cloud/faq/)
+    {"code": "eu-frankfurt-2",  "name": "EU Sovereign Central (Frankfurt)", "country": "Germany",     "countryCode": "DE"},
+    {"code": "eu-madrid-2",     "name": "EU Sovereign South (Madrid)",    "country": "Spain",         "countryCode": "ES"},
     # Asia Pacific
     {"code": "ap-mumbai-1",     "name": "India West (Mumbai)",            "country": "India",         "countryCode": "IN"},
     {"code": "ap-hyderabad-1",  "name": "India South (Hyderabad)",        "country": "India",         "countryCode": "IN"},

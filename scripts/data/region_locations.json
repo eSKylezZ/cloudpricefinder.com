@@ -1,0 +1,1950 @@
+{
+  "locations": {
+    "amsterdam": {
+      "continent": "Europe",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "name": "Amsterdam"
+    },
+    "aragon": {
+      "continent": "Europe",
+      "country": "Spain",
+      "countryCode": "ES",
+      "name": "Aragón (Zaragoza)"
+    },
+    "arizona-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Phoenix, Arizona (US)"
+    },
+    "athens": {
+      "continent": "Europe",
+      "country": "Greece",
+      "countryCode": "GR",
+      "name": "Athens"
+    },
+    "atlanta": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Atlanta"
+    },
+    "auckland": {
+      "continent": "Oceania",
+      "country": "New Zealand",
+      "countryCode": "NZ",
+      "name": "Auckland"
+    },
+    "bahrain": {
+      "continent": "Middle East",
+      "country": "Bahrain",
+      "countryCode": "BH",
+      "name": "Bahrain"
+    },
+    "bangalore": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Bangalore"
+    },
+    "bangkok": {
+      "continent": "Asia",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "name": "Bangkok"
+    },
+    "beijing": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Beijing"
+    },
+    "berlin": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Berlin"
+    },
+    "bogota": {
+      "continent": "South America",
+      "country": "Colombia",
+      "countryCode": "CO",
+      "name": "Bogotá"
+    },
+    "boston": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Boston"
+    },
+    "brussels": {
+      "continent": "Europe",
+      "country": "Belgium",
+      "countryCode": "BE",
+      "name": "Brussels"
+    },
+    "bucharest": {
+      "continent": "Europe",
+      "country": "Romania",
+      "countryCode": "RO",
+      "name": "Bucharest"
+    },
+    "buenos-aires": {
+      "continent": "South America",
+      "country": "Argentina",
+      "countryCode": "AR",
+      "name": "Buenos Aires"
+    },
+    "busan": {
+      "continent": "Asia",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "name": "Busan"
+    },
+    "calgary": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Calgary"
+    },
+    "campinas": {
+      "continent": "South America",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "name": "Campinas / Vinhedo"
+    },
+    "canberra": {
+      "continent": "Oceania",
+      "country": "Australia",
+      "countryCode": "AU",
+      "name": "Canberra"
+    },
+    "cape-town": {
+      "continent": "Africa",
+      "country": "South Africa",
+      "countryCode": "ZA",
+      "name": "Cape Town"
+    },
+    "cardiff": {
+      "continent": "Europe",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "name": "Cardiff"
+    },
+    "casablanca": {
+      "continent": "Africa",
+      "country": "Morocco",
+      "countryCode": "MA",
+      "name": "Casablanca"
+    },
+    "central-washington-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Central Washington / Quincy (US)"
+    },
+    "changhua": {
+      "continent": "Asia",
+      "country": "Taiwan",
+      "countryCode": "TW",
+      "name": "Changhua"
+    },
+    "charlotte": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Charlotte"
+    },
+    "chennai": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Chennai"
+    },
+    "cheyenne": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Cheyenne, Wyoming (US)"
+    },
+    "chicago": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Chicago"
+    },
+    "chuncheon": {
+      "continent": "Asia",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "name": "Chuncheon"
+    },
+    "copenhagen": {
+      "continent": "Europe",
+      "country": "Denmark",
+      "countryCode": "DK",
+      "name": "Copenhagen"
+    },
+    "country-al": {
+      "continent": "Europe",
+      "country": "Albania",
+      "countryCode": "AL",
+      "name": "Albania (country)"
+    },
+    "country-ar": {
+      "continent": "South America",
+      "country": "Argentina",
+      "countryCode": "AR",
+      "name": "Argentina (country)"
+    },
+    "country-at": {
+      "continent": "Europe",
+      "country": "Austria",
+      "countryCode": "AT",
+      "name": "Austria (country)"
+    },
+    "country-au": {
+      "continent": "Oceania",
+      "country": "Australia",
+      "countryCode": "AU",
+      "name": "Australia (country)"
+    },
+    "country-be": {
+      "continent": "Europe",
+      "country": "Belgium",
+      "countryCode": "BE",
+      "name": "Belgium (country)"
+    },
+    "country-bg": {
+      "continent": "Europe",
+      "country": "Bulgaria",
+      "countryCode": "BG",
+      "name": "Bulgaria (country)"
+    },
+    "country-br": {
+      "continent": "South America",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "name": "Brazil (country)"
+    },
+    "country-ch": {
+      "continent": "Europe",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "name": "Switzerland (country)"
+    },
+    "country-cl": {
+      "continent": "South America",
+      "country": "Chile",
+      "countryCode": "CL",
+      "name": "Chile (country)"
+    },
+    "country-cn": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "China (country)"
+    },
+    "country-cz": {
+      "continent": "Europe",
+      "country": "Czechia",
+      "countryCode": "CZ",
+      "name": "Czechia (country)"
+    },
+    "country-de": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Germany (country)"
+    },
+    "country-dk": {
+      "continent": "Europe",
+      "country": "Denmark",
+      "countryCode": "DK",
+      "name": "Denmark (country)"
+    },
+    "country-ee": {
+      "continent": "Europe",
+      "country": "Estonia",
+      "countryCode": "EE",
+      "name": "Estonia (country)"
+    },
+    "country-eg": {
+      "continent": "Africa",
+      "country": "Egypt",
+      "countryCode": "EG",
+      "name": "Egypt (country)"
+    },
+    "country-es": {
+      "continent": "Europe",
+      "country": "Spain",
+      "countryCode": "ES",
+      "name": "Spain (country)"
+    },
+    "country-fi": {
+      "continent": "Europe",
+      "country": "Finland",
+      "countryCode": "FI",
+      "name": "Finland (country)"
+    },
+    "country-fr": {
+      "continent": "Europe",
+      "country": "France",
+      "countryCode": "FR",
+      "name": "France (country)"
+    },
+    "country-gb": {
+      "continent": "Europe",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "name": "United Kingdom (country)"
+    },
+    "country-gr": {
+      "continent": "Europe",
+      "country": "Greece",
+      "countryCode": "GR",
+      "name": "Greece (country)"
+    },
+    "country-hr": {
+      "continent": "Europe",
+      "country": "Croatia",
+      "countryCode": "HR",
+      "name": "Croatia (country)"
+    },
+    "country-hu": {
+      "continent": "Europe",
+      "country": "Hungary",
+      "countryCode": "HU",
+      "name": "Hungary (country)"
+    },
+    "country-id": {
+      "continent": "Asia",
+      "country": "Indonesia",
+      "countryCode": "ID",
+      "name": "Indonesia (country)"
+    },
+    "country-ie": {
+      "continent": "Europe",
+      "country": "Ireland",
+      "countryCode": "IE",
+      "name": "Ireland (country)"
+    },
+    "country-il": {
+      "continent": "Middle East",
+      "country": "Israel",
+      "countryCode": "IL",
+      "name": "Israel (country)"
+    },
+    "country-in": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "India (country)"
+    },
+    "country-iq": {
+      "continent": "Middle East",
+      "country": "Iraq",
+      "countryCode": "IQ",
+      "name": "Iraq (country)"
+    },
+    "country-is": {
+      "continent": "Europe",
+      "country": "Iceland",
+      "countryCode": "IS",
+      "name": "Iceland (country)"
+    },
+    "country-it": {
+      "continent": "Europe",
+      "country": "Italy",
+      "countryCode": "IT",
+      "name": "Italy (country)"
+    },
+    "country-jp": {
+      "continent": "Asia",
+      "country": "Japan",
+      "countryCode": "JP",
+      "name": "Japan (country)"
+    },
+    "country-kr": {
+      "continent": "Asia",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "name": "South Korea (country)"
+    },
+    "country-lt": {
+      "continent": "Europe",
+      "country": "Lithuania",
+      "countryCode": "LT",
+      "name": "Lithuania (country)"
+    },
+    "country-lv": {
+      "continent": "Europe",
+      "country": "Latvia",
+      "countryCode": "LV",
+      "name": "Latvia (country)"
+    },
+    "country-mx": {
+      "continent": "North America",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "name": "Mexico (country)"
+    },
+    "country-my": {
+      "continent": "Asia",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "name": "Malaysia (country)"
+    },
+    "country-nl": {
+      "continent": "Europe",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "name": "Netherlands (country)"
+    },
+    "country-no": {
+      "continent": "Europe",
+      "country": "Norway",
+      "countryCode": "NO",
+      "name": "Norway (country)"
+    },
+    "country-nz": {
+      "continent": "Oceania",
+      "country": "New Zealand",
+      "countryCode": "NZ",
+      "name": "New Zealand (country)"
+    },
+    "country-pl": {
+      "continent": "Europe",
+      "country": "Poland",
+      "countryCode": "PL",
+      "name": "Poland (country)"
+    },
+    "country-pt": {
+      "continent": "Europe",
+      "country": "Portugal",
+      "countryCode": "PT",
+      "name": "Portugal (country)"
+    },
+    "country-ro": {
+      "continent": "Europe",
+      "country": "Romania",
+      "countryCode": "RO",
+      "name": "Romania (country)"
+    },
+    "country-se": {
+      "continent": "Europe",
+      "country": "Sweden",
+      "countryCode": "SE",
+      "name": "Sweden (country)"
+    },
+    "country-si": {
+      "continent": "Europe",
+      "country": "Slovenia",
+      "countryCode": "SI",
+      "name": "Slovenia (country)"
+    },
+    "country-sk": {
+      "continent": "Europe",
+      "country": "Slovakia",
+      "countryCode": "SK",
+      "name": "Slovakia (country)"
+    },
+    "country-th": {
+      "continent": "Asia",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "name": "Thailand (country)"
+    },
+    "country-tr": {
+      "continent": "Europe",
+      "country": "Türkiye",
+      "countryCode": "TR",
+      "name": "Türkiye (country)"
+    },
+    "country-tw": {
+      "continent": "Asia",
+      "country": "Taiwan",
+      "countryCode": "TW",
+      "name": "Taiwan (country)"
+    },
+    "country-ua": {
+      "continent": "Europe",
+      "country": "Ukraine",
+      "countryCode": "UA",
+      "name": "Ukraine (country)"
+    },
+    "country-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "United States (country)"
+    },
+    "country-vn": {
+      "continent": "Asia",
+      "country": "Vietnam",
+      "countryCode": "VN",
+      "name": "Vietnam (country)"
+    },
+    "country-za": {
+      "continent": "Africa",
+      "country": "South Africa",
+      "countryCode": "ZA",
+      "name": "South Africa (country)"
+    },
+    "daejeon": {
+      "continent": "Asia",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "name": "Daejeon"
+    },
+    "dakar": {
+      "continent": "Africa",
+      "country": "Senegal",
+      "countryCode": "SN",
+      "name": "Dakar"
+    },
+    "dallas": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Dallas"
+    },
+    "dammam": {
+      "continent": "Middle East",
+      "country": "Saudi Arabia",
+      "countryCode": "SA",
+      "name": "Dammam"
+    },
+    "delhi": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Delhi"
+    },
+    "denver": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Denver"
+    },
+    "detroit": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Detroit"
+    },
+    "doha": {
+      "continent": "Middle East",
+      "country": "Qatar",
+      "countryCode": "QA",
+      "name": "Doha"
+    },
+    "dortmund": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Dortmund"
+    },
+    "dublin": {
+      "continent": "Europe",
+      "country": "Ireland",
+      "countryCode": "IE",
+      "name": "Dublin"
+    },
+    "eemshaven": {
+      "continent": "Europe",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "name": "Eemshaven (Groningen)"
+    },
+    "falkenstein": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Falkenstein"
+    },
+    "frankfurt": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Frankfurt"
+    },
+    "gavle": {
+      "continent": "Europe",
+      "country": "Sweden",
+      "countryCode": "SE",
+      "name": "Gävle / Sandviken"
+    },
+    "geneva": {
+      "continent": "Europe",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "name": "Geneva"
+    },
+    "gravelines": {
+      "continent": "Europe",
+      "country": "France",
+      "countryCode": "FR",
+      "name": "Gravelines"
+    },
+    "hamburg": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Hamburg"
+    },
+    "hamina": {
+      "continent": "Europe",
+      "country": "Finland",
+      "countryCode": "FI",
+      "name": "Hamina"
+    },
+    "hanoi": {
+      "continent": "Asia",
+      "country": "Vietnam",
+      "countryCode": "VN",
+      "name": "Hanoi"
+    },
+    "helsinki": {
+      "continent": "Europe",
+      "country": "Finland",
+      "countryCode": "FI",
+      "name": "Helsinki"
+    },
+    "hong-kong": {
+      "continent": "Asia",
+      "country": "Hong Kong",
+      "countryCode": "HK",
+      "name": "Hong Kong"
+    },
+    "honolulu": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Honolulu"
+    },
+    "houston": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Houston"
+    },
+    "hyderabad": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Hyderabad"
+    },
+    "iowa-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Iowa (US)"
+    },
+    "istanbul": {
+      "continent": "Europe",
+      "country": "Türkiye",
+      "countryCode": "TR",
+      "name": "Istanbul"
+    },
+    "jakarta": {
+      "continent": "Asia",
+      "country": "Indonesia",
+      "countryCode": "ID",
+      "name": "Jakarta"
+    },
+    "jamnagar": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Jamnagar"
+    },
+    "jeddah": {
+      "continent": "Middle East",
+      "country": "Saudi Arabia",
+      "countryCode": "SA",
+      "name": "Jeddah"
+    },
+    "jerusalem": {
+      "continent": "Middle East",
+      "country": "Israel",
+      "countryCode": "IL",
+      "name": "Jerusalem"
+    },
+    "johannesburg": {
+      "continent": "Africa",
+      "country": "South Africa",
+      "countryCode": "ZA",
+      "name": "Johannesburg"
+    },
+    "johor-bahru": {
+      "continent": "Asia",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "name": "Johor Bahru"
+    },
+    "kansas-city": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Kansas City"
+    },
+    "kolkata": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Kolkata"
+    },
+    "kuala-lumpur": {
+      "continent": "Asia",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "name": "Kuala Lumpur"
+    },
+    "lagos": {
+      "continent": "Africa",
+      "country": "Nigeria",
+      "countryCode": "NG",
+      "name": "Lagos"
+    },
+    "las-vegas": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Las Vegas"
+    },
+    "lille": {
+      "continent": "Europe",
+      "country": "France",
+      "countryCode": "FR",
+      "name": "Lille / Roubaix"
+    },
+    "lima": {
+      "continent": "South America",
+      "country": "Peru",
+      "countryCode": "PE",
+      "name": "Lima"
+    },
+    "london": {
+      "continent": "Europe",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "name": "London"
+    },
+    "los-angeles": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Los Angeles"
+    },
+    "luxembourg": {
+      "continent": "Europe",
+      "country": "Luxembourg",
+      "countryCode": "LU",
+      "name": "Luxembourg"
+    },
+    "madrid": {
+      "continent": "Europe",
+      "country": "Spain",
+      "countryCode": "ES",
+      "name": "Madrid"
+    },
+    "malmo": {
+      "continent": "Europe",
+      "country": "Sweden",
+      "countryCode": "SE",
+      "name": "Malmö"
+    },
+    "manchester": {
+      "continent": "Europe",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "name": "Manchester"
+    },
+    "manila": {
+      "continent": "Asia",
+      "country": "Philippines",
+      "countryCode": "PH",
+      "name": "Manila"
+    },
+    "marseille": {
+      "continent": "Europe",
+      "country": "France",
+      "countryCode": "FR",
+      "name": "Marseille"
+    },
+    "melbourne": {
+      "continent": "Oceania",
+      "country": "Australia",
+      "countryCode": "AU",
+      "name": "Melbourne"
+    },
+    "mexico-city": {
+      "continent": "North America",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "name": "Mexico City"
+    },
+    "miami": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Miami"
+    },
+    "milan": {
+      "continent": "Europe",
+      "country": "Italy",
+      "countryCode": "IT",
+      "name": "Milan"
+    },
+    "minneapolis": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Minneapolis"
+    },
+    "monterrey": {
+      "continent": "North America",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "name": "Monterrey"
+    },
+    "montreal": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Montreal"
+    },
+    "moscow": {
+      "continent": "Europe",
+      "country": "Russia",
+      "countryCode": "RU",
+      "name": "Moscow"
+    },
+    "mumbai": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Mumbai"
+    },
+    "munich": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Munich"
+    },
+    "muscat": {
+      "continent": "Middle East",
+      "country": "Oman",
+      "countryCode": "OM",
+      "name": "Muscat"
+    },
+    "nagpur": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Nagpur"
+    },
+    "nashville": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Nashville"
+    },
+    "new-york": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "New York / New Jersey"
+    },
+    "ningxia": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Ningxia (Zhongwei)"
+    },
+    "nuremberg": {
+      "continent": "Europe",
+      "country": "Germany",
+      "countryCode": "DE",
+      "name": "Nuremberg"
+    },
+    "ohio-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Columbus, Ohio (US)"
+    },
+    "oregon-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Oregon / Portland (US)"
+    },
+    "osaka": {
+      "continent": "Asia",
+      "country": "Japan",
+      "countryCode": "JP",
+      "name": "Osaka"
+    },
+    "oslo": {
+      "continent": "Europe",
+      "country": "Norway",
+      "countryCode": "NO",
+      "name": "Oslo"
+    },
+    "paris": {
+      "continent": "Europe",
+      "country": "France",
+      "countryCode": "FR",
+      "name": "Paris"
+    },
+    "perth": {
+      "continent": "Oceania",
+      "country": "Australia",
+      "countryCode": "AU",
+      "name": "Perth"
+    },
+    "philadelphia": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Philadelphia"
+    },
+    "pune": {
+      "continent": "Asia",
+      "country": "India",
+      "countryCode": "IN",
+      "name": "Pune"
+    },
+    "quebec-city": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Quebec City"
+    },
+    "queretaro": {
+      "continent": "North America",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "name": "Querétaro"
+    },
+    "rio-de-janeiro": {
+      "continent": "South America",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "name": "Rio de Janeiro"
+    },
+    "salt-lake-city": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Salt Lake City"
+    },
+    "san-antonio": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "San Antonio"
+    },
+    "santiago": {
+      "continent": "South America",
+      "country": "Chile",
+      "countryCode": "CL",
+      "name": "Santiago"
+    },
+    "sao-paulo": {
+      "continent": "South America",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "name": "São Paulo"
+    },
+    "seattle": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Seattle"
+    },
+    "seoul": {
+      "continent": "Asia",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "name": "Seoul"
+    },
+    "siauliai": {
+      "continent": "Europe",
+      "country": "Lithuania",
+      "countryCode": "LT",
+      "name": "Šiauliai"
+    },
+    "silicon-valley": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Silicon Valley / San Jose (US)"
+    },
+    "singapore": {
+      "continent": "Asia",
+      "country": "Singapore",
+      "countryCode": "SG",
+      "name": "Singapore"
+    },
+    "south-carolina-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "South Carolina (US)"
+    },
+    "st-ghislain": {
+      "continent": "Europe",
+      "country": "Belgium",
+      "countryCode": "BE",
+      "name": "Saint-Ghislain"
+    },
+    "st-louis": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "St. Louis"
+    },
+    "state-ca-ab": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Alberta (province, CA)"
+    },
+    "state-ca-bc": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "British Columbia (province, CA)"
+    },
+    "state-ca-ns": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Nova Scotia (province, CA)"
+    },
+    "state-ca-on": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Ontario (province, CA)"
+    },
+    "state-ca-qc": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Quebec (province, CA)"
+    },
+    "state-cn-ha": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Henan (province, CN)"
+    },
+    "state-cn-he": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Hebei (province, CN)"
+    },
+    "state-cn-js": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Jiangsu (province, CN)"
+    },
+    "state-cn-jx": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Jiangxi (province, CN)"
+    },
+    "state-cn-yn": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Yunnan (province, CN)"
+    },
+    "state-ru-ros": {
+      "continent": "Europe",
+      "country": "Russia",
+      "countryCode": "RU",
+      "name": "Rostov Oblast (region, RU)"
+    },
+    "state-us-ar": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Arkansas (state, US)"
+    },
+    "state-us-ca": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "California (state, US)"
+    },
+    "state-us-co": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Colorado (state, US)"
+    },
+    "state-us-ct": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Connecticut (state, US)"
+    },
+    "state-us-de": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Delaware (state, US)"
+    },
+    "state-us-fl": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Florida (state, US)"
+    },
+    "state-us-ga": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Georgia (state, US)"
+    },
+    "state-us-id": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Idaho (state, US)"
+    },
+    "state-us-il": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Illinois (state, US)"
+    },
+    "state-us-in": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Indiana (state, US)"
+    },
+    "state-us-ky": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Kentucky (state, US)"
+    },
+    "state-us-la": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Louisiana (state, US)"
+    },
+    "state-us-ma": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Massachusetts (state, US)"
+    },
+    "state-us-md": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Maryland (state, US)"
+    },
+    "state-us-me": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Maine (state, US)"
+    },
+    "state-us-mi": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Michigan (state, US)"
+    },
+    "state-us-mn": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Minnesota (state, US)"
+    },
+    "state-us-mo": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Missouri (state, US)"
+    },
+    "state-us-ms": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Mississippi (state, US)"
+    },
+    "state-us-mt": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Montana (state, US)"
+    },
+    "state-us-nc": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "North Carolina (state, US)"
+    },
+    "state-us-ne": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Nebraska (state, US)"
+    },
+    "state-us-nj": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "New Jersey (state, US)"
+    },
+    "state-us-nm": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "New Mexico (state, US)"
+    },
+    "state-us-nv": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Nevada (state, US)"
+    },
+    "state-us-ny": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "New York (state, US)"
+    },
+    "state-us-ok": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Oklahoma (state, US)"
+    },
+    "state-us-pa": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Pennsylvania (state, US)"
+    },
+    "state-us-tn": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Tennessee (state, US)"
+    },
+    "state-us-tx": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Texas (state, US)"
+    },
+    "state-us-ut": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Utah (state, US)"
+    },
+    "state-us-wa": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Washington (state, US)"
+    },
+    "state-us-wi": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Wisconsin (state, US)"
+    },
+    "state-us-wv": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "West Virginia (state, US)"
+    },
+    "state-us-wy": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Wyoming (state, US)"
+    },
+    "stavanger": {
+      "continent": "Europe",
+      "country": "Norway",
+      "countryCode": "NO",
+      "name": "Stavanger"
+    },
+    "stockholm": {
+      "continent": "Europe",
+      "country": "Sweden",
+      "countryCode": "SE",
+      "name": "Stockholm"
+    },
+    "strasbourg": {
+      "continent": "Europe",
+      "country": "France",
+      "countryCode": "FR",
+      "name": "Strasbourg"
+    },
+    "sydney": {
+      "continent": "Oceania",
+      "country": "Australia",
+      "countryCode": "AU",
+      "name": "Sydney"
+    },
+    "taipei": {
+      "continent": "Asia",
+      "country": "Taiwan",
+      "countryCode": "TW",
+      "name": "Taipei"
+    },
+    "tampa": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Tampa"
+    },
+    "tel-aviv": {
+      "continent": "Middle East",
+      "country": "Israel",
+      "countryCode": "IL",
+      "name": "Tel Aviv"
+    },
+    "tokyo": {
+      "continent": "Asia",
+      "country": "Japan",
+      "countryCode": "JP",
+      "name": "Tokyo"
+    },
+    "toronto": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Toronto"
+    },
+    "turin": {
+      "continent": "Europe",
+      "country": "Italy",
+      "countryCode": "IT",
+      "name": "Turin"
+    },
+    "uae": {
+      "continent": "Middle East",
+      "country": "United Arab Emirates",
+      "countryCode": "AE",
+      "name": "Dubai / Abu Dhabi (UAE)"
+    },
+    "vienna": {
+      "continent": "Europe",
+      "country": "Austria",
+      "countryCode": "AT",
+      "name": "Vienna"
+    },
+    "virginia-us": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Northern Virginia / Washington DC (US)"
+    },
+    "warsaw": {
+      "continent": "Europe",
+      "country": "Poland",
+      "countryCode": "PL",
+      "name": "Warsaw"
+    },
+    "zurich": {
+      "continent": "Europe",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "name": "Zurich"
+    }
+  },
+  "regions": {
+    "aws": {
+      "af-south-1": "cape-town",
+      "af-south-1-los-1": "lagos",
+      "ap-east-1": "hong-kong",
+      "ap-east-2": "taipei",
+      "ap-northeast-1": "tokyo",
+      "ap-northeast-1-tpe-1": "taipei",
+      "ap-northeast-1-wl1-kix1": "osaka",
+      "ap-northeast-1-wl1-nrt1": "tokyo",
+      "ap-northeast-2": "seoul",
+      "ap-northeast-2-wl1-cjj1": "daejeon",
+      "ap-northeast-2-wl1-sel1": "seoul",
+      "ap-northeast-3": "osaka",
+      "ap-south-1": "mumbai",
+      "ap-south-1-ccu-1": "kolkata",
+      "ap-south-1-del-1": "delhi",
+      "ap-south-2": "hyderabad",
+      "ap-southeast-1": "singapore",
+      "ap-southeast-1-bkk-1": "bangkok",
+      "ap-southeast-1-han-1": "hanoi",
+      "ap-southeast-1-mnl-1": "manila",
+      "ap-southeast-2": "sydney",
+      "ap-southeast-2-akl-1": "auckland",
+      "ap-southeast-2-per-1": "perth",
+      "ap-southeast-3": "jakarta",
+      "ap-southeast-4": "melbourne",
+      "ap-southeast-5": "kuala-lumpur",
+      "ap-southeast-6": "auckland",
+      "ap-southeast-7": "bangkok",
+      "ca-central-1": "montreal",
+      "ca-central-1-wl1-yto1": "toronto",
+      "ca-west-1": "calgary",
+      "cn-north-1": "beijing",
+      "cn-northwest-1": "ningxia",
+      "eu-central-1": "frankfurt",
+      "eu-central-1-ath-1": "athens",
+      "eu-central-1-ham-1": "hamburg",
+      "eu-central-1-ist-1": "istanbul",
+      "eu-central-1-waw-1": "warsaw",
+      "eu-central-1-wl1-ber1": "berlin",
+      "eu-central-1-wl1-dtm1": "dortmund",
+      "eu-central-1-wl1-muc1": "munich",
+      "eu-central-2": "zurich",
+      "eu-north-1": "stockholm",
+      "eu-north-1-cph-1": "copenhagen",
+      "eu-north-1-hel-1": "helsinki",
+      "eu-south-1": "milan",
+      "eu-south-2": "aragon",
+      "eu-west-1": "dublin",
+      "eu-west-2": "london",
+      "eu-west-2-wl1-lon1": "london",
+      "eu-west-2-wl1-man1": "manchester",
+      "eu-west-2-wl2-man1": "manchester",
+      "eu-west-3": "paris",
+      "eu-west-3-wl1-cmn1": "casablanca",
+      "eu-west-3-wl1-dss1": "dakar",
+      "eusc-de-east-1": "berlin",
+      "il-central-1": "tel-aviv",
+      "me-central-1": "uae",
+      "me-south-1": "bahrain",
+      "me-south-1-mct-1": "muscat",
+      "mx-central-1": "queretaro",
+      "sa-east-1": "sao-paulo",
+      "us-east-1": "virginia-us",
+      "us-east-1-atl-1": "atlanta",
+      "us-east-1-bog-1": "bogota",
+      "us-east-1-bos-1": "boston",
+      "us-east-1-bue-1": "buenos-aires",
+      "us-east-1-chi-1": "chicago",
+      "us-east-1-dfw-1": "dallas",
+      "us-east-1-iah-1": "houston",
+      "us-east-1-lim-1": "lima",
+      "us-east-1-mci-1": "kansas-city",
+      "us-east-1-mia-1": "miami",
+      "us-east-1-msp-1": "minneapolis",
+      "us-east-1-nyc-1": "new-york",
+      "us-east-1-phl-1": "philadelphia",
+      "us-east-1-qro-1": "queretaro",
+      "us-east-1-scl-1": "santiago",
+      "us-east-1-wl1": null,
+      "us-east-1-wl1-atl1": "atlanta",
+      "us-east-1-wl1-bna1": "nashville",
+      "us-east-1-wl1-chi1": "chicago",
+      "us-east-1-wl1-clt1": "charlotte",
+      "us-east-1-wl1-dfw1": "dallas",
+      "us-east-1-wl1-dtw1": "detroit",
+      "us-east-1-wl1-foe1": "kansas-city",
+      "us-east-1-wl1-iah1": "houston",
+      "us-east-1-wl1-mia1": "miami",
+      "us-east-1-wl1-msp1": "minneapolis",
+      "us-east-1-wl1-nyc1": "new-york",
+      "us-east-1-wl1-tpa1": "tampa",
+      "us-east-1-wl1-was1": "virginia-us",
+      "us-east-2": "ohio-us",
+      "us-gov-east-1": "ohio-us",
+      "us-gov-west-1": "oregon-us",
+      "us-west-1": "silicon-valley",
+      "us-west-2": "oregon-us",
+      "us-west-2-den-1": "denver",
+      "us-west-2-hnl-1": "honolulu",
+      "us-west-2-las-1": "las-vegas",
+      "us-west-2-lax-1": "los-angeles",
+      "us-west-2-pdx-1": "oregon-us",
+      "us-west-2-phx-1": "arizona-us",
+      "us-west-2-sea-1": "seattle",
+      "us-west-2-wl1": null,
+      "us-west-2-wl1-den1": "denver",
+      "us-west-2-wl1-las1": "las-vegas",
+      "us-west-2-wl1-lax1": "los-angeles",
+      "us-west-2-wl1-phx1": "arizona-us",
+      "us-west-2-wl1-sea1": "seattle"
+    },
+    "azure": {
+      "Global": null,
+      "attatlanta1": "atlanta",
+      "attdallas1": "dallas",
+      "attdetroit1": "detroit",
+      "attnewyork1": "new-york",
+      "australiacentral": "canberra",
+      "australiacentral2": "canberra",
+      "australiaeast": "sydney",
+      "australiasoutheast": "melbourne",
+      "austriaeast": "vienna",
+      "belgiumcentral": "brussels",
+      "brazilsouth": "sao-paulo",
+      "brazilsoutheast": "rio-de-janeiro",
+      "canadacentral": "toronto",
+      "canadaeast": "quebec-city",
+      "centralindia": "pune",
+      "centralus": "iowa-us",
+      "chilecentral": "santiago",
+      "denmarkeast": "copenhagen",
+      "eastasia": "hong-kong",
+      "eastus": "virginia-us",
+      "eastus2": "virginia-us",
+      "eastus3": "atlanta",
+      "francecentral": "paris",
+      "francesouth": "marseille",
+      "germanynorth": "berlin",
+      "germanywestcentral": "frankfurt",
+      "indiasouthcentral": "hyderabad",
+      "indonesiacentral": "jakarta",
+      "israelcentral": "tel-aviv",
+      "israelnorthwest": "country-il",
+      "italynorth": "milan",
+      "japaneast": "tokyo",
+      "japanwest": "osaka",
+      "jioindiacentral": "nagpur",
+      "jioindiawest": "jamnagar",
+      "koreacentral": "seoul",
+      "koreasouth": "busan",
+      "losangeles": "los-angeles",
+      "luxembourg": "luxembourg",
+      "malaysiasouth": "johor-bahru",
+      "malaysiawest": "kuala-lumpur",
+      "mexicocentral": "queretaro",
+      "newzealandnorth": "auckland",
+      "northcentralus": "chicago",
+      "northeurope": "dublin",
+      "norwayeast": "oslo",
+      "norwaywest": "stavanger",
+      "perth": "perth",
+      "polandcentral": "warsaw",
+      "portland": "oregon-us",
+      "qatarcentral": "doha",
+      "saudiarabiaeast": "dammam",
+      "sgxsingapore1": "singapore",
+      "southafricanorth": "johannesburg",
+      "southafricawest": "cape-town",
+      "southcentralus": "san-antonio",
+      "southcentralus2": "state-us-tx",
+      "southeastasia": "singapore",
+      "southeastasia3": "singapore",
+      "southeastus": "atlanta",
+      "southindia": "chennai",
+      "southwestus": "arizona-us",
+      "spaincentral": "madrid",
+      "swedencentral": "gavle",
+      "swedensouth": "malmo",
+      "switzerlandnorth": "zurich",
+      "switzerlandwest": "geneva",
+      "taiwannorth": "taipei",
+      "taiwannorthwest": "taipei",
+      "uaecentral": "uae",
+      "uaenorth": "uae",
+      "uksouth": "london",
+      "ukwest": "cardiff",
+      "usgovarizona": "arizona-us",
+      "usgoviowa": "iowa-us",
+      "usgovtexas": "san-antonio",
+      "usgovvirginia": "virginia-us",
+      "westcentralus": "cheyenne",
+      "westeurope": "amsterdam",
+      "westindia": "mumbai",
+      "westus": "silicon-valley",
+      "westus2": "central-washington-us",
+      "westus3": "arizona-us"
+    },
+    "cherry": {
+      "DE-Frankfurt": "frankfurt",
+      "JP-Tokyo": "tokyo",
+      "LT-Siauliai": "siauliai",
+      "NL-Amsterdam": "amsterdam",
+      "SE-Stockholm": "stockholm",
+      "SG-Singapore": "singapore",
+      "US-Chicago": "chicago"
+    },
+    "contabo": {
+      "EU": "country-de"
+    },
+    "gcp": {
+      "africa-south1": "johannesburg",
+      "asia-east1": "changhua",
+      "asia-east2": "hong-kong",
+      "asia-northeast1": "tokyo",
+      "asia-northeast2": "osaka",
+      "asia-northeast3": "seoul",
+      "asia-south1": "mumbai",
+      "asia-south2": "delhi",
+      "asia-southeast1": "singapore",
+      "asia-southeast2": "jakarta",
+      "asia-southeast3": "bangkok",
+      "australia-southeast1": "sydney",
+      "australia-southeast2": "melbourne",
+      "europe-central2": "warsaw",
+      "europe-north1": "hamina",
+      "europe-north2": "stockholm",
+      "europe-southwest1": "madrid",
+      "europe-west1": "st-ghislain",
+      "europe-west10": "berlin",
+      "europe-west12": "turin",
+      "europe-west2": "london",
+      "europe-west3": "frankfurt",
+      "europe-west4": "eemshaven",
+      "europe-west6": "zurich",
+      "europe-west8": "milan",
+      "europe-west9": "paris",
+      "me-central1": "doha",
+      "me-central2": "dammam",
+      "me-west1": "tel-aviv",
+      "northamerica-northeast1": "montreal",
+      "northamerica-northeast2": "toronto",
+      "northamerica-south1": "queretaro",
+      "southamerica-east1": "sao-paulo",
+      "southamerica-west1": "santiago",
+      "us-central1": "iowa-us",
+      "us-east1": "south-carolina-us",
+      "us-east4": "virginia-us",
+      "us-east5": "ohio-us",
+      "us-south1": "dallas",
+      "us-west1": "oregon-us",
+      "us-west2": "los-angeles",
+      "us-west3": "salt-lake-city",
+      "us-west4": "las-vegas",
+      "us-west8": "arizona-us"
+    },
+    "hetzner": {
+      "ash": "virginia-us",
+      "fsn1": "falkenstein",
+      "hel1": "helsinki",
+      "hil": "oregon-us",
+      "nbg1": "nuremberg",
+      "sin": "singapore"
+    },
+    "ibm": {
+      "au-syd": "sydney",
+      "br-sao": "sao-paulo",
+      "ca-mon": "montreal",
+      "ca-tor": "toronto",
+      "eu-de": "frankfurt",
+      "eu-es": "madrid",
+      "eu-gb": "london",
+      "in-che": "chennai",
+      "in-mum": "mumbai",
+      "jp-osa": "osaka",
+      "jp-tok": "tokyo",
+      "us-east": "virginia-us",
+      "us-south": "dallas"
+    },
+    "kamatera": {
+      "AS": "hong-kong",
+      "AS-SG": "singapore",
+      "AS-TY": "tokyo",
+      "AU-SY": "sydney",
+      "CA-TR": "toronto",
+      "EU": "amsterdam",
+      "EU-BU": "bucharest",
+      "EU-FR": "frankfurt",
+      "EU-LO": "london",
+      "EU-MD": "madrid",
+      "EU-ML": "milan",
+      "EU-ST": "stockholm",
+      "IL-TA": "tel-aviv",
+      "US-AT": "atlanta",
+      "US-CH": "chicago",
+      "US-LA": "los-angeles",
+      "US-MI": "miami",
+      "US-NY2": "new-york",
+      "US-SC": "silicon-valley",
+      "US-SE": "seattle",
+      "US-TX": "dallas"
+    },
+    "linode": {
+      "ap-northeast": "tokyo",
+      "ap-south": "singapore",
+      "ap-southeast": "sydney",
+      "ap-west": "mumbai",
+      "au-mel": "melbourne",
+      "br-gru": "sao-paulo",
+      "ca-central": "toronto",
+      "de-fra-2": "frankfurt",
+      "es-mad": "madrid",
+      "eu-central": "frankfurt",
+      "eu-west": "london",
+      "fr-par": "paris",
+      "fr-par-2": "paris",
+      "gb-lon": "london",
+      "id-cgk": "jakarta",
+      "in-bom-2": "mumbai",
+      "in-maa": "chennai",
+      "it-mil": "milan",
+      "jp-osa": "osaka",
+      "jp-tyo-3": "tokyo",
+      "nl-ams": "amsterdam",
+      "se-sto": "stockholm",
+      "sg-sin-2": "singapore",
+      "us-central": "dallas",
+      "us-east": "new-york",
+      "us-iad": "virginia-us",
+      "us-iad-2": "virginia-us",
+      "us-lax": "los-angeles",
+      "us-mia": "miami",
+      "us-ord": "chicago",
+      "us-sea": "seattle",
+      "us-southeast": "atlanta",
+      "us-west": "silicon-valley"
+    },
+    "noderings": {
+      "amsterdam": "amsterdam",
+      "ashburn": "virginia-us",
+      "phoenix": "arizona-us"
+    },
+    "oci": {
+      "af-johannesburg-1": "johannesburg",
+      "ap-chuncheon-1": "chuncheon",
+      "ap-hyderabad-1": "hyderabad",
+      "ap-melbourne-1": "melbourne",
+      "ap-mumbai-1": "mumbai",
+      "ap-osaka-1": "osaka",
+      "ap-seoul-1": "seoul",
+      "ap-singapore-1": "singapore",
+      "ap-singapore-2": "singapore",
+      "ap-sydney-1": "sydney",
+      "ap-tokyo-1": "tokyo",
+      "ca-montreal-1": "montreal",
+      "ca-toronto-1": "toronto",
+      "eu-amsterdam-1": "amsterdam",
+      "eu-frankfurt-1": "frankfurt",
+      "eu-frankfurt-2": "frankfurt",
+      "eu-london-1": "london",
+      "eu-madrid-1": "madrid",
+      "eu-madrid-2": "madrid",
+      "eu-milan-1": "milan",
+      "eu-paris-1": "paris",
+      "eu-stockholm-1": "stockholm",
+      "eu-zurich-1": "zurich",
+      "il-jerusalem-1": "jerusalem",
+      "me-abudhabi-1": "uae",
+      "me-dubai-1": "uae",
+      "me-jeddah-1": "jeddah",
+      "mx-monterrey-1": "monterrey",
+      "mx-queretaro-1": "queretaro",
+      "sa-saopaulo-1": "sao-paulo",
+      "sa-vinhedo-1": "campinas",
+      "us-ashburn-1": "virginia-us",
+      "us-chicago-1": "chicago",
+      "us-phoenix-1": "arizona-us",
+      "us-sanjose-1": "silicon-valley"
+    },
+    "ovh": {
+      "AP-SOUTHEAST-SIN": "singapore",
+      "BHS": "montreal",
+      "CA-EAST-BHS": "montreal",
+      "DE1": "frankfurt",
+      "EU-WEST-PAR": "paris",
+      "GRA": "gravelines",
+      "MUM": "mumbai",
+      "RBX": "lille",
+      "SBG": "strasbourg",
+      "SGP": "singapore",
+      "SYD": "sydney",
+      "UK1": "london",
+      "US-EAST-VA": "virginia-us",
+      "US-WEST-OR": "oregon-us",
+      "WAW": "warsaw",
+      "YYZ": "toronto"
+    },
+    "scaleway": {
+      "fr-par": "paris",
+      "fr-par-1": "paris",
+      "fr-par-2": "paris",
+      "fr-par-3": "paris",
+      "it-mil-1": "milan",
+      "it-mil-2": "milan",
+      "it-mil-3": "milan",
+      "nl-ams": "amsterdam",
+      "nl-ams-1": "amsterdam",
+      "nl-ams-2": "amsterdam",
+      "nl-ams-3": "amsterdam",
+      "pl-waw-1": "warsaw",
+      "pl-waw-2": "warsaw",
+      "pl-waw-3": "warsaw"
+    },
+    "vast": {
+      ", CN": "country-cn",
+      ", US": "country-us",
+      "Albania, AL": "country-al",
+      "Alberta, CA": "state-ca-ab",
+      "Argentina, AR": "country-ar",
+      "Arizona, US": "arizona-us",
+      "Arkansas, US": "state-us-ar",
+      "Australia, AU": "country-au",
+      "Austria, AT": "country-at",
+      "Beijing, CN": "beijing",
+      "Belgium, BE": "country-be",
+      "Brazil, BR": "country-br",
+      "British Columbia, CA": "state-ca-bc",
+      "Bulgaria, BG": "country-bg",
+      "California, US": "state-us-ca",
+      "Chile, CL": "country-cl",
+      "China, CN": "country-cn",
+      "Colorado, US": "state-us-co",
+      "Connecticut, US": "state-us-ct",
+      "Croatia, HR": "country-hr",
+      "Czechia, CZ": "country-cz",
+      "Delaware, US": "state-us-de",
+      "Denmark, DK": "country-dk",
+      "Egypt, EG": "country-eg",
+      "Estonia, EE": "country-ee",
+      "Finland, FI": "country-fi",
+      "Florida, US": "state-us-fl",
+      "France, FR": "country-fr",
+      "Georgia, US": "state-us-ga",
+      "Germany, DE": "country-de",
+      "Greece, GR": "country-gr",
+      "Hebei, CN": "state-cn-he",
+      "Henan, CN": "state-cn-ha",
+      "Hong Kong, HK": "hong-kong",
+      "Hungary, HU": "country-hu",
+      "Iceland, IS": "country-is",
+      "Idaho, US": "state-us-id",
+      "Illinois, US": "state-us-il",
+      "India, IN": "country-in",
+      "Indiana, US": "state-us-in",
+      "Indonesia, ID": "country-id",
+      "Iowa, US": "iowa-us",
+      "Iraq, IQ": "country-iq",
+      "Ireland, IE": "country-ie",
+      "Israel, IL": "country-il",
+      "Italy, IT": "country-it",
+      "Japan, JP": "country-jp",
+      "Jiangsu, CN": "state-cn-js",
+      "Jiangxi, CN": "state-cn-jx",
+      "Kentucky, US": "state-us-ky",
+      "Latvia, LV": "country-lv",
+      "Lithuania, LT": "country-lt",
+      "Louisiana, US": "state-us-la",
+      "Luxembourg, LU": "luxembourg",
+      "Maine, US": "state-us-me",
+      "Malaysia, MY": "country-my",
+      "Maryland, US": "state-us-md",
+      "Massachusetts, US": "state-us-ma",
+      "Mexico, MX": "country-mx",
+      "Michigan, US": "state-us-mi",
+      "Minnesota, US": "state-us-mn",
+      "Mississippi, US": "state-us-ms",
+      "Missouri, US": "state-us-mo",
+      "Montana, US": "state-us-mt",
+      "Moscow, RU": "moscow",
+      "Nebraska, US": "state-us-ne",
+      "Nevada, US": "state-us-nv",
+      "New Jersey, US": "state-us-nj",
+      "New Mexico, US": "state-us-nm",
+      "New York, US": "state-us-ny",
+      "New Zealand, NZ": "country-nz",
+      "North Carolina, US": "state-us-nc",
+      "Norway, NO": "country-no",
+      "Nova Scotia, CA": "state-ca-ns",
+      "Ohio, US": "ohio-us",
+      "Oklahoma, US": "state-us-ok",
+      "Ontario, CA": "state-ca-on",
+      "Oregon, US": "oregon-us",
+      "Pennsylvania, US": "state-us-pa",
+      "Poland, PL": "country-pl",
+      "Portugal, PT": "country-pt",
+      "Quebec, CA": "state-ca-qc",
+      "Romania, RO": "country-ro",
+      "Rostovskaya oblast', RU": "state-ru-ros",
+      "Singapore, SG": "singapore",
+      "Slovakia, SK": "country-sk",
+      "Slovenia, SI": "country-si",
+      "South Africa, ZA": "country-za",
+      "South Carolina, US": "south-carolina-us",
+      "South Korea, KR": "country-kr",
+      "Spain, ES": "country-es",
+      "Sweden, SE": "country-se",
+      "Switzerland, CH": "country-ch",
+      "Taiwan, TW": "country-tw",
+      "Tennessee, US": "state-us-tn",
+      "Texas, US": "state-us-tx",
+      "Thailand, TH": "country-th",
+      "The Netherlands, NL": "country-nl",
+      "Türkiye, TR": "country-tr",
+      "Ukraine, UA": "country-ua",
+      "United Arab Emirates, AE": "uae",
+      "United Kingdom, GB": "country-gb",
+      "United States, US": "country-us",
+      "Utah, US": "state-us-ut",
+      "Vietnam, VN": "country-vn",
+      "Virginia, US": "virginia-us",
+      "Washington, US": "state-us-wa",
+      "West Virginia, US": "state-us-wv",
+      "Wisconsin, US": "state-us-wi",
+      "Wyoming, US": "state-us-wy",
+      "Yunnan, CN": "state-cn-yn"
+    },
+    "verda": {
+      "FIN-01": "country-fi",
+      "FIN-02": "country-fi",
+      "FIN-03": "country-fi",
+      "us-southwest-1": "country-us"
+    },
+    "vultr": {
+      "ams": "amsterdam",
+      "atl": "atlanta",
+      "blr": "bangalore",
+      "bom": "mumbai",
+      "cdg": "paris",
+      "cmh": "ohio-us",
+      "del": "delhi",
+      "dfw": "dallas",
+      "ewr": "new-york",
+      "fra": "frankfurt",
+      "hnl": "honolulu",
+      "icn": "seoul",
+      "itm": "osaka",
+      "jnb": "johannesburg",
+      "lax": "los-angeles",
+      "lhr": "london",
+      "mad": "madrid",
+      "man": "manchester",
+      "mci": "kansas-city",
+      "mel": "melbourne",
+      "mex": "mexico-city",
+      "mia": "miami",
+      "mxp": "milan",
+      "nrt": "tokyo",
+      "ord": "chicago",
+      "sao": "sao-paulo",
+      "scl": "santiago",
+      "sea": "seattle",
+      "sgp": "singapore",
+      "sjc": "silicon-valley",
+      "stl": "st-louis",
+      "sto": "stockholm",
+      "syd": "sydney",
+      "tlv": "tel-aviv",
+      "waw": "warsaw",
+      "yto": "toronto"
+    }
+  }
+}

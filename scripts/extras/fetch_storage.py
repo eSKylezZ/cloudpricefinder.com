@@ -50,6 +50,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Tuple
 
+import provider_products  # noqa: E402  (scripts/extras is on sys.path)
+
 import requests
 
 # ---------------------------------------------------------------------------
@@ -63,7 +65,7 @@ for _p in [str(_REPO_ROOT), str(_SCRIPTS_DIR)]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from scripts.utils.http_client import get_json, make_session
+from scripts.utils.http_client import get_json, make_session, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -143,7 +145,7 @@ def _gcp_get_json(
             wait = _GCP_RETRY_SLEEP * (2 ** attempt)
             logger.warning(
                 "GCP GET %s failed (attempt %d): %s — retry in %.1fs",
-                url, attempt + 1, type(exc).__name__, wait,
+                redact(url), attempt + 1, type(exc).__name__, wait,
             )
             time.sleep(wait)
     raise RuntimeError(f"All retries exhausted for {url}")
@@ -207,7 +209,7 @@ def fetch_gcp_storage(api_key: Optional[str] = None) -> List[Dict[str, Any]]:
         if _GCP_COMPUTE_SERVICE_NAME in svc.get("displayName", ""):
             service_id = svc["name"].split("/")[-1]
             break
-    logger.info("Using GCP service ID: %s", service_id)
+    logger.info("Found GCP Compute Engine service for storage SKUs")
 
     # Fetch all Compute Engine SKUs.
     logger.info("Fetching GCP SKUs…")
@@ -559,6 +561,9 @@ def fetch_data(provider: str) -> List[Dict[str, Any]]:
     Called by scripts/extras/orchestrator.py as fetch_data(provider).
     GCP auth: reads GCP_API_KEY from environment (or .env at repo root).
     """
+    records = provider_products.fetch(provider, "fetch_storage")
+    if records is not None:
+        return records
     if provider == "gcp":
         api_key = _load_gcp_api_key()
         return fetch_gcp_storage(api_key=api_key)

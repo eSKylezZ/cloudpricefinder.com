@@ -1,5 +1,14 @@
 ---
 import '../styles/global.css';
+import { ACTIVE_PROVIDERS as PROVIDERS } from '../lib/seo-instances';
+
+// Footer "Browse" links: every static landing page should be reachable.
+const HYPERSCALERS = ['aws', 'azure', 'gcp', 'oci'];
+const pairLinks = HYPERSCALERS.flatMap((a, i) => HYPERSCALERS.slice(i + 1).map((b) => {
+  const x = PROVIDERS.find((p) => p.id === a)!;
+  const y = PROVIDERS.find((p) => p.id === b)!;
+  return { href: `/compare/${x.slug}-vs-${y.slug}/`, label: `${x.label} vs ${y.label}` };
+}));
 
 export interface Props {
   title: string;
@@ -9,7 +18,7 @@ export interface Props {
 
 const {
   title,
-  description = "CloudPriceFinder — free, open-source cloud instance cost comparison for AWS, Azure, GCP, and OCI. No ads, no upselling.",
+  description = "Free, open-source price comparison for cloud compute (AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Scaleway, Vultr, Vast.ai), AI APIs, storage and databases. No ads.",
   ogImage = "/og-image.png",
 } = Astro.props;
 
@@ -24,6 +33,7 @@ function isActive(href: string) {
 const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
   { href: '/', label: 'Table' },
   { href: '/compare', label: 'Compare', tooltip: 'Select instances from the table, then compare them side-by-side on this page' },
+  { href: '/ai-models', label: 'AI models' },
   { href: '/about', label: 'About' },
 ];
 ---
@@ -55,7 +65,6 @@ const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -114,7 +123,7 @@ const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
                   {label}
                   {href === '/compare' && (
                     <>
-                      <span id="nav-compare-badge" class="hidden items-center justify-center min-w-[1.1rem] h-[1.1rem] px-0.5 rounded-full bg-primary-600 text-white text-[10px] font-bold leading-none" aria-hidden="true"></span>
+                      <span id="nav-compare-badge" class="hidden items-center justify-center min-w-[1.1rem] h-[1.1rem] px-0.5 rounded-full bg-primary-600 text-white text-[11px] font-bold leading-none" aria-hidden="true"></span>
                       <span id="nav-compare-sr" class="sr-only"></span>
                     </>
                   )}
@@ -199,7 +208,7 @@ const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
                   {label}
                   {href === '/compare' && (
                     <>
-                      <span id="nav-compare-badge-mobile" class="hidden items-center justify-center min-w-[1.1rem] h-[1.1rem] px-0.5 rounded-full bg-primary-600 text-white text-[10px] font-bold leading-none" aria-hidden="true"></span>
+                      <span id="nav-compare-badge-mobile" class="hidden items-center justify-center min-w-[1.1rem] h-[1.1rem] px-0.5 rounded-full bg-primary-600 text-white text-[11px] font-bold leading-none" aria-hidden="true"></span>
                     </>
                   )}
                 </span>
@@ -243,10 +252,49 @@ const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
       <div class="max-w-full mx-auto py-6 px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
         <!-- Disclaimer -->
         <div class="mb-4 text-xs text-gray-500 bg-gray-50 rounded-lg border border-gray-200 px-4 py-3">
-          Pricing is fetched periodically from public provider APIs and web scraping where required. Always verify with the provider before purchasing.
-          We are not affiliated with AWS, Azure, GCP, or OCI.
+          Prices are collected nightly from public provider APIs and pricing pages; each provider's page shows when its data was last updated. Always verify with the provider before purchasing.
+          CloudPriceFinder is not affiliated with any provider listed.
         </div>
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
+        <nav aria-label="Browse" class="mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-sm">
+          <div>
+            <h2 class="font-semibold text-gray-700 mb-2">Providers</h2>
+            <ul class="space-y-1">
+              {PROVIDERS.map((p) => <li><a href={`/providers/${p.slug}/`} class="text-gray-600 hover:text-primary-700 hover:underline">{p.displayName}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-700 mb-2">Compare</h2>
+            <ul class="space-y-1">
+              {pairLinks.map((l) => <li><a href={l.href} class="text-gray-600 hover:text-primary-700 hover:underline">{l.label}</a></li>)}
+              <li><a href="/compare/" class="text-gray-600 hover:text-primary-700 hover:underline">Pick your own</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-700 mb-2">Hardware</h2>
+            <ul class="space-y-1">
+              <li><a href="/gpu-instances/" class="text-gray-600 hover:text-primary-700 hover:underline">GPU pricing by model</a></li>
+              <li><a href="/arm-instances/" class="text-gray-600 hover:text-primary-700 hover:underline">Arm instances</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-700 mb-2">Tools</h2>
+            <ul class="space-y-1">
+              <li><a href="/egress-calculator/" class="text-gray-600 hover:text-primary-700 hover:underline">Egress cost calculator</a></li>
+              <li><a href="/kubernetes-cost/" class="text-gray-600 hover:text-primary-700 hover:underline">Kubernetes cluster cost</a></li>
+              <li><a href="/ai-models/" class="text-gray-600 hover:text-primary-700 hover:underline">Same AI model, many hosts</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-700 mb-2">More pricing</h2>
+            <ul class="space-y-1">
+              <li><a href="/?cat=ai-ml" class="text-gray-600 hover:text-primary-700 hover:underline">AI model APIs</a></li>
+              <li><a href="/?cat=block-storage" class="text-gray-600 hover:text-primary-700 hover:underline">Block storage</a></li>
+              <li><a href="/?cat=object-storage" class="text-gray-600 hover:text-primary-700 hover:underline">Object storage</a></li>
+              <li><a href="/?cat=databases" class="text-gray-600 hover:text-primary-700 hover:underline">Databases</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-2 border-t border-gray-100 pt-4">
           <div class="text-sm text-gray-500">
             &copy; {new Date().getFullYear()} CloudPriceFinder &mdash; Made by
             <a href="https://kyleblenkinsop.co.uk" class="hover:text-primary-600 underline" target="_blank" rel="noopener noreferrer">Kyle Blenkinsop</a>

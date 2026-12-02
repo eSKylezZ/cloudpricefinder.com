@@ -1,0 +1,740 @@
+{
+ "locale": {
+  "currencyCode": "EUR",
+  "subsidiary": "IE",
+  "taxRate": 23
+ },
+ "addons": [
+  {
+   "planCode": "bandwidth_instance_out.consumption",
+   "invoiceName": "bandwidth_instance_out",
+   "addonFamilies": [],
+   "product": "publiccloud-bandwidth-instance-out",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "bandwidth-instance",
+     "brickSubtype": null,
+     "name": "bandwidth-instance-out",
+     "price": {
+      "display": {
+       "value": "included"
+      },
+      "interval": "PT1H",
+      "precision": 4,
+      "unit": "GiB"
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "octavia-loadbalancer.loadbalancer-s.month.consumption",
+   "invoiceName": "Octavia Loadbalancer - Small",
+   "addonFamilies": [],
+   "product": "publiccloud-octavia-loadbalancer-loadbalancer-s",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "ping",
+    "prorataUnit": "hour",
+    "pingEndPolicy": "full"
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one month",
+     "interval": 1,
+     "intervalUnit": "month",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 600000000,
+     "formattedPrice": "€ 6.00",
+     "tax": 138000000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "load-balancers",
+     "brickSubtype": "octavia-load-balancers",
+     "features": [
+      {
+       "name": "High Availability",
+       "value": "Yes"
+      },
+      {
+       "name": "TLS",
+       "value": "Yes"
+      }
+     ],
+     "name": "Load Balancer S",
+     "price": {
+      "interval": "P1M",
+      "precision": 2
+     }
+    },
+    "tags": [],
+    "technical": {
+     "bandwidth": {
+      "level": 200
+     },
+     "connectionPerSeconds": {
+      "total": 250
+     },
+     "name": "small",
+     "requestPerSeconds": {
+      "total": 10000,
+      "unit": "req/s"
+     }
+    }
+   }
+  },
+  {
+   "planCode": "bandwidth_instance_out.consumption.SGP1",
+   "invoiceName": "bandwidth_instance_out",
+   "addonFamilies": [],
+   "product": "publiccloud-bandwidth-instance-out",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": 1024
+     },
+     "repeat": {
+      "min": 1,
+      "max": 1
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    },
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1025,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": 1
+     },
+     "price": 1000000,
+     "formattedPrice": "€ 0.01",
+     "tax": 230000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "SGP1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "bandwidth-instance",
+     "brickSubtype": null,
+     "name": "bandwidth-instance-out",
+     "price": {
+      "interval": "PT1H",
+      "precision": 4,
+      "unit": "GiB"
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "mks.free.hour.consumption",
+   "invoiceName": "Managed Kubernetes Service - Free (#REGION#)",
+   "addonFamilies": [],
+   "product": "publiccloud-mks-free",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "mks",
+     "brickSubtype": "mks-offer",
+     "name": "Free",
+     "features": [
+      {
+       "name": "Localization",
+       "value": "1AZ"
+      }
+     ],
+     "price": {
+      "display": {
+       "value": "free"
+      }
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "service": {
+      "slo": 99.5,
+      "etcdQuota": 400
+     },
+     "nodes": {
+      "maximumSupportedNodes": 100
+     }
+    }
+   }
+  },
+  {
+   "planCode": "mks.standard.hour.consumption",
+   "invoiceName": "Managed Kubernetes Service - Standard (#REGION#)",
+   "addonFamilies": [],
+   "product": "publiccloud-mks-standard",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 9000000,
+     "formattedPrice": "€ 0.09",
+     "tax": 2070000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "mks",
+     "brickSubtype": "mks-offer",
+     "name": "Standard",
+     "features": [
+      {
+       "name": "Localization",
+       "value": "1AZ"
+      }
+     ],
+     "price": {
+      "unit": "cluster*h",
+      "precision": 3,
+      "interval": "PT1H"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "service": {
+      "sla": 99.99,
+      "etcdQuota": 8000
+     },
+     "nodes": {
+      "maximumSupportedNodes": 500
+     }
+    }
+   }
+  },
+  {
+   "planCode": "octavia-loadbalancer.loadbalancer-m.hour.consumption",
+   "invoiceName": "Octavia Loadbalancer - Medium",
+   "addonFamilies": [],
+   "product": "publiccloud-octavia-loadbalancer-loadbalancer-m",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 2080000,
+     "formattedPrice": "€ 0.02",
+     "tax": 478400,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "load-balancers",
+     "brickSubtype": "octavia-load-balancers",
+     "features": [
+      {
+       "name": "High Availability",
+       "value": "Yes"
+      },
+      {
+       "name": "TLS",
+       "value": "Yes"
+      }
+     ],
+     "name": "Load Balancer M",
+     "price": {
+      "interval": "PT1H",
+      "precision": 4
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "bandwidth": {
+      "level": 500
+     },
+     "connectionPerSeconds": {
+      "total": 500
+     },
+     "name": "medium",
+     "requestPerSeconds": {
+      "total": 20000,
+      "unit": "req/s"
+     }
+    }
+   }
+  },
+  {
+   "planCode": "octavia-loadbalancer.loadbalancer-s.hour.consumption",
+   "invoiceName": "Octavia Loadbalancer - Small",
+   "addonFamilies": [],
+   "product": "publiccloud-octavia-loadbalancer-loadbalancer-s",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 830000,
+     "formattedPrice": "€ 0.01",
+     "tax": 190900,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "load-balancers",
+     "brickSubtype": "octavia-load-balancers",
+     "features": [
+      {
+       "name": "High Availability",
+       "value": "Yes"
+      },
+      {
+       "name": "TLS",
+       "value": "Yes"
+      }
+     ],
+     "name": "Load Balancer S",
+     "price": {
+      "interval": "PT1H",
+      "precision": 4
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "bandwidth": {
+      "level": 200
+     },
+     "connectionPerSeconds": {
+      "total": 250
+     },
+     "name": "small",
+     "requestPerSeconds": {
+      "total": 10000,
+      "unit": "req/s"
+     }
+    }
+   }
+  },
+  {
+   "planCode": "floatingip.floatingip.hour.consumption",
+   "invoiceName": "Public Cloud Floating IP",
+   "addonFamilies": [],
+   "product": "publiccloud-floatingip-floatingip",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 270000,
+     "formattedPrice": "€ 0.00",
+     "tax": 62100,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "floating-ips",
+     "brickSubtype": "floating-ips-standard",
+     "name": "Floating IP IPv4 (/32)",
+     "price": {
+      "interval": "PT1H",
+      "precision": 4
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "floatingip.floatingip.month.consumption",
+   "invoiceName": "Public Cloud Floating IP",
+   "addonFamilies": [],
+   "product": "publiccloud-floatingip-floatingip",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "ping",
+    "prorataUnit": "hour",
+    "pingEndPolicy": "full"
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one month",
+     "interval": 1,
+     "intervalUnit": "month",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 197000000,
+     "formattedPrice": "€ 1.97",
+     "tax": 45310000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "floating-ips",
+     "brickSubtype": "floating-ips-standard",
+     "name": "Floating IP IPv4 (/32)",
+     "price": {
+      "interval": "P1M",
+      "precision": 2
+     }
+    },
+    "tags": []
+   }
+  },
+  {
+   "planCode": "publicip.ip.hour.consumption",
+   "invoiceName": "Public IPv4",
+   "addonFamilies": [],
+   "product": "publiccloud-publicip-ip",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 270000,
+     "formattedPrice": "€ 0.00",
+     "tax": 62100,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "Public IP",
+     "brickSubtype": null,
+     "name": "publicip.ip.hour",
+     "price": {
+      "interval": "PT1H",
+      "precision": 4,
+      "display": {
+       "value": "included"
+      }
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  }
+ ]
+}

@@ -34,6 +34,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import provider_products  # noqa: E402  (scripts/extras is on sys.path)
+
 import re
 
 import ijson
@@ -43,7 +45,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts.utils.http_client import HOURS_PER_MONTH, make_session
+from scripts.utils.http_client import HOURS_PER_MONTH, make_session, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -363,7 +365,7 @@ def _gcp_get_json(
             wait = 2.0 * (2 ** attempt)
             logger.warning(
                 "GET %s failed (attempt %d/4): %s — retrying in %.1fs",
-                url, attempt + 1, type(exc).__name__, wait,
+                redact(url), attempt + 1, type(exc).__name__, wait,
             )
             time.sleep(wait)
     raise RuntimeError("Unreachable")
@@ -504,7 +506,7 @@ def fetch_gcp_object_storage(
         )
         service_id = _GCS_SERVICE_ID_FALLBACK
 
-    logger.info("Cloud Storage service ID: %s", service_id)
+    logger.info("Found Cloud Storage service")
     logger.info("Fetching Cloud Storage SKUs…")
     all_skus = _gcp_paginate_skus(session, service_id, api_key=api_key)
     logger.info("Total Cloud Storage SKUs: %d", len(all_skus))
@@ -746,6 +748,9 @@ def fetch_azure_object_storage() -> List[Dict[str, Any]]:
 
 def fetch_data(provider: str) -> List[Dict[str, Any]]:
     """Dispatcher called by the extras orchestrator."""
+    records = provider_products.fetch(provider, "fetch_object_storage")
+    if records is not None:
+        return records
     if provider == "aws":
         return fetch_aws_object_storage()
     if provider == "gcp":

@@ -47,6 +47,10 @@ data/providers/*.raw.json
 !data/providers/_archive/
 !data/providers/_archive/**
 
+# Legacy v2 orchestrator outputs (written locally, not used by the site)
+data/all_instances.json
+data/summary.json
+
 # Test coverage
 coverage/
 .nyc_output/

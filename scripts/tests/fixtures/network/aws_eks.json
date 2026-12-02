@@ -1,0 +1,114 @@
+{
+ "offerCode": "AmazonEKS",
+ "products": {
+  "ZYWMR684YSMFHWEU": {
+   "sku": "ZYWMR684YSMFHWEU",
+   "productFamily": "Compute",
+   "attributes": {
+    "servicecode": "AmazonEKS",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "usagetype": "USE1-AmazonEKS-Hours:perCluster",
+    "operation": "CreateOperation",
+    "regionCode": "us-east-1",
+    "servicename": "Amazon Elastic Container Service for Kubernetes",
+    "tiertype": "HAStandard"
+   }
+  },
+  "M7977BSVFGDUJZ67": {
+   "sku": "M7977BSVFGDUJZ67",
+   "productFamily": "Compute",
+   "attributes": {
+    "servicecode": "AmazonEKS",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "usagetype": "USE1-AmazonEKS-Hours:extendedSupport",
+    "operation": "ExtendedSupport",
+    "regionCode": "us-east-1",
+    "servicename": "Amazon Elastic Container Service for Kubernetes",
+    "tiertype": "HAExtended"
+   }
+  },
+  "7NQQU9V5HATFSKTV": {
+   "sku": "7NQQU9V5HATFSKTV",
+   "productFamily": "Compute",
+   "attributes": {
+    "servicecode": "AmazonEKS",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Outposts",
+    "usagetype": "USE1-AmazonEKS-Local-Outposts-Hours:perCluster",
+    "operation": "CreateOperation",
+    "regionCode": "us-east-1",
+    "servicename": "Amazon Elastic Container Service for Kubernetes",
+    "tiertype": "HAStandard"
+   }
+  }
+ },
+ "terms": {
+  "OnDemand": {
+   "ZYWMR684YSMFHWEU": {
+    "ZYWMR684YSMFHWEU.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "ZYWMR684YSMFHWEU",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "ZYWMR684YSMFHWEU.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "ZYWMR684YSMFHWEU.JRTCKXETXF.6YS6EN2CT7",
+       "description": "Amazon EKS cluster usage in US East (N. Virginia)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "Hours",
+       "pricePerUnit": {
+        "USD": "0.1000000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "M7977BSVFGDUJZ67": {
+    "M7977BSVFGDUJZ67.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "M7977BSVFGDUJZ67",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "M7977BSVFGDUJZ67.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "M7977BSVFGDUJZ67.JRTCKXETXF.6YS6EN2CT7",
+       "description": "Amazon EKS extended support usage in US East (N. Virginia)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "hours",
+       "pricePerUnit": {
+        "USD": "0.5000000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "7NQQU9V5HATFSKTV": {
+    "7NQQU9V5HATFSKTV.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "7NQQU9V5HATFSKTV",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "7NQQU9V5HATFSKTV.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "7NQQU9V5HATFSKTV.JRTCKXETXF.6YS6EN2CT7",
+       "description": "Amazon EKS local cluster usage on AWS Outposts",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "hours",
+       "pricePerUnit": {
+        "USD": "0.1000000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   }
+  }
+ }
+}

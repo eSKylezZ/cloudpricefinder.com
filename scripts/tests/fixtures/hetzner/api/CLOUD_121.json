@@ -1,0 +1,1 @@
+{"productId":"CLOUD_121","locations":[{"countryCode":"us","active":true,"datacenter":"ASH","prices":{"monthly":{"USD":"20.49","EUR":"17.49"},"hourly":{"EUR":"0.028000","USD":"0.032800"}}},{"countryCode":"us","active":true,"datacenter":"HIL","prices":{"monthly":{"EUR":"17.49","USD":"20.49"},"hourly":{"EUR":"0.028000","USD":"0.032800"}}}]}

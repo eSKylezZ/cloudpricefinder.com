@@ -1,0 +1,23 @@
+provider,provider_type,plan,vcpus,vcpu_type,memory_gb,disk_gb,disk_added,city,country,billing,listed_price,listed_currency,listed_period,monthly_usd_with_ipv4,included_traffic_tb,overage_usd_per_tb,ipv4_included,source,checked
+UpCloud,budget,Starter 1xCPU-1GB,1,shared,1,10,false,Amsterdam,Netherlands,hourly,3,EUR,month,3.29,unmetered,,true,public list price,2026-11-30
+UpCloud,budget,Starter 1xCPU-1GB,1,shared,1,10,false,Chicago,United States,hourly,3,EUR,month,3.29,unmetered,,true,public list price,2026-11-30
+AWS Lightsail,hyperscaler,Linux 1 GB (with IPv4),2,burstable,1,40,false,Ashburn,United States,hourly,0.0094,USD,hour,7,2,90,true,public list price,2026-11-30
+AWS Lightsail,hyperscaler,Linux 1 GB (with IPv4),2,burstable,1,40,false,Dublin,Ireland,hourly,0.0094,USD,hour,7,2,90,true,public list price,2026-11-30
+Enzonix,noderings,SC-GC-1C-1G-20,1,shared,1,20,false,Amsterdam,Netherlands,monthly,5,USD,month,5,1,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-1C-1G-20,1,shared,1,20,false,Ashburn,United States,monthly,5,USD,month,5,1,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-1C-1G-20,1,shared,1,20,false,Ashburn,United States,hourly,0.007,USD,hour,5.11,1,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-1C-2G-40,1,shared,2,40,false,Ashburn,United States,hourly,0.01,USD,hour,7.3,2,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-2C-4G-80,2,shared,4,80,false,Ashburn,United States,monthly,9,USD,month,9,5,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-2C-4G-80,2,shared,4,80,false,Amsterdam,Netherlands,monthly,9,USD,month,9,5,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-2C-4G-80,2,shared,4,80,false,Ashburn,United States,hourly,0.015,USD,hour,10.95,unmetered,0,true,https://noderings.com/providers/enzonix,2026-12-02
+Virtualized,noderings,SC-GC-2C-4G-40,2,shared,4,40,false,Phoenix,United States,monthly,12.49,USD,month,12.49,unmetered,0,true,https://noderings.com/providers/virtualized,2026-12-02
+Enzonix,noderings,SC-GC-4C-8G-160,4,shared,8,160,false,Ashburn,United States,monthly,16,USD,month,16,5,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-4C-8G-160,4,shared,8,160,false,Amsterdam,Netherlands,monthly,16,USD,month,16,5,3,true,https://noderings.com/providers/enzonix,2026-12-02
+Virtualized,noderings,SC-GC-3C-6G-60,3,shared,6,60,false,Phoenix,United States,monthly,17.49,USD,month,17.49,unmetered,0,true,https://noderings.com/providers/virtualized,2026-12-02
+Virtualized,noderings,SC-GC-4C-8G-80,4,shared,8,80,false,Phoenix,United States,monthly,22.99,USD,month,22.99,unmetered,0,true,https://noderings.com/providers/virtualized,2026-12-02
+Enzonix,noderings,SC-GC-8C-16G-320,8,shared,16,320,false,Ashburn,United States,monthly,32,USD,month,32,10,2,true,https://noderings.com/providers/enzonix,2026-12-02
+Enzonix,noderings,SC-GC-8C-16G-320,8,shared,16,320,false,Amsterdam,Netherlands,monthly,32,USD,month,32,10,2,true,https://noderings.com/providers/enzonix,2026-12-02
+Virtualized,noderings,SC-GC-8C-16G-160,8,shared,16,160,false,Phoenix,United States,monthly,44.99,USD,month,44.99,unmetered,0,true,https://noderings.com/providers/virtualized,2026-12-02
+Virtualized,noderings,SC-GC-16C-32G-320,16,shared,32,320,false,Phoenix,United States,monthly,79.99,USD,month,79.99,unmetered,0,true,https://noderings.com/providers/virtualized,2026-12-02
+Virtualized,noderings,SC-GC-32C-64G-640,32,shared,64,640,false,Phoenix,United States,monthly,139.99,USD,month,139.99,unmetered,0,true,https://noderings.com/providers/virtualized,2026-12-02
+UpCloud,budget,Starter 1xCPU-1GB,1,shared,1,10,false,Amsterdam,Netherlands,hourly,3,EUR,month,3.29,unmetered,,true,public list price,2026-11-30

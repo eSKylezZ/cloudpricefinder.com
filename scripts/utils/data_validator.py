@@ -52,12 +52,14 @@ def validate_commitments(commitments: List[Dict[str, Any]], on_demand_hourly: fl
         prefix = f'commitments[{idx}]'
 
         # Required field presence
-        for field in ('term', 'payment', 'product', 'priceUSD_hourly', 'effectiveHourlyUSD', 'savingsVsOnDemandPct'):
-            if field not in c:
-                errors.append(f'{prefix}: missing required field "{field}"')
-
-        if errors:
-            # Skip further checks if fields are missing to avoid KeyErrors
+        missing = [
+            field
+            for field in ('term', 'payment', 'product', 'priceUSD_hourly', 'effectiveHourlyUSD', 'savingsVsOnDemandPct')
+            if field not in c
+        ]
+        if missing:
+            errors.extend(f'{prefix}: missing required field "{field}"' for field in missing)
+            # Skip further checks for this entry only, to avoid KeyErrors
             continue
 
         # Enum checks
@@ -103,7 +105,7 @@ REQUIRED_FIELDS = [
     'lastUpdated'
 ]
 
-VALID_PROVIDERS = ['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vast', 'vultr']
+VALID_PROVIDERS = ['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vast', 'vultr', 'linode', 'cherry', 'verda', 'ibm', 'kamatera', 'contabo', 'hetzner', 'noderings']
 VALID_TYPES = [
     'cloud-server',
     'cloud-loadbalancer', 

@@ -1,0 +1,2627 @@
+{
+ "catalogId": 9940,
+ "locale": {
+  "currencyCode": "EUR",
+  "subsidiary": "IE",
+  "taxRate": 23
+ },
+ "plans": [],
+ "products": [],
+ "addons": [
+  {
+   "planCode": "ai-endpoints.llama-3-3-70b-instruct-input_tokens.unit.consumption",
+   "invoiceName": "Amount of input tokens for AI Endpoints Meta-Llama-3_3-70B-Instruct model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-llama-3-3-70b-instruct-input-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 67,
+     "formattedPrice": "€ 0.00",
+     "tax": 15,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints LLM",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_input"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "input tokens",
+     "name": "Meta-Llama-3_3-70B-Instruct",
+     "quantization": "fp8"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.llama-3-3-70b-instruct-output_tokens.unit.consumption",
+   "invoiceName": "Amount of output tokens for AI Endpoints Meta-Llama-3_3-70B-Instruct model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-llama-3-3-70b-instruct-output-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 67,
+     "formattedPrice": "€ 0.00",
+     "tax": 15,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints LLM",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_output"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "output tokens",
+     "name": "Meta-Llama-3_3-70B-Instruct",
+     "quantization": "fp8"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.gpt-oss-120b-input_tokens.unit.consumption",
+   "invoiceName": "Amount of input tokens for AI Endpoints gpt-oss-120b model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-gpt-oss-120b-input-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 8,
+     "formattedPrice": "€ 0.00",
+     "tax": 1,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints LLM",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_input"
+     }
+    },
+    "tags": [
+     "active",
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "input tokens",
+     "name": "gpt-oss-120b",
+     "quantization": "fp4"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.gpt-oss-120b-output_tokens.unit.consumption",
+   "invoiceName": "Amount of output tokens for AI Endpoints gpt-oss-120b model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-gpt-oss-120b-output-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 40,
+     "formattedPrice": "€ 0.00",
+     "tax": 9,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints LLM",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_output"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "output tokens",
+     "name": "gpt-oss-120b",
+     "quantization": "fp4"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.qwen-2-5-vl-72b-instruct-input_tokens.unit.consumption",
+   "invoiceName": "Amount of input tokens for AI Endpoints Qwen2.5-VL-72B-Instruct model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-qwen-2-5-vl-72b-instruct-input-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 91,
+     "formattedPrice": "€ 0.00",
+     "tax": 20,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints VLM",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_input"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "input tokens",
+     "name": "Qwen2.5-VL-72B-Instruct",
+     "quantization": "fp8"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.qwen-2-5-vl-72b-instruct-output_tokens.unit.consumption",
+   "invoiceName": "Amount of output tokens for AI Endpoints Qwen2.5-VL-72B-Instruct model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-qwen-2-5-vl-72b-instruct-output-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 91,
+     "formattedPrice": "€ 0.00",
+     "tax": 20,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints VLM",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_input"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "output tokens",
+     "name": "Qwen2.5-VL-72B-Instruct",
+     "quantization": "fp8"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.bge-m3-input_tokens.unit.consumption",
+   "invoiceName": "Amount of input tokens for AI Endpoints bge-m3 model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-bge-m3-input-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 1,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints Embeddings",
+     "price": {
+      "interval": "P1M",
+      "precision": 3,
+      "unit": "million_token_input"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "input tokens",
+     "name": "bge-m3",
+     "quantization": "fp16"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.olala-v1-0-mini-7a1b-input_tokens.unit.consumption",
+   "invoiceName": "Amount of input tokens for AI Endpoints Olala-v1.0-mini-7A1B model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-olala-v1-0-mini-7a1b-input-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "modelUnit": "input tokens",
+     "name": "Olala-v1.0-mini-7A1B",
+     "quantization": "bf16"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.olala-v1-0-mini-7a1b-output_tokens.unit.consumption",
+   "invoiceName": "Amount of output tokens for AI Endpoints Olala-v1.0-mini-7A1B model",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-olala-v1-0-mini-7a1b-output-tokens",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "modelUnit": "output tokens",
+     "name": "Olala-v1.0-mini-7A1B",
+     "quantization": "bf16"
+    }
+   }
+  },
+  {
+   "planCode": "ai-endpoints.whisper-large-v3-seconds.unit.consumption",
+   "invoiceName": "Duration of data processed by AI Endpoints whisper-large-v3 model (in s)",
+   "addonFamilies": [],
+   "product": "publiccloud-ai-endpoints-whisper-large-v3-seconds",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one unit",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 4083,
+     "formattedPrice": "€ 0.00",
+     "tax": 939,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "ai-endpoints",
+     "brickSubtype": "AI Endpoints Speech to text",
+     "name": "whisper-large-v3-seconds",
+     "price": {
+      "interval": "PT1H",
+      "precision": 3,
+      "unit": "h"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "modelUnit": "seconds",
+     "name": "whisper-large-v3",
+     "quantization": "fp16"
+    }
+   }
+  },
+  {
+   "planCode": "volume.classic.consumption",
+   "invoiceName": "volume.classic",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-classic",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 5900,
+     "formattedPrice": "€ 0.00",
+     "tax": 1357,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "SGP1",
+      "SYD1",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "block storage",
+     "name": "volume.classic",
+     "price": {
+      "interval": "PT1H",
+      "precision": 6,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active",
+     "forceEmpty_bandwidth"
+    ],
+    "technical": {
+     "name": "classic",
+     "volume": {
+      "capacity": {
+       "max": 12000
+      },
+      "iops": {
+       "guaranteed": true,
+       "level": 500
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.classic.consumption.3AZ",
+   "invoiceName": "volume.classic",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-classic",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 5900,
+     "formattedPrice": "€ 0.00",
+     "tax": 1357,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "SGP1",
+      "SYD1",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "block storage",
+     "name": "volume.classic",
+     "price": {
+      "interval": "PT1H",
+      "precision": 6,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "name": "classic",
+     "volume": {
+      "capacity": {
+       "max": 12000
+      },
+      "iops": {
+       "guaranteed": true,
+       "level": 500
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.classic.consumption.LZ.AF",
+   "invoiceName": "volume.classic",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-classic",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 11510,
+     "formattedPrice": "€ 0.00",
+     "tax": 2647,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "SGP1",
+      "SYD1",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "block storage",
+     "name": "volume.classic",
+     "price": {
+      "interval": "PT1H",
+      "precision": 6,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active",
+     "forceEmpty_bandwidth"
+    ],
+    "technical": {
+     "name": "classic",
+     "volume": {
+      "capacity": {
+       "max": 4000
+      },
+      "iops": {
+       "guaranteed": true,
+       "level": 250
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.classic.monthly.postpaid",
+   "invoiceName": "volume.classic",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-classic",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "ping",
+    "prorataUnit": "hour",
+    "pingEndPolicy": "full"
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "monthly prices",
+     "interval": 1,
+     "intervalUnit": "month",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 4200000,
+     "formattedPrice": "€ 0.04",
+     "tax": 966000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "SGP1",
+      "SYD1",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "block storage",
+     "name": "volume.classic",
+     "price": {
+      "interval": "P1M",
+      "precision": 4,
+      "unit": "M/GiB"
+     }
+    },
+    "tags": [],
+    "technical": {
+     "name": "classic",
+     "volume": {
+      "capacity": {
+       "max": 12000
+      },
+      "iops": {
+       "guaranteed": true,
+       "level": 500
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.high-speed.consumption",
+   "invoiceName": "volume.high-speed",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-high-speed",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 11900,
+     "formattedPrice": "€ 0.00",
+     "tax": 2737,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "SGP1",
+      "SYD1",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "block storage",
+     "name": "volume.high-speed",
+     "price": {
+      "interval": "PT1H",
+      "precision": 6,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active",
+     "forceEmpty_bandwidth"
+    ],
+    "technical": {
+     "name": "high-speed",
+     "volume": {
+      "capacity": {
+       "max": 12000
+      },
+      "iops": {
+       "guaranteed": false,
+       "level": 3000
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.high-speed-gen2.consumption",
+   "invoiceName": "volume.high-speed-gen2",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-high-speed-gen2",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 11900,
+     "formattedPrice": "€ 0.00",
+     "tax": 2737,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "block storage",
+     "name": "volume.high-speed-gen2",
+     "price": {
+      "interval": "PT1H",
+      "precision": 6,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "bandwidth": {
+      "guaranteed": false,
+      "level": 0.5,
+      "max": 512,
+      "maxUnit": "MB/s",
+      "unit": "MB/s/GB"
+     },
+     "name": "high-speed-gen2",
+     "volume": {
+      "capacity": {
+       "max": 12000
+      },
+      "iops": {
+       "guaranteed": false,
+       "level": 30,
+       "max": 20000,
+       "maxUnit": "IOPS",
+       "unit": "IOPS/GB"
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.high-speed-gen2-luks.consumption",
+   "invoiceName": "volume.high-speed-gen2-luks",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-high-speed-gen2-luks",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 11900,
+     "formattedPrice": "€ 0.00",
+     "tax": 2737,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "bandwidth": {
+      "guaranteed": false,
+      "level": 0.5,
+      "max": 512,
+      "maxUnit": "MB/s",
+      "unit": "MB/s/GB"
+     },
+     "name": "high-speed-gen2-luks",
+     "volume": {
+      "capacity": {
+       "max": 12000
+      },
+      "iops": {
+       "guaranteed": false,
+       "level": 30,
+       "max": 20000,
+       "maxUnit": "IOPS",
+       "unit": "IOPS/GB"
+      }
+     }
+    }
+   }
+  },
+  {
+   "planCode": "volume.snapshot.consumption",
+   "invoiceName": "volume.snapshot",
+   "addonFamilies": [],
+   "product": "publiccloud-volume-snapshot",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 5900,
+     "formattedPrice": "€ 0.00",
+     "tax": 1357,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [
+    {
+     "name": "region",
+     "isCustom": false,
+     "isMandatory": false,
+     "values": [
+      "BHS1",
+      "BHS3",
+      "BHS5",
+      "DE1",
+      "GRA1",
+      "GRA3",
+      "GRA5",
+      "SBG1",
+      "SBG3",
+      "SBG5",
+      "SGP1",
+      "SYD1",
+      "UK1",
+      "WAW1"
+     ]
+    }
+   ],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "volume",
+     "brickSubtype": "volume.snapshot",
+     "name": "volume.snapshot",
+     "price": {
+      "interval": "PT1H",
+      "precision": 6,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "storage-standard.consumption",
+   "invoiceName": "storage-standard",
+   "addonFamilies": [],
+   "product": "publiccloud-storage",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 972,
+     "formattedPrice": "€ 0.00",
+     "tax": 223,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "storage",
+     "brickSubtype": "Standard object storage - S3 API",
+     "name": "high-storage-replicated",
+     "price": {
+      "interval": "PT1H",
+      "precision": 8,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "storage-standard.consumption.LZ.AF",
+   "invoiceName": "storage-standard",
+   "addonFamilies": [],
+   "product": "publiccloud-storage",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 4932,
+     "formattedPrice": "€ 0.00",
+     "tax": 1134,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "storage",
+     "brickSubtype": "Standard object storage - S3 API",
+     "name": "high-storage-replicated",
+     "price": {
+      "interval": "PT1H",
+      "precision": 8,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "storage-standard-3AZ.consumption",
+   "invoiceName": "storage-standard",
+   "addonFamilies": [],
+   "product": "publiccloud-storage",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": 37376000
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 1917,
+     "formattedPrice": "€ 0.00",
+     "tax": 440,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    },
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 37376001,
+      "max": 373760000
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 1712,
+     "formattedPrice": "€ 0.00",
+     "tax": 393,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    },
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 373760001,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 1506,
+     "formattedPrice": "€ 0.00",
+     "tax": 346,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "storage",
+     "brickSubtype": "Standard object storage - S3 API - 3AZ",
+     "features": [
+      {
+       "name": "multi-az",
+       "value": "true"
+      }
+     ],
+     "name": "storage-standard-3AZ.consumption",
+     "price": {
+      "interval": "PT1H",
+      "precision": 8,
+      "unit": "GiB*h",
+      "display": {
+       "value": "free"
+      }
+     }
+    },
+    "tags": [
+     "active"
+    ]
+   }
+  },
+  {
+   "planCode": "storage-deep-archive.consumption",
+   "invoiceName": "storage-deep-archive",
+   "addonFamilies": [],
+   "product": "publiccloud-storage",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 228,
+     "formattedPrice": "€ 0.00",
+     "tax": 52,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": null
+  },
+  {
+   "planCode": "storage-deep-archive-3AZ.consumption",
+   "invoiceName": "storage-deep-archive",
+   "addonFamilies": [],
+   "product": "publiccloud-storage",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 228,
+     "formattedPrice": "€ 0.00",
+     "tax": 52,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "storage",
+     "brickSubtype": "Storage - Cold Archive V2",
+     "name": "storage-replicated",
+     "price": {
+      "interval": "PT1H",
+      "precision": 8,
+      "unit": "GiB*h"
+     }
+    },
+    "tags": [
+     "active",
+     "is_top"
+    ]
+   }
+  },
+  {
+   "planCode": "storage-api-call.consumption",
+   "invoiceName": "storage-api-call",
+   "addonFamilies": [],
+   "product": "publiccloud-storage",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "hour",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "hourly prices",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": null
+  },
+  {
+   "planCode": "databases.postgresql-business-db1-7.hour.consumption",
+   "invoiceName": "Hourly usage for PostgreSQL business DB1-7 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-business-db1-7",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 18990000,
+     "formattedPrice": "€ 0.19",
+     "tax": 4367700,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "PostgreSQL",
+     "brickSubtype": "PostgreSQL Business",
+     "name": "Business DB1-7",
+     "price": {
+      "interval": "PT1H",
+      "unit": "h/node"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "bandwidth": {
+      "guaranteed": true,
+      "level": 250
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 7
+     },
+     "nodes": {
+      "number": 2
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 160,
+        "maximumCapacity": 480
+       }
+      ]
+     },
+     "vrack": {
+      "level": 300,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.postgresql-business-db1-7.hour.consumption.apac",
+   "invoiceName": "Hourly usage for PostgreSQL business DB1-7 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-business-db1-7",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 19370000,
+     "formattedPrice": "€ 0.19",
+     "tax": 4455100,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "PostgreSQL",
+     "brickSubtype": "PostgreSQL Business",
+     "name": "Business DB1-7",
+     "price": {
+      "interval": "PT1H",
+      "unit": "h/node"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "bandwidth": {
+      "guaranteed": true,
+      "level": 250
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 7
+     },
+     "nodes": {
+      "number": 2
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 160,
+        "maximumCapacity": 480
+       }
+      ]
+     },
+     "vrack": {
+      "level": 300,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.postgresql-business-db1-7.month.consumption",
+   "invoiceName": "Monthly usage for PostgreSQL business DB1-7 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-business-db1-7",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "ping",
+    "prorataUnit": "hour",
+    "pingEndPolicy": "full"
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one month",
+     "interval": 1,
+     "intervalUnit": "month",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 13863000000,
+     "formattedPrice": "€ 138.63",
+     "tax": 3188490000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "bandwidth": {
+      "guaranteed": true,
+      "level": 250
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 7
+     },
+     "nodes": {
+      "number": 2
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 160,
+        "maximumCapacity": 480
+       }
+      ]
+     },
+     "vrack": {
+      "level": 300,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.postgresql-business-db1-7-compute.hour.consumption",
+   "invoiceName": "Hourly usage for PostgreSQL business DB1-7 compute Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-business-db1-7-compute",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 16076200,
+     "formattedPrice": "€ 0.16",
+     "tax": 3697526,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "bandwidth": {
+      "guaranteed": true,
+      "level": 250
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 7
+     },
+     "nodes": {
+      "number": 2
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 160,
+        "maximumCapacity": 480
+       }
+      ]
+     },
+     "vrack": {
+      "level": 300,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.postgresql-business-storage-gb.hour.consumption.apac",
+   "invoiceName": "Hourly usage for PostgreSQL business storage GB Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-business-storage-gb",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 14730,
+     "formattedPrice": "€ 0.00",
+     "tax": 3387,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": null
+  },
+  {
+   "planCode": "databases.postgresql-production-b3-8.hour.consumption",
+   "invoiceName": "Hourly usage for PostgreSQL production B3-8 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-production-b3-8",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 22300000,
+     "formattedPrice": "€ 0.22",
+     "tax": 5129000,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "PostgreSQL",
+     "brickSubtype": "PostgreSQL Business",
+     "price": {
+      "precision": 4,
+      "interval": "PT1H",
+      "unit": "h/node"
+     },
+     "name": "Production B3-8"
+    },
+    "tags": [
+     "active",
+     "is_top"
+    ],
+    "technical": {
+     "bandwidth": {
+      "level": 500
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 8
+     },
+     "nodes": {
+      "number": 2
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 160,
+        "maximumCapacity": 800
+       }
+      ]
+     },
+     "vrack": {
+      "level": 4000,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.postgresql-production-b3-8.hour.consumption.3az",
+   "invoiceName": "Hourly usage for PostgreSQL production B3-8 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-postgresql-production-b3-8",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 23620000,
+     "formattedPrice": "€ 0.24",
+     "tax": 5432600,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "PostgreSQL",
+     "brickSubtype": "PostgreSQL Business",
+     "price": {
+      "precision": 4,
+      "interval": "PT1H",
+      "unit": "h/node"
+     },
+     "name": "Production B3-8"
+    },
+    "tags": [
+     "active",
+     "is_top"
+    ],
+    "technical": {
+     "bandwidth": {
+      "level": 500
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 8
+     },
+     "nodes": {
+      "number": 2
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 160,
+        "maximumCapacity": 800
+       }
+      ]
+     },
+     "vrack": {
+      "level": 4000,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.mysql-discovery-b3-4.hour.consumption",
+   "invoiceName": "Hourly usage for MySQL discovery B3-4 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-mysql-discovery-b3-4",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 10338000,
+     "formattedPrice": "€ 0.10",
+     "tax": 2377740,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "bandwidth": {
+      "level": 250
+     },
+     "cpu": {
+      "cores": 1
+     },
+     "memory": {
+      "size": 4
+     },
+     "nodes": {
+      "number": 1
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 80,
+        "maximumCapacity": 400
+       }
+      ]
+     },
+     "vrack": {
+      "level": 4000,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.mysql-discovery-b3-4.hour.consumption.3az",
+   "invoiceName": "Hourly usage for MySQL discovery B3-4 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-mysql-discovery-b3-4",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 10948000,
+     "formattedPrice": "€ 0.11",
+     "tax": 2518040,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "technical": {
+     "bandwidth": {
+      "level": 250
+     },
+     "cpu": {
+      "cores": 1
+     },
+     "memory": {
+      "size": 4
+     },
+     "nodes": {
+      "number": 1
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 80,
+        "maximumCapacity": 400
+       }
+      ]
+     },
+     "vrack": {
+      "level": 4000,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.mongodb-discovery-db2-free.hour.consumption",
+   "invoiceName": "Hourly usage for MongoDB discovery DB2-FREE Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-mongodb-discovery-db2-free",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 0,
+     "formattedPrice": "€ 0.00",
+     "tax": 0,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "MongoDB",
+     "brickSubtype": "MongoDB Discovery",
+     "name": "Discovery DB2-FREE",
+     "price": {
+      "display": {
+       "value": "free"
+      },
+      "interval": "PT1H",
+      "unit": "h/node"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "nodes": {
+      "number": 3
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 0.5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.mongodb-advanced-backup-gb.hour.consumption",
+   "invoiceName": "Hourly usage for MongoDB advanced backup GB Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-mongodb-advanced-backup-gb",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 3300,
+     "formattedPrice": "€ 0.00",
+     "tax": 759,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": null
+  },
+  {
+   "planCode": "databases.valkey-production-b3-8.hour.consumption",
+   "invoiceName": "Hourly usage for Valkey production B3-8 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-valkey-production-b3-8",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 14760000,
+     "formattedPrice": "€ 0.15",
+     "tax": 3394800,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "Redis",
+     "brickSubtype": "Redis Business",
+     "price": {
+      "precision": 4,
+      "interval": "PT1H",
+      "unit": "h/node"
+     },
+     "name": "Production B3-8"
+    },
+    "tags": [
+     "active",
+     "is_top"
+    ],
+    "technical": {
+     "bandwidth": {
+      "level": 500
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 8
+     },
+     "nodes": {
+      "number": 2
+     },
+     "vrack": {
+      "level": 4000,
+      "unlimited": false
+     }
+    }
+   }
+  },
+  {
+   "planCode": "databases.kafka-business-db1-4.hour.consumption",
+   "invoiceName": "Hourly usage for Apache Kafka business DB1-4 Public Cloud Databases on region #REGION#",
+   "addonFamilies": [],
+   "product": "publiccloud-databases-kafka-business-db1-4",
+   "pricingType": "consumption",
+   "consumptionConfiguration": {
+    "billingStrategy": "sum",
+    "prorataUnit": "second",
+    "pingEndPolicy": null
+   },
+   "pricings": [
+    {
+     "phase": 0,
+     "capacities": [
+      "consumption"
+     ],
+     "commitment": 0,
+     "description": "price for one hour",
+     "interval": 0,
+     "intervalUnit": "none",
+     "quantity": {
+      "min": 1,
+      "max": null
+     },
+     "repeat": {
+      "min": 1,
+      "max": null
+     },
+     "price": 16120000,
+     "formattedPrice": "€ 0.16",
+     "tax": 3707600,
+     "mode": "default",
+     "strategy": "tiered",
+     "mustBeCompleted": false,
+     "type": "consumption",
+     "promotions": [],
+     "engagementConfiguration": null
+    }
+   ],
+   "configurations": [],
+   "family": null,
+   "blobs": {
+    "commercial": {
+     "brick": "Kafka",
+     "brickSubtype": "Kafka Business",
+     "name": "Business DB1-4",
+     "price": {
+      "interval": "PT1H",
+      "unit": "h/node"
+     }
+    },
+    "tags": [
+     "active"
+    ],
+    "technical": {
+     "bandwidth": {
+      "level": 250
+     },
+     "cpu": {
+      "cores": 2
+     },
+     "memory": {
+      "size": 4
+     },
+     "nodes": {
+      "number": 3
+     },
+     "storage": {
+      "disks": [
+       {
+        "capacity": 480,
+        "maximumCapacity": 1440
+       }
+      ]
+     },
+     "vrack": {
+      "level": 250,
+      "unlimited": false
+     }
+    }
+   }
+  }
+ ],
+ "planFamilies": []
+}

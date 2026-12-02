@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ACTIVE_PROVIDERS as PROVIDERS } from '../lib/seo-instances';
+---
+
+<BaseLayout title="Page not found — CloudPriceFinder" description="That page doesn't exist. Compare cloud compute, GPU, AI API, storage and database prices instead.">
+  <meta name="robots" content="noindex" slot="head" />
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
+    <p class="text-sm font-semibold text-primary-700 mb-2">404</p>
+    <h1 class="text-3xl font-bold text-gray-900 mb-3">We couldn't find that page</h1>
+    <p class="text-gray-600 mb-8">It may have moved, or the link may be mistyped. Here are the most useful places to start:</p>
+    <div class="flex flex-wrap justify-center gap-3 mb-10">
+      <a href="/" class="px-5 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700">Compare all instances</a>
+      <a href="/compare/" class="px-5 py-2.5 border border-gray-300 text-gray-800 rounded-lg font-semibold hover:bg-gray-50">Side-by-side compare</a>
+      <a href="/?cat=ai-ml" class="px-5 py-2.5 border border-gray-300 text-gray-800 rounded-lg font-semibold hover:bg-gray-50">AI API pricing</a>
+    </div>
+    <h2 class="text-sm font-semibold text-gray-700 mb-3">Provider pricing</h2>
+    <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+      {PROVIDERS.map((p) => <li><a href={`/providers/${p.slug}/`} class="text-primary-700 hover:underline">{p.displayName}</a></li>)}
+      <li><a href="/gpu-instances/" class="text-primary-700 hover:underline">GPU pricing</a></li>
+      <li><a href="/arm-instances/" class="text-primary-700 hover:underline">Arm instances</a></li>
+    </ul>
+  </div>
+</BaseLayout>

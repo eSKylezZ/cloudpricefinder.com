@@ -4,21 +4,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Side-by-Side Compare — CloudPriceFinder"
-  description="Compare cloud instances side-by-side across AWS, Azure, GCP, and OCI. View vCPU, memory, GPU, pricing and commitment options in one view."
+  description="Compare up to 4 cloud instances side-by-side across AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Scaleway, Vultr and Vast.ai: specs, on-demand and commitment pricing."
 >
   <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8 flex-1">
 
     <!-- Page header -->
-    <div class="mb-6 flex items-start justify-between gap-4">
-      <div>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div class="min-w-0">
         <h1 class="text-3xl font-bold text-gray-900 mb-2">Side-by-Side Comparison</h1>
         <p class="text-gray-600">
           Compare up to 4 instances across providers. Use the search boxes to add instances, or
-          follow a <span class="font-mono text-sm bg-gray-100 px-1 rounded-sm">?items=aws:m7i.xlarge,azure:Standard_D4s_v5</span> deep-link.
+          follow a <span class="font-mono text-sm bg-gray-100 px-1 rounded-sm break-all">?items=aws:m7i.xlarge,azure:Standard_D4s_v5</span> deep-link.
         </p>
       </div>
       <button id="print-btn"
-        class="no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 hidden"
+        class="no-print shrink-0 self-start inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 hidden"
         title="Print or save as PDF">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -51,11 +51,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <!-- Error state -->
-    <div id="compare-error" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm"></div>
+    <div id="compare-error" role="alert" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm"></div>
 
     <!-- Empty state -->
     <div id="compare-empty" class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-12 text-center">
-      <svg class="mx-auto h-12 w-12 text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
           d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
       </svg>
@@ -77,6 +77,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <script>
     import { loadInstance } from '../lib/data-loader';
+    import { escapeHtml } from '../lib/html';
+    import { isKnownProvider, providerBadge, providerLabel } from '../lib/providers';
     import type { V3InstanceFile } from '../types';
 
     // -------------------------------------------------------------------------
@@ -159,7 +161,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           if (colonIdx < 1) return null;
           const provider = part.slice(0, colonIdx).trim().toLowerCase();
           const instanceType = decodeURIComponent(part.slice(colonIdx + 1).trim());
-          if (!provider || !instanceType) return null;
+          if (!provider || !instanceType || !isKnownProvider(provider)) return null;
           return { provider, instanceType, detail: null };
         })
         .filter(Boolean) as PickedInstance[];
@@ -185,18 +187,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       pickedItems.forEach((item, idx) => {
         const div = document.createElement('div');
         div.className = 'flex items-center space-x-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2';
-        const providerColor: Record<string, string> = {
-          aws: 'bg-orange-100 text-orange-800',
-          azure: 'bg-blue-100 text-blue-800',
-          gcp: 'bg-green-100 text-green-800',
-          oci: 'bg-purple-100 text-purple-800',
-        };
         div.innerHTML = `
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium ${providerColor[item.provider] ?? 'bg-gray-100 text-gray-700'}">
-            ${item.provider.toUpperCase()}
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium ${providerBadge(item.provider)}">
+            ${escapeHtml(providerLabel(item.provider))}
           </span>
-          <span class="text-sm font-mono text-gray-800">${item.detail?.instanceType ?? item.instanceType}</span>
-          ${item.error ? `<span class="text-xs text-red-600" title="${item.error}">!</span>` : ''}
+          <span class="text-sm font-mono text-gray-800">${escapeHtml(item.detail?.instanceType ?? item.instanceType)}</span>
+          ${item.error ? `<span class="text-xs text-red-600" title="${escapeHtml(item.error)}">!</span>` : ''}
           <button class="remove-item-btn text-gray-400 hover:text-red-500 focus:outline-hidden"
             data-idx="${idx}" title="Remove">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -215,10 +211,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="relative">
             <input type="text" id="add-instance-input"
               placeholder="e.g. aws:m7i.xlarge"
-              class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 w-64"
-              autocomplete="off" spellcheck="false" aria-label="Instance to add (format: provider:type)" aria-autocomplete="list" aria-controls="suggest-dropdown" />
+              class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 w-52 sm:w-64"
+              autocomplete="off" spellcheck="false" aria-label="Instance to add (format: provider:type)"
+              role="combobox" aria-autocomplete="list" aria-controls="suggest-dropdown" aria-expanded="false" />
+            <div id="suggest-status" class="sr-only" aria-live="polite"></div>
             <div id="suggest-dropdown" role="listbox" aria-label="Instance suggestions"
-              class="hidden absolute top-full left-0 mt-1 w-72 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-52 overflow-y-auto text-sm">
+              class="hidden absolute top-full left-0 mt-1 w-72 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-52 overflow-y-auto text-sm">
             </div>
           </div>
           <button id="add-instance-btn"
@@ -234,24 +232,61 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const dropdown = document.getElementById('suggest-dropdown') as HTMLDivElement;
 
         // ── Typeahead ──────────────────────────────────────────────
-        const provBadge = (p: string) =>
-          p === 'aws'   ? 'bg-amber-100 text-amber-800' :
-          p === 'azure' ? 'bg-blue-100 text-blue-800'   :
-          p === 'gcp'   ? 'bg-green-100 text-green-800'  : 'bg-red-100 text-red-700';
+        const provBadge = providerBadge;
+
+        // ARIA combobox: focus stays in the input; Arrow keys move the
+        // highlighted option (aria-activedescendant); Enter picks it.
+        let activeIndex = -1;
+        let pickValue: ((opt: HTMLButtonElement) => string) | null = null;
+        const status = document.getElementById('suggest-status') as HTMLDivElement;
+        const options = () => Array.from(dropdown.querySelectorAll<HTMLButtonElement>('.suggest-opt'));
+
+        function showList(show: boolean) {
+          dropdown.classList.toggle('hidden', !show);
+          input.setAttribute('aria-expanded', String(show));
+          if (!show) setActive(-1);
+        }
+
+        function setActive(i: number) {
+          const opts = options();
+          activeIndex = opts.length ? Math.max(-1, Math.min(i, opts.length - 1)) : -1;
+          opts.forEach((o, idx) => o.setAttribute('aria-selected', String(idx === activeIndex)));
+          const active = opts[activeIndex];
+          if (active) {
+            input.setAttribute('aria-activedescendant', active.id);
+            active.scrollIntoView({ block: 'nearest' });
+          } else {
+            input.removeAttribute('aria-activedescendant');
+          }
+        }
+
+        function choose(opt: HTMLButtonElement) {
+          if (!pickValue) return;
+          input.value = pickValue(opt);
+          showList(false);
+          input.focus();
+          // A full instance id is ready to add; a family prefix needs a size typed next.
+          if (opt.dataset.value) void doAdd();
+          else void renderSuggestions(input.value.trim());
+        }
 
         function bindSuggestOpts(selectValue: (opt: HTMLButtonElement) => string) {
-          dropdown.querySelectorAll<HTMLButtonElement>('.suggest-opt').forEach(opt => {
+          pickValue = selectValue;
+          const opts = options();
+          opts.forEach((opt, i) => {
+            opt.id = `suggest-opt-${i}`;
+            opt.setAttribute('aria-selected', 'false');
             opt.addEventListener('mousedown', e => {
               e.preventDefault();
-              input.value = selectValue(opt);
-              dropdown.classList.add('hidden');
-              input.focus();
+              choose(opt);
             });
           });
+          activeIndex = -1;
+          status.textContent = `${opts.length} suggestion${opts.length === 1 ? '' : 's'} available. Use up and down arrows to choose.`;
         }
 
         async function renderSuggestions(q: string) {
-          if (!q || q.length < 2) { dropdown.classList.add('hidden'); return; }
+          if (!q || q.length < 2) { showList(false); return; }
           const thisQ = q;
           const ql = q.toLowerCase();
           const ci = q.indexOf(':');
@@ -269,7 +304,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               const k = `${prov}/${matchedFamily.family}`;
               if (!instanceSuggestCache.has(k)) {
                 dropdown.innerHTML = '<div class="px-3 py-2 text-xs text-gray-400 italic">Loading instances…</div>';
-                dropdown.classList.remove('hidden');
+                showList(true);
               }
               const instances = await getFamilyInstances(prov, matchedFamily.family);
               if (input.value.trim() !== thisQ) return; // stale — user has typed more
@@ -283,14 +318,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 const pc = provBadge(prov);
                 dropdown.innerHTML = hits.map(i => `
                   <button type="button" role="option"
-                    class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
-                    data-value="${prov}:${i.instanceType}">
-                    <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${pc}">${prov}</span>
-                    <span class="flex-1 font-mono text-gray-800 text-xs">${i.instanceType}</span>
+                    tabindex="-1" class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 aria-selected:bg-primary-100 focus:outline-none"
+                    data-value="${escapeHtml(`${prov}:${i.instanceType}`)}">
+                    <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${pc}">${escapeHtml(prov)}</span>
+                    <span class="flex-1 font-mono text-gray-800 text-xs">${escapeHtml(i.instanceType)}</span>
                     <span class="shrink-0 text-xs text-gray-500 tabular-nums">$${i.priceUSD_hourly.toFixed(4)}/hr</span>
                   </button>
                 `).join('');
-                dropdown.classList.remove('hidden');
+                showList(true);
                 bindSuggestOpts(opt => opt.dataset.value!);
                 return;
               }
@@ -304,17 +339,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             if (famMatches.length) {
               dropdown.innerHTML = famMatches.map(m => `
                 <button type="button" role="option"
-                  class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
-                  data-prefix="${m.prefix}" data-family="${m.family}">
-                  <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${provBadge(m.provider)}">${m.provider}</span>
-                  <span class="flex-1 font-mono text-gray-800 text-xs">${m.family}</span>
+                  tabindex="-1" class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 aria-selected:bg-primary-100 focus:outline-none"
+                  data-prefix="${escapeHtml(m.prefix)}" data-family="${escapeHtml(m.family)}">
+                  <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${provBadge(m.provider)}">${escapeHtml(m.provider)}</span>
+                  <span class="flex-1 font-mono text-gray-800 text-xs">${escapeHtml(m.family)}</span>
                   <span class="shrink-0 text-xs text-gray-400">${m.count} instances</span>
                 </button>
               `).join('') +
               `<div class="px-3 py-1.5 border-t border-gray-100 text-[11px] text-gray-400">
-                 Select a family, then type the instance size (e.g. ${famMatches[0]?.family ?? ''}<em>.xlarge</em>)
+                 Select a family, then type the instance size (e.g. ${escapeHtml(famMatches[0]?.family ?? '')}<em>.xlarge</em>)
                </div>`;
-              dropdown.classList.remove('hidden');
+              showList(true);
               bindSuggestOpts(opt => opt.dataset.prefix! + opt.dataset.family! + '.');
               return;
             }
@@ -326,33 +361,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             s.family.toLowerCase().startsWith(ql.replace(/^[^:]+:/, ''))
           ).slice(0, 10);
 
-          if (!matches.length) { dropdown.classList.add('hidden'); return; }
+          if (!matches.length) { showList(false); status.textContent = 'No suggestions.'; return; }
 
           dropdown.innerHTML = matches.map(m => `
             <button type="button" role="option"
-              class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
-              data-prefix="${m.prefix}" data-family="${m.family}">
-              <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${provBadge(m.provider)}">${m.provider}</span>
-              <span class="flex-1 font-mono text-gray-800 text-xs">${m.family}</span>
+              tabindex="-1" class="suggest-opt flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-primary-50 aria-selected:bg-primary-100 focus:outline-none"
+              data-prefix="${escapeHtml(m.prefix)}" data-family="${escapeHtml(m.family)}">
+              <span class="shrink-0 text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded ${provBadge(m.provider)}">${escapeHtml(m.provider)}</span>
+              <span class="flex-1 font-mono text-gray-800 text-xs">${escapeHtml(m.family)}</span>
               <span class="shrink-0 text-xs text-gray-400">${m.count}</span>
             </button>
           `).join('') +
           `<div class="px-3 py-1.5 border-t border-gray-100 text-[11px] text-gray-400">
-             Type full instance name to compare (e.g. ${matches[0]?.prefix ?? ''}m7i.xlarge)
+             Type full instance name to compare (e.g. ${escapeHtml(matches[0]?.prefix ?? '')}m7i.xlarge)
            </div>`;
-          dropdown.classList.remove('hidden');
+          showList(true);
           bindSuggestOpts(opt => opt.dataset.prefix! + opt.dataset.family! + '.');
         }
 
         input.addEventListener('input', () => renderSuggestions(input.value.trim()));
         input.addEventListener('keydown', e => {
-          if (e.key === 'Escape') dropdown.classList.add('hidden');
+          const open = !dropdown.classList.contains('hidden');
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!open) { void renderSuggestions(input.value.trim()); return; }
+            setActive(activeIndex + 1);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (open) setActive(activeIndex - 1);
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const active = options()[activeIndex];
+            if (open && active) choose(active);
+            else void doAdd();
+          } else if (e.key === 'Escape') {
+            showList(false);
+          } else if (e.key === 'Tab') {
+            showList(false);
+          }
         });
         input.addEventListener('blur', () => {
-          setTimeout(() => dropdown.classList.add('hidden'), 180);
+          setTimeout(() => showList(false), 180);
         });
 
-        const doAdd = async () => {
+        async function doAdd() {
           const val = input.value.trim();
           if (!val) return;
           const colonIdx = val.indexOf(':');
@@ -362,14 +414,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           }
           const provider = val.slice(0, colonIdx).toLowerCase();
           const instanceType = val.slice(colonIdx + 1).trim();
+          showList(false);
           await addItem(provider, instanceType);
           input.value = '';
-        };
+        }
 
         btn.addEventListener('click', doAdd);
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') doAdd();
-        });
       }
 
       // Wire up remove buttons
@@ -389,8 +439,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     // -------------------------------------------------------------------------
     async function addItem(provider: string, instanceType: string) {
       if (pickedItems.length >= MAX_ITEMS) return;
+      if (!isKnownProvider(provider)) {
+        showError(`Unknown provider "${provider}". Use one of the provider prefixes shown in the suggestions.`);
+        return;
+      }
       // De-duplicate
       if (pickedItems.some((p) => p.provider === provider && p.instanceType === instanceType)) return;
+      clearError();
 
       const item: PickedInstance = { provider, instanceType, detail: null };
       pickedItems.push(item);
@@ -403,9 +458,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       try {
         item.detail = await loadInstance(provider, instanceType) as V3InstanceFile;
-      } catch (err) {
-        item.error = String(err);
-        showError(`Could not load ${provider}:${instanceType}. Check that the instance type is correct.`);
+      } catch {
+        pickedItems.splice(pickedItems.indexOf(item), 1);
+        updateURL();
+        showError(`Could not find ${provider}:${instanceType}. Pick an instance from the suggestions, or check the spelling.`);
       }
 
       compareLoading.classList.add('hidden');
@@ -419,7 +475,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     function showError(msg: string) {
       compareError.textContent = msg;
       compareError.classList.remove('hidden');
-      setTimeout(() => compareError.classList.add('hidden'), 6000);
+    }
+
+    function clearError() {
+      compareError.textContent = '';
+      compareError.classList.add('hidden');
     }
 
     // -------------------------------------------------------------------------
@@ -444,13 +504,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       return Math.max(...matches.map((c) => c.savingsVsOnDemandPct));
     }
 
-    const providerBadge: Record<string, string> = {
-      aws: 'bg-orange-100 text-orange-800',
-      azure: 'bg-blue-100 text-blue-800',
-      gcp: 'bg-green-100 text-green-800',
-      oci: 'bg-purple-100 text-purple-800',
-    };
-
     function renderCompareTable() {
       const loaded = pickedItems.filter((p) => p.detail !== null);
 
@@ -470,26 +523,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       loaded.forEach((item, colIdx) => {
         const isFirst = colIdx === 0;
         const isLast  = colIdx === loaded.length - 1;
+        const name    = escapeHtml(item.detail?.instanceType ?? item.instanceType);
         htr.innerHTML += `
           <th class="px-4 py-3 text-left text-xs font-medium bg-gray-50 border-b border-gray-200">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${providerBadge[item.provider] ?? 'bg-gray-100 text-gray-700'}">
-                  ${item.provider.toUpperCase()}
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${providerBadge(item.provider)}">
+                  ${escapeHtml(providerLabel(item.provider))}
                 </span>
-                <span class="font-mono text-gray-800 text-sm">${item.detail?.instanceType ?? item.instanceType}</span>
+                <span class="font-mono text-gray-800 text-sm">${name}</span>
               </div>
               <div class="flex items-center gap-0.5 shrink-0">
-                <button class="col-move-btn p-1 rounded text-gray-300 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isFirst ? 'invisible' : ''}"
+                <button class="col-move-btn p-1 rounded text-gray-500 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isFirst ? 'invisible' : ''}"
                   data-col-idx="${colIdx}" data-dir="left"
-                  title="Move column left" aria-label="Move ${item.detail?.instanceType ?? item.instanceType} left">
+                  title="Move column left" aria-label="Move ${name} left">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
                   </svg>
                 </button>
-                <button class="col-move-btn p-1 rounded text-gray-300 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isLast ? 'invisible' : ''}"
+                <button class="col-move-btn p-1 rounded text-gray-500 hover:text-gray-600 hover:bg-gray-100 transition-colors ${isLast ? 'invisible' : ''}"
                   data-col-idx="${colIdx}" data-dir="right"
-                  title="Move column right" aria-label="Move ${item.detail?.instanceType ?? item.instanceType} right">
+                  title="Move column right" aria-label="Move ${name} right">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
                   </svg>
@@ -641,7 +695,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           const cellClass = isHighlight
             ? 'bg-green-50 text-green-800 font-semibold'
             : 'text-gray-800';
-          cells += `<td class="px-4 py-3 text-sm ${cellClass} border-b border-gray-100">${val?.text ?? '-'}</td>`;
+          cells += `<td class="px-4 py-3 text-sm ${cellClass} border-b border-gray-100">${escapeHtml(val?.text ?? '-')}</td>`;
         });
         tr.innerHTML = cells;
         compareTbody.appendChild(tr);
@@ -662,7 +716,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           const tr2 = document.createElement('tr');
           tr2.className = 'bg-white';
-          let cells2 = `<td class="px-4 py-2 text-xs font-medium text-gray-400 align-top border-b border-gray-100 whitespace-nowrap">${item.provider.toUpperCase()}: ${item.detail?.instanceType ?? item.instanceType}</td>`;
+          let cells2 = `<td class="px-4 py-2 text-xs font-medium text-gray-400 align-top border-b border-gray-100 whitespace-nowrap">${escapeHtml(providerLabel(item.provider))}: ${escapeHtml(item.detail?.instanceType ?? item.instanceType)}</td>`;
           // Fill empty cells for other columns
           for (let i = 0; i < loaded.length; i++) {
             if (loaded[i] !== item) {
@@ -673,8 +727,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <thead><tr class="text-gray-400 border-b"><th class="pr-3 pb-1 text-left">Payment</th><th class="pr-3 pb-1 text-left">Type</th><th class="pr-3 pb-1 text-left">Effective/hr</th><th class="pb-1 text-left">Save</th></tr></thead>
                   <tbody>${matches.map((c) => `
                     <tr>
-                      <td class="pr-3 py-0.5 text-gray-600">${c.payment}</td>
-                      <td class="pr-3 py-0.5 text-gray-600">${c.product}</td>
+                      <td class="pr-3 py-0.5 text-gray-600">${escapeHtml(c.payment)}</td>
+                      <td class="pr-3 py-0.5 text-gray-600">${escapeHtml(c.product)}</td>
                       <td class="pr-3 py-0.5 font-medium text-gray-900">$${c.effectiveHourlyUSD.toFixed(4)}</td>
                       <td class="text-green-700">${c.savingsVsOnDemandPct.toFixed(1)}%</td>
                     </tr>

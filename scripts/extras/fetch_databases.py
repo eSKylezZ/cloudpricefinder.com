@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Set, Tuple
 
+import provider_products  # noqa: E402  (scripts/extras is on sys.path)
+
 import ijson
 import requests
 
@@ -665,7 +667,7 @@ def fetch_gcp_databases(
             display = svc.get("displayName", "").lower()
             if any(display.startswith(prefix) for prefix in _CLOUD_SQL_DISPLAY_PREFIXES):
                 sql_service_id = svc["name"].split("/")[-1]
-                logger.info(f"Found Cloud SQL service: {svc['displayName']} ({sql_service_id})")
+                logger.info("Found Cloud SQL service")
                 break
         next_token = services_data.get("nextPageToken")
         if sql_service_id or not next_token:
@@ -1075,6 +1077,9 @@ def fetch_azure_databases(engines: Set[str]) -> List[Dict[str, Any]]:
 
 def fetch_data(provider: str) -> List[Dict[str, Any]]:
     """Dispatcher called by the extras orchestrator."""
+    records = provider_products.fetch(provider, "fetch_databases")
+    if records is not None:
+        return records
     if provider == "aws":
         return fetch_aws_databases(engines=DEFAULT_ENGINES)
     if provider == "gcp":

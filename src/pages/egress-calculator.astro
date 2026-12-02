@@ -1,0 +1,336 @@
+---
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { providerBadge, providerDisplayName } from '../lib/providers';
+import { describeDate } from '../lib/seo-instances';
+import { egressCost, normalizeNetwork, type NetworkData } from '../lib/network-cost';
+
+// Build time: egress tiers and allowances per provider (scripts/fetch_network.py).
+const data = JSON.parse(readFileSync(join(process.cwd(), 'data', 'network.json'), 'utf-8')) as NetworkData;
+const providers = normalizeNetwork(data).sort((a, b) => providerDisplayName(a.id).localeCompare(providerDisplayName(b.id)));
+
+// What the client script needs: the egress section plus labels and dates.
+const clientData = providers.map((p) => ({
+  id: p.id,
+  name: providerDisplayName(p.id),
+  badge: providerBadge(p.id),
+  regionLabel: p.regionLabel,
+  stale: p.stale || describeDate(p.lastUpdated).stale,
+  egress: p.egress,
+}));
+
+const usd = (n: number) => (n === 0 ? '$0' : `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+const perGB = (n: number) => (n >= 0.01 ? `$${n.toFixed(3)}` : `$${n.toFixed(4)}`);
+const tierRange = (fromGB: number, toGB: number | null, unit: string) => {
+  const f = (x: number) => (x >= 1000 ? `${Number((x / 1000).toFixed(2)).toLocaleString('en-US')}K` : String(x));
+  return toGB == null ? `over ${f(fromGB)} ${unit}` : `${f(fromGB)}–${f(toGB)} ${unit}`;
+};
+
+// Build-time summary for the default (1 TB, one server); the script refreshes it.
+const DEFAULT_TB = 1;
+const initial = providers
+  .map((p) => ({ name: providerDisplayName(p.id), r: egressCost(p, DEFAULT_TB * 1000) }))
+  .sort((a, b) => a.r.cost - b.r.cost);
+const initialFree = initial.filter((x) => x.r.cost === 0).map((x) => x.name);
+const initialPaid = initial.filter((x) => x.r.cost > 0);
+const initialSummary = [
+  `At ${DEFAULT_TB} TB a month from 1 server:`,
+  initialFree.length ? `${initialFree.join(', ')} charge${initialFree.length === 1 ? 's' : ''} nothing.` : '',
+  initialPaid.length
+    ? `Cheapest paid: ${initialPaid[0].name} at ${usd(initialPaid[0].r.cost)}; most expensive: ${initialPaid[initialPaid.length - 1].name} at ${usd(initialPaid[initialPaid.length - 1].r.cost)}.`
+    : '',
+].filter(Boolean).join(' ');
+
+const providerNames = providers.map((p) => providerDisplayName(p.id));
+const title = 'Cloud Egress Cost Calculator: AWS vs Azure vs GCP vs Hetzner and more — CloudPriceFinder';
+const description = `How much does outbound data transfer cost? Enter your monthly egress and compare internet egress bills across ${providerNames.join(', ')}, including free allowances, per-server traffic and unmetered plans.`;
+const PRESETS: Array<{ label: string; tb: number }> = [
+  { label: '100 GB', tb: 0.1 },
+  { label: '1 TB', tb: 1 },
+  { label: '5 TB', tb: 5 },
+  { label: '10 TB', tb: 10 },
+  { label: '50 TB', tb: 50 },
+  { label: '100 TB', tb: 100 },
+];
+const SLIDER_MAX_TB = 500;
+const generated = describeDate(data.generatedAt);
+---
+
+<BaseLayout {title} {description}>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+      <a href="/" class="hover:text-primary-700 hover:underline">Home</a>
+      <span aria-hidden="true"> › </span>
+      <span class="text-gray-700">Egress cost calculator</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Cloud egress cost calculator</h1>
+    <p class="text-gray-600 mb-6 max-w-3xl">
+      VM price lists leave out what you pay to send data to the internet. Enter how much leaves your servers each
+      month to see the egress bill on each provider, after free allowances, per-server traffic and volume tiers.
+      Hyperscalers charge for almost every gigabyte; several European providers include it.
+    </p>
+
+    <form id="egress-form" class="mb-6 rounded-lg border border-gray-200 bg-white shadow-sm p-4 sm:p-5">
+      <div class="grid gap-5 md:grid-cols-[2fr_1fr]">
+        <div>
+          <label for="egress-tb" class="block text-sm font-medium text-gray-700 mb-1">Egress per month (TB)</label>
+          <div class="flex items-center gap-3">
+            <input
+              id="egress-slider"
+              type="range"
+              min="-1"
+              max={Math.log10(SLIDER_MAX_TB).toFixed(3)}
+              step="0.01"
+              value="0"
+              class="flex-1 min-w-0 accent-primary-600"
+              aria-label="Egress per month, logarithmic slider"
+              aria-valuetext="1 TB"
+            />
+            <input
+              id="egress-tb"
+              type="number"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              value={DEFAULT_TB}
+              class="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              aria-describedby="egress-tb-help"
+            />
+          </div>
+          <p id="egress-tb-help" class="mt-1 text-xs text-gray-500">1 TB = 1,000 GB. The slider runs from 100 GB to {SLIDER_MAX_TB} TB; type any amount in the box.</p>
+          <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Presets">
+            {PRESETS.map((p) => (
+              <button
+                type="button"
+                data-preset={p.tb}
+                aria-pressed={p.tb === DEFAULT_TB ? 'true' : 'false'}
+                class="preset-btn px-3 py-1.5 min-h-[36px] rounded-full border border-gray-300 text-sm text-gray-700 hover:border-primary-500 hover:text-primary-700 aria-pressed:bg-primary-600 aria-pressed:border-primary-600 aria-pressed:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              >{p.label}</button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label for="egress-servers" class="block text-sm font-medium text-gray-700 mb-1">Number of servers</label>
+          <input
+            id="egress-servers"
+            type="number"
+            min="1"
+            max="10000"
+            step="1"
+            value="1"
+            inputmode="numeric"
+            class="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            aria-describedby="egress-servers-help"
+          />
+          <p id="egress-servers-help" class="mt-1 text-xs text-gray-500">
+            Some providers include traffic with every server: Hetzner 20 TB per server, Akamai (Linode) and Vultr an
+            amount that depends on the plan. More servers, more free traffic. Traffic is assumed to be spread evenly.
+          </p>
+        </div>
+      </div>
+    </form>
+
+    <p id="egress-summary" class="mb-3 text-sm text-gray-700" aria-live="polite" aria-atomic="true">{initialSummary}</p>
+
+    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Monthly internet egress cost by provider, cheapest first</caption>
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+            <th scope="col" class="px-3 py-2.5 text-right w-10">#</th>
+            <th scope="col" class="px-3 py-2.5">Provider</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Egress $/month</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Effective $/GB</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Free allowance used</th>
+            <th scope="col" class="px-3 py-2.5">Notes</th>
+          </tr>
+        </thead>
+        <tbody id="egress-rows" class="divide-y divide-gray-100">
+          <tr><td colspan="6" class="px-3 py-4 text-gray-500">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <noscript><p class="mb-6 text-sm text-gray-600">The calculator needs JavaScript. Each provider's price tiers are listed below.</p></noscript>
+    <p class="mb-10 text-xs text-gray-500">
+      <span class="font-semibold text-amber-700">⚠</span> = price data may be out of date (the last refresh failed or is over 45 days old).
+      Effective $/GB is the bill divided by all the traffic, free part included.
+    </p>
+
+    <section class="mb-10 max-w-3xl text-sm text-gray-600" aria-labelledby="h-assumptions">
+      <h2 id="h-assumptions" class="text-lg font-semibold text-gray-900 mb-2">What this includes</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Internet egress from virtual machines in one primary region per provider (listed below). Prices in other regions, especially Asia-Pacific and South America, are often higher.</li>
+        <li>Not included: traffic between regions or zones, CDN egress, NAT gateway and load-balancer processing fees, private interconnects, and inbound traffic (free on all of these providers).</li>
+        <li>Account-wide free allowances (AWS and Azure 100 GB, Oracle 10 TB) are applied once per account. They're shared with everything else on the account.</li>
+        <li>Per-server allowances (Hetzner, Akamai Linode, Vultr) cover the first traffic. Linode pools them across the account; Hetzner counts each server separately, so uneven traffic can cost more than shown.</li>
+        <li>Where the allowance depends on the plan, the cost assumes the smallest plan's allowance. Larger plans include more, often enough to make egress free.</li>
+        <li>Google Cloud: Premium Tier from the Americas to the Americas, billed per GiB (1 GiB = 1.074 GB). Standard Tier is cheaper, other destinations cost more.</li>
+        <li>EUR prices (Hetzner, OVHcloud, Scaleway) are converted to US dollars at the rate used in our nightly data refresh.</li>
+      </ul>
+      <p class="mt-3">Running containers? <a href="/kubernetes-cost/" class="text-primary-700 hover:underline">See what a small Kubernetes cluster really costs</a>, egress included.</p>
+    </section>
+
+    <section class="mb-10" aria-labelledby="h-providers">
+      <h2 id="h-providers" class="text-lg font-semibold text-gray-900 mb-1">Provider egress prices</h2>
+      <p class="text-sm text-gray-600 mb-4 max-w-3xl">The tiers below apply to the whole account's monthly egress. A $0 first tier is the free allowance.</p>
+      <div class="grid gap-4 md:grid-cols-2">
+        {providers.map((p) => {
+          const d = describeDate(p.lastUpdated);
+          const unit = p.egress.unit ?? 'GB';
+          return (
+            <article class="rounded-lg border border-gray-200 bg-white p-4 text-sm" aria-labelledby={`h-net-${p.id}`}>
+              <h3 id={`h-net-${p.id}`} class="font-semibold text-gray-900 mb-1">
+                <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(p.id)}`}>{providerDisplayName(p.id)}</span>
+                <span class="ml-1 font-normal text-gray-600">{p.regionLabel}</span>
+              </h3>
+              {p.egress.unmetered ? (
+                <p class="text-gray-700 mb-2">Egress not metered in this region.</p>
+              ) : (
+                <table class="w-full text-xs mb-2">
+                  <caption class="sr-only">{providerDisplayName(p.id)} egress tiers</caption>
+                  <thead>
+                    <tr class="text-left text-gray-500"><th scope="col" class="py-1 font-medium">Monthly volume</th><th scope="col" class="py-1 font-medium text-right">Price per {unit}</th></tr>
+                  </thead>
+                  <tbody>
+                    {p.egress.tiers.map((t) => (
+                      <tr class="border-t border-gray-100">
+                        <td class="py-1 text-gray-700">{tierRange(t.fromGB, t.toGB, unit)}</td>
+                        <td class="py-1 text-right tabular-nums text-gray-700">{t.pricePerGB === 0 ? 'free' : perGB(t.pricePerGB)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {p.egress.perServer?.includedTB != null && <p class="text-gray-700 mb-1">Includes {p.egress.perServer.includedTB} TB per server per month.</p>}
+              {p.egress.perServer?.byPlan && (
+                <p class="text-gray-700 mb-1">Includes {p.egress.perServer.minTB}–{p.egress.perServer.maxTB} TB per server per month, depending on the plan{p.egress.perServer.pooled ? ' (pooled across the account)' : ''}.</p>
+              )}
+              <ul class="list-disc pl-4 space-y-0.5 text-xs text-gray-600 mb-2">
+                {p.egress.notes.map((n) => <li>{n}</li>)}
+              </ul>
+              <p class="text-xs text-gray-500">
+                Data as of {d.text}
+                {(p.stale || d.stale) && <span class="ml-1 font-semibold text-amber-700">(may be out of date{p.staleReason ? `: ${p.staleReason}` : ''})</span>}
+                {' · '}Sources:{' '}
+                {p.sources.map((s, i) => (
+                  <>{i > 0 && ', '}<a href={s} class="text-primary-700 hover:underline break-all" rel="noopener noreferrer" target="_blank">{new URL(s).hostname}</a></>
+                ))}
+                {(p.staticFacts ?? []).filter((f) => f.key.toLowerCase().includes('egress') || f.key.toLowerCase().includes('bandwidth')).map((f) => (
+                  <>, <a href={f.source} class="text-primary-700 hover:underline break-all" rel="noopener noreferrer" target="_blank">{new URL(f.source).hostname}</a> (checked {f.verified})</>
+                ))}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+      <p class="mt-4 text-xs text-gray-500">Network prices last collected {generated.text}. Kamatera, Contabo, Cherry Servers and IBM Cloud aren't included: we couldn't verify their egress prices from a public source.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script type="application/json" id="egress-data" is:inline set:html={JSON.stringify(clientData).replace(/</g, '\\u003c')} />
+
+<script>
+  import { egressCost, type ProviderEgress, type ProviderNetwork } from '../lib/network-cost';
+  import { escapeHtml } from '../lib/html';
+
+  interface ClientProvider { id: string; name: string; badge: string; regionLabel: string; stale: boolean; egress: ProviderEgress }
+
+  const providers = JSON.parse(document.getElementById('egress-data')?.textContent ?? '[]') as ClientProvider[];
+  const tbInput = document.getElementById('egress-tb') as HTMLInputElement;
+  const slider = document.getElementById('egress-slider') as HTMLInputElement;
+  const serversInput = document.getElementById('egress-servers') as HTMLInputElement;
+  const rows = document.getElementById('egress-rows')!;
+  const summary = document.getElementById('egress-summary')!;
+  const presets = [...document.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+  let summaryTimer: number | undefined;
+
+  const usd = (n: number) => (n === 0 ? '$0' : `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+  const perGB = (n: number) => (n === 0 ? '$0' : n >= 0.01 ? `$${n.toFixed(3)}` : `$${n.toFixed(4)}`);
+  const volume = (gb: number) => (gb >= 1000 ? `${Number((gb / 1000).toFixed(2)).toLocaleString('en-US')} TB` : `${Math.round(gb).toLocaleString('en-US')} GB`);
+  const tbLabel = (tb: number) => (tb < 1 ? `${Math.round(tb * 1000)} GB` : `${Number(tb.toFixed(2)).toLocaleString('en-US')} TB`);
+
+  function readTB(): number {
+    const v = parseFloat(tbInput.value);
+    return Number.isFinite(v) && v >= 0 ? v : 0;
+  }
+  function readServers(): number {
+    const v = parseInt(serversInput.value, 10);
+    return Number.isFinite(v) && v >= 1 ? Math.min(v, 10000) : 1;
+  }
+
+  function syncSlider(tb: number) {
+    const min = parseFloat(slider.min);
+    const max = parseFloat(slider.max);
+    slider.value = String(tb > 0 ? Math.min(max, Math.max(min, Math.log10(tb))) : min);
+    slider.setAttribute('aria-valuetext', tbLabel(tb));
+  }
+
+  function render() {
+    const tb = readTB();
+    const servers = readServers();
+    const gb = tb * 1000;
+    for (const b of presets) b.setAttribute('aria-pressed', String(Math.abs(parseFloat(b.dataset.preset ?? '') - tb) < 1e-9));
+
+    const results = providers
+      .map((p) => ({ p, r: egressCost({ egress: p.egress } as ProviderNetwork, gb, { servers }) }))
+      .sort((a, b) => a.r.cost - b.r.cost || Number(b.r.unmetered) - Number(a.r.unmetered) || a.p.name.localeCompare(b.p.name));
+
+    rows.innerHTML = results
+      .map(({ p, r }, i) => {
+        const cost = r.dependsOnPlan && r.costBestCase != null && r.costBestCase < r.cost
+          ? `${usd(r.cost)}<span class="block text-xs font-normal text-gray-500">${usd(r.costBestCase)} on the largest plans</span>`
+          : usd(r.cost);
+        const free = r.unmetered ? 'all (unmetered)' : r.freeUsedGB > 0 ? volume(r.freeUsedGB) : '—';
+        const stale = p.stale ? ' <span class="text-amber-700 font-semibold" title="Price data may be out of date">⚠<span class="sr-only"> data may be out of date</span></span>' : '';
+        return `<tr class="${i === 0 ? 'bg-emerald-50/40' : ''}">
+          <td class="px-3 py-2.5 text-right tabular-nums text-gray-500">${i + 1}</td>
+          <th scope="row" class="px-3 py-2.5 text-left font-normal whitespace-nowrap">
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${escapeHtml(p.badge)}">${escapeHtml(p.name)}</span>${stale}
+            <span class="block mt-0.5 text-xs text-gray-500">${escapeHtml(p.regionLabel)}</span>
+          </th>
+          <td class="px-3 py-2.5 text-right tabular-nums font-semibold text-gray-900">${cost}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-gray-700">${perGB(r.effectivePerGB)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-gray-700">${free}</td>
+          <td class="px-3 py-2.5 text-xs text-gray-600 min-w-[14rem]">${r.notes.map(escapeHtml).join(' ') || '—'}</td>
+        </tr>`;
+      })
+      .join('');
+
+    const free = results.filter((x) => x.r.cost === 0).map((x) => x.p.name);
+    const paid = results.filter((x) => x.r.cost > 0);
+    const parts = [`At ${tbLabel(tb)} a month from ${servers} server${servers === 1 ? '' : 's'}:`];
+    if (free.length) parts.push(`${free.join(', ')} charge${free.length === 1 ? 's' : ''} nothing.`);
+    if (paid.length) {
+      const cheapest = paid[0];
+      const priciest = paid[paid.length - 1];
+      parts.push(`Cheapest paid: ${cheapest.p.name} at ${usd(cheapest.r.cost)}; most expensive: ${priciest.p.name} at ${usd(priciest.r.cost)}.`);
+    }
+    window.clearTimeout(summaryTimer);
+    summaryTimer = window.setTimeout(() => { summary.textContent = parts.join(' '); }, 400);
+  }
+
+  tbInput.addEventListener('input', () => { syncSlider(readTB()); render(); });
+  slider.addEventListener('input', () => {
+    const raw = 10 ** parseFloat(slider.value);
+    const tb = raw < 1 ? Math.round(raw * 100) / 100 : raw < 10 ? Math.round(raw * 10) / 10 : Math.round(raw);
+    tbInput.value = String(tb);
+    slider.setAttribute('aria-valuetext', tbLabel(tb));
+    render();
+  });
+  serversInput.addEventListener('input', render);
+  document.getElementById('egress-form')?.addEventListener('submit', (e) => e.preventDefault());
+  for (const b of presets) {
+    b.addEventListener('click', () => {
+      const tb = parseFloat(b.dataset.preset ?? '1');
+      tbInput.value = String(tb);
+      syncSlider(tb);
+      render();
+    });
+  }
+
+  syncSlider(readTB());
+  render();
+</script>

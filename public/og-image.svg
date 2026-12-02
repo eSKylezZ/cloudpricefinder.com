@@ -16,14 +16,14 @@
   <text x="240" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="#111827">CloudPriceFinder</text>
   <!-- Subtitle -->
   <text x="240" y="345" font-family="system-ui, -apple-system, sans-serif" font-size="32" fill="#6b7280">Compare cloud instance costs across</text>
-  <text x="240" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="32" fill="#6b7280">AWS, Azure, GCP, and OCI</text>
+  <text x="240" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#6b7280">AWS · Azure · GCP · OCI · OVHcloud · Scaleway · Vultr · Vast.ai</text>
   <!-- Tags -->
   <rect x="240" y="425" width="180" height="44" rx="22" fill="#eff6ff"/>
   <text x="330" y="452" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="600">Free &amp; Open Source</text>
   <rect x="440" y="425" width="140" height="44" rx="22" fill="#f0fdf4"/>
   <text x="510" y="452" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#16a34a" text-anchor="middle" font-weight="600">No Ads</text>
   <rect x="600" y="425" width="240" height="44" rx="22" fill="#fefce8"/>
-  <text x="720" y="452" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#ca8a04" text-anchor="middle" font-weight="600">Weekly Pricing Updates</text>
+  <text x="720" y="452" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#ca8a04" text-anchor="middle" font-weight="600">Prices Checked Nightly</text>
   <!-- URL -->
   <text x="240" y="550" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#2563eb" font-weight="600">cloudpricefinder.com</text>
 </svg>

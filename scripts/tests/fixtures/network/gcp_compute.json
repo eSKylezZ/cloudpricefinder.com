@@ -1,0 +1,343 @@
+[
+ {
+  "name": "services/6F81-5844-456A/skus/66A2-68EA-56BE",
+  "skuId": "66A2-68EA-56BE",
+  "description": "Static Ip Charge",
+  "category": {
+   "serviceDisplayName": "Compute Engine",
+   "resourceFamily": "Network",
+   "resourceGroup": "IpAddress",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-central1",
+   "us-east1",
+   "us-west1",
+   "asia-east1",
+   "europe-west1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 0
+       }
+      },
+      {
+       "startUsageAmount": 1,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 10000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "aggregationInfo": {
+     "aggregationLevel": "ACCOUNT",
+     "aggregationInterval": "MONTHLY",
+     "aggregationCount": 1
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "MULTI_REGIONAL",
+   "regions": [
+    "asia-east1",
+    "europe-west1",
+    "us-central1",
+    "us-east1",
+    "us-west1"
+   ]
+  }
+ },
+ {
+  "name": "services/6F81-5844-456A/skus/C054-7F72-A02E",
+  "skuId": "C054-7F72-A02E",
+  "description": "External IP Charge on a Standard VM",
+  "category": {
+   "serviceDisplayName": "Compute Engine",
+   "resourceFamily": "Network",
+   "resourceGroup": "IpAddress",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "global"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 0
+       }
+      },
+      {
+       "startUsageAmount": 744,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 5000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "aggregationInfo": {
+     "aggregationLevel": "ACCOUNT",
+     "aggregationInterval": "MONTHLY",
+     "aggregationCount": 1
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "GLOBAL",
+   "regions": []
+  }
+ },
+ {
+  "name": "services/6F81-5844-456A/skus/D4B4-719D-EBAB",
+  "skuId": "D4B4-719D-EBAB",
+  "description": "Network Internet Data Transfer Out from Americas to Western Europe",
+  "category": {
+   "serviceDisplayName": "Compute Engine",
+   "resourceFamily": "Network",
+   "resourceGroup": "PremiumInternetEgress",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-central1",
+   "us-east1",
+   "us-west1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "GiBy",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 0
+       }
+      },
+      {
+       "startUsageAmount": 1,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 120000000
+       }
+      },
+      {
+       "startUsageAmount": 1024,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 110000000
+       }
+      },
+      {
+       "startUsageAmount": 10240,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 85000000
+       }
+      }
+     ],
+     "usageUnitDescription": "gibibyte",
+     "baseUnit": "By",
+     "baseUnitDescription": "byte",
+     "baseUnitConversionFactor": 1073741824
+    },
+    "aggregationInfo": {
+     "aggregationLevel": "ACCOUNT",
+     "aggregationInterval": "MONTHLY",
+     "aggregationCount": 1
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "MULTI_REGIONAL",
+   "regions": [
+    "us-central1",
+    "us-east1",
+    "us-west1"
+   ]
+  }
+ },
+ {
+  "name": "services/6F81-5844-456A/skus/DC8F-9C09-0D8C",
+  "skuId": "DC8F-9C09-0D8C",
+  "description": "Static Ip Charge in Frankfurt",
+  "category": {
+   "serviceDisplayName": "Compute Engine",
+   "resourceFamily": "Network",
+   "resourceGroup": "IpAddress",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "europe-west3"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 0
+       }
+      },
+      {
+       "startUsageAmount": 1,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 12000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "aggregationInfo": {
+     "aggregationLevel": "ACCOUNT",
+     "aggregationInterval": "MONTHLY",
+     "aggregationCount": 1
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "REGIONAL",
+   "regions": [
+    "europe-west3"
+   ]
+  }
+ },
+ {
+  "name": "services/6F81-5844-456A/skus/F274-1692-F213",
+  "skuId": "F274-1692-F213",
+  "description": "Network Internet Data Transfer Out from Americas to Americas",
+  "category": {
+   "serviceDisplayName": "Compute Engine",
+   "resourceFamily": "Network",
+   "resourceGroup": "PremiumInternetEgress",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-central1",
+   "us-east1",
+   "us-west1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "GiBy",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 0
+       }
+      },
+      {
+       "startUsageAmount": 1,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 120000000
+       }
+      },
+      {
+       "startUsageAmount": 1024,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 110000000
+       }
+      },
+      {
+       "startUsageAmount": 10240,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 80000000
+       }
+      }
+     ],
+     "usageUnitDescription": "gibibyte",
+     "baseUnit": "By",
+     "baseUnitDescription": "byte",
+     "baseUnitConversionFactor": 1073741824
+    },
+    "aggregationInfo": {
+     "aggregationLevel": "ACCOUNT",
+     "aggregationInterval": "MONTHLY",
+     "aggregationCount": 1
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "MULTI_REGIONAL",
+   "regions": [
+    "us-central1",
+    "us-east1",
+    "us-west1"
+   ]
+  }
+ }
+]

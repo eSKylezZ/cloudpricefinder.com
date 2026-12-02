@@ -1,0 +1,49 @@
+{
+ "data": [
+  {
+   "id": "objectstorage",
+   "label": "Object Storage",
+   "price": {
+    "hourly": 0.0075,
+    "monthly": 5.0
+   },
+   "region_prices": [
+    {
+     "id": "id-cgk",
+     "hourly": 0.0075,
+     "monthly": 5.0
+    },
+    {
+     "id": "br-gru",
+     "hourly": 0.0075,
+     "monthly": 5.0
+    }
+   ],
+   "transfer": 1000
+  },
+  {
+   "id": "objectstorage-overage",
+   "label": "Object Storage Overage",
+   "price": {
+    "hourly": 0.02,
+    "monthly": null
+   },
+   "region_prices": [
+    {
+     "id": "id-cgk",
+     "hourly": 0.024,
+     "monthly": null
+    },
+    {
+     "id": "br-gru",
+     "hourly": 0.028,
+     "monthly": null
+    }
+   ],
+   "transfer": 0
+  }
+ ],
+ "page": 1,
+ "pages": 1,
+ "results": 2
+}

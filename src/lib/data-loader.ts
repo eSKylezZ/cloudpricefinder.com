@@ -14,7 +14,8 @@
  * the data files exist locally.
  */
 
-import type { V3Index, V3FamilyFile, V3InstanceFile } from '../types';
+import type { V3Index, V3FamilyFile, V3InstanceFile, V3Location } from '../types';
+import { regionSlug, type RegionPriceFile } from './region-prices';
 
 // ---------------------------------------------------------------------------
 // In-memory cache keyed by URL string
@@ -47,6 +48,25 @@ export async function loadIndex(): Promise<V3Index> {
   return _fetchJSON<V3Index>('/data/index.json');
 }
 
+/** On-demand hourly prices for one provider region (see lib/region-prices). */
+export async function loadRegionPrices(provider: string, region: string): Promise<RegionPriceFile> {
+  return _fetchJSON<RegionPriceFile>(`/data/regions/${provider}/${regionSlug(region)}.json`);
+}
+
+/** Spot hourly prices for one provider region (see lib/spot). */
+export async function loadSpotPrices(provider: string, region: string): Promise<RegionPriceFile> {
+  return _fetchJSON<RegionPriceFile>(`/data/regions-spot/${provider}/${regionSlug(region)}.json`);
+}
+
+/** Metro areas and the regions each provider has there (empty if not built). */
+export async function loadLocations(): Promise<Record<string, V3Location>> {
+  try {
+    return (await _fetchJSON<{ locations: Record<string, V3Location> }>('/data/locations.json')).locations;
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Load all instances in a provider+family combination.
  * Returns an array of instance objects, each with commitments[].
@@ -72,6 +92,30 @@ export async function loadInstance(
   if (tenancy && tenancy !== 'shared') parts.push(safe(tenancy));
   const slug = parts.join('-');
   return _fetchJSON<V3InstanceFile>(`/data/instances/${provider}/${slug}.json`);
+}
+
+/** Shape of /data/listing.json (built by scripts/build-listing.mjs). */
+interface ListingFile {
+  schemaVersion: number;
+  providers: Record<string, { regions: string[]; instances: Array<Record<string, unknown> & { r?: number[] }> }>;
+}
+
+/**
+ * Load every compute instance for the main table from the compact listing
+ * (one ~0.4 MB compressed request instead of every family file). Region
+ * indices are expanded back to names. Throws if the listing is unavailable,
+ * so callers can fall back to loadFamilies().
+ */
+export async function loadListing(): Promise<V3FamilyFile> {
+  const listing = await _fetchJSON<ListingFile>('/data/listing.json');
+  if (listing.schemaVersion !== 1) throw new Error(`Unsupported listing schema ${listing.schemaVersion}`);
+  const out: Record<string, unknown>[] = [];
+  for (const { regions, instances } of Object.values(listing.providers)) {
+    for (const { r, ...rest } of instances) {
+      out.push({ ...rest, regions: (r ?? []).map((i) => regions[i]) });
+    }
+  }
+  return out as unknown as V3FamilyFile;
 }
 
 /**

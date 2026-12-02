@@ -15,6 +15,13 @@ Schema notes (as of 2025):
     - locality: {"zone": "fr-par-1"}  (object, not string)
     - hardware specs: properties.hardware.cpu/ram (present for modern instances)
     - instance range: properties.instance.range (maps to family)
+    - GPU instances (H100, L4, L40S, RTX6000B, B300) are priced per MINUTE:
+      hourly = per-minute x 60, monthly = hourly x HOURS_PER_MONTH
+    - only SKUs with status general_availability / preview / public_beta are
+      kept (retired, end_of_sale ... are dropped)
+    - monthly-only offers (Dedibox, e.g. Elastic Metal EM-T830E-MI325X) keep
+      the listed monthly price; hourly = monthly / HOURS_PER_MONTH
+    - Apple silicon Mac minis: dedicated-server, family "apple-silicon"
 
 Commitment-pricing note:
     Scaleway does not publish public commitment or reserved pricing.
@@ -30,6 +37,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -159,6 +167,40 @@ _FALLBACK_SPECS: Dict[str, Dict[str, Any]] = {
 # Note: classic "Dedibox" dedicated servers are NOT in the public catalog API;
 # those are handled separately via the _DEDIBOX_START_SPECS static table.
 _ELASTIC_METAL_CATEGORY: str = "Elastic Metal"
+_APPLE_SILICON_CATEGORY: str = "Apple Silicon"
+
+# Catalog statuses that can still be ordered. Everything else (retired,
+# end_of_sale, end_of_life, end_of_growth, ...) is excluded from the output.
+_SELLABLE_STATUSES: frozenset[str] = frozenset(
+    {"general_availability", "preview", "public_beta"}
+)
+
+# Per-GPU memory (GiB) by catalog GPU type, for offers whose name does not
+# carry the memory size (RENDER-S, Elastic Metal, Dedibox GPU servers).
+_GPU_MEMORY_GIB: Dict[str, float] = {
+    "P100": 16,
+    "L4": 24,
+    "L40S": 48,
+    "H100": 80,
+    "H100-PCIe": 80,
+    "H100-SXM": 80,
+    "RTX6000-Blackwell": 96,
+    "B300-SXM": 288,
+    "AMD MI325X": 256,
+}
+
+# Catalog GPU type -> display name used in the `gpu.type` field.
+_GPU_TYPE_NAMES: Dict[str, str] = {
+    "P100": "NVIDIA Tesla P100",
+    "L4": "NVIDIA L4",
+    "L40S": "NVIDIA L40S",
+    "H100": "NVIDIA H100",
+    "H100-PCIe": "NVIDIA H100 PCIe",
+    "H100-SXM": "NVIDIA H100 SXM",
+    "RTX6000-Blackwell": "NVIDIA RTX PRO 6000 Blackwell",
+    "B300-SXM": "NVIDIA B300 SXM",
+    "AMD MI325X": "AMD Instinct MI325X",
+}
 
 # Maps commitment duration in months → CommitmentPrice.term (schema)
 _COMMITMENT_MONTHS_TO_TERM: Dict[int, str] = {
@@ -202,10 +244,59 @@ _DEDIBOX_START_SPECS: Dict[str, Dict[str, Any]] = {
 
 def _extract_price_eur(product: Dict[str, Any]) -> float:
     """Extract EUR hourly price from the Google Money format."""
-    rp = product.get("price", {}).get("retail_price", {})
+    rp = (product.get("price") or {}).get("retail_price", {})
     units = rp.get("units", 0)
     nanos = rp.get("nanos", 0)
     return units + nanos / 1_000_000_000
+
+
+def _is_sellable(product: Dict[str, Any]) -> bool:
+    """True when the catalog status means the SKU can still be ordered."""
+    return product.get("status") in _SELLABLE_STATUSES
+
+
+def _unit(product: Dict[str, Any]) -> str:
+    return str((product.get("unit_of_measure") or {}).get("unit") or "")
+
+
+def _hourly_price_eur(product: Dict[str, Any]) -> Optional[float]:
+    """EUR per hour for an hour- or minute-billed SKU (None for other units).
+
+    GPU instances (H100, L4, L40S, B300 ...) are listed per minute; the
+    hourly equivalent is the per-minute price x 60.
+    """
+    uom = product.get("unit_of_measure") or {}
+    size = uom.get("size") or 1
+    price = _extract_price_eur(product) / size
+    unit = uom.get("unit")
+    if unit == "hour":
+        return price
+    if unit == "minute":
+        return price * 60
+    return None
+
+
+def _gpu_info(offer_name: str, product: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Build the `gpu` field {count, type, memoryGiB} from properties.hardware.gpu.
+
+    memoryGiB is the TOTAL GPU memory of the server (AWS convention). The
+    per-GPU size comes from the offer name suffix ("H100-2-80G" -> 80) when
+    present, else from _GPU_MEMORY_GIB.
+    """
+    hw = (product.get("properties") or {}).get("hardware") or {}
+    gpu = hw.get("gpu") or {}
+    count = int(gpu.get("count") or 0)
+    raw_type = str(gpu.get("type") or "").strip()
+    if count <= 0 or not raw_type:
+        return None
+    base_type = raw_type.replace("NVIDIA ", "").strip()
+    m = re.search(r"-(\d+)G$", offer_name.upper())
+    per_gpu = float(m.group(1)) if m else _GPU_MEMORY_GIB.get(base_type)
+    return {
+        "count": count,
+        "type": _GPU_TYPE_NAMES.get(base_type, raw_type),
+        "memoryGiB": round(float(per_gpu) * count, 1) if per_gpu else None,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -257,12 +348,12 @@ def _extract_specs(
     legacy instances that don't include hardware metadata.
     Returns None if specs cannot be determined.
     """
-    hw = product.get("properties", {}).get("hardware", {})
+    hw = (product.get("properties") or {}).get("hardware", {})
     if hw:
-        vcpu: int = hw.get("cpu", {}).get("virtual", {}).get("count", 0)
-        ram_bytes: int = hw.get("ram", {}).get("size", 0)
+        vcpu: int = ((hw.get("cpu") or {}).get("virtual") or {}).get("count", 0)
+        ram_bytes: int = (hw.get("ram") or {}).get("size", 0)
         ram_gib = ram_bytes / (1024 ** 3)
-        api_arch: str = hw.get("cpu", {}).get("arch", "x64")
+        api_arch: str = (hw.get("cpu") or {}).get("arch", "x64")
         arch = "arm64" if "arm" in api_arch.lower() else "x86_64"
         if vcpu > 0 and ram_gib > 0:
             return vcpu, ram_gib, arch
@@ -331,23 +422,52 @@ def _process_elastic_metal_products(
     collect all zones for each server model. Specs come from properties.hardware;
     vcpu is read from cpu.threads (total logical threads across all sockets).
     """
-    em_products = [
+    sellable = [
         p for p in all_products
         if p.get("product_category") == _ELASTIC_METAL_CATEGORY
-        and p.get("unit_of_measure", {}).get("unit") == "hour"
         and _extract_price_eur(p) > 0
-        and p.get("status") != "end_of_sale"
+        and _is_sellable(p)
         and (p.get("locality") or {}).get("zone")
     ]
+    em_products = [p for p in sellable if _unit(p) == "hour"]
 
-    if not em_products:
+    # Offers sold only by the month (e.g. EM-T830E-MI325X): hourly equivalent
+    # is monthly / HOURS_PER_MONTH, the same convention as Dedibox.
+    hourly_names = {str(p.get("product", "")).strip() for p in em_products}
+    monthly_only = [
+        p for p in sellable
+        if _unit(p) == "month"
+        and str(p.get("product", "")).strip() not in hourly_names
+        and ((p.get("properties") or {}).get("hardware") or {})
+    ]
+
+    if not em_products and not monthly_only:
         logger.info("No Elastic Metal products found in catalog")
         return []
 
-    logger.info(f"Found {len(em_products)} Elastic Metal catalog entries")
+    logger.info(
+        f"Found {len(em_products)} hourly + {len(monthly_only)} monthly-only "
+        f"Elastic Metal catalog entries"
+    )
 
     # Group by instanceType → collect zones; price is uniform per type
     grouped: Dict[str, Dict[str, Any]] = {}
+
+    for p in monthly_only:
+        instance_type = str(p.get("product", "")).replace("Elastic Metal ", "").strip()
+        if not instance_type:
+            continue
+        em_props = (p.get("properties") or {}).get("elastic_metal") or {}
+        price_eur_monthly = _extract_price_eur(p) / ((p.get("unit_of_measure") or {}).get("size") or 1)
+        if instance_type not in grouped:
+            grouped[instance_type] = {
+                "zones": [],
+                "price_eur": price_eur_monthly / HOURS_PER_MONTH,
+                "price_eur_monthly": price_eur_monthly,
+                "range": str(em_props.get("range") or ""),
+                "product": p,
+            }
+        grouped[instance_type]["zones"].append(p["locality"]["zone"])
 
     for p in em_products:
         props: Dict[str, Any] = p.get("properties") or {}
@@ -405,11 +525,27 @@ def _process_elastic_metal_products(
         )
         location_details = [_zone_to_location(z) for z in zones]
 
+        monthly_eur_listed: Optional[float] = group.get("price_eur_monthly")
         price_usd_hourly = round(convert_currency(price_eur_hourly, "EUR", "USD"), 6)
-        price_usd_monthly = round(price_usd_hourly * HOURS_PER_MONTH, 4)
-        price_eur_monthly = round(price_eur_hourly * HOURS_PER_MONTH, 4)
+        if monthly_eur_listed is not None:
+            # Monthly-only offer: keep the real monthly price.
+            price_usd_monthly = round(convert_currency(monthly_eur_listed, "EUR", "USD"), 4)
+            price_eur_monthly = round(monthly_eur_listed, 4)
+        else:
+            price_usd_monthly = round(price_usd_hourly * HOURS_PER_MONTH, 4)
+            price_eur_monthly = round(price_eur_hourly * HOURS_PER_MONTH, 4)
 
-        instances.append({
+        raw: Dict[str, Any] = {
+            "offer_id": instance_type,
+            "price_eur_hourly": round(price_eur_hourly, 9),
+            "range": em_range,
+            "zones": zones,
+        }
+        if monthly_eur_listed is not None:
+            raw["price_unit"] = "month"
+            raw["price_eur_monthly"] = price_eur_monthly
+
+        record: Dict[str, Any] = {
             "provider": "scaleway",
             "type": "dedicated-server",
             "instanceType": instance_type,
@@ -432,13 +568,12 @@ def _process_elastic_metal_products(
                 f"Scaleway Elastic Metal {instance_type} — {vcpu} vCPU, {ram_gib:.0f} GiB RAM"
             ),
             "lastUpdated": timestamp,
-            "raw": {
-                "offer_id": instance_type,
-                "price_eur_hourly": round(price_eur_hourly, 9),
-                "range": em_range,
-                "zones": zones,
-            },
-        })
+            "raw": raw,
+        }
+        gpu = _gpu_info(instance_type, group["product"])
+        if gpu:
+            record["gpu"] = gpu
+        instances.append(record)
 
     if skipped:
         logger.info(f"Skipped {len(skipped)} Elastic Metal type(s) with unknown specs: {skipped}")
@@ -461,9 +596,9 @@ def _process_dedibox_products(
     dedibox_products = [
         p for p in all_products
         if p.get("product_category") == "Dedibox"
-        and p.get("unit_of_measure", {}).get("unit") == "month"
+        and (p.get("unit_of_measure") or {}).get("unit") == "month"
         and _extract_price_eur(p) > 0
-        and p.get("status") != "end_of_sale"
+        and _is_sellable(p)
     ]
 
     if not dedibox_products:
@@ -538,7 +673,7 @@ def _process_dedibox_products(
             if dedibox_range else f"dedibox-{instance_type.split('-')[0]}"
         )
 
-        instances.append({
+        record: Dict[str, Any] = {
             "provider": "scaleway",
             "type": "dedicated-server",
             "instanceType": instance_type,
@@ -567,11 +702,118 @@ def _process_dedibox_products(
                 "regions": regions,
                 "datacenters": sorted(group["datacenters"]),
             },
-        })
+        }
+        gpu = _gpu_info(instance_type, product_entry)
+        if gpu:
+            record["gpu"] = gpu
+        instances.append(record)
 
     if skipped:
         logger.info(f"Skipped {len(skipped)} Dedibox product(s) with unknown specs: {skipped}")
     logger.info(f"Built {len(instances)} Dedibox instance records")
+    return instances
+
+
+def _process_apple_silicon_products(
+    all_products: List[Dict[str, Any]],
+    timestamp: str,
+) -> List[Dict[str, Any]]:
+    """Process Apple silicon Mac minis (M1/M2/M2 Pro/M4/M4 Pro) as dedicated servers.
+
+    Each server type has an hourly SKU and a (cheaper) monthly SKU. The record
+    uses the hourly rate for priceUSD_hourly and the listed monthly plan for
+    priceUSD_monthly (falling back to hourly x HOURS_PER_MONTH). Option SKUs
+    (bandwidth, private network) carry no properties.apple_silicon and are
+    ignored. vCPU = CPU cores (cpu.threads); hardware.gpu counts integrated
+    GPU cores, so no `gpu` field is emitted.
+    """
+    grouped: Dict[str, Dict[str, Any]] = {}
+    for p in all_products:
+        if p.get("product_category") != _APPLE_SILICON_CATEGORY or not _is_sellable(p):
+            continue
+        apple: Dict[str, Any] = (p.get("properties") or {}).get("apple_silicon") or {}
+        server_type = str(apple.get("server_type") or "").strip()
+        zone = (p.get("locality") or {}).get("zone")
+        unit = _unit(p)
+        price = _extract_price_eur(p) / ((p.get("unit_of_measure") or {}).get("size") or 1)
+        if not server_type or not zone or price <= 0 or unit not in ("hour", "month"):
+            continue
+        g = grouped.setdefault(server_type, {
+            "zones": set(), "hourly": None, "monthly": None,
+            "range": str(apple.get("range") or ""), "product": p,
+            "name": str(p.get("product") or server_type),
+        })
+        g["zones"].add(zone)
+        if unit == "hour" and g["hourly"] is None:
+            g["hourly"] = price
+            g["product"] = p
+        elif unit == "month" and g["monthly"] is None:
+            g["monthly"] = price
+
+    instances: List[Dict[str, Any]] = []
+    for server_type, g in sorted(grouped.items()):
+        hw: Dict[str, Any] = (g["product"].get("properties") or {}).get("hardware") or {}
+        cpu: Dict[str, Any] = hw.get("cpu") or {}
+        physical: Dict[str, Any] = cpu.get("physical") or {}
+        vcpu = int(
+            cpu.get("threads")
+            or (physical.get("cores_per_socket") or 0) * (physical.get("sockets") or 1)
+            or 0
+        )
+        ram_gib = float((hw.get("ram") or {}).get("size") or 0) / (1024 ** 3)
+        if vcpu <= 0 or ram_gib <= 0:
+            logger.warning(f"Cannot determine specs for Apple silicon {server_type!r} — skipping")
+            continue
+
+        if g["hourly"] is not None:
+            price_eur_hourly = g["hourly"]
+            price_eur_monthly = (
+                g["monthly"] if g["monthly"] is not None
+                else price_eur_hourly * HOURS_PER_MONTH
+            )
+        else:
+            price_eur_monthly = g["monthly"]
+            price_eur_hourly = price_eur_monthly / HOURS_PER_MONTH
+
+        zones = sorted(g["zones"])
+        os_name = "Linux" if "ASAHI" in server_type.upper() else "macOS"
+        chip = cpu.get("type") or "Apple silicon"
+        instances.append({
+            "provider": "scaleway",
+            "type": "dedicated-server",
+            "instanceType": server_type,
+            "vCPU": vcpu,
+            "memoryGiB": round(ram_gib, 3),
+            "architecture": "arm64",
+            "family": "apple-silicon",
+            "priceUSD_hourly": round(convert_currency(price_eur_hourly, "EUR", "USD"), 6),
+            "priceUSD_monthly": round(convert_currency(price_eur_monthly, "EUR", "USD"), 4),
+            "originalPrice": {
+                "hourly": round(price_eur_hourly, 9),
+                "monthly": round(price_eur_monthly, 4),
+                "currency": "EUR",
+            },
+            "regions": zones,
+            "locationDetails": [_zone_to_location(z) for z in zones],
+            "commitments": [],
+            "source": "scaleway_public_catalog_api",
+            "description": (
+                f"Scaleway {g['name']} ({chip}) — {vcpu} CPU cores, "
+                f"{ram_gib:.0f} GiB RAM, {os_name}"
+            ),
+            "lastUpdated": timestamp,
+            "operatingSystem": os_name,
+            "raw": {
+                "offer_id": server_type,
+                "product": g["name"],
+                "range": g["range"],
+                "price_eur_hourly": round(price_eur_hourly, 9),
+                "price_eur_monthly": round(price_eur_monthly, 4),
+                "zones": zones,
+            },
+        })
+
+    logger.info(f"Built {len(instances)} Apple silicon records")
     return instances
 
 
@@ -589,8 +831,15 @@ def _build_instance(
     arch: str,
     family: str,
     timestamp: str,
+    gpu: Optional[Dict[str, Any]] = None,
+    price_unit: str = "hour",
 ) -> Dict[str, Any]:
-    """Build a v3 CloudInstance record for a Scaleway offer."""
+    """Build a v3 CloudInstance record for a Scaleway offer.
+
+    price_unit is the catalog billing unit the hourly price came from: "hour",
+    or "minute" for GPU instances (hourly = per-minute x 60). The monthly
+    price is always set explicitly as hourly x HOURS_PER_MONTH.
+    """
     price_usd_hourly = round(convert_currency(price_eur_hourly, "EUR", "USD"), 6)
     price_usd_monthly = round(price_usd_hourly * HOURS_PER_MONTH, 4)
     price_eur_monthly = round(price_eur_hourly * HOURS_PER_MONTH, 4)
@@ -598,7 +847,7 @@ def _build_instance(
     sorted_zones = sorted(zones)
     location_details = [_zone_to_location(z) for z in sorted_zones]
 
-    return {
+    record: Dict[str, Any] = {
         "provider": "scaleway",
         "type": "cloud-server",
         "instanceType": offer_id,
@@ -627,6 +876,11 @@ def _build_instance(
             "zones": sorted_zones,
         },
     }
+    if price_unit != "hour":
+        record["raw"]["price_unit"] = price_unit
+    if gpu:
+        record["gpu"] = gpu
+    return record
 
 
 # ---------------------------------------------------------------------------
@@ -644,29 +898,34 @@ class ScalewayFetcher:
         products = _fetch_all_products(self.session)
 
         # Filter: Instance category, billed by the hour, non-zero price
+        # GPU instances are billed per minute; everything else per hour.
         instance_products = [
             p for p in products
             if p.get("product_category") == "Instance"
-            and p.get("unit_of_measure", {}).get("unit") == "hour"
+            and _unit(p) in ("hour", "minute")
             and _extract_price_eur(p) > 0
-            and p.get("locality", {}).get("zone")  # skip global entries
+            and _is_sellable(p)
+            and (p.get("locality") or {}).get("zone")  # skip global entries
         ]
         logger.info(
-            f"Filtered to {len(instance_products)} hourly instance products "
-            f"with non-zero price (from {len(products)} total)"
+            f"Filtered to {len(instance_products)} sellable hourly/per-minute "
+            f"instance products with non-zero price (from {len(products)} total)"
         )
 
         # Group by offer_id: collect zones, record first-seen price (uniform per type)
         grouped: Dict[str, Dict[str, Any]] = {}
         skipped_deprecated: Dict[str, set[str]] = {}  # range → set of offer_ids
         for p in instance_products:
-            inst_props = p.get("properties", {}).get("instance", {})
+            inst_props = (p.get("properties") or {}).get("instance", {})
             offer_id = inst_props.get("offer_id") or p.get("product", "")
             if not offer_id:
                 continue
 
             zone = p["locality"]["zone"]
-            price_eur = _extract_price_eur(p)
+            price_eur = _hourly_price_eur(p)
+            if price_eur is None:
+                continue
+            unit = _unit(p)
             prange = inst_props.get("range", "")
 
             if prange in _DEPRECATED_RANGES:
@@ -676,14 +935,21 @@ class ScalewayFetcher:
                 skipped_deprecated.setdefault(prange, set()).add(offer_id)
                 continue
 
-            if offer_id not in grouped:
-                grouped[offer_id] = {
+            group = grouped.get(offer_id)
+            if group is None:
+                group = grouped[offer_id] = {
                     "zones": [],
                     "price_eur": price_eur,
+                    "unit": unit,
                     "range": prange,
                     "product": p,  # keep first product for hw spec extraction
                 }
-            grouped[offer_id]["zones"].append(zone)
+            elif unit == "hour" and group["unit"] == "minute":
+                # Never emit two records for one offer: an hourly SKU wins over
+                # a per-minute one (no offer has both in today's catalog).
+                group.update(price_eur=price_eur, unit=unit, product=p)
+            if zone not in group["zones"]:
+                group["zones"].append(zone)
 
         if skipped_deprecated:
             for dep_range, dep_ids in sorted(skipped_deprecated.items()):
@@ -719,6 +985,8 @@ class ScalewayFetcher:
                     arch=arch,
                     family=family,
                     timestamp=timestamp,
+                    gpu=_gpu_info(offer_id, group["product"]),
+                    price_unit=group["unit"],
                 )
             )
 
@@ -735,10 +1003,15 @@ class ScalewayFetcher:
         dedibox = _process_dedibox_products(products, timestamp)
         instances.extend(dedibox)
 
+        # Apple silicon Mac minis (catalog, hourly + monthly billing)
+        apple = _process_apple_silicon_products(products, timestamp)
+        instances.extend(apple)
+
+        n_cloud = len(instances) - len(elastic_metal) - len(dedibox) - len(apple)
         logger.info(
-            f"Total Scaleway records: {len(instances)} "
-            f"({len(instances) - len(elastic_metal) - len(dedibox)} cloud + "
-            f"{len(elastic_metal)} Elastic Metal + {len(dedibox)} Dedibox)"
+            f"Total Scaleway records: {len(instances)} ({n_cloud} cloud + "
+            f"{len(elastic_metal)} Elastic Metal + {len(dedibox)} Dedibox + "
+            f"{len(apple)} Apple silicon)"
         )
         return instances
 

@@ -1,0 +1,3521 @@
+{
+"formatVersion": "v1.0",
+"offerCode": "AmazonBedrockFoundationModels",
+"version": "20261201164130",
+"publicationDate": "2026-12-01T16:41:30Z",
+"products": {
+"2459RQS6BSFATF92": {
+"sku": "2459RQS6BSFATF92",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheReadInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"29BRRGWEKZ6GVAK6": {
+"sku": "29BRRGWEKZ6GVAK6",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_long_ctx_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"2TXXPHUXEQ3T5476": {
+"sku": "2TXXPHUXEQ3T5476",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWrite1hInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"39Y4HBGACG3FV3QV": {
+"sku": "39Y4HBGACG3FV3QV",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_long_ctx_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"3RMSC8388SQU3FVG": {
+"sku": "3RMSC8388SQU3FVG",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_ProvisionedThroughput_NoCommit_ModelUnits_Usage-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Model units",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (Amazon Bedrock Edition)"
+}
+},
+"3Z3HTWANN6PKFUBJ": {
+"sku": "3Z3HTWANN6PKFUBJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWrite1hInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"4BCSX42248MW35W4": {
+"sku": "4BCSX42248MW35W4",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"4EKPNWFW9DBKDMHC": {
+"sku": "4EKPNWFW9DBKDMHC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "OpenAI GPT-5.4",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-5.4 (Amazon Bedrock Edition)"
+}
+},
+"4H8M84UYXQ9QUDUC": {
+"sku": "4H8M84UYXQ9QUDUC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"4P7DTUVGUQQ9SM93": {
+"sku": "4P7DTUVGUQQ9SM93",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_InputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"4Z5N8BBKWUM76H8J": {
+"sku": "4Z5N8BBKWUM76H8J",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (Amazon Bedrock Edition)"
+}
+},
+"5F57ADPQ8QSEKGM4": {
+"sku": "5F57ADPQ8QSEKGM4",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_long_ctx_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"5VG6VAA3WPH9D82X": {
+"sku": "5VG6VAA3WPH9D82X",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "OpenAI GPT-5.4",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-5.4 (Amazon Bedrock Edition)"
+}
+},
+"6JGKZA72DM42JNSJ": {
+"sku": "6JGKZA72DM42JNSJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_InputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"6KW9GUZ5FGXER56U": {
+"sku": "6KW9GUZ5FGXER56U",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"6KXSNHTP28CQEHJK": {
+"sku": "6KXSNHTP28CQEHJK",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"77BN6999TPFX9ZBM": {
+"sku": "77BN6999TPFX9ZBM",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"7CCQ6R9NCG99W5Z9": {
+"sku": "7CCQ6R9NCG99W5Z9",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Command R+",
+"provider": "Cohere",
+"regionCode": "us-east-1",
+"servicename": "Cohere Command R+ (Amazon Bedrock Edition)"
+}
+},
+"7QN93EUHPK9B75NA": {
+"sku": "7QN93EUHPK9B75NA",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"8BZA2HMXS29NAN52": {
+"sku": "8BZA2HMXS29NAN52",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (Amazon Bedrock Edition)"
+}
+},
+"8GAKPXRDT9CSGWEC": {
+"sku": "8GAKPXRDT9CSGWEC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"8KM6BTYPBU26KM3J": {
+"sku": "8KM6BTYPBU26KM3J",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_ProvisionedThroughput_6MonthsCommit_ModelUnits_Usage-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Model units",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (Amazon Bedrock Edition)"
+}
+},
+"8M523ZNB4T83V427": {
+"sku": "8M523ZNB4T83V427",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "OpenAI GPT-5.4",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-5.4 (Amazon Bedrock Edition)"
+}
+},
+"8MHAMDP7DZR2834W": {
+"sku": "8MHAMDP7DZR2834W",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Global_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"95ECE4H9ED86ZQQW": {
+"sku": "95ECE4H9ED86ZQQW",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Command R",
+"provider": "Cohere",
+"regionCode": "us-east-1",
+"servicename": "Cohere Command R (Amazon Bedrock Edition)"
+}
+},
+"95SWKTBCWXB2RFD3": {
+"sku": "95SWKTBCWXB2RFD3",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Global_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"9X9W5UPV49MD6BYR": {
+"sku": "9X9W5UPV49MD6BYR",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"A2KQHG6N7V3YT6VJ": {
+"sku": "A2KQHG6N7V3YT6VJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "OpenAI GPT-5.4",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-5.4 (Amazon Bedrock Edition)"
+}
+},
+"A6CHFRYABCZD8CVC": {
+"sku": "A6CHFRYABCZD8CVC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (100K) (Amazon Bedrock Edition)"
+}
+},
+"A7XA9SZ3KZJX2SQC": {
+"sku": "A7XA9SZ3KZJX2SQC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheReadInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"A8AX5C4CZN5SDSDZ": {
+"sku": "A8AX5C4CZN5SDSDZ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"AGQEG7EZ9JR6E4KB": {
+"sku": "AGQEG7EZ9JR6E4KB",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"AH7STW64ZJCKJWNJ": {
+"sku": "AH7STW64ZJCKJWNJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"B79KPUF4HN656PBN": {
+"sku": "B79KPUF4HN656PBN",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_long_ctx_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"CDG7WESKYQ9N9KDN": {
+"sku": "CDG7WESKYQ9N9KDN",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"CMWTKXQCAJ2T8A4U": {
+"sku": "CMWTKXQCAJ2T8A4U",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"CPSRWUBYPHVPN8Q5": {
+"sku": "CPSRWUBYPHVPN8Q5",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"D89RPQUG7KHJSC4J": {
+"sku": "D89RPQUG7KHJSC4J",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Global_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"D8C8XCCC5Z2QTTYA": {
+"sku": "D8C8XCCC5Z2QTTYA",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "OpenAI GPT-5.4",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-5.4 (Amazon Bedrock Edition)"
+}
+},
+"DT6XM6F83S4BEZ7H": {
+"sku": "DT6XM6F83S4BEZ7H",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_inputVideoSecond-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input Video Token Count",
+"model": "TwelveLabs Pegasus 1.5",
+"provider": "TwelveLabs",
+"regionCode": "us-east-1",
+"servicename": "TwelveLabs Pegasus 1.5 (Amazon Bedrock Edition)"
+}
+},
+"DY4B4Q3TRTAY8V6G": {
+"sku": "DY4B4Q3TRTAY8V6G",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"E56Y3URFEMX4ZGDC": {
+"sku": "E56Y3URFEMX4ZGDC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"E5RCDXA3KP96TBAZ": {
+"sku": "E5RCDXA3KP96TBAZ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"E67EA6SGF7HK4NMU": {
+"sku": "E67EA6SGF7HK4NMU",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"EFUTBMBND3K63WER": {
+"sku": "EFUTBMBND3K63WER",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_long_ctx_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"ERSUEM3F4PE4EZZA": {
+"sku": "ERSUEM3F4PE4EZZA",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"F6BV8Y52ETCYQN4W": {
+"sku": "F6BV8Y52ETCYQN4W",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_OutputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"FBQZ4TZTVHHQMRTD": {
+"sku": "FBQZ4TZTVHHQMRTD",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_1h_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"FCRGDQ596BG7EQKH": {
+"sku": "FCRGDQ596BG7EQKH",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"G4RUB773X4S8QESW": {
+"sku": "G4RUB773X4S8QESW",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_inputVideoSecond_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input Video Token Count",
+"model": "TwelveLabs Pegasus 1.5",
+"provider": "TwelveLabs",
+"regionCode": "us-east-1",
+"servicename": "TwelveLabs Pegasus 1.5 (Amazon Bedrock Edition)"
+}
+},
+"G5JUJFBP9MR23CMG": {
+"sku": "G5JUJFBP9MR23CMG",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_outputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "TwelveLabs Pegasus 1.5",
+"provider": "TwelveLabs",
+"regionCode": "us-east-1",
+"servicename": "TwelveLabs Pegasus 1.5 (Amazon Bedrock Edition)"
+}
+},
+"GMB9AQ5DYNAGYZEC": {
+"sku": "GMB9AQ5DYNAGYZEC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"GRC5R2BGCUVA5NQ4": {
+"sku": "GRC5R2BGCUVA5NQ4",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (100K) (Amazon Bedrock Edition)"
+}
+},
+"GSQ2CQHD9CTU2Q4S": {
+"sku": "GSQ2CQHD9CTU2Q4S",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_long_ctx_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"H2N2GNU5H7HMGSF5": {
+"sku": "H2N2GNU5H7HMGSF5",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_long_ctx_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"HBJH94F362NSVQWJ": {
+"sku": "HBJH94F362NSVQWJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Embed v4",
+"provider": "Cohere",
+"regionCode": "us-east-1",
+"servicename": "Cohere Embed 4 Model (Amazon Bedrock Edition)"
+}
+},
+"HCJ4JM87V93QDBXC": {
+"sku": "HCJ4JM87V93QDBXC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"J4QVK5WXVMSGTHCE": {
+"sku": "J4QVK5WXVMSGTHCE",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"J9QFZT8WAQABG9ZX": {
+"sku": "J9QFZT8WAQABG9ZX",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"JA24B2HHWF33CD8U": {
+"sku": "JA24B2HHWF33CD8U",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_long_ctx_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"JQDUC8Q4K8C6GSGH": {
+"sku": "JQDUC8Q4K8C6GSGH",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"K7BZRSJ6MQB8G63B": {
+"sku": "K7BZRSJ6MQB8G63B",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"KNDYCBE733Q3KC6C": {
+"sku": "KNDYCBE733Q3KC6C",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_OutputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"KPFGPZJ8VWMREGAV": {
+"sku": "KPFGPZJ8VWMREGAV",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"KVG5FBPDJPKF5TJY": {
+"sku": "KVG5FBPDJPKF5TJY",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"M99P8DZ6VZPRZ6CR": {
+"sku": "M99P8DZ6VZPRZ6CR",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"MWH4TD2A4D5CEBAP": {
+"sku": "MWH4TD2A4D5CEBAP",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"N9SM3S4GBQTJT6QD": {
+"sku": "N9SM3S4GBQTJT6QD",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"NBCPQTKQRKGSQ75J": {
+"sku": "NBCPQTKQRKGSQ75J",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_OutputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"NNDNGXGPTYYKYS5U": {
+"sku": "NNDNGXGPTYYKYS5U",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_OutputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"P2NHPZ82T9FY9YPQ": {
+"sku": "P2NHPZ82T9FY9YPQ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_OutputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"P8DMZHZDTNRHAPMZ": {
+"sku": "P8DMZHZDTNRHAPMZ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Global_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"PVQ252YHA3GXRHYR": {
+"sku": "PVQ252YHA3GXRHYR",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Cohere_Embed_V4-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Embed v4",
+"provider": "Cohere",
+"regionCode": "us-east-1",
+"servicename": "Cohere Embed 4 Model (Amazon Bedrock Edition)"
+}
+},
+"Q5UDFRBQA4X5VSXR": {
+"sku": "Q5UDFRBQA4X5VSXR",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWrite1hInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"Q8W3Y7MG2MG2CQGE": {
+"sku": "Q8W3Y7MG2MG2CQGE",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheReadInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"QP986EFV6K384U4Y": {
+"sku": "QP986EFV6K384U4Y",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"QSDMHTQ9MJNF55QY": {
+"sku": "QSDMHTQ9MJNF55QY",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_InputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"QT3QZUNUXV325ZDF": {
+"sku": "QT3QZUNUXV325ZDF",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"QY8FSMG96GXJEMPC": {
+"sku": "QY8FSMG96GXJEMPC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"R2P3DDR9MM8SVY24": {
+"sku": "R2P3DDR9MM8SVY24",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheReadInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"RFSA5B5M92TN9NA7": {
+"sku": "RFSA5B5M92TN9NA7",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_long_ctx_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"RMNG53S49ZTEK6HS": {
+"sku": "RMNG53S49ZTEK6HS",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_InputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"RVG5HJ3PZEQYVC74": {
+"sku": "RVG5HJ3PZEQYVC74",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"RYS22ZKHFYKERDFY": {
+"sku": "RYS22ZKHFYKERDFY",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"SHU8SWFE8GBAQTTK": {
+"sku": "SHU8SWFE8GBAQTTK",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_OutputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"T92T7KBTQGJ5ZJF2": {
+"sku": "T92T7KBTQGJ5ZJF2",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_long_ctx_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"T9333HTDJ5XXW7GZ": {
+"sku": "T9333HTDJ5XXW7GZ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Global_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"TQ7UCF825SAA35Q8": {
+"sku": "TQ7UCF825SAA35Q8",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "Command R",
+"provider": "Cohere",
+"regionCode": "us-east-1",
+"servicename": "Cohere Command R (Amazon Bedrock Edition)"
+}
+},
+"TUAZT5WR4FQ4PBP3": {
+"sku": "TUAZT5WR4FQ4PBP3",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Global_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"TVGSTBXNG5QN5BBX": {
+"sku": "TVGSTBXNG5QN5BBX",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Command R+",
+"provider": "Cohere",
+"regionCode": "us-east-1",
+"servicename": "Cohere Command R+ (Amazon Bedrock Edition)"
+}
+},
+"U7B243ZXRE6BPZGB": {
+"sku": "U7B243ZXRE6BPZGB",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_1h_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"UJMQKCEQQFGKWWER": {
+"sku": "UJMQKCEQQFGKWWER",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_InputTokenCount_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"UZUVWF3P26ENQTZ8": {
+"sku": "UZUVWF3P26ENQTZ8",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"V6YWAS4REFW47M5K": {
+"sku": "V6YWAS4REFW47M5K",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheReadInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"VAVU5CD39XTZCS3V": {
+"sku": "VAVU5CD39XTZCS3V",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_ProvisionedThroughput_1MonthCommit_ModelUnits_Usage-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Model units",
+"model": "Claude 2.0",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude (Amazon Bedrock Edition)"
+}
+},
+"VJXPZKPF7EDCFXN3": {
+"sku": "VJXPZKPF7EDCFXN3",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheReadInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"VP6DSDBGN55WGH8N": {
+"sku": "VP6DSDBGN55WGH8N",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_long_ctx_global_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"VPGGU7JVD22B9ZQH": {
+"sku": "VPGGU7JVD22B9ZQH",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_InputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"VRPAV9833UMAWYHJ": {
+"sku": "VRPAV9833UMAWYHJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"W4WDUUMEWN8ZMKYT": {
+"sku": "W4WDUUMEWN8ZMKYT",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"WC8NV8RKCBRYHB5R": {
+"sku": "WC8NV8RKCBRYHB5R",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_read_tokens_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache read input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"WFDJPN3RNP3N6NWZ": {
+"sku": "WFDJPN3RNP3N6NWZ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_InputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"WG9KAQ2BKU7GCPFT": {
+"sku": "WG9KAQ2BKU7GCPFT",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"WPB4W5GZ2SPAM3TQ": {
+"sku": "WPB4W5GZ2SPAM3TQ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4 (Amazon Bedrock Edition)"
+}
+},
+"WTCBCUF6TGQ5M3NB": {
+"sku": "WTCBCUF6TGQ5M3NB",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_CacheWrite1hInputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"WVQADDRK8PFNHUUR": {
+"sku": "WVQADDRK8PFNHUUR",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_outputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "TwelveLabs Pegasus 1.5",
+"provider": "TwelveLabs",
+"regionCode": "us-east-1",
+"servicename": "TwelveLabs Pegasus 1.5 (Amazon Bedrock Edition)"
+}
+},
+"WXH7FJ56PSA2AT5S": {
+"sku": "WXH7FJ56PSA2AT5S",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens",
+"model": "Claude Opus 5.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Opus 5.5 (Amazon Bedrock Edition)"
+}
+},
+"WYYVETFRQ3S3BHCN": {
+"sku": "WYYVETFRQ3S3BHCN",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_long_ctx_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"X4UEUE85NSCZ8JDC": {
+"sku": "X4UEUE85NSCZ8JDC",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_OutputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"X629GDA2GXAP6R54": {
+"sku": "X629GDA2GXAP6R54",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"X6EFEEBNCHT9594X": {
+"sku": "X6EFEEBNCHT9594X",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_3Month_InputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"XADKFYXVGBFBJSU7": {
+"sku": "XADKFYXVGBFBJSU7",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Global-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"XEU7TMK2GEWD7QJK": {
+"sku": "XEU7TMK2GEWD7QJK",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"XS3EAAHA77YSAG77": {
+"sku": "XS3EAAHA77YSAG77",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_cache_write_tokens_30m_ultrafast-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Prompt cache write input tokens ultrafast",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"Y73932988GXDGQYF": {
+"sku": "Y73932988GXDGQYF",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"YJFU5XBU67BFQMCX": {
+"sku": "YJFU5XBU67BFQMCX",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_InputTPM_Global-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+}
+},
+"YKTRUR4G83CW8QKA": {
+"sku": "YKTRUR4G83CW8QKA",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_global_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"Z4SQF7NRBNGJ5FC2": {
+"sku": "Z4SQF7NRBNGJ5FC2",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_OutputTokenCount_Batch-Units",
+"feature": "Batch Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"Z5B532KJQQ8VHXSZ": {
+"sku": "Z5B532KJQQ8VHXSZ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_output_tokens_long_ctx_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Output tokens",
+"model": "OpenAI GPT-6.1 Sol",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+}
+},
+"Z9EEDW9DSUY5A6YM": {
+"sku": "Z9EEDW9DSUY5A6YM",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_Reserved_1Month_OutputTPM_Geo-Units",
+"feature": "Provisioned Throughput Inference",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4.6",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+}
+},
+"ZCNH3R8Q8QEEZQD7": {
+"sku": "ZCNH3R8Q8QEEZQD7",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-MP:USE1_input_tokens_standard-Units",
+"feature": "On-demand Inference",
+"inferenceType": "Input tokens",
+"model": "OpenAI GPT-5.4",
+"provider": "OpenAI",
+"regionCode": "us-east-1",
+"servicename": "OpenAI GPT-5.4 (Amazon Bedrock Edition)"
+}
+}
+},
+"terms": {
+"OnDemand": {
+"2459RQS6BSFATF92": {
+"2459RQS6BSFATF92.4799GE89SK": {
+"sku": "2459RQS6BSFATF92",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"2459RQS6BSFATF92.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "0.3300000000"
+}
+}
+}
+}
+},
+"29BRRGWEKZ6GVAK6": {
+"29BRRGWEKZ6GVAK6.4799GE89SK": {
+"sku": "29BRRGWEKZ6GVAK6",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"29BRRGWEKZ6GVAK6.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_long_ctx_global_ultrafast",
+"pricePerUnit": {
+"USD": "24.0000000000"
+}
+}
+}
+}
+},
+"2TXXPHUXEQ3T5476": {
+"2TXXPHUXEQ3T5476.4799GE89SK": {
+"sku": "2TXXPHUXEQ3T5476",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"2TXXPHUXEQ3T5476.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million 1 hour Cache Write Input Tokens Global",
+"pricePerUnit": {
+"USD": "6.0000000000"
+}
+}
+}
+}
+},
+"39Y4HBGACG3FV3QV": {
+"39Y4HBGACG3FV3QV.4799GE89SK": {
+"sku": "39Y4HBGACG3FV3QV",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"39Y4HBGACG3FV3QV.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_long_ctx_global_standard",
+"pricePerUnit": {
+"USD": "15.0000000000"
+}
+}
+}
+}
+},
+"3RMSC8388SQU3FVG": {
+"3RMSC8388SQU3FVG.4799GE89SK": {
+"sku": "3RMSC8388SQU3FVG",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"3RMSC8388SQU3FVG.4799GE89SK.6YS6EN2CT7": {
+"unit": "hour",
+"description": "AWS Marketplace software usage|us-east-1|Provisioned Throughput Hourly Price (No Commit)",
+"pricePerUnit": {
+"USD": "70.0000000000"
+}
+}
+}
+}
+},
+"3Z3HTWANN6PKFUBJ": {
+"3Z3HTWANN6PKFUBJ.4799GE89SK": {
+"sku": "3Z3HTWANN6PKFUBJ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"3Z3HTWANN6PKFUBJ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million 1 hour Cache Write Input Tokens Global",
+"pricePerUnit": {
+"USD": "2.0000000000"
+}
+}
+}
+}
+},
+"4BCSX42248MW35W4": {
+"4BCSX42248MW35W4.4799GE89SK": {
+"sku": "4BCSX42248MW35W4",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"4BCSX42248MW35W4.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Global",
+"pricePerUnit": {
+"USD": "3.0000000000"
+}
+}
+}
+}
+},
+"4EKPNWFW9DBKDMHC": {
+"4EKPNWFW9DBKDMHC.4799GE89SK": {
+"sku": "4EKPNWFW9DBKDMHC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"4EKPNWFW9DBKDMHC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_long_ctx_standard",
+"pricePerUnit": {
+"USD": "5.5000000000"
+}
+}
+}
+}
+},
+"4H8M84UYXQ9QUDUC": {
+"4H8M84UYXQ9QUDUC.4799GE89SK": {
+"sku": "4H8M84UYXQ9QUDUC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"4H8M84UYXQ9QUDUC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_global_standard",
+"pricePerUnit": {
+"USD": "2.0000000000"
+}
+}
+}
+}
+},
+"4P7DTUVGUQQ9SM93": {
+"4P7DTUVGUQQ9SM93.4799GE89SK": {
+"sku": "4P7DTUVGUQQ9SM93",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"4P7DTUVGUQQ9SM93.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 1 Month Regional CRIS",
+"pricePerUnit": {
+"USD": "0.1980000000"
+}
+}
+}
+}
+},
+"4Z5N8BBKWUM76H8J": {
+"4Z5N8BBKWUM76H8J.4799GE89SK": {
+"sku": "4Z5N8BBKWUM76H8J",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"4Z5N8BBKWUM76H8J.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens",
+"pricePerUnit": {
+"USD": "8.0000000000"
+}
+}
+}
+}
+},
+"5F57ADPQ8QSEKGM4": {
+"5F57ADPQ8QSEKGM4.4799GE89SK": {
+"sku": "5F57ADPQ8QSEKGM4",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"5F57ADPQ8QSEKGM4.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_long_ctx_ultrafast",
+"pricePerUnit": {
+"USD": "99.0000000000"
+}
+}
+}
+}
+},
+"5VG6VAA3WPH9D82X": {
+"5VG6VAA3WPH9D82X.4799GE89SK": {
+"sku": "5VG6VAA3WPH9D82X",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"5VG6VAA3WPH9D82X.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_standard",
+"pricePerUnit": {
+"USD": "16.5000000000"
+}
+}
+}
+}
+},
+"6JGKZA72DM42JNSJ": {
+"6JGKZA72DM42JNSJ.4799GE89SK": {
+"sku": "6JGKZA72DM42JNSJ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"6JGKZA72DM42JNSJ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 3 Month Regional CRIS",
+"pricePerUnit": {
+"USD": "0.1782000000"
+}
+}
+}
+}
+},
+"6KW9GUZ5FGXER56U": {
+"6KW9GUZ5FGXER56U.4799GE89SK": {
+"sku": "6KW9GUZ5FGXER56U",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"6KW9GUZ5FGXER56U.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_long_ctx_standard",
+"pricePerUnit": {
+"USD": "5.5000000000"
+}
+}
+}
+}
+},
+"6KXSNHTP28CQEHJK": {
+"6KXSNHTP28CQEHJK.4799GE89SK": {
+"sku": "6KXSNHTP28CQEHJK",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"6KXSNHTP28CQEHJK.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Global",
+"pricePerUnit": {
+"USD": "3.7500000000"
+}
+}
+}
+}
+},
+"77BN6999TPFX9ZBM": {
+"77BN6999TPFX9ZBM.4799GE89SK": {
+"sku": "77BN6999TPFX9ZBM",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"77BN6999TPFX9ZBM.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Global",
+"pricePerUnit": {
+"USD": "3.7500000000"
+}
+}
+}
+}
+},
+"7CCQ6R9NCG99W5Z9": {
+"7CCQ6R9NCG99W5Z9.4799GE89SK": {
+"sku": "7CCQ6R9NCG99W5Z9",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-07-01T00:00:00Z",
+"priceDimensions": {
+"7CCQ6R9NCG99W5Z9.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Price per 1 million input tokens",
+"pricePerUnit": {
+"USD": "3.0000000000"
+}
+}
+}
+}
+},
+"7QN93EUHPK9B75NA": {
+"7QN93EUHPK9B75NA.4799GE89SK": {
+"sku": "7QN93EUHPK9B75NA",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"7QN93EUHPK9B75NA.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_global_ultrafast",
+"pricePerUnit": {
+"USD": "60.0000000000"
+}
+}
+}
+}
+},
+"8BZA2HMXS29NAN52": {
+"8BZA2HMXS29NAN52.4799GE89SK": {
+"sku": "8BZA2HMXS29NAN52",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8BZA2HMXS29NAN52.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens",
+"pricePerUnit": {
+"USD": "24.0000000000"
+}
+}
+}
+}
+},
+"8GAKPXRDT9CSGWEC": {
+"8GAKPXRDT9CSGWEC.4799GE89SK": {
+"sku": "8GAKPXRDT9CSGWEC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8GAKPXRDT9CSGWEC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Regional",
+"pricePerUnit": {
+"USD": "0.5500000000"
+}
+}
+}
+}
+},
+"8KM6BTYPBU26KM3J": {
+"8KM6BTYPBU26KM3J.4799GE89SK": {
+"sku": "8KM6BTYPBU26KM3J",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8KM6BTYPBU26KM3J.4799GE89SK.6YS6EN2CT7": {
+"unit": "hour",
+"description": "AWS Marketplace software usage|us-east-1|Provisioned Throughput Hourly Price (6 Months Commit)",
+"pricePerUnit": {
+"USD": "35.0000000000"
+}
+}
+}
+}
+},
+"8M523ZNB4T83V427": {
+"8M523ZNB4T83V427.4799GE89SK": {
+"sku": "8M523ZNB4T83V427",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8M523ZNB4T83V427.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_long_ctx_standard",
+"pricePerUnit": {
+"USD": "0.5500000000"
+}
+}
+}
+}
+},
+"8MHAMDP7DZR2834W": {
+"8MHAMDP7DZR2834W.4799GE89SK": {
+"sku": "8MHAMDP7DZR2834W",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8MHAMDP7DZR2834W.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Global",
+"pricePerUnit": {
+"USD": "7.5000000000"
+}
+}
+}
+}
+},
+"95ECE4H9ED86ZQQW": {
+"95ECE4H9ED86ZQQW.4799GE89SK": {
+"sku": "95ECE4H9ED86ZQQW",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-07-01T00:00:00Z",
+"priceDimensions": {
+"95ECE4H9ED86ZQQW.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Price per 1 million output tokens",
+"pricePerUnit": {
+"USD": "1.5000000000"
+}
+}
+}
+}
+},
+"95SWKTBCWXB2RFD3": {
+"95SWKTBCWXB2RFD3.4799GE89SK": {
+"sku": "95SWKTBCWXB2RFD3",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"95SWKTBCWXB2RFD3.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Global",
+"pricePerUnit": {
+"USD": "7.5000000000"
+}
+}
+}
+}
+},
+"9X9W5UPV49MD6BYR": {
+"9X9W5UPV49MD6BYR.4799GE89SK": {
+"sku": "9X9W5UPV49MD6BYR",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"9X9W5UPV49MD6BYR.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Global",
+"pricePerUnit": {
+"USD": "3.0000000000"
+}
+}
+}
+}
+},
+"A2KQHG6N7V3YT6VJ": {
+"A2KQHG6N7V3YT6VJ.4799GE89SK": {
+"sku": "A2KQHG6N7V3YT6VJ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"A2KQHG6N7V3YT6VJ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_long_ctx_standard",
+"pricePerUnit": {
+"USD": "24.7500000000"
+}
+}
+}
+}
+},
+"A6CHFRYABCZD8CVC": {
+"A6CHFRYABCZD8CVC.4799GE89SK": {
+"sku": "A6CHFRYABCZD8CVC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"A6CHFRYABCZD8CVC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens",
+"pricePerUnit": {
+"USD": "65.3600000000"
+}
+}
+}
+}
+},
+"A7XA9SZ3KZJX2SQC": {
+"A7XA9SZ3KZJX2SQC.4799GE89SK": {
+"sku": "A7XA9SZ3KZJX2SQC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"A7XA9SZ3KZJX2SQC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens",
+"pricePerUnit": {
+"USD": "0.3000000000"
+}
+}
+}
+}
+},
+"A8AX5C4CZN5SDSDZ": {
+"A8AX5C4CZN5SDSDZ.4799GE89SK": {
+"sku": "A8AX5C4CZN5SDSDZ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"A8AX5C4CZN5SDSDZ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens",
+"pricePerUnit": {
+"USD": "3.0000000000"
+}
+}
+}
+}
+},
+"AGQEG7EZ9JR6E4KB": {
+"AGQEG7EZ9JR6E4KB.4799GE89SK": {
+"sku": "AGQEG7EZ9JR6E4KB",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"AGQEG7EZ9JR6E4KB.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_global_ultrafast",
+"pricePerUnit": {
+"USD": "12.0000000000"
+}
+}
+}
+}
+},
+"AH7STW64ZJCKJWNJ": {
+"AH7STW64ZJCKJWNJ.4799GE89SK": {
+"sku": "AH7STW64ZJCKJWNJ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"AH7STW64ZJCKJWNJ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens",
+"pricePerUnit": {
+"USD": "1.5000000000"
+}
+}
+}
+}
+},
+"B79KPUF4HN656PBN": {
+"B79KPUF4HN656PBN.4799GE89SK": {
+"sku": "B79KPUF4HN656PBN",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"B79KPUF4HN656PBN.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_long_ctx_global_standard",
+"pricePerUnit": {
+"USD": "0.2000000000"
+}
+}
+}
+}
+},
+"CDG7WESKYQ9N9KDN": {
+"CDG7WESKYQ9N9KDN.4799GE89SK": {
+"sku": "CDG7WESKYQ9N9KDN",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"CDG7WESKYQ9N9KDN.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Regional",
+"pricePerUnit": {
+"USD": "1.3750000000"
+}
+}
+}
+}
+},
+"CMWTKXQCAJ2T8A4U": {
+"CMWTKXQCAJ2T8A4U.4799GE89SK": {
+"sku": "CMWTKXQCAJ2T8A4U",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"CMWTKXQCAJ2T8A4U.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Global",
+"pricePerUnit": {
+"USD": "15.0000000000"
+}
+}
+}
+}
+},
+"CPSRWUBYPHVPN8Q5": {
+"CPSRWUBYPHVPN8Q5.4799GE89SK": {
+"sku": "CPSRWUBYPHVPN8Q5",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"CPSRWUBYPHVPN8Q5.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_global_ultrafast",
+"pricePerUnit": {
+"USD": "15.0000000000"
+}
+}
+}
+}
+},
+"D89RPQUG7KHJSC4J": {
+"D89RPQUG7KHJSC4J.4799GE89SK": {
+"sku": "D89RPQUG7KHJSC4J",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"D89RPQUG7KHJSC4J.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Global",
+"pricePerUnit": {
+"USD": "1.5000000000"
+}
+}
+}
+}
+},
+"D8C8XCCC5Z2QTTYA": {
+"D8C8XCCC5Z2QTTYA.4799GE89SK": {
+"sku": "D8C8XCCC5Z2QTTYA",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"D8C8XCCC5Z2QTTYA.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_standard",
+"pricePerUnit": {
+"USD": "0.2750000000"
+}
+}
+}
+}
+},
+"DT6XM6F83S4BEZ7H": {
+"DT6XM6F83S4BEZ7H.4799GE89SK": {
+"sku": "DT6XM6F83S4BEZ7H",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"DT6XM6F83S4BEZ7H.4799GE89SK.6YS6EN2CT7": {
+"unit": "seconds",
+"description": "AWS Marketplace software usage|us-east-1|Input Video Seconds",
+"pricePerUnit": {
+"USD": "0.0004900000"
+}
+}
+}
+}
+},
+"DY4B4Q3TRTAY8V6G": {
+"DY4B4Q3TRTAY8V6G.4799GE89SK": {
+"sku": "DY4B4Q3TRTAY8V6G",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"DY4B4Q3TRTAY8V6G.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Global",
+"pricePerUnit": {
+"USD": "1.0000000000"
+}
+}
+}
+}
+},
+"E56Y3URFEMX4ZGDC": {
+"E56Y3URFEMX4ZGDC.4799GE89SK": {
+"sku": "E56Y3URFEMX4ZGDC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"E56Y3URFEMX4ZGDC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Regional",
+"pricePerUnit": {
+"USD": "2.7500000000"
+}
+}
+}
+}
+},
+"E5RCDXA3KP96TBAZ": {
+"E5RCDXA3KP96TBAZ.4799GE89SK": {
+"sku": "E5RCDXA3KP96TBAZ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"E5RCDXA3KP96TBAZ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Cache Read Tokens - Standard",
+"pricePerUnit": {
+"USD": "0.2200000000"
+}
+}
+}
+}
+},
+"E67EA6SGF7HK4NMU": {
+"E67EA6SGF7HK4NMU.4799GE89SK": {
+"sku": "E67EA6SGF7HK4NMU",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"E67EA6SGF7HK4NMU.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_ultrafast",
+"pricePerUnit": {
+"USD": "0.6600000000"
+}
+}
+}
+}
+},
+"EFUTBMBND3K63WER": {
+"EFUTBMBND3K63WER.4799GE89SK": {
+"sku": "EFUTBMBND3K63WER",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"EFUTBMBND3K63WER.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_long_ctx_ultrafast",
+"pricePerUnit": {
+"USD": "1.3200000000"
+}
+}
+}
+}
+},
+"ERSUEM3F4PE4EZZA": {
+"ERSUEM3F4PE4EZZA.4799GE89SK": {
+"sku": "ERSUEM3F4PE4EZZA",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"ERSUEM3F4PE4EZZA.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_standard",
+"pricePerUnit": {
+"USD": "2.7500000000"
+}
+}
+}
+}
+},
+"F6BV8Y52ETCYQN4W": {
+"F6BV8Y52ETCYQN4W.4799GE89SK": {
+"sku": "F6BV8Y52ETCYQN4W",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"F6BV8Y52ETCYQN4W.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 3 Month Global",
+"pricePerUnit": {
+"USD": "0.8100000000"
+}
+}
+}
+}
+},
+"FBQZ4TZTVHHQMRTD": {
+"FBQZ4TZTVHHQMRTD.4799GE89SK": {
+"sku": "FBQZ4TZTVHHQMRTD",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"FBQZ4TZTVHHQMRTD.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Cache Write Tokens (1h TTL) - Standard, Global",
+"pricePerUnit": {
+"USD": "8.0000000000"
+}
+}
+}
+}
+},
+"FCRGDQ596BG7EQKH": {
+"FCRGDQ596BG7EQKH.4799GE89SK": {
+"sku": "FCRGDQ596BG7EQKH",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"FCRGDQ596BG7EQKH.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Output Tokens - Standard",
+"pricePerUnit": {
+"USD": "22.0000000000"
+}
+}
+}
+}
+},
+"G4RUB773X4S8QESW": {
+"G4RUB773X4S8QESW.4799GE89SK": {
+"sku": "G4RUB773X4S8QESW",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"G4RUB773X4S8QESW.4799GE89SK.6YS6EN2CT7": {
+"unit": "seconds",
+"description": "AWS Marketplace software usage|us-east-1|Input Video Seconds Global",
+"pricePerUnit": {
+"USD": "0.0004900000"
+}
+}
+}
+}
+},
+"G5JUJFBP9MR23CMG": {
+"G5JUJFBP9MR23CMG.4799GE89SK": {
+"sku": "G5JUJFBP9MR23CMG",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"G5JUJFBP9MR23CMG.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Output Token Count Global",
+"pricePerUnit": {
+"USD": "7.5000000000"
+}
+}
+}
+}
+},
+"GMB9AQ5DYNAGYZEC": {
+"GMB9AQ5DYNAGYZEC.4799GE89SK": {
+"sku": "GMB9AQ5DYNAGYZEC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"GMB9AQ5DYNAGYZEC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "16.5000000000"
+}
+}
+}
+}
+},
+"GRC5R2BGCUVA5NQ4": {
+"GRC5R2BGCUVA5NQ4.4799GE89SK": {
+"sku": "GRC5R2BGCUVA5NQ4",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"GRC5R2BGCUVA5NQ4.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens",
+"pricePerUnit": {
+"USD": "22.0400000000"
+}
+}
+}
+}
+},
+"GSQ2CQHD9CTU2Q4S": {
+"GSQ2CQHD9CTU2Q4S.4799GE89SK": {
+"sku": "GSQ2CQHD9CTU2Q4S",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"GSQ2CQHD9CTU2Q4S.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_long_ctx_global_standard",
+"pricePerUnit": {
+"USD": "4.0000000000"
+}
+}
+}
+}
+},
+"H2N2GNU5H7HMGSF5": {
+"H2N2GNU5H7HMGSF5.4799GE89SK": {
+"sku": "H2N2GNU5H7HMGSF5",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"H2N2GNU5H7HMGSF5.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_long_ctx_global_standard",
+"pricePerUnit": {
+"USD": "5.0000000000"
+}
+}
+}
+}
+},
+"HBJH94F362NSVQWJ": {
+"HBJH94F362NSVQWJ.4799GE89SK": {
+"sku": "HBJH94F362NSVQWJ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-07-01T00:00:00Z",
+"priceDimensions": {
+"HBJH94F362NSVQWJ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Price per 1 million input tokens",
+"pricePerUnit": {
+"USD": "0.1200000000"
+}
+}
+}
+}
+},
+"HCJ4JM87V93QDBXC": {
+"HCJ4JM87V93QDBXC.4799GE89SK": {
+"sku": "HCJ4JM87V93QDBXC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"HCJ4JM87V93QDBXC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_global_standard",
+"pricePerUnit": {
+"USD": "2.5000000000"
+}
+}
+}
+}
+},
+"J4QVK5WXVMSGTHCE": {
+"J4QVK5WXVMSGTHCE.4799GE89SK": {
+"sku": "J4QVK5WXVMSGTHCE",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"J4QVK5WXVMSGTHCE.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens",
+"pricePerUnit": {
+"USD": "3.7500000000"
+}
+}
+}
+}
+},
+"J9QFZT8WAQABG9ZX": {
+"J9QFZT8WAQABG9ZX.4799GE89SK": {
+"sku": "J9QFZT8WAQABG9ZX",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"J9QFZT8WAQABG9ZX.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Input Tokens - Standard",
+"pricePerUnit": {
+"USD": "4.4000000000"
+}
+}
+}
+}
+},
+"JA24B2HHWF33CD8U": {
+"JA24B2HHWF33CD8U.4799GE89SK": {
+"sku": "JA24B2HHWF33CD8U",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"JA24B2HHWF33CD8U.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_long_ctx_ultrafast",
+"pricePerUnit": {
+"USD": "33.0000000000"
+}
+}
+}
+}
+},
+"JQDUC8Q4K8C6GSGH": {
+"JQDUC8Q4K8C6GSGH.4799GE89SK": {
+"sku": "JQDUC8Q4K8C6GSGH",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"JQDUC8Q4K8C6GSGH.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Regional",
+"pricePerUnit": {
+"USD": "1.1000000000"
+}
+}
+}
+}
+},
+"K7BZRSJ6MQB8G63B": {
+"K7BZRSJ6MQB8G63B.4799GE89SK": {
+"sku": "K7BZRSJ6MQB8G63B",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"K7BZRSJ6MQB8G63B.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens",
+"pricePerUnit": {
+"USD": "7.5000000000"
+}
+}
+}
+}
+},
+"KNDYCBE733Q3KC6C": {
+"KNDYCBE733Q3KC6C.4799GE89SK": {
+"sku": "KNDYCBE733Q3KC6C",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"KNDYCBE733Q3KC6C.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 3 Month Regional CRIS",
+"pricePerUnit": {
+"USD": "0.8910000000"
+}
+}
+}
+}
+},
+"KPFGPZJ8VWMREGAV": {
+"KPFGPZJ8VWMREGAV.4799GE89SK": {
+"sku": "KPFGPZJ8VWMREGAV",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"KPFGPZJ8VWMREGAV.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "3.3000000000"
+}
+}
+}
+}
+},
+"KVG5FBPDJPKF5TJY": {
+"KVG5FBPDJPKF5TJY.4799GE89SK": {
+"sku": "KVG5FBPDJPKF5TJY",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"KVG5FBPDJPKF5TJY.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Input Tokens - Standard, Global",
+"pricePerUnit": {
+"USD": "4.0000000000"
+}
+}
+}
+}
+},
+"M99P8DZ6VZPRZ6CR": {
+"M99P8DZ6VZPRZ6CR.4799GE89SK": {
+"sku": "M99P8DZ6VZPRZ6CR",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"M99P8DZ6VZPRZ6CR.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_ultrafast",
+"pricePerUnit": {
+"USD": "66.0000000000"
+}
+}
+}
+}
+},
+"MWH4TD2A4D5CEBAP": {
+"MWH4TD2A4D5CEBAP.4799GE89SK": {
+"sku": "MWH4TD2A4D5CEBAP",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"MWH4TD2A4D5CEBAP.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Output Tokens - Standard, Global",
+"pricePerUnit": {
+"USD": "20.0000000000"
+}
+}
+}
+}
+},
+"N9SM3S4GBQTJT6QD": {
+"N9SM3S4GBQTJT6QD.4799GE89SK": {
+"sku": "N9SM3S4GBQTJT6QD",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"N9SM3S4GBQTJT6QD.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_standard",
+"pricePerUnit": {
+"USD": "0.1100000000"
+}
+}
+}
+}
+},
+"NBCPQTKQRKGSQ75J": {
+"NBCPQTKQRKGSQ75J.4799GE89SK": {
+"sku": "NBCPQTKQRKGSQ75J",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"NBCPQTKQRKGSQ75J.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 1 Month Regional",
+"pricePerUnit": {
+"USD": "0.3300000000"
+}
+}
+}
+}
+},
+"NNDNGXGPTYYKYS5U": {
+"NNDNGXGPTYYKYS5U.4799GE89SK": {
+"sku": "NNDNGXGPTYYKYS5U",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"NNDNGXGPTYYKYS5U.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 3 Month Regional",
+"pricePerUnit": {
+"USD": "0.2970000000"
+}
+}
+}
+}
+},
+"P2NHPZ82T9FY9YPQ": {
+"P2NHPZ82T9FY9YPQ.4799GE89SK": {
+"sku": "P2NHPZ82T9FY9YPQ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"P2NHPZ82T9FY9YPQ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 3 Month Global",
+"pricePerUnit": {
+"USD": "0.2700000000"
+}
+}
+}
+}
+},
+"P8DMZHZDTNRHAPMZ": {
+"P8DMZHZDTNRHAPMZ.4799GE89SK": {
+"sku": "P8DMZHZDTNRHAPMZ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"P8DMZHZDTNRHAPMZ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Global",
+"pricePerUnit": {
+"USD": "2.5000000000"
+}
+}
+}
+}
+},
+"PVQ252YHA3GXRHYR": {
+"PVQ252YHA3GXRHYR.4799GE89SK": {
+"sku": "PVQ252YHA3GXRHYR",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-07-01T00:00:00Z",
+"priceDimensions": {
+"PVQ252YHA3GXRHYR.4799GE89SK.6YS6EN2CT7": {
+"unit": "Embeddings",
+"description": "AWS Marketplace software usage|us-east-1|InputTokenCount",
+"pricePerUnit": {
+"USD": "0.0000000200"
+}
+}
+}
+}
+},
+"Q5UDFRBQA4X5VSXR": {
+"Q5UDFRBQA4X5VSXR.4799GE89SK": {
+"sku": "Q5UDFRBQA4X5VSXR",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"Q5UDFRBQA4X5VSXR.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million 1 hour Cache Write Input Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "6.6000000000"
+}
+}
+}
+}
+},
+"Q8W3Y7MG2MG2CQGE": {
+"Q8W3Y7MG2MG2CQGE.4799GE89SK": {
+"sku": "Q8W3Y7MG2MG2CQGE",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"Q8W3Y7MG2MG2CQGE.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Global",
+"pricePerUnit": {
+"USD": "0.3000000000"
+}
+}
+}
+}
+},
+"QP986EFV6K384U4Y": {
+"QP986EFV6K384U4Y.4799GE89SK": {
+"sku": "QP986EFV6K384U4Y",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"QP986EFV6K384U4Y.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_global_standard",
+"pricePerUnit": {
+"USD": "0.1000000000"
+}
+}
+}
+}
+},
+"QSDMHTQ9MJNF55QY": {
+"QSDMHTQ9MJNF55QY.4799GE89SK": {
+"sku": "QSDMHTQ9MJNF55QY",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"QSDMHTQ9MJNF55QY.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 3 Month Global",
+"pricePerUnit": {
+"USD": "0.1620000000"
+}
+}
+}
+}
+},
+"QT3QZUNUXV325ZDF": {
+"QT3QZUNUXV325ZDF.4799GE89SK": {
+"sku": "QT3QZUNUXV325ZDF",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"QT3QZUNUXV325ZDF.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Cache Read Tokens - Standard, Global",
+"pricePerUnit": {
+"USD": "0.2000000000"
+}
+}
+}
+}
+},
+"QY8FSMG96GXJEMPC": {
+"QY8FSMG96GXJEMPC.4799GE89SK": {
+"sku": "QY8FSMG96GXJEMPC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"QY8FSMG96GXJEMPC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_global_ultrafast",
+"pricePerUnit": {
+"USD": "0.6000000000"
+}
+}
+}
+}
+},
+"R2P3DDR9MM8SVY24": {
+"R2P3DDR9MM8SVY24.4799GE89SK": {
+"sku": "R2P3DDR9MM8SVY24",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"R2P3DDR9MM8SVY24.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Global",
+"pricePerUnit": {
+"USD": "0.3000000000"
+}
+}
+}
+}
+},
+"RFSA5B5M92TN9NA7": {
+"RFSA5B5M92TN9NA7.4799GE89SK": {
+"sku": "RFSA5B5M92TN9NA7",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"RFSA5B5M92TN9NA7.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_long_ctx_global_ultrafast",
+"pricePerUnit": {
+"USD": "90.0000000000"
+}
+}
+}
+}
+},
+"RMNG53S49ZTEK6HS": {
+"RMNG53S49ZTEK6HS.4799GE89SK": {
+"sku": "RMNG53S49ZTEK6HS",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"RMNG53S49ZTEK6HS.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 3 Month Global",
+"pricePerUnit": {
+"USD": "0.0540000000"
+}
+}
+}
+}
+},
+"RVG5HJ3PZEQYVC74": {
+"RVG5HJ3PZEQYVC74.4799GE89SK": {
+"sku": "RVG5HJ3PZEQYVC74",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"RVG5HJ3PZEQYVC74.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Cache Write Tokens - Standard, Global",
+"pricePerUnit": {
+"USD": "5.0000000000"
+}
+}
+}
+}
+},
+"RYS22ZKHFYKERDFY": {
+"RYS22ZKHFYKERDFY.4799GE89SK": {
+"sku": "RYS22ZKHFYKERDFY",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"RYS22ZKHFYKERDFY.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_long_ctx_standard",
+"pricePerUnit": {
+"USD": "4.4000000000"
+}
+}
+}
+}
+},
+"SHU8SWFE8GBAQTTK": {
+"SHU8SWFE8GBAQTTK.4799GE89SK": {
+"sku": "SHU8SWFE8GBAQTTK",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"SHU8SWFE8GBAQTTK.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 1 Month Global",
+"pricePerUnit": {
+"USD": "0.3000000000"
+}
+}
+}
+}
+},
+"T92T7KBTQGJ5ZJF2": {
+"T92T7KBTQGJ5ZJF2.4799GE89SK": {
+"sku": "T92T7KBTQGJ5ZJF2",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"T92T7KBTQGJ5ZJF2.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_long_ctx_global_ultrafast",
+"pricePerUnit": {
+"USD": "1.2000000000"
+}
+}
+}
+}
+},
+"T9333HTDJ5XXW7GZ": {
+"T9333HTDJ5XXW7GZ.4799GE89SK": {
+"sku": "T9333HTDJ5XXW7GZ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"T9333HTDJ5XXW7GZ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Global",
+"pricePerUnit": {
+"USD": "0.5000000000"
+}
+}
+}
+}
+},
+"TQ7UCF825SAA35Q8": {
+"TQ7UCF825SAA35Q8.4799GE89SK": {
+"sku": "TQ7UCF825SAA35Q8",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-07-01T00:00:00Z",
+"priceDimensions": {
+"TQ7UCF825SAA35Q8.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Price per 1 million input tokens",
+"pricePerUnit": {
+"USD": "0.5000000000"
+}
+}
+}
+}
+},
+"TUAZT5WR4FQ4PBP3": {
+"TUAZT5WR4FQ4PBP3.4799GE89SK": {
+"sku": "TUAZT5WR4FQ4PBP3",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"TUAZT5WR4FQ4PBP3.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Global",
+"pricePerUnit": {
+"USD": "1.5000000000"
+}
+}
+}
+}
+},
+"TVGSTBXNG5QN5BBX": {
+"TVGSTBXNG5QN5BBX.4799GE89SK": {
+"sku": "TVGSTBXNG5QN5BBX",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-07-01T00:00:00Z",
+"priceDimensions": {
+"TVGSTBXNG5QN5BBX.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Price per 1 million output tokens",
+"pricePerUnit": {
+"USD": "15.0000000000"
+}
+}
+}
+}
+},
+"U7B243ZXRE6BPZGB": {
+"U7B243ZXRE6BPZGB.4799GE89SK": {
+"sku": "U7B243ZXRE6BPZGB",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"U7B243ZXRE6BPZGB.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Cache Write Tokens (1h TTL) - Standard",
+"pricePerUnit": {
+"USD": "8.8000000000"
+}
+}
+}
+}
+},
+"UJMQKCEQQFGKWWER": {
+"UJMQKCEQQFGKWWER.4799GE89SK": {
+"sku": "UJMQKCEQQFGKWWER",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"UJMQKCEQQFGKWWER.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "1.6500000000"
+}
+}
+}
+}
+},
+"UZUVWF3P26ENQTZ8": {
+"UZUVWF3P26ENQTZ8.4799GE89SK": {
+"sku": "UZUVWF3P26ENQTZ8",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"UZUVWF3P26ENQTZ8.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "4.1250000000"
+}
+}
+}
+}
+},
+"V6YWAS4REFW47M5K": {
+"V6YWAS4REFW47M5K.4799GE89SK": {
+"sku": "V6YWAS4REFW47M5K",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"V6YWAS4REFW47M5K.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Global",
+"pricePerUnit": {
+"USD": "0.1000000000"
+}
+}
+}
+}
+},
+"VAVU5CD39XTZCS3V": {
+"VAVU5CD39XTZCS3V.4799GE89SK": {
+"sku": "VAVU5CD39XTZCS3V",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"VAVU5CD39XTZCS3V.4799GE89SK.6YS6EN2CT7": {
+"unit": "hour",
+"description": "AWS Marketplace software usage|us-east-1|Provisioned Throughput Hourly Price (1 Month Commit)",
+"pricePerUnit": {
+"USD": "63.0000000000"
+}
+}
+}
+}
+},
+"VJXPZKPF7EDCFXN3": {
+"VJXPZKPF7EDCFXN3.4799GE89SK": {
+"sku": "VJXPZKPF7EDCFXN3",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"VJXPZKPF7EDCFXN3.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Regional",
+"pricePerUnit": {
+"USD": "0.1100000000"
+}
+}
+}
+}
+},
+"VP6DSDBGN55WGH8N": {
+"VP6DSDBGN55WGH8N.4799GE89SK": {
+"sku": "VP6DSDBGN55WGH8N",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"VP6DSDBGN55WGH8N.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_long_ctx_global_ultrafast",
+"pricePerUnit": {
+"USD": "30.0000000000"
+}
+}
+}
+}
+},
+"VPGGU7JVD22B9ZQH": {
+"VPGGU7JVD22B9ZQH.4799GE89SK": {
+"sku": "VPGGU7JVD22B9ZQH",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"VPGGU7JVD22B9ZQH.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 1 Month Global",
+"pricePerUnit": {
+"USD": "0.1800000000"
+}
+}
+}
+}
+},
+"VRPAV9833UMAWYHJ": {
+"VRPAV9833UMAWYHJ.4799GE89SK": {
+"sku": "VRPAV9833UMAWYHJ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"VRPAV9833UMAWYHJ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens",
+"pricePerUnit": {
+"USD": "15.0000000000"
+}
+}
+}
+}
+},
+"W4WDUUMEWN8ZMKYT": {
+"W4WDUUMEWN8ZMKYT.4799GE89SK": {
+"sku": "W4WDUUMEWN8ZMKYT",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"W4WDUUMEWN8ZMKYT.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Global",
+"pricePerUnit": {
+"USD": "1.2500000000"
+}
+}
+}
+}
+},
+"WC8NV8RKCBRYHB5R": {
+"WC8NV8RKCBRYHB5R.4799GE89SK": {
+"sku": "WC8NV8RKCBRYHB5R",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"WC8NV8RKCBRYHB5R.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_read_tokens_long_ctx_standard",
+"pricePerUnit": {
+"USD": "0.2200000000"
+}
+}
+}
+}
+},
+"WFDJPN3RNP3N6NWZ": {
+"WFDJPN3RNP3N6NWZ.4799GE89SK": {
+"sku": "WFDJPN3RNP3N6NWZ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"WFDJPN3RNP3N6NWZ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 1 Month Regional",
+"pricePerUnit": {
+"USD": "0.0660000000"
+}
+}
+}
+}
+},
+"WG9KAQ2BKU7GCPFT": {
+"WG9KAQ2BKU7GCPFT.4799GE89SK": {
+"sku": "WG9KAQ2BKU7GCPFT",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"WG9KAQ2BKU7GCPFT.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_ultrafast",
+"pricePerUnit": {
+"USD": "13.2000000000"
+}
+}
+}
+}
+},
+"WPB4W5GZ2SPAM3TQ": {
+"WPB4W5GZ2SPAM3TQ.4799GE89SK": {
+"sku": "WPB4W5GZ2SPAM3TQ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"WPB4W5GZ2SPAM3TQ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Global",
+"pricePerUnit": {
+"USD": "15.0000000000"
+}
+}
+}
+}
+},
+"WTCBCUF6TGQ5M3NB": {
+"WTCBCUF6TGQ5M3NB.4799GE89SK": {
+"sku": "WTCBCUF6TGQ5M3NB",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"WTCBCUF6TGQ5M3NB.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million 1 hour Cache Write Input Tokens Regional",
+"pricePerUnit": {
+"USD": "2.2000000000"
+}
+}
+}
+}
+},
+"WVQADDRK8PFNHUUR": {
+"WVQADDRK8PFNHUUR.4799GE89SK": {
+"sku": "WVQADDRK8PFNHUUR",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"WVQADDRK8PFNHUUR.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Output Token Count",
+"pricePerUnit": {
+"USD": "7.5000000000"
+}
+}
+}
+}
+},
+"WXH7FJ56PSA2AT5S": {
+"WXH7FJ56PSA2AT5S.4799GE89SK": {
+"sku": "WXH7FJ56PSA2AT5S",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"WXH7FJ56PSA2AT5S.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Cache Write Tokens - Standard",
+"pricePerUnit": {
+"USD": "5.5000000000"
+}
+}
+}
+}
+},
+"WYYVETFRQ3S3BHCN": {
+"WYYVETFRQ3S3BHCN.4799GE89SK": {
+"sku": "WYYVETFRQ3S3BHCN",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"WYYVETFRQ3S3BHCN.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_long_ctx_ultrafast",
+"pricePerUnit": {
+"USD": "26.4000000000"
+}
+}
+}
+}
+},
+"X4UEUE85NSCZ8JDC": {
+"X4UEUE85NSCZ8JDC.4799GE89SK": {
+"sku": "X4UEUE85NSCZ8JDC",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"X4UEUE85NSCZ8JDC.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 1 Month Global",
+"pricePerUnit": {
+"USD": "0.9000000000"
+}
+}
+}
+}
+},
+"X629GDA2GXAP6R54": {
+"X629GDA2GXAP6R54.4799GE89SK": {
+"sku": "X629GDA2GXAP6R54",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"X629GDA2GXAP6R54.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Regional",
+"pricePerUnit": {
+"USD": "5.5000000000"
+}
+}
+}
+}
+},
+"X6EFEEBNCHT9594X": {
+"X6EFEEBNCHT9594X.4799GE89SK": {
+"sku": "X6EFEEBNCHT9594X",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"X6EFEEBNCHT9594X.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 3 Month Regional",
+"pricePerUnit": {
+"USD": "0.0594000000"
+}
+}
+}
+}
+},
+"XADKFYXVGBFBJSU7": {
+"XADKFYXVGBFBJSU7.4799GE89SK": {
+"sku": "XADKFYXVGBFBJSU7",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"XADKFYXVGBFBJSU7.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Global",
+"pricePerUnit": {
+"USD": "5.0000000000"
+}
+}
+}
+}
+},
+"XEU7TMK2GEWD7QJK": {
+"XEU7TMK2GEWD7QJK.4799GE89SK": {
+"sku": "XEU7TMK2GEWD7QJK",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"XEU7TMK2GEWD7QJK.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_standard",
+"pricePerUnit": {
+"USD": "2.2000000000"
+}
+}
+}
+}
+},
+"XS3EAAHA77YSAG77": {
+"XS3EAAHA77YSAG77.4799GE89SK": {
+"sku": "XS3EAAHA77YSAG77",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"XS3EAAHA77YSAG77.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|cache_write_tokens_30m_ultrafast",
+"pricePerUnit": {
+"USD": "16.5000000000"
+}
+}
+}
+}
+},
+"Y73932988GXDGQYF": {
+"Y73932988GXDGQYF.4799GE89SK": {
+"sku": "Y73932988GXDGQYF",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"Y73932988GXDGQYF.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_standard",
+"pricePerUnit": {
+"USD": "11.0000000000"
+}
+}
+}
+}
+},
+"YJFU5XBU67BFQMCX": {
+"YJFU5XBU67BFQMCX.4799GE89SK": {
+"sku": "YJFU5XBU67BFQMCX",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"YJFU5XBU67BFQMCX.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Input TPM Reserved 1 Month Global",
+"pricePerUnit": {
+"USD": "0.0600000000"
+}
+}
+}
+}
+},
+"YKTRUR4G83CW8QKA": {
+"YKTRUR4G83CW8QKA.4799GE89SK": {
+"sku": "YKTRUR4G83CW8QKA",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"YKTRUR4G83CW8QKA.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_global_standard",
+"pricePerUnit": {
+"USD": "10.0000000000"
+}
+}
+}
+}
+},
+"Z4SQF7NRBNGJ5FC2": {
+"Z4SQF7NRBNGJ5FC2.4799GE89SK": {
+"sku": "Z4SQF7NRBNGJ5FC2",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"Z4SQF7NRBNGJ5FC2.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Regional CRIS",
+"pricePerUnit": {
+"USD": "8.2500000000"
+}
+}
+}
+}
+},
+"Z5B532KJQQ8VHXSZ": {
+"Z5B532KJQQ8VHXSZ.4799GE89SK": {
+"sku": "Z5B532KJQQ8VHXSZ",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-10-01T00:00:00Z",
+"priceDimensions": {
+"Z5B532KJQQ8VHXSZ.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|output_tokens_long_ctx_standard",
+"pricePerUnit": {
+"USD": "16.5000000000"
+}
+}
+}
+}
+},
+"Z9EEDW9DSUY5A6YM": {
+"Z9EEDW9DSUY5A6YM.4799GE89SK": {
+"sku": "Z9EEDW9DSUY5A6YM",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"Z9EEDW9DSUY5A6YM.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M TPM Hour",
+"description": "AWS Marketplace software usage|us-east-1|Per Hour per 1K Output TPM Reserved 1 Month Regional CRIS",
+"pricePerUnit": {
+"USD": "0.9900000000"
+}
+}
+}
+}
+},
+"ZCNH3R8Q8QEEZQD7": {
+"ZCNH3R8Q8QEEZQD7.4799GE89SK": {
+"sku": "ZCNH3R8Q8QEEZQD7",
+"offerTermCode": "4799GE89SK",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"ZCNH3R8Q8QEEZQD7.4799GE89SK.6YS6EN2CT7": {
+"unit": "1M tokens",
+"description": "AWS Marketplace software usage|us-east-1|input_tokens_standard",
+"pricePerUnit": {
+"USD": "2.7500000000"
+}
+}
+}
+}
+}
+}
+}
+}

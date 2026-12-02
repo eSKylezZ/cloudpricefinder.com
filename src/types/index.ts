@@ -54,6 +54,8 @@ export interface V3FamilySummary {
 /** Provider entry inside index.json */
 export interface V3ProviderEntry {
   id: string;
+  /** Newest record timestamp for this provider (when its data was last fetched). */
+  lastUpdated?: string | null;
   instanceCount: number;
   familyCount: number;
   regionCount: number;
@@ -62,6 +64,27 @@ export interface V3ProviderEntry {
   ramRange: [number, number];
   commitmentTerms: string[];
   families: V3FamilySummary[];
+  /**
+   * Per-region price files under /data/regions/{id}/: true = one for every
+   * listed region, a list = only those regions. Absent = same price everywhere.
+   */
+  regionPrices?: true | string[];
+  /** Records with a headline spot price (absent = provider has no spot data). */
+  spotCount?: number;
+  /** When the spot prices were captured (ISO timestamp). */
+  spotAsOf?: string;
+  /** Spot price files under /data/regions-spot/{id}/: true = every listed region, else that list. */
+  spotRegionPrices?: true | string[];
+}
+
+/** Shape of /data/locations.json */
+export interface V3Location {
+  name: string;
+  country: string;
+  countryCode: string;
+  continent: string;
+  /** provider id → region codes in this location */
+  regions: Record<string, string[]>;
 }
 
 /** Shape of /data/index.json */
@@ -78,6 +101,8 @@ export interface V3Instance {
   provider: string;
   type: string;
   instanceType: string;
+  /** Azure only: 'exact' specs from a lookup table, or 'inferred' from the size name. */
+  specsSource?: 'exact' | 'inferred';
   family: string;
   architecture: string;
   vCPU: number;
@@ -104,6 +129,8 @@ export interface V3Instance {
   tenancy?: 'shared' | 'dedicated' | 'host';
   osPricing?: Record<string, number>;
   minimumBillingHours?: number;
+  /** Spot (interruptible) $/hr in the headline price's region; absent = no spot price. */
+  spotPriceUSD_hourly?: number;
 }
 
 /** Shape of /data/families/{provider}/{family}.json — an array of instances */
@@ -112,4 +139,6 @@ export type V3FamilyFile = V3Instance[];
 /** Shape of /data/instances/{provider}/{id}.json — single instance + per-region pricing */
 export interface V3InstanceFile extends V3Instance {
   regionPricing?: Record<string, { priceUSD_hourly: number; priceUSD_monthly: number }>;
+  /** Spot $/hr per region (AWS, Azure). */
+  spotRegionPricing?: Record<string, number>;
 }
