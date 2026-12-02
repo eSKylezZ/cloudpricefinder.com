@@ -293,6 +293,19 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
         if os_name not in INCLUDED_OS:
             continue
 
+        # Keep only the plain, license-included SKU for each instance/OS.
+        # The offer file also lists capacity-reservation SKUs, OS images with
+        # pre-installed SQL Server, and BYOL variants under the same
+        # instanceType/operatingSystem; without this filter whichever variant
+        # appears first sets the published price (e.g. m5.large Linux showing
+        # the Linux+SQL Web rate).
+        if attributes.get("capacitystatus", "Used") != "Used":
+            continue
+        if attributes.get("preInstalledSw", "NA") != "NA":
+            continue
+        if attributes.get("licenseModel", "") == "Bring your own license":
+            continue
+
         products[sku] = attributes
 
     logger.info(f"  Collected {len(products)} product SKUs")
@@ -785,7 +798,7 @@ def _merge_regions(
     - Keep the on-demand price from the first region encountered (prices vary
       by region; we store the primary record per instance type and tag all
       regions; the aggregator (Stage 6) will split by region later)
-    - Union the `commitments` list (deduped by term+payment+product)
+    - Keep `commitments` from the same region the on-demand price is taken from
 
     We keep one record per (instanceType, operatingSystem, tenancy) across all regions,
     with the `regions` list populated. The per-region price variation is captured in a
@@ -806,39 +819,38 @@ def _merge_regions(
                 record = dict(inst)
                 record["regions"] = [region]
                 record["regionPricing"] = {region: od}
+                record["_regionCommitments"] = {region: list(inst.get("commitments", []))}
                 merged[merge_key] = record
             else:
                 existing = merged[merge_key]
                 if region not in existing["regions"]:
                     existing["regions"].append(region)
                 existing.setdefault("regionPricing", {})[region] = od
-
-                # Merge commitments (dedup by term+payment+product)
-                existing_keys = {
-                    (c["term"], c["payment"], c["product"])
-                    for c in existing.get("commitments", [])
-                }
-                for c in inst.get("commitments", []):
-                    key = (c["term"], c["payment"], c["product"])
-                    if key not in existing_keys:
-                        existing.setdefault("commitments", []).append(c)
-                        existing_keys.add(key)
+                existing["_regionCommitments"][region] = list(inst.get("commitments", []))
 
     # Normalize priceUSD_hourly / priceUSD_monthly to the primary region so all
     # OS variants use the same reference price.  Without this, each OS variant
     # inherits the price from whichever region was processed first (alphabetical
     # order), which can vary wildly across OS variants and makes cross-OS
     # comparison in the UI meaningless (e.g. Linux $0.71 vs Windows $0.07).
+    #
+    # Commitments are taken from the same region as the on-demand price, so
+    # effectiveHourlyUSD and savingsVsOnDemandPct are consistent with the
+    # priceUSD_hourly shown next to them.
     _PRIMARY_PRICE_REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1"]
     for record in merged.values():
         rp = record.get("regionPricing", {})
+        region_commitments = record.pop("_regionCommitments", {})
+        price_region = record["regions"][0]
         for candidate in _PRIMARY_PRICE_REGIONS:
             if candidate in rp:
                 price = float(rp[candidate])
                 if price > 0:
                     record["priceUSD_hourly"] = round(price, 6)
                     record["priceUSD_monthly"] = round(price * HOURS_PER_MONTH, 4)
+                    price_region = candidate
                     break
+        record["commitments"] = region_commitments.get(price_region, [])
 
     return list(merged.values())
 

@@ -34,7 +34,7 @@ from azure_regions import get_country_from_azure_region, create_location_detail
 from azure_services import (
     is_dedicated_host_service,
 )
-from scripts.utils.http_client import HOURS_PER_MONTH
+from scripts.utils.http_client import HOURS_PER_MONTH, get_json
 
 # ---------------------------------------------------------------------------
 # Azure Retail Prices API
@@ -215,20 +215,15 @@ def _page_items(price_type_filter: str) -> List[Dict[str, Any]]:
     items: List[Dict[str, Any]] = []
     url: Optional[str] = RETAIL_PRICES_URL
     page = 0
+    session = requests.Session()
 
     while url:
         page += 1
-        try:
-            if page == 1:
-                resp = requests.get(url, params=params, timeout=60)
-            else:
-                resp = requests.get(url, timeout=60)
-            resp.raise_for_status()
-        except requests.RequestException as exc:
-            print(f"  [page {page}] Request error: {exc}", flush=True)
-            break
-
-        body = resp.json()
+        # get_json retries with backoff and raises once retries are exhausted.
+        # Returning a partial list here would silently publish incomplete
+        # Azure data, so a failure must propagate to the orchestrator, which
+        # then falls back to the last good data.
+        body = get_json(session, url, params=params if page == 1 else None)
         batch = body.get('Items', []) if isinstance(body, dict) else body
         items.extend(batch)
         url = body.get('NextPageLink') if isinstance(body, dict) else None
@@ -297,7 +292,10 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
             skipped_windows_sql += 1
             continue
 
-        is_windows = 'Windows' in meter_name
+        # The Retail API marks Windows rows in productName
+        # (e.g. "Virtual Machines DSv5 Series Windows"); meterName is just "D2s v5".
+        product_name: str = item.get('productName', '') or ''
+        is_windows = 'Windows' in product_name or 'Windows' in meter_name
         target_groups = windows_groups if is_windows else consumption_groups
         os_label = 'Windows' if is_windows else 'Linux'
 
@@ -386,7 +384,10 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
             skipped_res_windows_sql += 1
             continue
 
-        is_windows = 'Windows' in meter_name
+        # The Retail API marks Windows rows in productName
+        # (e.g. "Virtual Machines DSv5 Series Windows"); meterName is just "D2s v5".
+        product_name: str = item.get('productName', '') or ''
+        is_windows = 'Windows' in product_name or 'Windows' in meter_name
         target_groups = windows_groups if is_windows else consumption_groups
         os_label = 'Windows' if is_windows else 'Linux'
 

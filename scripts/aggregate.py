@@ -101,12 +101,18 @@ MAX_EQUIV_DISTANCE = 1.5
 # ---------------------------------------------------------------------------
 
 def load_raw(provider: str) -> list[dict[str, Any]]:
-    """Load raw instances for a provider, trying .raw.json then fallbacks."""
-    candidates = [
-        PROVIDERS_DIR / f"{provider}.raw.json",
-        PROVIDERS_DIR / f"{provider}_test.json",
-        PROVIDERS_DIR / f"{provider}.json",
+    """Load raw instances for a provider.
+
+    The orchestrator writes {provider}.json, while some fetchers run from the
+    CLI write {provider}.raw.json. Use whichever of the two is newer so a stale
+    leftover file never shadows fresh data; {provider}_test.json is a last resort.
+    """
+    real = [
+        p for p in (PROVIDERS_DIR / f"{provider}.raw.json", PROVIDERS_DIR / f"{provider}.json")
+        if p.exists()
     ]
+    real.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    candidates = real + [PROVIDERS_DIR / f"{provider}_test.json"]
     found_any = False
     for path in candidates:
         if path.exists():

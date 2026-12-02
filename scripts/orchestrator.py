@@ -172,9 +172,20 @@ class CloudDataOrchestrator:
             raise
     
     def _fetch_azure(self) -> List[Dict[str, Any]]:
-        """Fetch Azure data - placeholder for now."""
-        logger.warning("Azure fetcher not implemented yet - returning empty data")
-        return []
+        """Fetch Azure VM pricing (Consumption + Reservation) from the Retail Prices API."""
+        import sys
+        _scripts_dir = os.path.dirname(os.path.abspath(__file__))
+        _repo_root = os.path.dirname(_scripts_dir)
+        if _repo_root not in sys.path:
+            sys.path.insert(0, _repo_root)
+        from scripts.fetch_azure import fetch_azure_data
+        logger.info("Fetching Azure VM pricing data…")
+        data = fetch_azure_data()
+        if not data:
+            # Raise so the orchestrator falls back to the last good data
+            # instead of publishing an empty provider.
+            raise RuntimeError("Azure fetch returned no instances")
+        return data
     
     def _fetch_gcp(self) -> List[Dict[str, Any]]:
         """Fetch GCP Compute Engine pricing via Cloud Billing Catalog API.
