@@ -1,0 +1,251 @@
+---
+import { existsSync, readFileSync } from 'fs';
+import { join } from 'path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { providerBadge } from '../lib/providers';
+import { describeDate } from '../lib/seo-instances';
+import { BLEND_INPUT_RATIO, VENDOR_ORDER, groupModelsByHost, hostName, type AiModelRecord, type ModelGroup } from '../lib/model-match';
+
+// Build time: every provider's AI token prices from data/products (AWS Bedrock,
+// Vertex AI, Azure, OCI, OVHcloud, Scaleway, Verda, first-party vendor APIs …).
+const PRODUCTS_DIR = join(process.cwd(), 'data', 'products');
+const productIndex = JSON.parse(readFileSync(join(PRODUCTS_DIR, 'index.json'), 'utf-8')) as {
+  providers: Record<string, Record<string, { file: string }>>;
+};
+const records: AiModelRecord[] = Object.values(productIndex.providers).flatMap((cats) => {
+  const file = cats.ai?.file;
+  if (!file) return [];
+  const path = join(process.cwd(), 'data', file);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf-8')) as AiModelRecord[]) : [];
+});
+
+const groups = groupModelsByHost(records, 2);
+const vendors = VENDOR_ORDER.map((vendor) => ({ vendor, models: groups.filter((g) => g.vendor === vendor) })).filter((v) => v.models.length > 0);
+const hostIds = [...new Set(groups.flatMap((g) => g.offers.map((o) => o.provider)))];
+const hosts = hostIds.map(hostName).sort((a, b) => a.localeCompare(b));
+
+// "Prices as of": newest record per host among the offers shown.
+const hostDates = hostIds
+  .map((id) => {
+    const latest = groups.flatMap((g) => g.offers).filter((o) => o.provider === id && o.lastUpdated).map((o) => o.lastUpdated!).sort().pop() ?? null;
+    return { id, name: hostName(id), date: describeDate(latest) };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const slug = (g: ModelGroup) => `model-${g.key}`;
+const vendorSlug = (v: string) => `vendor-${v.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+function usd(n: number | null): string {
+  if (n == null) return '—';
+  if (n >= 10) return `$${n.toFixed(2)}`;
+  const s = String(Number(n.toPrecision(3)));
+  const decimals = s.includes('.') ? s.split('.')[1].length : 0;
+  return `$${decimals < 2 ? Number(s).toFixed(2) : s}`;
+}
+function ctx(k: number | null): string {
+  if (!k) return '—';
+  return k >= 1000 ? `${Number((k / 1000).toFixed(1))}M` : `${k}K`;
+}
+function vs(pct: number): string {
+  if (pct < 0.05) return 'Cheapest';
+  return pct < 1 ? '+<1%' : `+${Math.round(pct)}%`;
+}
+const searchText = (g: ModelGroup) => [g.displayName, g.key, g.vendor, ...g.offers.flatMap((o) => [o.host, o.name])].join(' ').toLowerCase();
+
+const featured = ['gpt-oss-120b', 'llama-3-3-70b', 'claude-sonnet-5-5', 'deepseek-v3-2']
+  .map((k) => groups.find((g) => g.key === k)?.displayName)
+  .filter(Boolean);
+const title = 'Same LLM, Different Host: AI Model API Prices Compared — CloudPriceFinder';
+const description = `Token prices for ${groups.length} LLMs that more than one cloud serves${featured.length ? ` (${featured.join(', ')} …)` : ''}, compared across ${hosts.length} hosts including AWS Bedrock, Vertex AI, Azure, OCI, OVHcloud, Scaleway, Verda and the vendors' own APIs.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'LLM API prices by host',
+  description,
+  numberOfItems: groups.length,
+  itemListElement: groups.map((g, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${g.displayName}: from ${usd(g.offers[0].blended)}/M tokens blended on ${g.offers[0].host} (${g.offers.length} hosts)`,
+    url: `https://cloudpricefinder.com/ai-models/#${slug(g)}`,
+  })),
+};
+---
+
+<BaseLayout {title} {description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} slot="head" />
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+      <a href="/" class="hover:text-primary-700 hover:underline">Home</a>
+      <span aria-hidden="true"> › </span>
+      <span class="text-gray-700">AI models by host</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Same model, many hosts: LLM API prices</h1>
+    <p class="text-gray-600 mb-3 max-w-3xl">
+      Many models are sold by more than one cloud. gpt-oss, Llama, DeepSeek, Qwen and GLM run on AWS Bedrock,
+      Vertex AI, Azure, OCI and the European clouds, and Claude, Gemini and Grok are sold both by their makers and by
+      the big clouds. Each table below shows one model's standard on-demand token price on every host
+      that serves it, cheapest first. Only models with two or more hosts are listed: {groups.length} models across
+      {hosts.length} hosts.
+    </p>
+    <p class="text-sm text-gray-600 mb-6 max-w-3xl">
+      Prices are in US dollars per million tokens (EUR prices are converted).
+      <strong class="font-semibold text-gray-800">Blended</strong> assumes {BLEND_INPUT_RATIO} input tokens for every output token:
+      (3 × input + output) ÷ 4. "vs cheapest" compares blended prices.
+    </p>
+
+    <div class="mb-6 max-w-md">
+      <label for="model-filter" class="block text-sm font-medium text-gray-700 mb-1">Filter by model or host</label>
+      <input
+        id="model-filter"
+        type="search"
+        autocomplete="off"
+        placeholder="e.g. llama, gpt-oss, Bedrock, Scaleway"
+        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        aria-describedby="model-filter-status"
+      />
+      <p id="model-filter-status" class="mt-1 text-xs text-gray-500" aria-live="polite">Showing all {groups.length} models.</p>
+    </div>
+
+    <nav aria-label="Models" class="mb-8 space-y-2 text-sm">
+      {vendors.map(({ vendor, models }) => (
+        <div class="flex flex-wrap items-baseline gap-2" data-toc-vendor={vendor}>
+          <span class="font-semibold text-gray-700 mr-1">{vendor}</span>
+          {models.map((g) => (
+            <a
+              href={`#${slug(g)}`}
+              data-toc-model={g.key}
+              class="px-2.5 py-1 rounded-full border border-gray-200 text-gray-700 hover:border-primary-400 hover:text-primary-700"
+            >
+              {g.displayName}<span class="sr-only">, {g.offers.length} hosts</span><span class="text-gray-400" aria-hidden="true"> · {g.offers.length}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
+
+    {vendors.map(({ vendor, models }) => (
+      <section class="mb-10" aria-labelledby={vendorSlug(vendor)} data-vendor-section={vendor}>
+        <h2 id={vendorSlug(vendor)} class="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-1">{vendor}</h2>
+
+        {models.map((g) => (
+          <section id={slug(g)} class="mb-8 scroll-mt-20" aria-labelledby={`h-${slug(g)}`} data-model={g.key} data-search={searchText(g)}>
+            <h3 id={`h-${slug(g)}`} class="text-lg font-semibold text-gray-900 mb-1">
+              <a href={`#${slug(g)}`} class="hover:text-primary-700 hover:underline">{g.displayName}</a>
+            </h3>
+            <p class="text-sm text-gray-600 mb-2">
+              {g.offers.length} hosts · cheapest: <strong class="font-semibold text-gray-800">{g.offers[0].host}</strong> at {usd(g.offers[0].blended)}/M blended
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+              <table class="w-full text-sm">
+                <caption class="sr-only">{g.displayName} token prices by host, US dollars per million tokens, cheapest first</caption>
+                <thead>
+                  <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                    <th scope="col" class="px-4 py-2.5">Host</th>
+                    <th scope="col" class="px-4 py-2.5 text-right">Input $/M</th>
+                    <th scope="col" class="px-4 py-2.5 text-right">Output $/M</th>
+                    <th scope="col" class="px-4 py-2.5 text-right">Cached $/M</th>
+                    <th scope="col" class="px-4 py-2.5 text-right">Blended $/M</th>
+                    <th scope="col" class="px-4 py-2.5 text-right">Context</th>
+                    <th scope="col" class="px-4 py-2.5 text-right">vs cheapest</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  {g.offers.map((o) => {
+                    const cheapest = o.vsCheapestPct < 0.05;
+                    return (
+                      <tr class={cheapest ? 'bg-emerald-50/40' : ''}>
+                        <th scope="row" class="px-4 py-2.5 text-left font-normal whitespace-nowrap">
+                          <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(o.provider)}`}>{o.host}</span>
+                          <span class="block mt-0.5 text-xs text-gray-500 font-mono">{o.name}</span>
+                        </th>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-700">{usd(o.input)}</td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-700">{usd(o.output)}</td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-600">{usd(o.cached)}</td>
+                        <td class="px-4 py-2.5 text-right tabular-nums font-semibold text-gray-900">{usd(o.blended)}</td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-gray-600">{ctx(o.contextK)}</td>
+                        <td class={`px-4 py-2.5 text-right tabular-nums whitespace-nowrap ${cheapest ? 'font-semibold text-emerald-700' : 'text-gray-600'}`}>{vs(o.vsCheapestPct)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
+      </section>
+    ))}
+
+    <p id="model-filter-empty" class="hidden mb-10 text-gray-600">No model or host matches that filter.</p>
+
+    <section class="mb-8 max-w-3xl text-sm text-gray-600" aria-labelledby="h-method">
+      <h2 id="h-method" class="text-lg font-semibold text-gray-900 mb-2">How models are matched and priced</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>
+          Hosts name the same model differently ("Llama 3.3 70B", "Meta-Llama-3_3-70B-Instruct", "llama-3.3-70b-instruct").
+          Names are matched on model line, version, size and variant, so Llama 3.1 and 3.3, gpt-oss-20b and 120b, or
+          Gemini Flash and Flash-Lite stay separate. Snapshot dates and "instruct" or "preview" labels are ignored.
+        </li>
+        <li>
+          One price per host: the standard on-demand rate. Priority, provisioned-throughput, batch and long-context
+          rates are left out. Where a host has several standard rates (Azure Global vs Data Zone, or Bedrock's
+          per-region rows), the cheapest is shown. Bedrock rows priced under 60% of that model's typical rate are
+          treated as discounted tiers and skipped.
+        </li>
+        <li>Context is the window each host lists. "—" means the host doesn't publish it or the value isn't in our data.</li>
+        <li>Rate limits, regions, latency and data residency differ between hosts. Check them along with the price.</li>
+      </ul>
+    </section>
+
+    <section class="mb-10 max-w-3xl text-sm text-gray-600" aria-labelledby="h-fresh">
+      <h2 id="h-fresh" class="text-lg font-semibold text-gray-900 mb-2">Data freshness</h2>
+      <p class="mb-2">Prices are collected nightly from each host's public pricing API or page. Dates below show when each host's prices were last updated:</p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
+        {hostDates.map((h) => (
+          <li>
+            <span class="text-gray-800">{h.name}</span>: {h.date.text}
+            {h.date.stale && <span class="ml-1 text-xs font-semibold text-amber-700">(may be out of date)</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <a href="/?cat=ai-ml" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors">
+      Browse every AI model price →
+    </a>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('model-filter') as HTMLInputElement | null;
+  const status = document.getElementById('model-filter-status');
+  const empty = document.getElementById('model-filter-empty');
+  const models = [...document.querySelectorAll<HTMLElement>('[data-model]')];
+  const vendorSections = [...document.querySelectorAll<HTMLElement>('[data-vendor-section]')];
+  const tocVendors = [...document.querySelectorAll<HTMLElement>('[data-toc-vendor]')];
+  const tocLinks = [...document.querySelectorAll<HTMLElement>('[data-toc-model]')];
+
+  function applyFilter() {
+    const terms = (input?.value ?? '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const visible = new Set<string>();
+    for (const el of models) {
+      const hay = el.dataset.search ?? '';
+      const show = terms.every((t) => hay.includes(t));
+      el.hidden = !show;
+      if (show) visible.add(el.dataset.model ?? '');
+    }
+    for (const sec of vendorSections) sec.hidden = !sec.querySelector('[data-model]:not([hidden])');
+    for (const a of tocLinks) a.hidden = !visible.has(a.dataset.tocModel ?? '');
+    for (const row of tocVendors) row.hidden = !row.querySelector('[data-toc-model]:not([hidden])');
+    empty?.classList.toggle('hidden', visible.size > 0);
+    if (status) {
+      status.textContent = terms.length ? `Showing ${visible.size} of ${models.length} models.` : `Showing all ${models.length} models.`;
+    }
+  }
+
+  input?.addEventListener('input', applyFilter);
+  if (input?.value) applyFilter();
+</script>
