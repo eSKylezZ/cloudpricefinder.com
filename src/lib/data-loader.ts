@@ -74,6 +74,30 @@ export async function loadInstance(
   return _fetchJSON<V3InstanceFile>(`/data/instances/${provider}/${slug}.json`);
 }
 
+/** Shape of /data/listing.json (built by scripts/build-listing.mjs). */
+interface ListingFile {
+  schemaVersion: number;
+  providers: Record<string, { regions: string[]; instances: Array<Record<string, unknown> & { r?: number[] }> }>;
+}
+
+/**
+ * Load every compute instance for the main table from the compact listing
+ * (one ~0.4 MB compressed request instead of every family file). Region
+ * indices are expanded back to names. Throws if the listing is unavailable,
+ * so callers can fall back to loadFamilies().
+ */
+export async function loadListing(): Promise<V3FamilyFile> {
+  const listing = await _fetchJSON<ListingFile>('/data/listing.json');
+  if (listing.schemaVersion !== 1) throw new Error(`Unsupported listing schema ${listing.schemaVersion}`);
+  const out: Record<string, unknown>[] = [];
+  for (const { regions, instances } of Object.values(listing.providers)) {
+    for (const { r, ...rest } of instances) {
+      out.push({ ...rest, regions: (r ?? []).map((i) => regions[i]) });
+    }
+  }
+  return out as unknown as V3FamilyFile;
+}
+
 /**
  * Load multiple family files in parallel for a given provider.
  * Returns a flat array of all instances across all requested families.

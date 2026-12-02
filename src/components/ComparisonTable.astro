@@ -22,7 +22,6 @@
             <option value="100">100</option>
             <option value="200">200</option>
             <option value="500">500</option>
-            <option value="all">All</option>
           </select>
         </div>
         <!-- Column visibility toggle -->
@@ -775,6 +774,17 @@
     if (resultCount) resultCount.textContent = 'Loading...';
   });
 
+  // Lower-cased search text per instance, computed once (regions can be long).
+  const haystackCache = new WeakMap<V3Instance, string>();
+  function searchHaystack(inst: V3Instance): string {
+    let h = haystackCache.get(inst);
+    if (h === undefined) {
+      h = `${inst.instanceType} ${inst.provider} ${inst.family} ${inst.architecture} ${inst.operatingSystem ?? ''} ${(inst.regions ?? []).join(' ')}`.toLowerCase();
+      haystackCache.set(inst, h);
+    }
+    return h;
+  }
+
   // Latest compute filters from the panel. They can arrive before the data
   // (defaults, or ?providers=/?gpu=/?arch= deep links), so they're replayed
   // once the data is loaded instead of being overwritten by an unfiltered render.
@@ -955,11 +965,7 @@
     });
 
     baseFilteredInstances = searchTerm
-      ? panelFilteredInstances.filter((inst) => {
-          const haystack =
-            `${inst.instanceType} ${inst.provider} ${inst.family} ${inst.architecture} ${inst.operatingSystem ?? ''} ${(inst.regions ?? []).join(' ')}`.toLowerCase();
-          return haystack.includes(searchTerm);
-        })
+      ? panelFilteredInstances.filter((inst) => searchHaystack(inst).includes(searchTerm))
       : [...panelFilteredInstances];
 
     currentPage = 1;
@@ -1150,6 +1156,10 @@
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
+  // Matches the `sm` breakpoint that swaps the card list for the table.
+  const tableLayoutMQ = window.matchMedia('(min-width: 640px)');
+  tableLayoutMQ.addEventListener('change', () => { if (allInstances.length) renderPage(); });
+
   function renderPage() {
     const total = filteredInstances.length;
     const effectivePageSize = isFinite(pageSize) ? pageSize : total;
@@ -1187,17 +1197,17 @@
     if (prevPageBtn) prevPageBtn.disabled = currentPage === 1;
     if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
 
-    // Table rows (desktop)
-    const fragment = document.createDocumentFragment();
-    slice.forEach((inst, i) => fragment.appendChild(buildRow(inst, i + 1)));
+    // Build only the layout that's visible: table rows at >= 640px, cards
+    // below. Building both doubled the DOM on every render.
     tableBody.innerHTML = '';
-    tableBody.appendChild(fragment);
-
-    // Mobile cards
-    if (mobileCards) {
+    if (mobileCards) mobileCards.innerHTML = '';
+    if (tableLayoutMQ.matches) {
+      const fragment = document.createDocumentFragment();
+      slice.forEach((inst, i) => fragment.appendChild(buildRow(inst, i + 1)));
+      tableBody.appendChild(fragment);
+    } else if (mobileCards) {
       const cardFrag = document.createDocumentFragment();
       slice.forEach((inst, i) => cardFrag.appendChild(buildCard(inst, i % 2 === 0)));
-      mobileCards.innerHTML = '';
       mobileCards.appendChild(cardFrag);
     }
 
@@ -2165,9 +2175,15 @@
   const searchInput    = document.getElementById('search-input') as HTMLInputElement;
   const clearSearchBtn = document.getElementById('clear-search') as HTMLButtonElement;
 
+  let searchDebounce: ReturnType<typeof setTimeout> | undefined;
   searchInput?.addEventListener('input', () => {
+    clearSearchBtn?.classList.toggle('hidden', !searchInput.value);
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(runSearch, 150);
+  });
+
+  function runSearch() {
     searchTerm = searchInput.value.toLowerCase();
-    clearSearchBtn?.classList.toggle('hidden', !searchTerm);
     currentPage = 1;
 
     if (activeServiceCategory !== 'compute') {
@@ -2176,17 +2192,14 @@
     }
 
     baseFilteredInstances = searchTerm
-      ? panelFilteredInstances.filter((inst) => {
-          const haystack =
-            `${inst.instanceType} ${inst.provider} ${inst.family} ${inst.architecture} ${inst.operatingSystem ?? ''} ${(inst.regions ?? []).join(' ')}`.toLowerCase();
-          return haystack.includes(searchTerm);
-        })
+      ? panelFilteredInstances.filter((inst) => searchHaystack(inst).includes(searchTerm))
       : [...panelFilteredInstances];
 
     sortAndRender();
-  });
+  }
 
   clearSearchBtn?.addEventListener('click', () => {
+    clearTimeout(searchDebounce);
     searchInput.value  = '';
     searchTerm         = '';
     clearSearchBtn.classList.add('hidden');

@@ -8,6 +8,9 @@
 /data/index.json
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
+/data/listing.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
 /data/families/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 

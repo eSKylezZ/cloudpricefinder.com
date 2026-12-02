@@ -221,7 +221,7 @@ import ServiceCategoryBar from '../components/ServiceCategoryBar.astro';
   </div>
 
   <script>
-    import { loadIndex, loadFamilies } from '../lib/data-loader';
+    import { loadIndex, loadFamilies, loadListing } from '../lib/data-loader';
     import type { V3Index } from '../types';
 
     // -------------------------------------------------------------------------
@@ -295,21 +295,25 @@ import ServiceCategoryBar from '../components/ServiceCategoryBar.astro';
     })();
 
     async function loadDefaultData(index: V3Index) {
-      const allInstances: unknown[] = [];
-      const loadPromises = index.providers.map(async (provider) => {
-        const familyIds = provider.families.map((f) => f.id);
-        try {
-          const instances = await loadFamilies(provider.id, familyIds);
-          allInstances.push(...instances);
-        } catch (err) {
-          console.warn(`Failed to load families for ${provider.id}:`, err);
-        }
-      });
-
       // Show table loading indicator while fetching
       window.dispatchEvent(new CustomEvent('dataLoading', { detail: { loading: true } }));
 
-      await Promise.all(loadPromises);
+      // One compact file with every instance (built by scripts/build-listing.mjs).
+      // Falls back to fetching every family file if it's unavailable.
+      let allInstances: unknown[];
+      try {
+        allInstances = await loadListing();
+      } catch (err) {
+        console.warn('listing.json unavailable, loading family files instead:', err);
+        allInstances = [];
+        await Promise.all(index.providers.map(async (provider) => {
+          try {
+            allInstances.push(...await loadFamilies(provider.id, provider.families.map((f) => f.id)));
+          } catch (famErr) {
+            console.warn(`Failed to load families for ${provider.id}:`, famErr);
+          }
+        }));
+      }
 
       window.dispatchEvent(
         new CustomEvent('dataLoaded', {

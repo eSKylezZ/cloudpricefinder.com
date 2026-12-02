@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/copy-data.mjs",
+    "build": "astro build && node scripts/copy-data.mjs && node scripts/build-listing.mjs",
     "build-with-data": "npm run fetch-data && npm run build",
     "preview": "astro preview",
     "fetch-data": "python3 scripts/orchestrator.py",
