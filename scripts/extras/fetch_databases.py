@@ -529,7 +529,7 @@ def _gcp_paginate_skus(
     while True:
         params: Dict[str, Any] = {"pageSize": 5000}
         if api_key:
-            params["key"] = api_key
+            session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
         if page_token:
             params["pageToken"] = page_token
         data = _gcp_get_json(session, url, params=params)
@@ -660,7 +660,7 @@ def fetch_gcp_databases(
     sql_service_id: Optional[str] = None
     svc_params: Dict[str, Any] = {"pageSize": 100}
     if api_key:
-        svc_params["key"] = api_key
+        session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     while sql_service_id is None:
         services_data = _gcp_get_json(session, f"{_GCP_BILLING_BASE}/services", params=svc_params)
         for svc in services_data.get("services", []):

@@ -636,7 +636,7 @@ def _paginate_skus(
     while True:
         params: Dict[str, Any] = {"pageSize": 5000}
         if api_key:
-            params["key"] = api_key
+            session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
         if page_token:
             params["pageToken"] = page_token
 
@@ -1402,7 +1402,7 @@ def fetch_gcp_data(
     logger.info("Resolving Compute Engine service ID from Billing API...")
     services_params: Dict[str, Any] = {"pageSize": 500}
     if api_key:
-        services_params["key"] = api_key
+        session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     services_data = _get_json(
         session,
         f"{BILLING_BASE}/services",

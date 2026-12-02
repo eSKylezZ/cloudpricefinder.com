@@ -50,9 +50,13 @@ def get_json(
             if attempt == max_retries:
                 raise
             wait = backoff * (2 ** (attempt - 1))
+            # Error type + HTTP status only: exception text can embed the full
+            # request URL, and URLs never reach the logs unredacted.
+            status = getattr(getattr(exc, "response", None), "status_code", None)
             logging.getLogger(__name__).warning(
-                f"Attempt {attempt}/{max_retries} failed for {redact(url)}: {redact(exc)}. "
-                f"Retrying in {wait:.1f}s..."
+                "Attempt %d/%d failed for %s: %s%s. Retrying in %.1fs...",
+                attempt, max_retries, redact(url).split("?", 1)[0], type(exc).__name__,
+                f" (HTTP {status})" if status else "", wait,
             )
             time.sleep(wait)
     raise RuntimeError(f"Failed to fetch {url} after {max_retries} attempts")

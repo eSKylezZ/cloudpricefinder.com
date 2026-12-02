@@ -380,7 +380,7 @@ def _gcp_paginate_skus(
     while True:
         params: Dict[str, Any] = {"pageSize": 5000}
         if api_key:
-            params["key"] = api_key
+            session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
         if page_token:
             params["pageToken"] = page_token
         data = _gcp_get_json(session, url, params=params)
@@ -492,7 +492,7 @@ def fetch_gcp_object_storage(
     logger.info("Resolving Cloud Storage service ID…")
     svc_params: Dict[str, Any] = {"pageSize": 500}
     if api_key:
-        svc_params["key"] = api_key
+        session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     services = _gcp_get_json(session, f"{_GCP_BILLING_BASE}/services", params=svc_params)
     service_id: Optional[str] = None
     for svc in services.get("services", []):

@@ -294,8 +294,9 @@ def free_gb_of(tiers: List[Dict[str, Any]]) -> float:
 
 
 def html_text(page: str) -> str:
-    page = re.sub(r"<script.*?</script>", " ", page, flags=re.S | re.I)
-    page = re.sub(r"<style.*?</style>", " ", page, flags=re.S | re.I)
+    # Closing tags may carry whitespace/attributes ("</script >"), so match up to ">".
+    page = re.sub(r"<script\b.*?</script\b[^>]*>", " ", page, flags=re.S | re.I)
+    page = re.sub(r"<style\b.*?</style\b[^>]*>", " ", page, flags=re.S | re.I)
     page = re.sub(r"<[^>]+>", " ", page)
     return html_lib.unescape(re.sub(r"\s+", " ", page))
 
@@ -608,8 +609,9 @@ def _gcp_paginate(session: requests.Session, service_id: str, api_key: str) -> L
     url = f"{GCP_BILLING}/services/{service_id}/skus"
     skus: List[Dict] = []
     token = None
+    session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     for _ in range(100):
-        params = {"key": api_key, "pageSize": 5000, "currencyCode": "USD"}
+        params = {"pageSize": 5000, "currencyCode": "USD"}
         if token:
             params["pageToken"] = token
         try:

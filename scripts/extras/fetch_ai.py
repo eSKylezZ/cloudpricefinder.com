@@ -615,7 +615,7 @@ def _gcp_paginate_skus(session: requests.Session, service_id: str, api_key: Opti
     while True:
         params: Dict[str, Any] = {"pageSize": 5000, "currencyCode": "USD"}
         if api_key:
-            params["key"] = api_key
+            session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
         if page_token:
             params["pageToken"] = page_token
         data = get_json(session, url, params=params)
@@ -986,7 +986,7 @@ def fetch_gcp_vertex() -> List[Dict[str, Any]]:
         # third-party listings like "... and Vertex AI" with no model SKUs.
         params: Dict[str, Any] = {"pageSize": 5000}
         if api_key:
-            params["key"] = api_key
+            session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
         services_data = get_json(session, f"{GCP_BILLING_BASE}/services", params=params)
     except Exception as exc:
         print(
