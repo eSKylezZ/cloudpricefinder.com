@@ -186,6 +186,12 @@
       "countryCode": "DK",
       "name": "Copenhagen"
     },
+    "country-al": {
+      "continent": "Europe",
+      "country": "Albania",
+      "countryCode": "AL",
+      "name": "Albania (country)"
+    },
     "country-ar": {
       "continent": "South America",
       "country": "Argentina",
@@ -300,6 +306,12 @@
       "countryCode": "GR",
       "name": "Greece (country)"
     },
+    "country-hr": {
+      "continent": "Europe",
+      "country": "Croatia",
+      "countryCode": "HR",
+      "name": "Croatia (country)"
+    },
     "country-hu": {
       "continent": "Europe",
       "country": "Hungary",
@@ -336,6 +348,12 @@
       "countryCode": "IQ",
       "name": "Iraq (country)"
     },
+    "country-is": {
+      "continent": "Europe",
+      "country": "Iceland",
+      "countryCode": "IS",
+      "name": "Iceland (country)"
+    },
     "country-it": {
       "continent": "Europe",
       "country": "Italy",
@@ -365,6 +383,12 @@
       "country": "Latvia",
       "countryCode": "LV",
       "name": "Latvia (country)"
+    },
+    "country-mx": {
+      "continent": "North America",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "name": "Mexico (country)"
     },
     "country-my": {
       "continent": "Asia",
@@ -996,6 +1020,12 @@
       "countryCode": "CA",
       "name": "British Columbia (province, CA)"
     },
+    "state-ca-ns": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Nova Scotia (province, CA)"
+    },
     "state-ca-on": {
       "continent": "North America",
       "country": "Canada",
@@ -1038,6 +1068,12 @@
       "countryCode": "CN",
       "name": "Yunnan (province, CN)"
     },
+    "state-ru-ros": {
+      "continent": "Europe",
+      "country": "Russia",
+      "countryCode": "RU",
+      "name": "Rostov Oblast (region, RU)"
+    },
     "state-us-ar": {
       "continent": "North America",
       "country": "United States",
@@ -1056,6 +1092,12 @@
       "countryCode": "US",
       "name": "Colorado (state, US)"
     },
+    "state-us-ct": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Connecticut (state, US)"
+    },
     "state-us-de": {
       "continent": "North America",
       "country": "United States",
@@ -1073,6 +1115,12 @@
       "country": "United States",
       "countryCode": "US",
       "name": "Georgia (state, US)"
+    },
+    "state-us-id": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Idaho (state, US)"
     },
     "state-us-il": {
       "continent": "North America",
@@ -1110,6 +1158,12 @@
       "countryCode": "US",
       "name": "Maryland (state, US)"
     },
+    "state-us-me": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Maine (state, US)"
+    },
     "state-us-mi": {
       "continent": "North America",
       "country": "United States",
@@ -1133,6 +1187,12 @@
       "country": "United States",
       "countryCode": "US",
       "name": "Mississippi (state, US)"
+    },
+    "state-us-mt": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "Montana (state, US)"
     },
     "state-us-nc": {
       "continent": "North America",
@@ -1653,6 +1713,11 @@
       "us-southeast": "atlanta",
       "us-west": "silicon-valley"
     },
+    "noderings": {
+      "amsterdam": "amsterdam",
+      "ashburn": "virginia-us",
+      "phoenix": "arizona-us"
+    },
     "oci": {
       "af-johannesburg-1": "johannesburg",
       "ap-chuncheon-1": "chuncheon",
@@ -1727,6 +1792,7 @@
     "vast": {
       ", CN": "country-cn",
       ", US": "country-us",
+      "Albania, AL": "country-al",
       "Alberta, CA": "state-ca-ab",
       "Argentina, AR": "country-ar",
       "Arizona, US": "arizona-us",
@@ -1742,6 +1808,8 @@
       "Chile, CL": "country-cl",
       "China, CN": "country-cn",
       "Colorado, US": "state-us-co",
+      "Connecticut, US": "state-us-ct",
+      "Croatia, HR": "country-hr",
       "Czechia, CZ": "country-cz",
       "Delaware, US": "state-us-de",
       "Denmark, DK": "country-dk",
@@ -1757,6 +1825,8 @@
       "Henan, CN": "state-cn-ha",
       "Hong Kong, HK": "hong-kong",
       "Hungary, HU": "country-hu",
+      "Iceland, IS": "country-is",
+      "Idaho, US": "state-us-id",
       "Illinois, US": "state-us-il",
       "India, IN": "country-in",
       "Indiana, US": "state-us-in",
@@ -1774,13 +1844,16 @@
       "Lithuania, LT": "country-lt",
       "Louisiana, US": "state-us-la",
       "Luxembourg, LU": "luxembourg",
+      "Maine, US": "state-us-me",
       "Malaysia, MY": "country-my",
       "Maryland, US": "state-us-md",
       "Massachusetts, US": "state-us-ma",
+      "Mexico, MX": "country-mx",
       "Michigan, US": "state-us-mi",
       "Minnesota, US": "state-us-mn",
       "Mississippi, US": "state-us-ms",
       "Missouri, US": "state-us-mo",
+      "Montana, US": "state-us-mt",
       "Moscow, RU": "moscow",
       "Nebraska, US": "state-us-ne",
       "Nevada, US": "state-us-nv",
@@ -1790,6 +1863,7 @@
       "New Zealand, NZ": "country-nz",
       "North Carolina, US": "state-us-nc",
       "Norway, NO": "country-no",
+      "Nova Scotia, CA": "state-ca-ns",
       "Ohio, US": "ohio-us",
       "Oklahoma, US": "state-us-ok",
       "Ontario, CA": "state-ca-on",
@@ -1799,6 +1873,7 @@
       "Portugal, PT": "country-pt",
       "Quebec, CA": "state-ca-qc",
       "Romania, RO": "country-ro",
+      "Rostovskaya oblast', RU": "state-ru-ros",
       "Singapore, SG": "singapore",
       "Slovakia, SK": "country-sk",
       "Slovenia, SI": "country-si",

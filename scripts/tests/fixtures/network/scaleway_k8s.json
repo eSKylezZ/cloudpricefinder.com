@@ -1,0 +1,295 @@
+[
+ {
+  "sku": "/k8s/control-plane/kapsule-dedicated-16/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kapsule Dedicated-16",
+  "variant": "Kapsule Dedicated-16 - fr-par",
+  "description": "Kapsule Dedicated-16 - fr-par (0.35€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 350000000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kapsule_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.00247792,
+   "m3_water_usage": 2.4945396e-07
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/control-plane/kapsule-dedicated-4/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kapsule Dedicated-4",
+  "variant": "Kapsule Dedicated-4 - fr-par",
+  "description": "Kapsule Dedicated-4 - fr-par (0.11€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 110000000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kapsule_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.0013088455,
+   "m3_water_usage": 1.672663e-07
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/control-plane/kapsule-dedicated-8/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kapsule Dedicated-8",
+  "variant": "Kapsule Dedicated-8 - fr-par",
+  "description": "Kapsule Dedicated-8 - fr-par (0.18€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 180000000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kapsule_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.0016728216,
+   "m3_water_usage": 1.717177e-07
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/control-plane/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kapsule Mutualized",
+  "variant": "Kubernetes Kapsule Mutualized - fr-par",
+  "description": "Kubernetes Kapsule Mutualized - fr-par (0€)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 0
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kapsule_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.00011152144,
+   "m3_water_usage": 1.1447848e-08
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/control-plane/multicloud-dedicated-16/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kosmos Dedicated-16",
+  "variant": "Kubernetes Kosmos Dedicated-16 - fr-par",
+  "description": "Kubernetes Kosmos Dedicated-16 - fr-par (0.4944€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 494400000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kosmos_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.00247792,
+   "m3_water_usage": 2.4945396e-07
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/control-plane/multicloud-dedicated-4/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kosmos Dedicated-4",
+  "variant": "Kubernetes Kosmos Dedicated-4 - fr-par",
+  "description": "Kubernetes Kosmos Dedicated-4 - fr-par (0.2544€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 254400000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kosmos_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.0013088455,
+   "m3_water_usage": 1.672663e-07
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/control-plane/multicloud-dedicated-8/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kosmos Dedicated-8",
+  "variant": "Kubernetes Kosmos Dedicated-8 - fr-par",
+  "description": "Kubernetes Kosmos Dedicated-8 - fr-par (0.3244€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 324400000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kosmos_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.0016728216,
+   "m3_water_usage": 1.717177e-07
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/multicloud/control-plane/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kosmos Mutualized",
+  "variant": "Kubernetes Kosmos Mutualized - fr-par",
+  "description": "Kubernetes Kosmos Mutualized - fr-par (0.1444€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 144400000
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kosmos_control_plane": {}
+   }
+  },
+  "environmental_impact_estimation": {
+   "kg_co2_equivalent": 0.00011152144,
+   "m3_water_usage": 1.1447848e-08
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/k8s/multicloud/node/external/fr-par",
+  "service_category": "Containers",
+  "product_category": "Kubernetes",
+  "product": "Kosmos node external",
+  "variant": "Kubernetes Kosmos node external - fr-par",
+  "description": "Kubernetes Kosmos node external - fr-par (0€)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 0
+   }
+  },
+  "properties": {
+   "kubernetes": {
+    "kosmos_node": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ }
+]

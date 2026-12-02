@@ -110,6 +110,10 @@ PROVIDER_CONFIG = {
         'enabled': True,
         'description': 'Akamai (Linode)'
     },
+    'noderings': {
+        'enabled': True,
+        'description': 'NodeRings marketplace (public VPS price index CSV)'
+    },
     'scaleway': {
         'enabled': True,  # v3.1 — disabled for v1 launch
         'description': 'Scaleway'
@@ -138,6 +142,14 @@ MODULE_FETCHERS: Dict[str, Tuple[str, str]] = {
     'verda': ('fetch_verda', 'fetch_verda_data'),
     'cherry': ('fetch_cherry', 'fetch_cherry_data'),
     'linode': ('fetch_linode', 'fetch_linode_data'),
+    'noderings': ('fetch_noderings', 'fetch_noderings_data'),  # marketplace (public CSV index)
+}
+
+# Side fetchers that enrich a provider's records instead of producing their
+# own: run whenever that provider is fetched, never fatal (aggregate.py keeps
+# the previously published data when one fails). provider -> (module, func).
+SIDE_FETCHERS: Dict[str, Tuple[str, str]] = {
+    'aws': ('fetch_aws_spot', 'fetch_aws_spot'),  # Spot prices -> aws.spot.raw.json
 }
 
 
@@ -398,6 +410,20 @@ class CloudDataOrchestrator:
         
         return normalized
     
+    def _run_side_fetchers(self) -> None:
+        """Run SIDE_FETCHERS for enabled providers. Failures are logged only."""
+        import importlib
+        for provider, (module_name, func_name) in SIDE_FETCHERS.items():
+            if not PROVIDER_CONFIG.get(provider, {}).get('enabled'):
+                continue
+            try:
+                logger.info(f"Running {module_name} for {provider}...")
+                getattr(importlib.import_module(module_name), func_name)()
+            except Exception as e:
+                # Non-fatal: aggregate.py reuses the last published data.
+                logger.warning(f"⚠️ {module_name} failed (keeping previous data): {e}")
+                self.errors[f"{provider}:{module_name}"] = str(e)
+
     def _fetch_provider_data(self, provider: str) -> tuple[str, List[Dict[str, Any]], Optional[str]]:
         """Fetch data for a single provider with error handling."""
         try:
@@ -561,6 +587,7 @@ class CloudDataOrchestrator:
             # Fetch all provider data
             print(f"\n📡 Fetching data from {len(self.providers)} providers...")
             await self.fetch_all_providers()
+            self._run_side_fetchers()
             
             # Combine all data
             all_data = []

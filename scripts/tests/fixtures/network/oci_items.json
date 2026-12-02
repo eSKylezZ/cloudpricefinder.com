@@ -1,0 +1,155 @@
+[
+ {
+  "partNumber": "B88325",
+  "displayName": "OCI - FastConnect 1 Gbps",
+  "metricName": "Port Hour",
+  "serviceCategory": "Networking - FastConnect",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.2125
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partNumber": "B88327",
+  "displayName": "Outbound Data Transfer - Originating in North America, Europe, and UK",
+  "metricName": "Gigabyte Outbound Data Transfer Per Month",
+  "serviceCategory": "Networking - Virtual Cloud Networks",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0,
+      "rangeMin": 0,
+      "rangeMax": 10240
+     },
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.0085,
+      "rangeMin": 10240,
+      "rangeMax": 999999999999999
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partNumber": "B93030",
+  "displayName": "Load Balancer Base",
+  "description": "Enter number of Flexible Load Balancer instances. Each month, the first Flexible Load Balancer instance is free. NOTE: OCI Flexible Network Load Balancer is offered at no cost.",
+  "metricName": "Load Balancer",
+  "serviceCategory": "Flexible Load Balancer",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0,
+      "rangeMin": 0,
+      "rangeMax": 744
+     },
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.0113,
+      "rangeMin": 744,
+      "rangeMax": 999999999
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partNumber": "B93031",
+  "displayName": "Load Balancer Bandwidth",
+  "description": "Enter estimated cumulative bandwidth for all Load Balancer instances.\nEach month, the first 10 Mbps per hour is free.",
+  "metricName": "Mbps Per Hour",
+  "serviceCategory": "Flexible Load Balancer",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0,
+      "rangeMin": 0,
+      "rangeMax": 7440
+     },
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.0001,
+      "rangeMin": 7440,
+      "rangeMax": 999999999
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partNumber": "B93455",
+  "displayName": "Outbound Data Transfer - Originating in APAC, Japan, and South America",
+  "metricName": "Gigabyte Outbound Data Transfer Per Month",
+  "serviceCategory": "Networking - Virtual Cloud Networks",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0,
+      "rangeMin": 0,
+      "rangeMax": 10240
+     },
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.025,
+      "rangeMin": 10240,
+      "rangeMax": 999999999999999
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partNumber": "B96109",
+  "displayName": "OCI Kubernetes Engine - Virtual Node",
+  "metricName": "Virtual Node Per Hour",
+  "serviceCategory": "Cloud Infrastructure Kubernetes Engine (OKE)",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.015
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partNumber": "B96545",
+  "displayName": "OCI Kubernetes Engine - Enhanced Cluster",
+  "metricName": "Cluster Per Hour",
+  "serviceCategory": "Cloud Infrastructure Kubernetes Engine (OKE)",
+  "currencyCodeLocalizations": [
+   {
+    "currencyCode": "USD",
+    "prices": [
+     {
+      "model": "PAY_AS_YOU_GO",
+      "value": 0.1
+     }
+    ]
+   }
+  ]
+ }
+]

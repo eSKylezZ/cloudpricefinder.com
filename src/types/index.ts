@@ -69,6 +69,12 @@ export interface V3ProviderEntry {
    * listed region, a list = only those regions. Absent = same price everywhere.
    */
   regionPrices?: true | string[];
+  /** Records with a headline spot price (absent = provider has no spot data). */
+  spotCount?: number;
+  /** When the spot prices were captured (ISO timestamp). */
+  spotAsOf?: string;
+  /** Spot price files under /data/regions-spot/{id}/: true = every listed region, else that list. */
+  spotRegionPrices?: true | string[];
 }
 
 /** Shape of /data/locations.json */
@@ -123,6 +129,8 @@ export interface V3Instance {
   tenancy?: 'shared' | 'dedicated' | 'host';
   osPricing?: Record<string, number>;
   minimumBillingHours?: number;
+  /** Spot (interruptible) $/hr in the headline price's region; absent = no spot price. */
+  spotPriceUSD_hourly?: number;
 }
 
 /** Shape of /data/families/{provider}/{family}.json — an array of instances */
@@ -131,4 +139,6 @@ export type V3FamilyFile = V3Instance[];
 /** Shape of /data/instances/{provider}/{id}.json — single instance + per-region pricing */
 export interface V3InstanceFile extends V3Instance {
   regionPricing?: Record<string, { priceUSD_hourly: number; priceUSD_monthly: number }>;
+  /** Spot $/hr per region (AWS, Azure). */
+  spotRegionPricing?: Record<string, number>;
 }

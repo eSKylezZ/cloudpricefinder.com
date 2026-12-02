@@ -23,7 +23,12 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
   - `fetch_vast.py` — Vast.ai marketplace API; GPU-only; consumer and professional GPU cards
   - `fetch_vultr.py` — Vultr Plans API; on-demand; cloud compute, high-frequency, optimized, GPU tiers
 - `scripts/extras/` — product fetchers (storage, object storage, databases, AI) run by `scripts/extras/orchestrator.py` (`npm run fetch-extras`, and nightly in CI); `fetch_ai_vendors.py` parses the official Markdown pricing pages of Anthropic, OpenAI, Google Gemini API, xAI and DeepSeek (no vendor has a pricing API); AI vendors live in `AI_VENDORS` in `src/lib/providers.ts` (no compute landing pages)
-- More providers are standalone `scripts/fetch_<id>.py` modules registered in `MODULE_FETCHERS` (orchestrator): keyless APIs — `fetch_linode.py`, `fetch_cherry.py` (EUR), `fetch_verda.py`, `fetch_ibm.py` (IBM Global Catalog); public pricing pages (robots.txt/terms checked, strict validation) — `fetch_hetzner_cloud.py`, `fetch_kamatera.py`, `fetch_contabo.py` (24-month rate as a commitment). Policy: no API keys or secrets in CI — don't add providers that need one (DigitalOcean/UpCloud were dropped for that; their terms forbid scraping). Registry providers without data get no pages/links (`ACTIVE_PROVIDERS` in `src/lib/seo-instances.ts`).
+- More providers are standalone `scripts/fetch_<id>.py` modules registered in `MODULE_FETCHERS` (orchestrator): keyless APIs — `fetch_linode.py`, `fetch_cherry.py` (EUR), `fetch_verda.py`, `fetch_ibm.py` (IBM Global Catalog), `fetch_hetzner_cloud.py` (Hetzner public Price API + page specs: cloud, dedicated AX/EX/SX/Dell/GEX GPU, Server Auction; native USD, prices exclude the optional primary IPv4), `fetch_noderings.py` (NodeRings marketplace plans from its public VPS price index CSV); public pricing pages (robots.txt/terms checked, strict validation) — `fetch_kamatera.py`, `fetch_contabo.py` (24-month rate as a commitment). Policy: no API keys or secrets in CI — don't add providers that need one (DigitalOcean/UpCloud were dropped for that; their terms forbid scraping). Registry providers without data get no pages/links (`ACTIVE_PROVIDERS` in `src/lib/seo-instances.ts`).
+- Products of providers whose whole catalog is one source live in `scripts/extras/<id>_products.py` (`fetch_storage/fetch_object_storage/fetch_databases/fetch_ai`), dispatched via `scripts/extras/provider_products.py`: linode, ovh, scaleway, oci (AI + object), verda (AI), hetzner (AI, volumes, object). Register new ones in the extras orchestrator `CATEGORY_CONFIG` and `aggregate.PRODUCT_SOURCES`.
+- Azure VM specs come from `scripts/data/azure_vm_specs.json`, generated from Microsoft's public size docs by `scripts/azure_specs_from_docs.py` — re-run by hand ~monthly and review the diff (not nightly).
+- Spot: `scripts/fetch_aws_spot.py` (AWS public spot feed, a non-fatal `SIDE_FETCHERS` step), Azure spot rows in `fetch_azure.py`, Vast `min_bid`; aggregate adds `spotPriceUSD_hourly` and `data/regions-spot/`.
+- `scripts/fetch_network.py` writes `data/network.json` (egress tiers + free allowances, Kubernetes control plane, load balancer, IPv4 per provider); per-provider failures keep the previous entry (stale).
+- Google Cloud needs a restricted Cloud Billing API key: it's only used locally (`GCP_API_KEY` in `.env`); CI has no key, so GCP keeps its last published data until refreshed locally.
 - `scripts/orchestrator.py` — runs fetchers in parallel; `PROVIDER_CONFIG` controls which are enabled
 - `scripts/aggregate.py` — consumes the newer of `data/providers/{p}.json` / `{p}.raw.json`, produces three-tier output; providers with no fresh data reuse their published `data/instances/{p}` (never dropped); records are sorted with a stable key so output is deterministic; `build_equivalents` stores a representative `instanceType` per family match
 - `scripts/check_data.py` — data-quality gate: fails if a provider vanished or shrank > 30% vs the previous index; flags providers whose fetch failed this run (or older than 45 days) as stale
@@ -34,11 +39,14 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
 
 ```
 data/
-├── index.json              # < 100 KB — provider list, family list, instance counts
+├── index.json              # < 128 KB (~15 KB gzipped) — provider list, family list, instance counts
 ├── families/{provider}/    # < 320 KB each — all instances in a family
 ├── instances/{provider}/   # < 20 KB each — single instance detail
 ├── regions/{provider}/{region}.json  # on-demand $/hr per "type|os|tenancy", only for providers that price by region
+├── regions-spot/{provider}/{region}.json  # spot $/hr, same keys (AWS, Azure)
 ├── locations.json          # metro areas → each provider's regions there (from scripts/data/region_locations.json)
+├── network.json            # egress / Kubernetes / load balancer / IPv4 fees per provider
+├── products/{provider}/    # storage, object storage, databases, AI models
 └── equivalents.json        # cross-provider family matches; each entry has instanceType (representative slug)
 ```
 
@@ -69,7 +77,7 @@ When a provider adds regions, add them to `scripts/data/region_locations.json`
 ### CI/CD
 
 - `.github/workflows/build.yml` — PR type-check + lint + Vitest + pytest + build (runs on all non-main branches and PRs targeting main)
-- `.github/workflows/data-refresh.yml` — nightly (04:00 UTC) + manual: fetch → aggregate → `check_data.py` → tests + build → PR from `automation/pricing-data`, squash-merged automatically when all checks pass. Needs `GCP_API_KEY` secret and "Allow GitHub Actions to create and approve pull requests"
+- `.github/workflows/data-refresh.yml` — nightly (04:00 UTC) + manual: fetch → aggregate → `check_data.py` → tests + build → PR from `automation/pricing-data`, squash-merged automatically when all checks pass. Uses no secrets; needs "Allow GitHub Actions to create and approve pull requests"
 - Node version comes from `.node-version` (used by CI and Cloudflare Pages)
 
 ## Development Commands
@@ -104,6 +112,6 @@ Key types:
 
 ## Out of scope
 
-Spot pricing, storage/database/networking pricing, Hetzner/DigitalOcean and other secondary providers,
-AWS China/GovCloud, historical price tracking.
+Providers that need API keys in CI (DigitalOcean, UpCloud, Vultr object storage), Alibaba/Tencent/Huawei
+(no public price lists), historical price tracking.
 See `PROJECT_TODO.md` for the full roadmap and backlog.

@@ -34,6 +34,8 @@ import { fileURLToPath } from 'url';
 const FIELDS = [
   'provider', 'instanceType', 'family', 'architecture', 'vCPU', 'memoryGiB', 'gpu',
   'operatingSystem', 'tenancy', 'priceUSD_hourly', 'priceUSD_monthly',
+  // Only on records with a spot price (AWS, Azure); absent otherwise.
+  'spotPriceUSD_hourly',
 ];
 
 function bestPerTerm(commitments) {

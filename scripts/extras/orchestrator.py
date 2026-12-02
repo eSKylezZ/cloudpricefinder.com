@@ -81,6 +81,7 @@ CATEGORY_CONFIG: dict = {
             "linode": {"enabled": True, "description": "Akamai (Linode) Block Storage"},
             "ovh":    {"enabled": True, "description": "OVHcloud Block Storage"},
             "scaleway": {"enabled": True, "description": "Scaleway Block Storage"},
+            "hetzner": {"enabled": True, "description": "Hetzner Cloud Volumes"},
         },
     },
     "object_storage": {
@@ -95,6 +96,7 @@ CATEGORY_CONFIG: dict = {
             "ovh":    {"enabled": True, "description": "OVHcloud Object Storage"},
             "scaleway": {"enabled": True, "description": "Scaleway Object Storage"},
             "oci":   {"enabled": True,  "description": "OCI Object Storage"},
+            "hetzner": {"enabled": True, "description": "Hetzner Object Storage"},
         },
     },
     "databases": {
@@ -122,6 +124,7 @@ CATEGORY_CONFIG: dict = {
             "scaleway": {"enabled": True, "description": "Scaleway Generative APIs"},
             "oci":   {"enabled": True,  "description": "OCI Generative AI"},
             "verda": {"enabled": True,  "description": "Verda Inference"},
+            "hetzner": {"enabled": True, "description": "Hetzner Inference API"},
         },
     },
     "ai_vendors": {

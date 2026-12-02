@@ -185,6 +185,11 @@
             class="border-gray-300 text-primary-600 focus:ring-primary-500" />
           <span class="ml-2 text-sm text-gray-700">3-Year Commitment</span>
         </label>
+        <label class="flex items-center cursor-pointer">
+          <input type="radio" name="commitmentTerm" value="spot" aria-describedby="spot-term-hint"
+            class="border-gray-300 text-primary-600 focus:ring-primary-500" />
+          <span class="ml-2 text-sm text-gray-700">Spot <span id="spot-term-hint" class="text-xs text-gray-500">(interruptible)</span></span>
+        </label>
       </div>
     </div>
 
@@ -633,7 +638,7 @@
 
     const term = params.get('term');
     if (term) {
-      const radio = document.querySelector<HTMLInputElement>(`input[name="commitmentTerm"][value="${term}"]`);
+      const radio = document.querySelector<HTMLInputElement>(`input[name="commitmentTerm"][value="${CSS.escape(term)}"]`);
       if (radio) radio.checked = true;
     }
 
@@ -1073,7 +1078,7 @@
     const commitmentTerm = (
       document.querySelector<HTMLInputElement>('input[name="commitmentTerm"]:checked')?.value ??
       'on-demand'
-    ) as 'on-demand' | '1yr' | '3yr';
+    ) as 'on-demand' | '1yr' | '3yr' | 'spot';
 
     const architecture =
       document.querySelector<HTMLInputElement>('input[name="architecture"]:checked')?.value ?? 'any';

@@ -151,8 +151,12 @@ def _build_instance(offer: Dict[str, Any], timestamp: str) -> Dict[str, Any]:
     instance_type = f"{gpu_name.replace(' ', '_')}x{num_gpus}"
     family = _derive_family(gpu_name)
     monthly = round(dph * HOURS_PER_MONTH, 4)
+    # Interruptible ("bid") price: the minimum bid for this offer. Shown as
+    # the spot price; only kept when it's a real discount on the on-demand rate.
+    min_bid = offer.get("min_bid")
+    spot = round(float(min_bid), 6) if isinstance(min_bid, (int, float)) and 0 < float(min_bid) < dph else None
 
-    return {
+    record = {
         "provider": "vast",
         "type": "cloud-server",
         "instanceType": instance_type,
@@ -198,6 +202,9 @@ def _build_instance(offer: Dict[str, Any], timestamp: str) -> Dict[str, Any]:
             "note": _MARKETPLACE_NOTE,
         },
     }
+    if spot is not None:
+        record["spotPriceUSD_hourly"] = spot
+    return record
 
 
 # ---------------------------------------------------------------------------

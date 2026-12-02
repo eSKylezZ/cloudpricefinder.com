@@ -1,0 +1,333 @@
+{
+ "offerCode": "AWSELB",
+ "products": {
+  "CRFKQRKTWWE5C7SJ": {
+   "sku": "CRFKQRKTWWE5C7SJ",
+   "productFamily": "LoadBalancer-Envoy",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "ELB for Envoy load balancer hourly usage",
+    "usagetype": "LoadBalancerUsage",
+    "operation": "LoadBalancing:Envoy",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "EDHJ7C7GACPZJCP9": {
+   "sku": "EDHJ7C7GACPZJCP9",
+   "productFamily": "Load Balancer-Envoy",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "ELB for Envoy load balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "operation": "LoadBalancing:Envoy",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "YKBGGP5EBGDU9T5W": {
+   "sku": "YKBGGP5EBGDU9T5W",
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "LoadBalancer hourly usage by Network Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "operation": "LoadBalancing:Network",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "XZ2DR556MD28P9WJ": {
+   "sku": "XZ2DR556MD28P9WJ",
+   "productFamily": "Load Balancer-Network",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "Used Network Load Balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "operation": "LoadBalancing:Network",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "P2XGEJ8N3KU52WA8": {
+   "sku": "P2XGEJ8N3KU52WA8",
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "Used Application Load Balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "operation": "LoadBalancing:Application",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "EBFBY6XVZMVA2MJP": {
+   "sku": "EBFBY6XVZMVA2MJP",
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "Used Gateway Load Balancer capacity units-hr",
+    "usagetype": "LCUUsage",
+    "operation": "LoadBalancing:Gateway",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "6XT9C7FFNQ3T39YK": {
+   "sku": "6XT9C7FFNQ3T39YK",
+   "productFamily": "Load Balancer",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "LoadBalancer hourly usage by Classic Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "operation": "LoadBalancing",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "4XCKHVEY2F7FVHE3": {
+   "sku": "4XCKHVEY2F7FVHE3",
+   "productFamily": "Load Balancer-Gateway",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "LoadBalancer hourly usage by Gateway Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "operation": "LoadBalancing:Gateway",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  },
+  "37CUWUT8GSNQEPUV": {
+   "sku": "37CUWUT8GSNQEPUV",
+   "productFamily": "Load Balancer-Application",
+   "attributes": {
+    "servicecode": "AWSELB",
+    "location": "US East (N. Virginia)",
+    "locationType": "AWS Region",
+    "group": "ELB:Balancing",
+    "groupDescription": "LoadBalancer hourly usage by Application Load Balancer",
+    "usagetype": "LoadBalancerUsage",
+    "operation": "LoadBalancing:Application",
+    "regionCode": "us-east-1",
+    "servicename": "Elastic Load Balancing"
+   }
+  }
+ },
+ "terms": {
+  "OnDemand": {
+   "CRFKQRKTWWE5C7SJ": {
+    "CRFKQRKTWWE5C7SJ.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "CRFKQRKTWWE5C7SJ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "CRFKQRKTWWE5C7SJ.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "CRFKQRKTWWE5C7SJ.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.0275 per Hrs for LoadBalancing:Envoy:LoadBalancing:Envoy ",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "Hrs",
+       "pricePerUnit": {
+        "USD": "0.0275000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "EDHJ7C7GACPZJCP9": {
+    "EDHJ7C7GACPZJCP9.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "EDHJ7C7GACPZJCP9",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "EDHJ7C7GACPZJCP9.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "EDHJ7C7GACPZJCP9.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.01 per used envoy load balancer capacity unit-hour",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "LCU-Hrs",
+       "pricePerUnit": {
+        "USD": "0.0100000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "YKBGGP5EBGDU9T5W": {
+    "YKBGGP5EBGDU9T5W.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "YKBGGP5EBGDU9T5W",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "YKBGGP5EBGDU9T5W.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "YKBGGP5EBGDU9T5W.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.0225 per Network LoadBalancer-hour (or partial hour)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "Hrs",
+       "pricePerUnit": {
+        "USD": "0.0225000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "XZ2DR556MD28P9WJ": {
+    "XZ2DR556MD28P9WJ.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "XZ2DR556MD28P9WJ",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "XZ2DR556MD28P9WJ.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "XZ2DR556MD28P9WJ.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.006 per used Network load balancer capacity unit-hour (or partial hour)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "LCU-Hrs",
+       "pricePerUnit": {
+        "USD": "0.0060000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "P2XGEJ8N3KU52WA8": {
+    "P2XGEJ8N3KU52WA8.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "P2XGEJ8N3KU52WA8",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "P2XGEJ8N3KU52WA8.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "P2XGEJ8N3KU52WA8.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "LCU-Hrs",
+       "pricePerUnit": {
+        "USD": "0.0080000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "EBFBY6XVZMVA2MJP": {
+    "EBFBY6XVZMVA2MJP.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "EBFBY6XVZMVA2MJP",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "EBFBY6XVZMVA2MJP.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "EBFBY6XVZMVA2MJP.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.0040 per used Gateway load balancer capacity unit-hour (or partial hour) in US East (N. Virginia)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "LCU-Hrs",
+       "pricePerUnit": {
+        "USD": "0.0040000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "6XT9C7FFNQ3T39YK": {
+    "6XT9C7FFNQ3T39YK.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "6XT9C7FFNQ3T39YK",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "6XT9C7FFNQ3T39YK.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "6XT9C7FFNQ3T39YK.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.025 per LoadBalancer-hour (or partial hour)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "Hrs",
+       "pricePerUnit": {
+        "USD": "0.0250000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "4XCKHVEY2F7FVHE3": {
+    "4XCKHVEY2F7FVHE3.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "4XCKHVEY2F7FVHE3",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "4XCKHVEY2F7FVHE3.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "4XCKHVEY2F7FVHE3.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.0125 per Gateway LoadBalancer-hour (or partial hour) US East (N. Virginia)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "Hrs",
+       "pricePerUnit": {
+        "USD": "0.0125000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   },
+   "37CUWUT8GSNQEPUV": {
+    "37CUWUT8GSNQEPUV.JRTCKXETXF": {
+     "offerTermCode": "JRTCKXETXF",
+     "sku": "37CUWUT8GSNQEPUV",
+     "effectiveDate": "2026-11-01T00:00:00Z",
+     "priceDimensions": {
+      "37CUWUT8GSNQEPUV.JRTCKXETXF.6YS6EN2CT7": {
+       "rateCode": "37CUWUT8GSNQEPUV.JRTCKXETXF.6YS6EN2CT7",
+       "description": "$0.0225 per Application LoadBalancer-hour (or partial hour)",
+       "beginRange": "0",
+       "endRange": "Inf",
+       "unit": "Hrs",
+       "pricePerUnit": {
+        "USD": "0.0225000000"
+       },
+       "appliesTo": []
+      }
+     },
+     "termAttributes": {}
+    }
+   }
+  }
+ }
+}

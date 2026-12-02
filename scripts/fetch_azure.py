@@ -345,6 +345,34 @@ def _page_items(price_type_filter: str) -> List[Dict[str, Any]]:
     return items
 
 
+def attach_spot(
+    agg: Dict[str, Any],
+    spot_prices: Dict[Tuple[str, str, str], float],
+    os_label: str,
+    sku_name: str,
+    canonical_region: str,
+    regions: Any,
+) -> None:
+    """Attach Spot prices to a collapsed per-SKU record.
+
+    spotPriceUSD_hourly is the Spot price in the same (canonical) region as the
+    headline on-demand price, so the saving shown is like-for-like; it is left
+    out when that region sells no Spot capacity for the SKU. spotRegionPricing
+    holds Spot $/hr for every region that also has an on-demand price.
+    """
+    per_region = {
+        r: spot_prices[(os_label, sku_name, r)]
+        for r in regions
+        if (os_label, sku_name, r) in spot_prices
+    }
+    if not per_region:
+        return
+    agg['spotRegionPricing'] = per_region
+    headline = per_region.get(canonical_region)
+    if headline:
+        agg['spotPriceUSD_hourly'] = round(headline, 8)
+
+
 def fetch_azure_data() -> List[Dict[str, Any]]:
     """
     Fetch Azure VM pricing (Consumption + Reservation) from the public
@@ -375,6 +403,9 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
     # consumption_groups: key -> instance dict (will grow commitments[])
     consumption_groups: Dict[Tuple[str, str], Dict[str, Any]] = {}
     windows_groups: Dict[Tuple[str, str], Dict[str, Any]] = {}
+
+    # (os, armSkuName, armRegionName) -> cheapest Spot $/hr
+    spot_prices: Dict[Tuple[str, str, str], float] = {}
 
     skipped_windows_sql = 0
     skipped_devtest = 0
@@ -409,9 +440,18 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
         target_groups = windows_groups if is_windows else consumption_groups
         os_label = 'Windows' if is_windows else 'Linux'
 
-        # Skip Spot and Low Priority pricing — those are not standard on-demand.
+        # Spot rows are kept aside and attached to the matching on-demand
+        # record (spotPriceUSD_hourly); Low Priority (Batch) is skipped.
         sku_display: str = item.get('skuName', '') or ''
-        if 'Spot' in sku_display or 'Low Priority' in sku_display:
+        if 'Low Priority' in sku_display:
+            continue
+        if 'Spot' in sku_display:
+            spot_hourly = float(item.get('unitPrice', 0) or 0)
+            if sku_name and region and spot_hourly > 0                     and not is_dedicated_host_service(service_name, meter_name):
+                spot_key = (os_label, sku_name, region)
+                prev = spot_prices.get(spot_key)
+                if prev is None or spot_hourly < prev:
+                    spot_prices[spot_key] = spot_hourly
             continue
 
         # Skip dedicated host (scope: compute VMs only)
@@ -668,6 +708,9 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
                 'savingsVsOnDemandPct': round(savings, 2),
             })
         agg['commitments'] = normalised_commitments
+        attach_spot(agg, spot_prices, 'Linux', sku_name,
+                    CANONICAL_REGION if CANONICAL_REGION in region_data else next(iter(region_data)),
+                    region_data)
 
         per_sku[sku_name] = agg
 
@@ -733,10 +776,15 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
                 'savingsVsOnDemandPct': round(savings, 2),
             })
         agg['commitments'] = normalised_commitments
+        attach_spot(agg, spot_prices, 'Windows', sku_name,
+                    CANONICAL_REGION if CANONICAL_REGION in region_data else next(iter(region_data)),
+                    region_data)
 
         windows_per_sku[sku_name] = agg
 
     instances = list(per_sku.values()) + list(windows_per_sku.values())
+    print(f"Spot prices: {len(spot_prices)} SKU/region rows; "
+          f"{sum(1 for i in instances if i.get('spotPriceUSD_hourly'))} records with a headline Spot price", flush=True)
     print(f"Final unique SKU count (global): {len(per_sku)} Linux + {len(windows_per_sku)} Windows = {len(instances)} total", flush=True)
 
     # ------------------------------------------------------------------

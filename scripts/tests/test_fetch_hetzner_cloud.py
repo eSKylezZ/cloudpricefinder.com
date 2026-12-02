@@ -1,209 +1,348 @@
 """Tests for scripts/fetch_hetzner_cloud.py (no network).
 
-API fixtures follow the response schema examples in the official Hetzner Cloud
-OpenAPI spec: https://docs.hetzner.cloud/cloud.spec.json
-(GET /server_types and GET /locations, as rendered at https://docs.hetzner.cloud/reference/cloud).
-HTML fixtures are trimmed copies of https://www.hetzner.com/cloud/<plan>/ (2026-12-02).
+Fixtures (scripts/tests/fixtures/hetzner/, all fetched 2026-12-02):
+  cost-optimized.html / regular-performance.html / general-purpose.html
+      trimmed plan rows of https://www.hetzner.com/cloud/<plan>/
+  matrix-ax.html / matrix-sx.html / matrix-gpu.html
+      trimmed https://www.hetzner.com/dedicated-rootserver/matrix-<x>/
+  api/<productId>.json
+      unmodified https://website-price-api.hetzner.com/api/v1/products/<productId>
+  live_data_sb.json
+      5 servers from https://www.hetzner.com/_resources/app/data/app/live_data_sb.json
 """
 
 import copy
+import json
 import sys
 from pathlib import Path
 
 import pytest
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import scripts.fetch_hetzner_cloud as hz  # noqa: E402
 
 FIXTURES = Path(__file__).parent / "fixtures" / "hetzner"
-RATE = 1.10  # fake EUR->USD
+TS = "2026-12-02T00:00:00+00:00"
 
-# --- API fixtures (shapes from the documented examples) ---------------------
-
-LOCATIONS_RESPONSE = {
-    "locations": [
-        {"id": 1, "name": "fsn1", "description": "Falkenstein DC Park 1", "country": "DE",
-         "city": "Falkenstein", "latitude": 50.47612, "longitude": 12.370071, "network_zone": "eu-central"},
-        {"id": 3, "name": "hel1", "description": "Helsinki DC Park 1", "country": "FI",
-         "city": "Helsinki", "latitude": 60.169855, "longitude": 24.938379, "network_zone": "eu-central"},
-    ],
-    "meta": {"pagination": {"page": 1, "per_page": 50, "previous_page": None, "next_page": None,
-                            "last_page": 1, "total_entries": 2}},
+PAGE_FIXTURES = {
+    hz.CLOUD_PAGES["cost-optimized"]: "cost-optimized.html",
+    hz.CLOUD_PAGES["regular-performance"]: "regular-performance.html",
+    hz.CLOUD_PAGES["general-purpose"]: "general-purpose.html",
+    hz.DEDICATED_PAGES["ax"]: "matrix-ax.html",
+    hz.DEDICATED_PAGES["sx"]: "matrix-sx.html",
+    hz.GPU_PAGE: "matrix-gpu.html",
 }
 
 
-def _server_type(i, name, cores, memory, disk, cpu_type="shared", arch="x86", prices=None, deprecation=None):
-    return {
-        "id": i, "name": name, "description": name.upper(), "cores": cores, "memory": memory, "disk": disk,
-        "prices": prices or [
-            {"location": "fsn1", "price_hourly": {"net": "0.0100", "gross": "0.0119"},
-             "price_monthly": {"net": "6.4900", "gross": "7.7231"}, "included_traffic": 21990232555520,
-             "price_per_tb_traffic": {"net": "1.0000", "gross": "1.1900"}},
-            {"location": "hel1", "price_hourly": {"net": "0.0080", "gross": "0.0095"},
-             "price_monthly": {"net": "4.9900", "gross": "5.9381"}, "included_traffic": 21990232555520,
-             "price_per_tb_traffic": {"net": "1.0000", "gross": "1.1900"}},
-        ],
-        "storage_type": "local", "cpu_type": cpu_type, "category": "Shared vCPU", "architecture": arch,
-        "deprecation": deprecation,
-        "locations": [{"id": 1, "name": "fsn1", "deprecation": None, "recommended": True, "available": True},
-                      {"id": 3, "name": "hel1", "deprecation": None, "recommended": False, "available": True}],
-    }
+def _html(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
 
 
-PAGE1 = {
-    "server_types": [
-        _server_type(1, "cpx22", 2, 4, 80),
-        _server_type(2, "cax11", 2, 4, 40, arch="arm"),
-        # Documented deprecation object -> skipped
-        _server_type(3, "cx22", 2, 4, 40, deprecation={"unavailable_after": "2023-09-01T00:00:00Z",
-                                                        "announced": "2023-06-01T00:00:00Z"}),
-    ],
-    "meta": {"pagination": {"page": 1, "per_page": 50, "previous_page": None, "next_page": 2,
-                            "last_page": 2, "total_entries": 4}},
-}
-PAGE2 = {
-    "server_types": [_server_type(4, "ccx13", 2, 8, 80, cpu_type="dedicated")],
-    "meta": {"pagination": {"page": 2, "per_page": 50, "previous_page": 1, "next_page": None,
-                            "last_page": 2, "total_entries": 4}},
-}
+def _product(pid):
+    path = FIXTURES / "api" / f"{pid}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _auction():
+    return json.loads((FIXTURES / "live_data_sb.json").read_text(encoding="utf-8"))
+
+
+class FakeApi(hz.PriceApi):
+    def __init__(self):
+        super().__init__(session=None)
+
+    def product(self, product_id):
+        return _product(product_id)
 
 
 @pytest.fixture(autouse=True)
-def fake_rate(monkeypatch):
-    monkeypatch.setattr(hz, "convert_currency", lambda amount, cur: amount * RATE)
+def no_rate(monkeypatch):
+    # Every fixture product carries a native USD price; any conversion is a bug.
+    def boom(*a, **k):
+        raise AssertionError("EUR->USD conversion must not be needed")
+
+    monkeypatch.setattr(hz, "convert_currency", boom)
+    monkeypatch.setattr(hz, "REQUEST_PAUSE", 0)
 
 
 @pytest.fixture
-def fake_api(monkeypatch):
+def fake_net(monkeypatch):
+    """Serve pages and API responses from fixtures; record every URL requested."""
     calls = []
 
-    def fake_get_json(session, url, params=None, **kw):
-        calls.append((url, dict(params or {}), session.headers.get("Authorization")))
-        if url.endswith("/locations"):
-            return LOCATIONS_RESPONSE
-        if url.endswith("/server_types"):
-            return copy.deepcopy(PAGE1 if params["page"] == 1 else PAGE2)
-        raise AssertionError(url)
+    def fake_get_text(session, url, **kw):
+        calls.append(url)
+        return _html(PAGE_FIXTURES[url])
 
+    def fake_get_json(session, url, params=None, **kw):
+        calls.append(url)
+        assert "Authorization" not in session.headers  # keyless
+        if url == hz.AUCTION_URL:
+            return _auction()
+        pid = url.rsplit("/", 1)[-1]
+        data = _product(pid)
+        if data is None:
+            resp = requests.Response()
+            resp.status_code = 404
+            raise requests.HTTPError("404 Not Found", response=resp)
+        return data
+
+    monkeypatch.setattr(hz, "_get_text", fake_get_text)
     monkeypatch.setattr(hz, "get_json", fake_get_json)
-    monkeypatch.setattr(hz, "MIN_PLANS_API", 1)
-    monkeypatch.setenv("HCLOUD_TOKEN", "test-token")
+    monkeypatch.setattr(hz, "DEDICATED_PAGES", {k: hz.DEDICATED_PAGES[k] for k in ("ax", "sx")})
+    monkeypatch.setattr(hz, "MIN_CLOUD_PLANS", 1)
+    monkeypatch.setattr(hz, "MIN_DEDICATED", 1)
+    monkeypatch.setattr(hz, "MIN_AUCTION", 1)
     return calls
 
 
-def test_api_path_paginates_and_skips_deprecated(fake_api):
-    recs = hz.fetch_hetzner_cloud_data()
-    names = sorted(r["instanceType"] for r in recs)
-    assert names == ["cax11", "ccx13", "cpx22"]  # cx22 deprecated, ccx13 from page 2
-    st_pages = [p["page"] for u, p, _ in fake_api if u.endswith("/server_types")]
-    assert st_pages == [1, 2]
-    assert all(auth == "Bearer test-token" for _, _, auth in fake_api)
-    assert all(p["per_page"] == 50 for _, p, _ in fake_api)
+# --- Price API helpers -------------------------------------------------------
+
+def test_product_prices_native_usd_per_datacenter():
+    p = hz.product_prices(_product("CLOUD_140"))
+    assert sorted(p) == ["ash", "fsn1", "hel1", "hil", "nbg1", "sin"]
+    assert p["hel1"]["hourly"] == 0.0096 and p["hel1"]["monthly"] == 5.99
+    assert p["hel1"]["hourlyEUR"] == 0.008 and p["hel1"]["monthlyEUR"] == 4.99
+    assert p["sin"]["monthly"] == 8.99 and p["fsn1"]["monthly"] == 7.49
+    assert all(v["usdNative"] for v in p.values())
+    setup = hz.product_prices(_product("ROBOT_1719"))["fsn1"]
+    assert setup["setup"] == 59.0 and setup["setupEUR"] == 49.0
 
 
-def test_api_net_prices_converted_and_per_location(fake_api):
-    recs = {r["instanceType"]: r for r in hz.fetch_hetzner_cloud_data()}
-    cpx = recs["cpx22"]
-    # Headline = cheapest location (hel1), net EUR converted to USD
-    assert cpx["priceUSD_hourly"] == pytest.approx(0.008 * RATE)
-    assert cpx["priceUSD_monthly"] == pytest.approx(4.99 * RATE, abs=0.01)
+def test_product_prices_eur_fallback_and_inactive():
+    prod = copy.deepcopy(_product("CLOUD_132"))
+    del prod["locations"][0]["prices"]["hourly"]["USD"]
+    prod["locations"][1]["active"] = False
+    p = hz.product_prices(prod, rate=1.2)
+    assert p["hel1"]["hourly"] == pytest.approx(0.0088 * 1.2) and p["hel1"]["usdNative"] is False
+    assert "fsn1" not in p  # inactive datacenter dropped
+
+
+# --- Cloud servers: HTML specs joined with API prices --------------------------
+
+def _cloud_records():
+    rows = []
+    for key in hz.CLOUD_PAGES:
+        rows.extend(hz.parse_cloud_page(_html(PAGE_FIXTURES[hz.CLOUD_PAGES[key]]), key))
+    return {r["instanceType"]: r for r in hz.build_cloud_records(rows, FakeApi(), TS)}
+
+
+def test_cloud_page_rows_carry_product_keys_and_locations():
+    rows = {r["name"]: r for r in hz.parse_cloud_page(_html("regular-performance.html"), "regular-performance")}
+    assert rows["cpx02"]["productId"] == "CLOUD_140" and rows["cpx02"]["addonIds"] == ["CLOUD_21"]
+    assert rows["cpx02"]["locations"] == ["fsn1", "hel1", "nbg1", "sin"]
+    assert rows["cpx11"]["locations"] == ["ash", "hil"]
+    co = {r["name"]: r for r in hz.parse_cloud_page(_html("cost-optimized.html"), "cost-optimized")}
+    assert co["cx23"]["notAvailable"] is True and co["cax11"]["arm"] is True
+
+
+def test_cloud_join_per_datacenter_usd():
+    recs = _cloud_records()
+    assert set(recs) == {"cx23", "cax11", "cpx02", "cpx11", "ccx13"}
+    cpx = recs["cpx02"]
+    # API quotes ASH/HIL too, but the page sells CPX02 only in FSN1/NBG1/HEL1/SIN
+    assert cpx["regions"] == ["fsn1", "hel1", "nbg1", "sin"]
+    assert cpx["regionPricing"] == {"fsn1": 0.012, "hel1": 0.0096, "nbg1": 0.012, "sin": 0.0144}
+    assert (cpx["priceUSD_hourly"], cpx["priceUSD_monthly"]) == (0.0096, 5.99)  # headline = cheapest (HEL1)
     assert cpx["originalPrice"] == {"hourly": 0.008, "monthly": 4.99, "currency": "EUR"}
-    assert cpx["regionPricing"] == {"fsn1": pytest.approx(0.011), "hel1": pytest.approx(0.0088)}
-    assert cpx["regions"] == ["fsn1", "hel1"]
     assert cpx["locationDetails"][0] == {"code": "fsn1", "city": "Falkenstein", "country": "Germany",
                                          "countryCode": "DE", "region": "eu-central"}
-    assert cpx["dataSource"] == "api" and cpx["family"] == "cpx-shared" and cpx["tenancy"] == "shared"
-    assert recs["cax11"]["architecture"] == "arm64"
-    assert recs["ccx13"]["family"] == "ccx-dedicated" and recs["ccx13"]["tenancy"] == "dedicated"
+    # Server price only; the €0.50 / $0.60 primary IPv4 is stated, not included
+    assert cpx["raw"]["priceIncludesIPv4"] is False and cpx["raw"]["ipv4MonthlyUSD"] == 0.6
+    assert "excl. primary IPv4 (+$0.60/mo)" in cpx["description"]
+    assert cpx["dataSource"] == "price-api" and cpx["source"] == hz.CLOUD_PAGES["regular-performance"]
+    assert (cpx["vCPU"], cpx["memoryGiB"], cpx["diskSizeGB"]) == (1, 1.0, 20.0)
+    assert recs["cpx11"]["regions"] == ["ash", "hil"] and recs["cpx11"]["priceUSD_monthly"] == 20.49
 
 
-def test_api_too_few_plans_raises(fake_api, monkeypatch):
-    monkeypatch.setattr(hz, "MIN_PLANS_API", 10)
-    with pytest.raises(RuntimeError, match="too few"):
-        hz.fetch_hetzner_cloud_data()
-
-
-def test_api_http_error_raises_without_token(monkeypatch):
-    import requests
-
-    def boom(session, url, params=None, **kw):
-        raise requests.HTTPError("401 Client Error: Unauthorized for url: " + url)
-
-    monkeypatch.setattr(hz, "get_json", boom)
-    monkeypatch.setenv("HCLOUD_TOKEN", "secret-value")
-    with pytest.raises(RuntimeError) as ei:
-        hz.fetch_hetzner_cloud_data()
-    assert "secret-value" not in str(ei.value)
-
-
-# --- Pricing-page path ------------------------------------------------------
-
-def _page_rows():
-    rows = []
-    for key in hz.PRICING_PAGES:
-        rows.extend(hz.parse_pricing_page((FIXTURES / f"{key}.html").read_text(encoding="utf-8"), key))
-    return rows
-
-
-def test_no_token_uses_pricing_pages(monkeypatch):
-    monkeypatch.delenv("HCLOUD_TOKEN", raising=False)
-    monkeypatch.setattr(hz, "MIN_PLANS_PAGE", 1)
-
-    class Resp:
-        def __init__(self, text):
-            self.text = text
-
-        def raise_for_status(self):
-            pass
-
-    fetched = []
-
-    def fake_get(self, url, timeout=None):
-        fetched.append(url)
-        key = next(k for k, u in hz.PRICING_PAGES.items() if u == url)
-        return Resp((FIXTURES / f"{key}.html").read_text(encoding="utf-8"))
-
-    monkeypatch.setattr(hz.requests.Session, "get", fake_get)
-    recs = hz.fetch_hetzner_cloud_data()
-    assert fetched == list(hz.PRICING_PAGES.values())
-    assert {r["instanceType"] for r in recs} == {"cx23", "cax11", "cpx02", "cpx11", "ccx13"}
-    assert all(r["dataSource"] == "pricing-page" for r in recs)
-
-
-def test_page_parsing_values(monkeypatch):
-    monkeypatch.setattr(hz, "MIN_PLANS_PAGE", 1)
-    recs = {r["instanceType"]: r for r in hz.build_page_records(_page_rows(), "2026-12-02T00:00:00+00:00")}
+def test_cloud_record_shape_and_flags():
+    recs = _cloud_records()
     cx = recs["cx23"]
-    assert (cx["vCPU"], cx["memoryGiB"], cx["diskSizeGB"]) == (2, 4.0, 40.0)
-    assert cx["originalPrice"] == {"hourly": 0.0096, "monthly": 5.99, "currency": "EUR"}
-    assert cx["priceUSD_hourly"] == pytest.approx(0.0096 * RATE)
-    assert cx["source"] == "https://www.hetzner.com/cloud/cost-optimized/"
-    assert recs["cax11"]["architecture"] == "arm64"
-    # Per-location: CPX02 is EUR 5.49 in HEL1 (headline) and EUR 6.49 in FSN1/NBG1, 7.99 in SIN
-    cpx = recs["cpx02"]
-    assert cpx["regions"] == ["fsn1", "hel1", "nbg1", "sin"]
-    assert cpx["regionPricing"]["hel1"] == pytest.approx(0.0088 * RATE)
-    assert cpx["regionPricing"]["fsn1"] == pytest.approx(round(6.49 * 0.0088 / 5.49, 4) * RATE)
-    assert recs["cpx11"]["regions"] == ["ash", "hil"]
-    assert recs["ccx13"]["tenancy"] == "dedicated" and recs["ccx13"]["family"] == "ccx-dedicated"
-    assert cx["lastUpdated"] == cpx["lastUpdated"] == "2026-12-02T00:00:00+00:00"
+    assert cx["regions"] == ["hel1", "nbg1"]  # API also prices FSN1; page lists NBG1,HEL1
+    assert cx["raw"]["notAvailable"] is True and "not available" in cx["description"]
+    assert cx["family"] == "cx-shared" and cx["tenancy"] == "shared" and cx["architecture"] == "x86_64"
+    assert recs["cax11"]["architecture"] == "arm64" and recs["cax11"]["family"] == "cax-shared"
+    ccx = recs["ccx13"]
+    assert ccx["family"] == "ccx-dedicated" and ccx["tenancy"] == "dedicated"
+    assert ccx["regions"] == ["ash", "hel1", "hil", "nbg1", "sin"]
+    assert set(cx) >= {"provider", "type", "instanceType", "family", "architecture", "vCPU", "memoryGiB",
+                       "diskSizeGB", "priceUSD_hourly", "priceUSD_monthly", "originalPrice", "regions",
+                       "regionPricing", "locationDetails", "commitments", "source", "description",
+                       "lastUpdated", "operatingSystem", "tenancy"}
 
 
-def test_page_below_floor_raises():
-    with pytest.raises(RuntimeError, match="too few"):
-        hz.build_page_records(_page_rows())  # 5 fixture plans < MIN_PLANS_PAGE
-
-
-def test_page_layout_changed_raises():
+def test_cloud_layout_changed_raises():
     with pytest.raises(RuntimeError, match="layout changed"):
-        hz.parse_pricing_page("<html><body><table><tr><td>CX23</td></tr></table></body></html>", "cost-optimized")
+        hz.parse_cloud_page("<html><body><table><tr><td>CX23</td></tr></table></body></html>", "cost-optimized")
 
 
-def test_page_implausible_price_raises(monkeypatch):
-    monkeypatch.setattr(hz, "MIN_PLANS_PAGE", 1)
-    rows = _page_rows()
-    rows[0]["from_hourly"] = 5.0  # monthly/hourly ratio now absurd
+def test_cloud_implausible_price_raises():
+    class Bad(FakeApi):
+        def product(self, pid):
+            p = copy.deepcopy(_product(pid))
+            if p and pid == "CLOUD_140":
+                for loc in p["locations"]:
+                    loc["prices"]["hourly"]["USD"] = "5.0"
+            return p
+
+    rows = hz.parse_cloud_page(_html("regular-performance.html"), "regular-performance")
     with pytest.raises(RuntimeError, match="implausible"):
-        hz.build_page_records(rows)
+        hz.build_cloud_records(rows, Bad(), TS)
 
+
+# --- Dedicated servers -------------------------------------------------------
+
+@pytest.mark.parametrize("text,expected", [
+    ("Octa-Core Phoenix 1 (Zen4) Simultaneous Multithreading Virtualization (AMD-V)", (8, 16)),
+    ("48-Core Genoa (Zen4) Simultaneous Multithreading Virtualization (AMD-V)", (48, 96)),
+    ("8-Performance-Cores + 12-Efficient-Cores Arrow Lake Virtualization (Intel-VT)", (20, 20)),
+    ("6-Performance-Cores + 8-Efficient-Cores Raptor Lake Hyper-Threading", (14, 20)),
+    ("32-Cores Granite Rapids Hyper-Threading Technology Virtualization (Intel-VT)", (32, 64)),
+    ("no cores here", (None, None)),
+])
+def test_parse_cores_threads(text, expected):
+    assert hz.parse_cores_threads(text) == expected
+
+
+def test_parse_storage_gb():
+    assert hz.parse_storage_gb("2x 512 GB NVMe") == 1024
+    assert hz.parse_storage_gb("2x 1.92 TB up to 2x 7.68 TB Gen4 NVMe DC-Edition") == 3840
+    assert hz.parse_storage_gb("up to 4x 3.84 TB") is None
+
+
+def test_matrix_page_specs():
+    rows = {r["name"]: r for r in hz.parse_matrix_page(_html("matrix-ax.html"), "ax")}
+    assert list(rows) == ["ax42", "ax102", "ax162"]
+    ax = rows["ax42"]
+    assert ax["productId"] == "ROBOT_1719" and ax["addonIds"] == ["ROBOT_1266"]
+    assert (ax["cores"], ax["threads"], ax["memory_gb"], ax["disk_gb"]) == (8, 16, 64.0, 1024.0)
+    assert ax["cpu"] == "AMD Ryzen 7 PRO 8700GE" and ax["locations"] == ["hel1", "fsn1"]
+    assert rows["ax162"]["threads"] == 96
+    sx = {r["name"]: r for r in hz.parse_matrix_page(_html("matrix-sx.html"), "sx")}
+    # HDD + NVMe rows summed; RAM row uses colspan across two servers
+    assert sx["sx65"]["disk_gb"] == 4 * 22000 + 2 * 1000
+    assert sx["sx65"]["storage"] == "4x 22 TB SATA + 2x 1 TB NVMe"
+    assert sx["sx135"]["memory_gb"] == 128.0 and sx["sx295"]["memory_gb"] == 256.0
+
+
+def test_gpu_page_specs():
+    rows = {r["name"]: r for r in hz.parse_gpu_page(_html("matrix-gpu.html"))}
+    assert list(rows) == ["gex45", "gex63", "gex131", "gex430"]
+    g = rows["gex45"]
+    assert (g["cores"], g["threads"], g["memory_gb"], g["disk_gb"]) == (14, 20, 64.0, 1024.0)
+    assert g["gpu"] == {"count": 1, "type": "NVIDIA RTX PRO 4000 Blackwell SFF Edition", "memoryGiB": 24.0}
+    assert g["locations"] == ["hel1"]
+    assert rows["gex430"]["gpu"] == {"count": 4, "type": "NVIDIA RTX PRO 6000 Blackwell Max-Q", "memoryGiB": 384.0}
+    assert rows["gex131"]["memory_gb"] == 256.0 and rows["gex131"]["disk_gb"] is None  # 'up to' only
+    assert rows["gex131"]["locations"] == ["hel1", "fsn1"]
+
+
+def test_dedicated_records():
+    rows = hz.parse_matrix_page(_html("matrix-ax.html"), "ax") + hz.parse_gpu_page(_html("matrix-gpu.html"))
+    sources = {"ax": hz.DEDICATED_PAGES["ax"], "gex": hz.GPU_PAGE}
+    recs = {r["instanceType"]: r for r in hz.build_dedicated_records(rows, FakeApi(), TS, sources)}
+    ax = recs["ax42"]
+    assert ax["type"] == "dedicated-server" and ax["family"] == "ax" and ax["tenancy"] == "dedicated"
+    assert ax["vCPU"] == 16 and ax["memoryGiB"] == 64.0 and ax["diskSizeGB"] == 1024.0
+    assert ax["regions"] == ["fsn1", "hel1"]  # page flags; API also quotes NBG1
+    assert (ax["priceUSD_monthly"], ax["priceUSD_hourly"]) == (117.1, 0.1877)
+    assert ax["originalPrice"] == {"hourly": 0.1559, "monthly": 97.3, "currency": "EUR"}
+    assert ax["raw"]["setupFeeUSD"] == 59.0 and ax["raw"]["setupFeeEUR"] == 49.0
+    assert ax["raw"]["ipv4MonthlyUSD"] == 1.9 and ax["raw"]["priceIncludesIPv4"] is False
+    assert "gpu" not in ax
+    gex = recs["gex45"]
+    assert gex["family"] == "gex" and gex["regions"] == ["hel1"] and gex["vCPU"] == 20
+    assert gex["gpu"] == {"count": 1, "type": "NVIDIA RTX PRO 4000 Blackwell SFF Edition", "memoryGiB": 24.0}
+    assert gex["priceUSD_monthly"] == 247.1 and gex["raw"]["setupFeeUSD"] == 249.0
+    assert recs["gex430"]["gpu"]["memoryGiB"] == 384.0 and recs["gex430"]["vCPU"] == 48
+    assert "diskSizeGB" not in recs["gex131"]
+
+
+def test_matrix_layout_changed_raises():
+    with pytest.raises(RuntimeError, match="layout changed"):
+        hz.parse_matrix_page("<html><body><p>AX42</p></body></html>", "ax")
+    with pytest.raises(RuntimeError, match="layout changed"):
+        hz.parse_gpu_page("<html><body></body></html>")
+
+
+# --- Server Auction ------------------------------------------------------------
+
+def test_auction_records():
+    recs = {r["instanceType"]: r for r in hz.build_auction_records(_auction(), TS)}
+    assert len(recs) == 5
+    a = recs["auction-3122508"]
+    assert a["type"] == "dedicated-server" and a["family"] == "server-auction"
+    assert (a["vCPU"], a["memoryGiB"], a["diskSizeGB"]) == (8, 32.0, 1000.0)  # i7-6700 = 4C/8T
+    assert (a["priceUSD_monthly"], a["priceUSD_hourly"]) == (94.0, 0.1506)
+    assert a["originalPrice"] == {"hourly": 0.1346, "monthly": 84.0, "currency": "EUR"}
+    assert a["regions"] == ["fsn1"] and a["regionPricing"] == {"fsn1": 0.1506}
+    assert a["raw"]["datacenter"] == "FSN1-DC1" and a["raw"]["ipv4MonthlyUSD"] == 1.9
+    assert "#3122508" in a["description"] and "2x 500 GB SSD" in a["description"]
+    gpu = recs["auction-3122527"]
+    assert gpu["gpu"] == {"count": 1, "type": "GeForce GTX 1080", "memoryGiB": 8.0}
+    assert gpu["regions"] == ["hel1"]
+
+
+def test_auction_unknown_cpu_skipped():
+    data = _auction()
+    data["server"][0]["Hardware"]["CPU"]["Name"] = "Intel Xeon Mystery 9999"
+    data["server"][1]["Details"]["Datacenter"]["Name"] = "XYZ1-DC1"
+    recs = hz.build_auction_records(data, TS)
+    assert len(recs) == 3
+
+
+def test_auction_bad_json_raises():
+    with pytest.raises(RuntimeError, match="no 'server' list"):
+        hz.build_auction_records({"foo": []}, TS)
+
+
+# --- Entry point ---------------------------------------------------------------
+
+def test_full_fetch_is_keyless_and_combines(fake_net, monkeypatch):
+    monkeypatch.setenv("HCLOUD_TOKEN", "should-be-ignored")
+    recs = hz.fetch_hetzner_cloud_data()
+    kinds = {}
+    for r in recs:
+        kinds.setdefault((r["type"], r["family"]), 0)
+        kinds[(r["type"], r["family"])] += 1
+    assert kinds[("dedicated-server", "server-auction")] == 5
+    assert kinds[("dedicated-server", "gex")] == 4
+    assert kinds[("dedicated-server", "ax")] == 3 and kinds[("dedicated-server", "sx")] == 3
+    assert sum(v for (t, _), v in kinds.items() if t == "cloud-server") == 5
+    assert not any("api.hetzner.cloud" in u for u in fake_net)
+    # The IPv4 add-on is fetched once per add-on id, not once per plan
+    assert fake_net.count(f"{hz.PRICE_API}/products/CLOUD_21") == 1
+    assert fake_net.count(f"{hz.PRICE_API}/products/ROBOT_1266") == 1
+
+
+def test_auction_failure_keeps_other_records(fake_net, monkeypatch):
+    real = hz.get_json
+
+    def flaky(session, url, params=None, **kw):
+        if url == hz.AUCTION_URL:
+            raise requests.ConnectionError("down")
+        return real(session, url, params, **kw)
+
+    monkeypatch.setattr(hz, "get_json", flaky)
+    recs = hz.fetch_hetzner_cloud_data()
+    assert recs and not any(r["family"] == "server-auction" for r in recs)
+
+
+def test_cloud_floor_raises(fake_net, monkeypatch):
+    monkeypatch.setattr(hz, "MIN_CLOUD_PLANS", 50)
+    with pytest.raises(RuntimeError, match="too few"):
+        hz.fetch_hetzner_cloud_data()
+
+
+def test_missing_product_skips_plan(fake_net, monkeypatch):
+    real = hz._get_text
+
+    def renamed(session, url, **kw):
+        html = real(session, url, **kw)
+        return html.replace("CLOUD_147+", "CLOUD_99999+")  # CCX13 product unknown to the API
+
+    monkeypatch.setattr(hz, "_get_text", renamed)
+    names = {r["instanceType"] for r in hz.fetch_hetzner_cloud_data()}
+    assert "ccx13" not in names and "cpx02" in names

@@ -12,6 +12,7 @@ function fixture() {
     {
       provider: 'aws', instanceType: 'm7i.large', family: 'm7i', architecture: 'x86_64', vCPU: 2, memoryGiB: 8,
       operatingSystem: 'Linux', tenancy: 'shared', priceUSD_hourly: 0.1008, priceUSD_monthly: 73.6, gpu: null,
+      spotPriceUSD_hourly: 0.0421,
       generation: 'current', source: 'aws_pricing_api', lastUpdated: '2026-12-02',
       regions: ['us-east-1', 'eu-west-1'],
       commitments: [
@@ -48,6 +49,11 @@ describe('buildListing', () => {
       { term: '3yr', effectiveHourlyUSD: 0.05, savingsVsOnDemandPct: 50 },
     ]);
     expect(aws.instances[1]).not.toHaveProperty('commitments');
+  });
+
+  it('carries the spot price only when the record has one', () => {
+    expect(aws.instances[0].spotPriceUSD_hourly).toBe(0.0421);
+    expect(aws.instances[1]).not.toHaveProperty('spotPriceUSD_hourly');
   });
 
   it('skips providers without family data', () => {

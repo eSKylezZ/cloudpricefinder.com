@@ -76,6 +76,10 @@ jobs:
         # and the gate below catches anything that vanished.
         run: python scripts/extras/orchestrator.py || echo "::warning::Some product fetches failed — published data kept for those categories"
 
+      - name: Fetch network and platform fees (egress, Kubernetes, LB, IPv4)
+        # Non-fatal: a failed provider keeps its previous entry (marked stale).
+        run: python scripts/fetch_network.py || echo "::warning::Network fee fetch failed — previous data/network.json kept"
+
       - name: Fetch prices and aggregate
         env:
           PROVIDERS: ${{ inputs.providers }}

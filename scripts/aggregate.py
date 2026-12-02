@@ -31,16 +31,17 @@ FAMILIES_DIR = DATA_DIR / "families"
 INSTANCES_DIR = DATA_DIR / "instances"
 PRODUCTS_DIR = DATA_DIR / "products"
 REGION_PRICES_DIR = DATA_DIR / "regions"
+SPOT_PRICES_DIR = DATA_DIR / "regions-spot"
 LOCATIONS_SRC = REPO_ROOT / "scripts" / "data" / "region_locations.json"
 
-PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
+PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "noderings", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
 
 # Fields excluded from family-level summary files.
 # regionPricing and locationDetails are stripped because they are large and
 # only needed in the per-instance detail files.
 # New schema fields are included in family files automatically unless
 # explicitly added to FAMILY_STRIP.
-FAMILY_STRIP = {"raw", "regionPricing", "locationDetails"}
+FAMILY_STRIP = {"raw", "regionPricing", "locationDetails", "spotRegionPricing"}
 
 # Uncompressed size budget per family file. Cloudflare serves these gzipped/
 # brotli at roughly a tenth of this, so the budget mainly stops a family
@@ -87,6 +88,7 @@ PRODUCT_SOURCES: dict[str, list[str]] = {
     "linode": ["linode.storage", "linode.object-storage", "linode.databases"],
     "ovh":    ["ovh.storage", "ovh.object-storage", "ovh.databases", "ovh.ai"],
     "scaleway": ["scaleway.storage", "scaleway.object-storage", "scaleway.databases", "scaleway.ai"],
+    "hetzner": ["hetzner.storage", "hetzner.object-storage", "hetzner.ai"],
     # First-party LLM API vendors (scripts/extras/fetch_ai_vendors.py)
     "anthropic": ["anthropic.ai"],
     "openai":    ["openai.ai"],
@@ -94,6 +96,15 @@ PRODUCT_SOURCES: dict[str, list[str]] = {
     "xai":       ["xai.ai"],
     "deepseek":  ["deepseek.ai"],
 }
+
+# Raw files that enrich a provider's records rather than being one
+# (data/providers/{name}.raw.json), e.g. scripts/fetch_aws_spot.py.
+SIDE_SOURCES = {"aws.spot"}
+
+# AWS headline price region, in order (mirrors fetch_aws.PRIMARY_PRICE_REGIONS).
+AWS_HEADLINE_REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1"]
+# Spot feed OS names that exist as AWS on-demand records.
+AWS_SPOT_OS = {"Linux", "Windows"}
 
 # Primary region per provider for normalized $/vCPU and $/GiB metrics
 PRIMARY_REGION: dict[str, str] = {
@@ -295,6 +306,14 @@ def merge_instances(instances: list[dict[str, Any]]) -> list[dict[str, Any]]:
             for region, price in cast(dict[str, Any], inst.get("regionPricing") or {}).items():
                 if region not in base_rp:
                     base_rp[region] = price
+
+            base_srp = cast(dict[str, Any], base.get("spotRegionPricing") or {})
+            for region, price in cast(dict[str, Any], inst.get("spotRegionPricing") or {}).items():
+                base_srp.setdefault(region, price)
+            if base_srp:
+                base["spotRegionPricing"] = base_srp
+            if not base.get("spotPriceUSD_hourly") and inst.get("spotPriceUSD_hourly"):
+                base["spotPriceUSD_hourly"] = inst["spotPriceUSD_hourly"]
 
             # Merge locationDetails list (keyed by 'region' to avoid dupes)
             base_ld = cast(list[dict[str, Any]], base.setdefault("locationDetails", []))
@@ -638,7 +657,11 @@ def region_price_key(inst: dict[str, Any]) -> str:
     return f"{inst.get('instanceType', '')}|{inst.get('operatingSystem') or 'Linux'}|{inst.get('tenancy') or 'shared'}"
 
 
-def write_region_prices(all_raw: dict[str, list[dict[str, Any]]]) -> dict[str, list[str]]:
+def write_region_prices(
+    all_raw: dict[str, list[dict[str, Any]]],
+    field: str = "regionPricing",
+    out_dir: Path | None = None,
+) -> dict[str, list[str]]:
     """
     Write data/regions/{provider}/{region}.json = {region_price_key: hourly USD}
     for every provider that prices regions differently. Family files drop
@@ -646,13 +669,17 @@ def write_region_prices(all_raw: dict[str, list[dict[str, Any]]]) -> dict[str, l
     selected region instead. Providers with one price everywhere get no files
     (their headline price applies in every region they list).
 
+    With field="spotRegionPricing" and out_dir=SPOT_PRICES_DIR the same layout
+    is written for Spot prices (data/regions-spot/...), loaded only in Spot mode.
+
     Returns {provider: [regions with a file]} for index.json.
     """
+    base_dir = out_dir if out_dir is not None else REGION_PRICES_DIR
     written: dict[str, list[str]] = {}
     for provider, instances in all_raw.items():
         per_region: dict[str, dict[str, float]] = defaultdict(dict)
         for inst in instances:
-            rp = _normalize_region_pricing(inst.get("regionPricing"))
+            rp = _normalize_region_pricing(inst.get(field))
             if not rp:
                 continue
             key = region_price_key(inst)
@@ -661,10 +688,120 @@ def write_region_prices(all_raw: dict[str, list[dict[str, Any]]]) -> dict[str, l
         if not per_region:
             continue
         for region, prices in per_region.items():
-            write_json(REGION_PRICES_DIR / provider / f"{safe_id(region)}.json",
+            write_json(base_dir / provider / f"{safe_id(region)}.json",
                        dict(sorted(prices.items())), compact=True)
         written[provider] = sorted(per_region)
     return written
+
+
+# ---------------------------------------------------------------------------
+# Spot prices
+# ---------------------------------------------------------------------------
+
+def load_aws_spot() -> dict[str, Any] | None:
+    """data/providers/aws.spot.raw.json from scripts/fetch_aws_spot.py, or None."""
+    path = PROVIDERS_DIR / "aws.spot.raw.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"  WARNING: unreadable {path.name}: {exc}")
+        return None
+    regions = data.get("regions") if isinstance(data, dict) else None
+    if not isinstance(regions, dict) or not regions:
+        print(f"  WARNING: {path.name} has no regions, ignoring")
+        return None
+    return {"fetchedAt": data.get("fetchedAt"), "regions": regions}
+
+
+def load_published_spot(provider: str) -> dict[str, Any] | None:
+    """
+    Rebuild a spot snapshot from the previously published data/regions-spot
+    files (keys "type|os|tenancy") and index.json's spotAsOf, so a failed spot
+    fetch keeps the last good prices instead of dropping them. Must run before
+    clean_output_dirs(). File names are region slugs, which equal the region
+    codes for AWS.
+    """
+    spot_dir = SPOT_PRICES_DIR / provider
+    if not spot_dir.is_dir():
+        return None
+    regions: dict[str, dict[str, float]] = {}
+    for path in sorted(spot_dir.glob("*.json")):
+        try:
+            prices = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        out: dict[str, float] = {}
+        for key, price in prices.items():
+            parts = key.split("|")
+            if len(parts) == 3 and parts[2] == "shared":
+                out[f"{parts[0]}|{parts[1]}"] = price
+        if out:
+            regions[path.stem] = out
+    if not regions:
+        return None
+    as_of = None
+    try:
+        idx = json.loads((DATA_DIR / "index.json").read_text(encoding="utf-8"))
+        as_of = next((p.get("spotAsOf") for p in idx.get("providers", []) if p.get("id") == provider), None)
+    except (OSError, ValueError):
+        pass
+    return {"fetchedAt": as_of, "regions": regions}
+
+
+def aws_headline_region(inst: dict[str, Any]) -> str | None:
+    """Region the AWS headline on-demand price comes from (see fetch_aws)."""
+    rp = _normalize_region_pricing(inst.get("regionPricing")) or {}
+    for region in AWS_HEADLINE_REGIONS:
+        if region in rp:
+            return region
+    headline = inst.get("priceUSD_hourly") or 0
+    for region, prices in sorted(rp.items()):
+        if abs(prices["priceUSD_hourly"] - headline) < 1e-9:
+            return region
+    regions = inst.get("regions") or []
+    return regions[0] if regions else None
+
+
+def apply_aws_spot(instances: list[dict[str, Any]], spot_regions: dict[str, dict[str, float]]) -> int:
+    """
+    Set spotRegionPricing / spotPriceUSD_hourly on AWS shared-tenancy Linux and
+    Windows records from a spot snapshot ({region: {"type|OS": $/hr}}). The
+    headline spot price is taken from the same region as the headline
+    on-demand price, so the saving is like-for-like; it is omitted when that
+    region has no spot price. Stale spot fields are always replaced.
+    Returns the number of records with a headline spot price.
+    """
+    with_spot = 0
+    for inst in instances:
+        inst.pop("spotPriceUSD_hourly", None)
+        inst.pop("spotRegionPricing", None)
+        os_name = inst.get("operatingSystem") or "Linux"
+        if (inst.get("tenancy") or "shared") != "shared" or os_name not in AWS_SPOT_OS:
+            continue
+        key = f"{inst.get('instanceType', '')}|{os_name}"
+        per_region = {
+            r: float(spot_regions[r][key])
+            for r in (inst.get("regions") or [])
+            if key in spot_regions.get(r, {})
+        }
+        if not per_region:
+            continue
+        inst["spotRegionPricing"] = dict(sorted(per_region.items()))
+        region = aws_headline_region(inst)
+        if region and region in per_region:
+            inst["spotPriceUSD_hourly"] = round(per_region[region], 6)
+            with_spot += 1
+    return with_spot
+
+
+def spot_as_of(provider: str, instances: list[dict[str, Any]], aws_spot: dict[str, Any] | None) -> str | None:
+    """When the provider's spot prices were captured (for the site's "as of")."""
+    if provider == "aws":
+        return (aws_spot or {}).get("fetchedAt")
+    stamps = [str(i["lastUpdated"]) for i in instances if i.get("spotPriceUSD_hourly") and i.get("lastUpdated")]
+    return max(stamps) if stamps else None
 
 
 def build_locations(index: dict[str, Any]) -> dict[str, Any] | None:
@@ -710,7 +847,7 @@ def latest_timestamp(all_raw: dict[str, list[dict]]) -> str:
 
 def clean_output_dirs() -> None:
     """Delete all previously generated output so stale files never accumulate."""
-    for path in (FAMILIES_DIR, INSTANCES_DIR, PRODUCTS_DIR, REGION_PRICES_DIR):
+    for path in (FAMILIES_DIR, INSTANCES_DIR, PRODUCTS_DIR, REGION_PRICES_DIR, SPOT_PRICES_DIR):
         if path.exists():
             shutil.rmtree(path)
     for path in (DATA_DIR / "index.json", DATA_DIR / "equivalents.json", DATA_DIR / "locations.json"):
@@ -809,7 +946,7 @@ def aggregate() -> bool:
     # Warn if raw files exist for providers not in PROVIDERS
     discovered = {p.stem.replace(".raw", "") for p in PROVIDERS_DIR.glob("*.raw.json")}
     product_sources = {src for srcs in PRODUCT_SOURCES.values() for src in srcs}
-    unknown = discovered - set(PROVIDERS) - product_sources
+    unknown = discovered - set(PROVIDERS) - product_sources - SIDE_SOURCES
     if unknown:
         print(f"  WARNING: raw files found for unlisted providers: {', '.join(sorted(unknown))}")
 
@@ -895,6 +1032,17 @@ def aggregate() -> bool:
 
     if stale_providers:
         print(f"\n  NOTE: published data reused for: {', '.join(stale_providers)}")
+
+    # 1f. AWS Spot prices (scripts/fetch_aws_spot.py). A missing/failed fetch
+    # keeps the previously published spot prices (read before cleaning).
+    aws_spot = load_aws_spot()
+    if aws_spot is None:
+        aws_spot = load_published_spot("aws")
+        if aws_spot is not None:
+            print(f"  aws spot: no fresh data — reusing published spot prices (as of {aws_spot.get('fetchedAt')})")
+    if aws_spot is not None and all_raw.get("aws"):
+        n = apply_aws_spot(all_raw["aws"], aws_spot["regions"])
+        print(f"  aws spot: {n} records with a headline spot price")
 
     # Clean previous output only now, after everything (including fallbacks)
     # has been read, so stale files never accumulate and nothing is lost.
@@ -1008,6 +1156,9 @@ def aggregate() -> bool:
     region_price_files = write_region_prices(all_raw)
     print(f"  Wrote region price files for {len(region_price_files)} provider(s): "
           f"{sum(len(v) for v in region_price_files.values())} files ({time.perf_counter() - t0:.1f}s)")
+    spot_price_files = write_region_prices(all_raw, "spotRegionPricing", SPOT_PRICES_DIR)
+    print(f"  Wrote spot price files for {len(spot_price_files)} provider(s): "
+          f"{sum(len(v) for v in spot_price_files.values())} files")
 
     # 6. Build and write equivalents
     print("\nBuilding cross-provider equivalents ...")
@@ -1028,6 +1179,20 @@ def aggregate() -> bool:
         if files:
             listed = set(prov_entry.get("regions") or [])
             prov_entry["regionPrices"] = True if listed <= set(files) else sorted(listed & set(files))
+        # Spot: how many records have a headline spot price, when the prices
+        # were captured, and which regions have a spot price file.
+        pid = prov_entry["id"]
+        spot_count = sum(1 for i in all_raw.get(pid, []) if i.get("spotPriceUSD_hourly"))
+        if spot_count:
+            prov_entry["spotCount"] = spot_count
+            as_of = spot_as_of(pid, all_raw.get(pid, []), aws_spot)
+            if as_of:
+                prov_entry["spotAsOf"] = as_of
+        spot_files = spot_price_files.get(pid)
+        if spot_files:
+            # Same compact form as regionPrices: true = every listed region has one.
+            listed = set(prov_entry.get("regions") or [])
+            prov_entry["spotRegionPrices"] = True if listed <= set(spot_files) else sorted(listed & set(spot_files))
     locations = build_locations(index)
     if locations is not None:
         write_json(DATA_DIR / "locations.json", locations, compact=True)
@@ -1035,8 +1200,9 @@ def aggregate() -> bool:
     index_path = DATA_DIR / "index.json"
     index_size = write_json(index_path, index)
     print(f"  index.json: {index_size // 1024} KB")
-    if index_size > 100 * 1024:
-        print(f"  WARNING: index.json ({index_size // 1024} KB) exceeds 100 KB target")
+    # Soft budget: ~15 KB gzipped at 128 KB raw. Grows with providers/regions.
+    if index_size > 128 * 1024:
+        print(f"  WARNING: index.json ({index_size // 1024} KB) exceeds 128 KB target")
     print(f"  ({time.perf_counter() - t0:.1f}s)")
 
     # 7b. Write product files (storage, database, ai, networking …)

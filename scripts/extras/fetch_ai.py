@@ -2,7 +2,7 @@
 """AI/LLM model pricing fetcher for CloudPriceFinder.
 
 Fetches token-based pricing for:
-  - AWS Bedrock  (HTML scrape of aws.amazon.com/bedrock/pricing/)
+  - AWS Bedrock  (AWS Price List bulk offer files, us-east-1)
   - GCP Vertex AI (Cloud Billing Catalog API)
   - Azure OpenAI  (Azure Retail Prices API)
 
@@ -245,244 +245,314 @@ def _dedup_records(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 # ===========================================================================
-# AWS Bedrock — HTML scrape
+# AWS Bedrock — AWS Price List (public bulk offer files, no credentials)
 # ===========================================================================
+#
+# Bedrock token prices are spread over three offers in the public price list:
+#   AmazonBedrock                  Amazon Nova/Titan plus the serverless
+#                                  open-weight models (Llama, Mistral, DeepSeek,
+#                                  Qwen, gpt-oss, Kimi, GLM, MiniMax, Gemma ...)
+#   AmazonBedrockFoundationModels  Marketplace-billed models: Anthropic Claude,
+#                                  OpenAI GPT, Cohere, AI21, Writer, older Llama
+#   AmazonBedrockService           a few extra Claude SKUs (Sonnet 4 global /
+#                                  long context, Haiku 4.5 on the OpenAI-style
+#                                  "mantle" endpoint)
+# Every product carries the model name in its ``model`` attribute; the
+# ``usagetype`` says what is billed (input / output / cache read / cache write),
+# the endpoint scope (in-region, geo cross-region "Regional CRIS", or global
+# cross-region) and the service tier (standard, batch, flex, priority, latency-
+# optimized, provisioned, ...).  We emit ONE record per model: the standard
+# on-demand price in us-east-1 for the narrowest endpoint the model is sold on
+# (in-region, else geo CRIS, else global CRIS — named in ``endpointScope``),
+# with batch / cache / long-context prices of that same scope in the optional
+# fields.  Flex, priority, latency-optimized, "ultrafast", provisioned/reserved
+# throughput and custom-model rows are dropped.
 
-AWS_BEDROCK_MODEL_SLUGS: Dict[str, str] = {
-    # Exact lower-case match → canonical instanceType slug
-    # Claude 4.x — multiple display-name formats observed on Bedrock pricing page
-    "claude opus 4.7":            "claude-opus-4-7",
-    "claude opus 4":              "claude-opus-4-7",
-    "claude 4 opus":              "claude-opus-4-7",
-    "claude sonnet 4.6":          "claude-sonnet-4-6",
-    "claude sonnet 4":            "claude-sonnet-4-6",
-    "claude 4 sonnet":            "claude-sonnet-4-6",
-    "claude haiku 4.5":           "claude-haiku-4-5-20251001",
-    "claude haiku 4":             "claude-haiku-4-5-20251001",
-    "claude 4 haiku":             "claude-haiku-4-5-20251001",
-    # Claude 3.x
-    "claude 3.7 sonnet":          "claude-3-7-sonnet-20250219",
-    "claude 3.5 sonnet v2":       "claude-3-5-sonnet-20241022",
-    "claude 3.5 sonnet":          "claude-3-5-sonnet-20240620",
-    "claude 3.5 haiku":           "claude-3-5-haiku-20241022",
-    "claude 3 opus":              "claude-3-opus-20240229",
-    "claude 3 sonnet":            "claude-3-sonnet-20240229",
-    "claude 3 haiku":             "claude-3-haiku-20240307",
-    "amazon nova premier":        "nova-premier",
-    "amazon nova pro":            "nova-pro",
-    "amazon nova lite":           "nova-lite",
-    "amazon nova micro":          "nova-micro",
-    # Meta Llama 4
-    "llama 4 maverick":           "llama-4-maverick-17b-instruct",
-    "meta llama 4 maverick":      "llama-4-maverick-17b-instruct",
-    "llama 4 scout":              "llama-4-scout-17b-instruct",
-    "meta llama 4 scout":         "llama-4-scout-17b-instruct",
-    # Meta Llama 3.x
-    "llama 3.3 70b instruct":     "llama-3-3-70b-instruct",
-    "llama 3.2 90b vision":       "llama-3-2-90b-vision-instruct",
-    "llama 3.2 11b vision":       "llama-3-2-11b-vision-instruct",
-    "llama 3.2 3b instruct":      "llama-3-2-3b-instruct",
-    "llama 3.2 1b instruct":      "llama-3-2-1b-instruct",
-    "llama 3.1 405b instruct":    "llama-3-1-405b-instruct",
-    "llama 3.1 70b instruct":     "llama-3-1-70b-instruct",
-    "llama 3.1 8b instruct":      "llama-3-1-8b-instruct",
-    "llama 3 70b instruct":       "llama-3-70b-instruct",
-    "llama 3 8b instruct":        "llama-3-8b-instruct",
-    "mistral large":              "mistral-large-2402",
-    "mistral small":              "mistral-small-2402",
-    "mistral 7b instruct":        "mistral-7b-instruct-v0-2",
-    "mixtral 8x7b instruct":      "mixtral-8x7b-instruct-v0-1",
-    "command r+":                 "command-r-plus",
-    "command r":                  "command-r",
-    "titan text premier":         "titan-text-premier-v1",
-    "titan text express":         "titan-text-express-v1",
-    "titan text lite":            "titan-text-lite-v1",
-    "jamba 1.5 large":            "jamba-1-5-large",
-    "jamba 1.5 mini":             "jamba-1-5-mini",
-    # OpenAI on Bedrock (limited preview April 2026)
-    "gpt-5.4":                    "gpt-5-4",
-    "gpt 5.4":                    "gpt-5-4",
-    "openai gpt-5.4":             "gpt-5-4",
-    "gpt-5.5":                    "gpt-5-5",
-    "gpt 5.5":                    "gpt-5-5",
-    "openai gpt-5.5":             "gpt-5-5",
-    "gpt oss 20b":                "gpt-oss-20b",
-    "gpt oss 120b":               "gpt-oss-120b",
-    # DeepSeek
-    "deepseek r1":                "deepseek-r1",
-    "deepseek-r1":                "deepseek-r1",
-    "deepseek r1 0528":           "deepseek-r1-0528",
-    "deepseek v3":                "deepseek-v3",
-    # Google Gemma (available via Bedrock Marketplace)
-    "gemma 3 27b":                "gemma-3-27b",
-    "gemma 3 12b":                "gemma-3-12b",
-    "gemma 3 4b":                 "gemma-3-4b",
-    "gemma 3 1b":                 "gemma-3-1b",
-    # Writer Palmyra
-    "palmyra x5":                 "palmyra-x5",
-    "palmyra x4":                 "palmyra-x4",
+AWS_PRICE_LIST_BASE = "https://pricing.us-east-1.amazonaws.com"
+AWS_BEDROCK_OFFERS = ("AmazonBedrock", "AmazonBedrockFoundationModels", "AmazonBedrockService")
+AWS_BEDROCK_REGION = "us-east-1"
+
+# Scope preference for the headline price: narrowest endpoint first.
+_BEDROCK_SCOPES = ("in-region", "geo-cris", "global-cris")
+
+# Price-list ``model`` values that need a better display name.
+_BEDROCK_NAME_OVERRIDES: Dict[str, str] = {
+    "r1": "DeepSeek R1",
+    "devstral": "Devstral 2 123B",
+    "llama2-13b": "Llama 2 Chat 13B",
+    "llama2-70b": "Llama 2 Chat 70B",
+    "jamba-instruct": "Jamba Instruct",
+    "command-light": "Command Light",
+}
+
+# Not chat/text-generation models (speech, embeddings, image/video, rerank).
+_BEDROCK_SKIP_NAME_RE = re.compile(
+    r"sonic|embed|\bmme\b|rerank|canvas|\breel\b|pegasus|marengo|titan image|stable|stability",
+    re.IGNORECASE,
+)
+
+# Context windows (K tokens) for Bedrock models that _MODEL_META gets wrong or
+# lacks (None = unknown, overrides a wrong generic match).  Longest matching
+# slug prefix wins; values follow the vendors' pages.
+_BEDROCK_CONTEXT_K: Dict[str, Optional[int]] = {
+    "gemma-4": None,
+    "claude-opus-4-5": 200, "claude-sonnet-4-5": 200, "claude-haiku-4-5": 200,
+    "claude-opus-4-1": 200, "claude-opus-4": 200, "claude-sonnet-4": 200,
+    "claude-opus-4-6": 1000, "claude-opus-4-7": 1000, "claude-opus-4-8": 1000,
+    "claude-sonnet-4-6": 1000,
+    "claude-opus-5": 1000, "claude-sonnet-5": 1000, "claude-haiku-5": 1000,
+    "claude-fable": 1000, "claude-mythos-5": 1000,
 }
 
 
-def _aws_model_to_slug(display_name: str) -> str:
-    key = display_name.lower().strip()
-    # Try exact and substring matches
-    for known, slug in AWS_BEDROCK_MODEL_SLUGS.items():
-        if known == key or known in key:
-            return slug
-    return _slugify(display_name)
+def _bedrock_display_name(raw: str) -> str:
+    """Readable model name from the price list's ``model`` attribute."""
+    name = re.sub(r"\s+", " ", (raw or "").strip())
+    if not name:
+        return ""
+    override = _BEDROCK_NAME_OVERRIDES.get(name.lower())
+    if override:
+        return override
+    # Raw model ids such as "google.gemma-4-31b" / "xai.grok-4.3".
+    m = re.fullmatch(r"[a-z0-9]+\.([a-z0-9][a-z0-9.-]*)", name)
+    if m:
+        words = m.group(1).split("-")
+        name = " ".join(
+            w.upper() if re.fullmatch(r"[a-z]?\d+[a-z]?", w) and not re.fullmatch(r"\d+(\.\d+)?", w)
+            else (w if re.fullmatch(r"[\d.]+", w) else w.capitalize())
+            for w in words
+        )
+    # Marketplace names carry the vendor: "OpenAI GPT-5.4" -> "GPT-5.4".
+    name = re.sub(r"^OpenAI\s+", "", name)
+    # Meta's Llama 3.x / 4 chat models on Bedrock are the Instruct variants.
+    if re.match(r"llama [34]", name, re.IGNORECASE) and "instruct" not in name.lower():
+        name += " Instruct"
+    return name
 
 
-def _parse_price_value(text: str, headers: List[str], col_idx: int) -> Optional[float]:
+def _bedrock_classify(attrs: Dict[str, Any], description: str) -> Optional[Tuple[str, str, str, bool]]:
+    """(kind, tier, scope, long_context) for a token-priced product, else None.
+
+    kind:  input | output | cache_read | cache_write | cache_write_1h | cache_write_30m
+    tier:  standard | batch | flex | priority | latency-optimized | ultrafast |
+           provisioned | custom
+    scope: in-region | geo-cris | global-cris
     """
-    Return USD per 1M tokens from a price cell.
+    usage = attrs.get("usagetype", "")
+    # "USE1-MP:USE1_InputTokenCount-Units" / "USE1-Llama3-3-70B-input-tokens"
+    usage = re.sub(r"^[A-Z0-9]+-(MP:[A-Z0-9]+_)?", "", usage)
+    usage = re.sub(r"-Units$", "", usage)
+    # CamelCase marketplace usage types -> hyphenated words.
+    u = re.sub(r"(?<=[a-z])(?=[A-Z])", "-", usage).lower().replace("_", "-")
+    feature = (attrs.get("feature") or "").lower()
+    tier_attr = (attrs.get("service_tier") or "").lower()
+    hay = " ".join([u, feature, tier_attr, (attrs.get("inferenceType") or "").lower()])
 
-    Detects whether the table header indicates per-1K or per-1M tokens and
-    scales accordingly.  Falls back to a magnitude heuristic when headers
-    are ambiguous.
+    if re.search(r"image|video|audio|speech|search|embedding", u):
+        return None
+
+    if re.search(r"cache-?read|cached-input", u):
+        kind = "cache_read"
+    elif re.search(r"cache-?write", u):
+        kind = "cache_write_1h" if "1h" in u else ("cache_write_30m" if "30m" in u else "cache_write")
+    elif "input" in u:
+        kind = "input"
+    elif "output" in u or "response" in u:
+        kind = "output"
+    else:
+        return None
+
+    if re.search(r"provisioned|reserved|tpm", hay):
+        tier = "provisioned"
+    elif re.search(r"custom", hay):
+        tier = "custom"
+    elif "latency" in hay:
+        tier = "latency-optimized"
+    elif "ultrafast" in hay:
+        tier = "ultrafast"
+    elif "flex" in hay:
+        tier = "flex"
+    elif "priority" in hay:
+        tier = "priority"
+    elif "batch" in hay or str(attrs.get("batch", "")).lower() == "true":
+        tier = "batch"
+    else:
+        tier = "standard"
+
+    if "global" in hay or (attrs.get("crossRegion") or "").lower() == "global":
+        scope = "global-cris"
+    elif ("cross-region" in u or "-geo" in u or "cris" in description.lower()
+          or (attrs.get("crossRegion") or "").lower() == "geo"):
+        scope = "geo-cris"
+    else:
+        scope = "in-region"
+
+    long_ctx = bool(re.search(r"long-?(context|ctx)", u))
+    return kind, tier, scope, long_ctx
+
+
+def _bedrock_offer_rows(offer: Dict[str, Any], region: str = AWS_BEDROCK_REGION) -> List[Dict[str, Any]]:
+    """Flatten one price-list offer file into token-price rows (USD per 1M tokens)."""
+    rows: List[Dict[str, Any]] = []
+    on_demand = (offer.get("terms") or {}).get("OnDemand") or {}
+    for sku, product in (offer.get("products") or {}).items():
+        attrs = product.get("attributes") or {}
+        if attrs.get("regionCode", region) != region:
+            continue
+        model = attrs.get("model")
+        if not model:
+            continue
+        for term in (on_demand.get(sku) or {}).values():
+            for dim in (term.get("priceDimensions") or {}).values():
+                unit = (dim.get("unit") or "").strip().lower()
+                if unit == "1k tokens":
+                    scale = 1_000.0
+                elif unit == "1m tokens":
+                    scale = 1.0
+                else:
+                    continue  # images, seconds, model-unit hours, TPM hours ...
+                try:
+                    price = float((dim.get("pricePerUnit") or {}).get("USD"))
+                except (TypeError, ValueError):
+                    continue
+                description = dim.get("description") or ""
+                cls = _bedrock_classify(attrs, description)
+                if cls is None:
+                    continue
+                kind, tier, scope, long_ctx = cls
+                rows.append({
+                    "model": model,
+                    "kind": kind,
+                    "tier": tier,
+                    "scope": scope,
+                    "long": long_ctx,
+                    "price": round(price * scale, 6),
+                    "usagetype": attrs.get("usagetype", ""),
+                })
+    return rows
+
+
+def _bedrock_build_records(
+    offers: List[Dict[str, Any]], fetched_at: str = NOW,
+) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """One standard on-demand record per model, plus counts of what was dropped.
+
+    ``dropped`` counts price rows by reason ("tier:flex", "tier:priority", ...)
+    and models without a usable standard input+output price ("model:<name>").
     """
-    text = text.strip().replace(",", "")
-    m = re.search(r"\$?([\d.]+)", text)
-    if not m:
-        return None
-    price = float(m.group(1))
-    if price == 0:
-        return None
+    dropped: Dict[str, int] = {}
 
-    # Try to determine the unit from the column header
-    header = headers[col_idx].lower() if col_idx < len(headers) else ""
-    if "1k" in header or "1,000" in header or "per 1k" in header:
-        return round(price * 1_000.0, 6)   # per-1K -> per-1M
-    if "1m" in header or "million" in header or "per 1m" in header:
-        return round(price, 6)              # already per-1M
+    def drop(reason: str, n: int = 1) -> None:
+        dropped[reason] = dropped.get(reason, 0) + n
 
-    # Heuristic: prices below $0.05 are almost certainly per-1K tokens
-    # (the cheapest models cost ~$0.035/1M; that would be $0.000035/1K,
-    # well below the threshold, so per-1K prices are identifiable).
-    if price < 0.05:
-        return round(price * 1_000.0, 6)
-    return round(price, 6)
+    # model key -> display name, and (kind, tier, scope, long) -> [prices]
+    names: Dict[str, str] = {}
+    slots: Dict[str, Dict[Tuple[str, str, str, bool], List[float]]] = {}
+    for offer in offers:
+        for row in _bedrock_offer_rows(offer):
+            name = _bedrock_display_name(row["model"])
+            if not name or _is_excluded_model(name) or _BEDROCK_SKIP_NAME_RE.search(name):
+                continue
+            if row["tier"] not in ("standard", "batch"):
+                drop(f"tier:{row['tier']}")
+                continue
+            if row["price"] <= 0:
+                continue
+            key = name.lower()
+            names.setdefault(key, name)
+            slot = (row["kind"], row["tier"], row["scope"], row["long"])
+            slots.setdefault(key, {}).setdefault(slot, []).append(row["price"])
 
-
-def _parse_bedrock_html(html: str) -> List[Dict[str, Any]]:
-    from bs4 import BeautifulSoup
-
-    soup = BeautifulSoup(html, "html.parser")
     records: List[Dict[str, Any]] = []
-    tables = soup.find_all("table")
-    logger.info(f"AWS Bedrock: found {len(tables)} tables in HTML")
+    for key in sorted(slots):
+        name = names[key]
+        s = slots[key]
 
-    if not tables:
-        raise ValueError("No <table> elements found — page structure may have changed")
+        def price(kind: str, tier: str, scope: str, long: bool = False) -> Optional[float]:
+            # Duplicate SKUs (classic vs "mantle" endpoint, two offers listing the
+            # same model) carry the same price; min() also hides legacy oddities.
+            vals = s.get((kind, tier, scope, long))
+            return min(vals) if vals else None
 
-    for table in tables:
-        rows = table.find_all("tr")
-        if not rows:
-            continue
-
-        # Parse header row
-        header_cells = rows[0].find_all(["th", "td"])
-        headers = [c.get_text(separator=" ", strip=True).lower() for c in header_cells]
-
-        # Must have an input-token price column and an output-token price column
-        input_idx = next(
-            (i for i, h in enumerate(headers) if "input" in h and "output" not in h),
+        scope = next(
+            (sc for sc in _BEDROCK_SCOPES
+             if price("input", "standard", sc) is not None and price("output", "standard", sc) is not None),
             None,
         )
-        output_idx = next(
-            (i for i, h in enumerate(headers) if "output" in h and "input" not in h),
-            None,
-        )
-        if input_idx is None or output_idx is None:
+        if scope is None:
+            drop(f"model:{name}")
             continue
 
-        # Find model name column (first column that mentions "model" or is column 0)
-        model_idx = next(
-            (i for i, h in enumerate(headers) if "model" in h),
-            0,
-        )
+        slug = _slugify(name.replace("+", " Plus"))  # "Command R+" != "Command R"
+        ctx_k, modality = _get_model_meta(slug)
+        for prefix, k in sorted(_BEDROCK_CONTEXT_K.items(), key=lambda x: -len(x[0])):
+            if slug == prefix or slug.startswith(prefix + "-"):
+                ctx_k = k
+                break
 
-        for row in rows[1:]:
-            cells = row.find_all(["td", "th"])
-            if len(cells) <= max(input_idx, output_idx):
-                continue
+        rec: Dict[str, Any] = {
+            "provider": "aws",
+            "type": "ai-model",
+            "instanceType": slug,
+            "family": _extract_family(slug),
+            "modelName": name,
+            "priceUSD_hourly": None,
+            "pricePerMInputTokens": price("input", "standard", scope),
+            "pricePerMOutputTokens": price("output", "standard", scope),
+            "contextWindowK": ctx_k,
+            "modality": modality,
+            "regions": [AWS_BEDROCK_REGION],
+            "source": "aws_price_list_api",
+            "sourceUrl": AWS_BEDROCK_PRICING_URL,
+            "lastUpdated": fetched_at,
+            "pricingModel": "on-demand",
+            "endpointScope": scope,
+        }
+        cache_write = (price("cache_write", "standard", scope)
+                       or price("cache_write_30m", "standard", scope))
+        optional = {
+            "pricePerMCachedInputTokens": price("cache_read", "standard", scope),
+            "pricePerMCacheWriteTokens": cache_write,
+            "pricePerMBatchInputTokens": price("input", "batch", scope),
+            "pricePerMBatchOutputTokens": price("output", "batch", scope),
+            "pricePerMInputTokensLongContext": price("input", "standard", scope, True),
+            "pricePerMOutputTokensLongContext": price("output", "standard", scope, True),
+        }
+        rec.update({k: v for k, v in optional.items() if v is not None})
+        records.append(rec)
 
-            model_text = cells[model_idx].get_text(separator=" ", strip=True) if model_idx < len(cells) else ""
-            input_text = cells[input_idx].get_text(separator=" ", strip=True)
-            output_text = cells[output_idx].get_text(separator=" ", strip=True) if output_idx < len(cells) else ""
+    return records, dropped
 
-            if not model_text or model_text.lower() in ("model", "model id", "models"):
-                continue
-            if _is_excluded_model(model_text):
-                continue
 
-            input_price = _parse_price_value(input_text, headers, input_idx)
-            if input_price is None:
-                continue
-            # Sanity gate: realistic LLM per-1M token prices are < $500;
-            # larger values are likely scraping artifacts (throughput, context sizes, etc.)
-            if input_price > 500:
-                continue
-            output_price = _parse_price_value(output_text, headers, output_idx)
-
-            slug = _aws_model_to_slug(model_text)
-            family = _extract_family(slug)
-            ctx_k, modality = _get_model_meta(slug)
-
-            records.append({
-                "provider": "aws",
-                "type": "ai-model",
-                "instanceType": slug,
-                "family": family,
-                "modelName": model_text,
-                "priceUSD_hourly": None,
-                "pricePerMInputTokens": input_price,
-                "pricePerMOutputTokens": output_price,
-                "contextWindowK": ctx_k,
-                "modality": modality,
-                "regions": ["us-east-1"],
-                "source": "aws_bedrock_pricing_page",
-                "lastUpdated": NOW,
-                "pricingModel": "on-demand",
-            })
-
-    if not records:
-        raise ValueError(
-            "Parsed 0 model records from pricing tables — page structure may have changed"
-        )
-    return records
+def _bedrock_download_offer(session: requests.Session, offer_code: str,
+                            region: str = AWS_BEDROCK_REGION) -> Dict[str, Any]:
+    index_url = f"{AWS_PRICE_LIST_BASE}/offers/v1.0/aws/{offer_code}/current/region_index.json"
+    index = get_json(session, index_url, timeout=60)
+    entry = (index.get("regions") or {}).get(region)
+    if not entry or not entry.get("currentVersionUrl"):
+        raise ValueError(f"{offer_code} has no {region} offer file")
+    return get_json(session, AWS_PRICE_LIST_BASE + entry["currentVersionUrl"], timeout=120)
 
 
 def fetch_aws_bedrock() -> List[Dict[str, Any]]:
-    url = AWS_BEDROCK_PRICING_URL
-    print(f"AWS Bedrock: fetching {url}", flush=True)
-    logger.info(f"Fetching AWS Bedrock pricing from: {url}")
-
-    try:
-        session = make_session()
-        session.headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-        resp = session.get(url, timeout=30)
-        resp.raise_for_status()
-        html = resp.text
-    except Exception as exc:
-        print(
-            f"WARNING: failed to fetch AWS Bedrock pricing page ({url}): {exc}",
-            file=sys.stderr,
-        )
-        logger.warning("AWS fetch failed: %s", exc)
+    print(f"AWS Bedrock: fetching price-list offers {', '.join(AWS_BEDROCK_OFFERS)} "
+          f"({AWS_BEDROCK_REGION})", flush=True)
+    session = make_session()
+    offers: List[Dict[str, Any]] = []
+    for code in AWS_BEDROCK_OFFERS:
+        try:
+            offers.append(_bedrock_download_offer(session, code))
+        except Exception as exc:
+            print(f"WARNING: failed to fetch AWS price list offer {code}: {redact(exc)}",
+                  file=sys.stderr)
+            logger.warning("AWS Bedrock offer %s failed: %s", code, redact(exc))
+    if not offers:
         return []
 
-    try:
-        records = _parse_bedrock_html(html)
-    except Exception as exc:
-        print(
-            f"WARNING: failed to parse AWS Bedrock pricing page ({url}): {exc}",
-            file=sys.stderr,
-        )
-        logger.warning("AWS parse failed: %s", exc)
-        return []
-
-    logger.info("AWS Bedrock: parsed %d model records", len(records))
+    records, dropped = _bedrock_build_records(offers)
+    if dropped:
+        logger.info("AWS Bedrock: dropped %s", ", ".join(f"{k}={v}" for k, v in sorted(dropped.items())))
+    logger.info("AWS Bedrock: built %d model records", len(records))
     return records
 
 

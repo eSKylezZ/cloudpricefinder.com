@@ -1,0 +1,95 @@
+{
+ "productId": "CLOUD_25",
+ "locations": [
+  {
+   "countryCode": "de",
+   "active": true,
+   "datacenter": "NBG1",
+   "prices": {
+    "monthly": {
+     "EUR": "7.49",
+     "USD": "8.49"
+    },
+    "hourly": {
+     "EUR": "0.012000",
+     "USD": "0.013600"
+    }
+   }
+  },
+  {
+   "countryCode": "fi",
+   "active": true,
+   "datacenter": "HEL1",
+   "prices": {
+    "hourly": {
+     "USD": "0.013600",
+     "EUR": "0.012000"
+    },
+    "monthly": {
+     "EUR": "7.49",
+     "USD": "8.49"
+    }
+   }
+  },
+  {
+   "countryCode": "de",
+   "active": true,
+   "datacenter": "FSN1",
+   "prices": {
+    "hourly": {
+     "USD": "0.013600",
+     "EUR": "0.012000"
+    },
+    "monthly": {
+     "USD": "8.49",
+     "EUR": "7.49"
+    }
+   }
+  },
+  {
+   "countryCode": "us",
+   "active": true,
+   "datacenter": "ASH",
+   "prices": {
+    "monthly": {
+     "USD": "8.49",
+     "EUR": "7.49"
+    },
+    "hourly": {
+     "EUR": "0.012000",
+     "USD": "0.013600"
+    }
+   }
+  },
+  {
+   "countryCode": "us",
+   "active": true,
+   "datacenter": "HIL",
+   "prices": {
+    "hourly": {
+     "EUR": "0.012000",
+     "USD": "0.013600"
+    },
+    "monthly": {
+     "EUR": "7.49",
+     "USD": "8.49"
+    }
+   }
+  },
+  {
+   "countryCode": "sg",
+   "active": true,
+   "datacenter": "SIN",
+   "prices": {
+    "monthly": {
+     "EUR": "7.49",
+     "USD": "8.49"
+    },
+    "hourly": {
+     "EUR": "0.012000",
+     "USD": "0.013600"
+    }
+   }
+  }
+ ]
+}

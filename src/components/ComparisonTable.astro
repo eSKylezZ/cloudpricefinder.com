@@ -100,6 +100,8 @@
         data-term="1yr">1-Year</button>
       <button class="commitment-btn px-3 py-1 text-sm rounded-md font-medium transition-colors text-gray-600 hover:bg-white hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
         data-term="3yr">3-Year</button>
+      <button class="commitment-btn px-3 py-1 text-sm rounded-md font-medium transition-colors text-gray-600 hover:bg-white hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
+        data-term="spot" title="Spare capacity at a discount; the provider can interrupt it at short notice">Spot</button>
     </div>
 
     <!-- Regional pricing note (shown when regions are selected) -->
@@ -242,8 +244,9 @@
                 data-sort="priceUSD_monthly" aria-sort="none" tabindex="0"
                 title="On-demand: the provider's monthly price (some cap monthly billing); otherwise hourly × 730">$/mo</th>
               <th scope="col" class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider sticky top-0 bg-slate-100 z-10 select-none" data-col="savings"
+                id="savings-col-header"
                 title="Best savings % vs on-demand price for the selected commitment term (1yr or 3yr). Switch the pricing term above to see reserved pricing.">
-                <span class="flex items-center gap-0.5">Savings
+                <span class="flex items-center gap-0.5"><span id="savings-col-label">Savings</span>
                   <svg class="h-3 w-3 text-gray-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" /></svg>
                 </span>
               </th>
@@ -499,8 +502,9 @@
 
 <script>
   import type { V3Instance, V3InstanceFile, V3ProviderEntry } from '../types';
-  import { loadIndex, loadInstance, loadInstanceForOS, loadRegionPrices } from '../lib/data-loader';
+  import { loadIndex, loadInstance, loadInstanceForOS, loadRegionPrices, loadSpotPrices } from '../lib/data-loader';
   import { hasRegionFile, pickRegionalPrice, type RegionPriceFile, type RegionalPick } from '../lib/region-prices';
+  import { formatAsOf, hasSpotFile, headlineSpot, pickRegionalSpot, spotSavingPct, type PricingTerm, type SpotPick } from '../lib/spot';
   import { regionKind, REGION_KIND_LABEL, REGION_KIND_TITLE } from '../lib/regions';
   import { findEquivalents, matchLabel, sideBySidePicks } from '../lib/equivalents';
   import { escapeHtml } from '../lib/html';
@@ -550,7 +554,7 @@
   let currentSortField = 'priceUSD_hourly';
   let currentSortDir: 'asc' | 'desc' = 'asc';
   let searchTerm = '';
-  let activeCommitmentTerm: 'on-demand' | '1yr' | '3yr' = 'on-demand';
+  let activeCommitmentTerm: PricingTerm = 'on-demand';
   let activeRegions: string[] = [];
 
   // Regional pricing: when regions are selected, each row is priced at the
@@ -558,6 +562,9 @@
   const regionFiles = new Map<string, RegionPriceFile>(); // "provider:region"
   let providerEntries: Map<string, V3ProviderEntry> | null = null;
   let regionalPick = new Map<V3Instance, RegionalPick>();
+  // Spot mode: spot price files (data/regions-spot) and the per-row pick.
+  const spotFiles = new Map<string, RegionPriceFile>(); // "provider:region"
+  let spotPick = new Map<V3Instance, SpotPick>();
   let regionalSeq = 0;
   // Beyond this many selected regions (e.g. "All") rows keep headline prices,
   // so ticking every region never downloads every region file.
@@ -573,9 +580,14 @@
     for (const [pid, entry] of providerEntries) {
       for (const r of regions) {
         const k = `${pid}:${r}`;
-        if (regionFiles.has(k) || !hasRegionFile(entry, r)) continue;
-        // A failed file falls back to headline prices rather than blocking the table.
-        jobs.push(loadRegionPrices(pid, r).then((f) => { regionFiles.set(k, f); }, () => { regionFiles.set(k, {}); }));
+        if (!regionFiles.has(k) && hasRegionFile(entry, r)) {
+          // A failed file falls back to headline prices rather than blocking the table.
+          jobs.push(loadRegionPrices(pid, r).then((f) => { regionFiles.set(k, f); }, () => { regionFiles.set(k, {}); }));
+        }
+        // Spot files only in Spot mode; a failed one shows no spot price there.
+        if (activeCommitmentTerm === 'spot' && !spotFiles.has(k) && hasSpotFile(entry, r)) {
+          jobs.push(loadSpotPrices(pid, r).then((f) => { spotFiles.set(k, f); }, () => { spotFiles.set(k, {}); }));
+        }
       }
     }
     await Promise.all(jobs);
@@ -584,21 +596,71 @@
   function regionalReady(regions: string[]): boolean {
     if (!providerEntries) return false;
     for (const [pid, entry] of providerEntries) {
-      for (const r of regions) if (hasRegionFile(entry, r) && !regionFiles.has(`${pid}:${r}`)) return false;
+      for (const r of regions) {
+        const k = `${pid}:${r}`;
+        if (hasRegionFile(entry, r) && !regionFiles.has(k)) return false;
+        if (activeCommitmentTerm === 'spot' && hasSpotFile(entry, r) && !spotFiles.has(k)) return false;
+      }
     }
     return true;
   }
 
   function computeRegionalPicks(regions: string[]) {
     regionalPick = new Map();
+    spotPick = new Map();
     if (regions.length) {
       const fileFor = (pv: string, r: string) => regionFiles.get(`${pv}:${r}`);
       for (const inst of allInstances) {
         const pick = pickRegionalPrice(inst, regions, fileFor);
         if (pick) regionalPick.set(inst, pick);
       }
+      if (activeCommitmentTerm === 'spot') {
+        const spotFor = (pv: string, r: string) => spotFiles.get(`${pv}:${r}`);
+        for (const inst of allInstances) {
+          const hasFiles = providerHasSpotFiles(inst.provider);
+          if (!hasFiles && !inst.spotPriceUSD_hourly) continue;
+          const pick = pickRegionalSpot(inst, regions, hasFiles, spotFor, fileFor);
+          if (pick) spotPick.set(inst, pick);
+        }
+      }
     }
     updateRegionNote();
+  }
+
+  function providerHasSpotFiles(provider: string): boolean {
+    const sp = providerEntries?.get(provider)?.spotRegionPrices;
+    return sp === true || (Array.isArray(sp) && sp.length > 0);
+  }
+
+  /**
+   * Spot price for a row: the cheapest selected region with spot capacity when
+   * regions are selected (see computeRegionalPicks), else the headline price.
+   */
+  function spotPrice(inst: V3Instance): SpotPick | null {
+    return regionalRegions().length ? (spotPick.get(inst) ?? null) : headlineSpot(inst);
+  }
+
+  /** Apply a pricing term to the toggle, price header and savings column. */
+  function applyTermUI(term: PricingTerm) {
+    document.querySelectorAll<HTMLButtonElement>('.commitment-btn').forEach((b) => {
+      const on = b.dataset.term === term;
+      b.classList.toggle('commitment-active', on);
+      b.classList.toggle('text-gray-600', !on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (priceColHeader) {
+      priceColHeader.textContent =
+        term === 'on-demand' ? 'On-Demand/hr' :
+        term === '1yr'       ? '1-Yr Effective/hr' :
+        term === '3yr'       ? '3-Yr Effective/hr' : 'Spot/hr';
+    }
+    // Savings column only for commitments and spot (labelled for spot).
+    instancesTable?.classList.toggle('hide-col-savings', term === 'on-demand');
+    const savingsLabel = document.getElementById('savings-col-label');
+    if (savingsLabel) savingsLabel.textContent = term === 'spot' ? 'Spot saving' : 'Savings';
+    document.getElementById('savings-col-header')?.setAttribute('title', term === 'spot'
+      ? 'Spot discount vs the on-demand price of the same instance (same region)'
+      : 'Best savings % vs on-demand price for the selected commitment term (1yr or 3yr). Switch the pricing term above to see reserved pricing.');
   }
 
   function updateRegionNote() {
@@ -615,7 +677,9 @@
       : `at the cheapest of your ${activeRegions.length} selected regions (shown under each price)`;
     note.textContent = activeCommitmentTerm === 'on-demand'
       ? `On-demand prices ${where}.`
-      : `Prices ${where}. Commitment rates are estimated by applying each instance's primary-region discount to the regional on-demand price.`;
+      : activeCommitmentTerm === 'spot'
+        ? `Spot prices ${where}, compared with on-demand in the same region.`
+        : `Prices ${where}. Commitment rates are estimated by applying each instance's primary-region discount to the regional on-demand price.`;
     note.classList.remove('hidden');
   }
 
@@ -721,36 +785,24 @@
   // ---------------------------------------------------------------------------
   document.querySelectorAll<HTMLButtonElement>('.commitment-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const term = btn.dataset.term as 'on-demand' | '1yr' | '3yr';
+      const term = btn.dataset.term as PricingTerm;
       if (term === activeCommitmentTerm) return;
 
-      document.querySelectorAll('.commitment-btn').forEach((b) => {
-        b.classList.remove('commitment-active');
-        b.classList.add('text-gray-600');
-      });
-      btn.classList.add('commitment-active');
-      btn.classList.remove('text-gray-600');
-
       activeCommitmentTerm = term;
+      applyTermUI(term);
       updateRegionNote();
 
-      if (priceColHeader) {
-        priceColHeader.textContent =
-          term === 'on-demand' ? 'On-Demand/hr' :
-          term === '1yr'       ? '1-Yr Effective/hr' : '3-Yr Effective/hr';
-      }
-
-      // Show savings column only for commitment terms
-      if (term === 'on-demand') {
-        instancesTable?.classList.add('hide-col-savings');
-      } else {
-        instancesTable?.classList.remove('hide-col-savings');
-      }
-
+      // Go through the filter panel so the term lands in the URL (?term=)
+      // and Spot mode can load regional spot files before rendering.
       const radio = document.querySelector<HTMLInputElement>(`input[name="commitmentTerm"][value="${term}"]`);
-      if (radio) radio.checked = true;
-
-      sortAndRender();
+      if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change'));
+      } else if (lastComputeFilters) {
+        window.dispatchEvent(new CustomEvent('filtersChanged', { detail: { ...(lastComputeFilters as Record<string, unknown>), commitmentTerm: term } }));
+      } else {
+        sortAndRender();
+      }
     });
   });
 
@@ -915,7 +967,7 @@
     const filters = (event as CustomEvent).detail as {
       providers: string[];
       families: { provider: string; family: string }[];
-      commitmentTerm: 'on-demand' | '1yr' | '3yr';
+      commitmentTerm: PricingTerm;
       architecture: string;
       operatingSystem: string;
       tenancy: string;
@@ -942,25 +994,19 @@
 
     if (filters.commitmentTerm !== activeCommitmentTerm) {
       activeCommitmentTerm = filters.commitmentTerm;
-      document.querySelectorAll<HTMLButtonElement>('.commitment-btn').forEach((b) => {
-        b.classList.remove('commitment-active');
-        b.classList.add('text-gray-600');
-        if (b.dataset.term === filters.commitmentTerm) {
-          b.classList.add('commitment-active');
-          b.classList.remove('text-gray-600');
-        }
+      applyTermUI(filters.commitmentTerm);
+    }
+    // Spot mode needs the index (spot dates, which regions have spot files).
+    if (activeCommitmentTerm === 'spot' && !providerEntries) {
+      const replay = () => window.dispatchEvent(new CustomEvent('filtersChanged', { detail: filters }));
+      void loadIndex().then((idx) => {
+        providerEntries ??= new Map(idx.providers.map((p) => [p.id, p]));
+        replay();
+      }, () => {
+        providerEntries ??= new Map();
+        replay();
       });
-      if (priceColHeader) {
-        priceColHeader.textContent =
-          filters.commitmentTerm === 'on-demand' ? 'On-Demand/hr' :
-          filters.commitmentTerm === '1yr'        ? '1-Yr Effective/hr' : '3-Yr Effective/hr';
-      }
-
-      if (filters.commitmentTerm === 'on-demand') {
-        instancesTable?.classList.add('hide-col-savings');
-      } else {
-        instancesTable?.classList.remove('hide-col-savings');
-      }
+      return;
     }
 
     activeRegions = filters.regions ?? [];
@@ -1035,7 +1081,9 @@
   // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
-  function getEffectivePrice(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+  function getEffectivePrice(inst: V3Instance, term: PricingTerm): number {
+    // No spot price = 0; such rows are hidden in Spot mode (sortAndRender).
+    if (term === 'spot') return spotPrice(inst)?.hourly ?? 0;
     const headline = inst.priceUSD_hourly ?? 0;
     const pick = regionalPick.get(inst);
     const onDemand = pick ? pick.hourly : headline;
@@ -1060,12 +1108,12 @@
     return `$${n.toFixed(4)}`;
   }
 
-  function pricePerVCPU(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+  function pricePerVCPU(inst: V3Instance, term: PricingTerm): number {
     if (!inst.vCPU || inst.vCPU === 0) return Infinity;
     return getEffectivePrice(inst, term) / inst.vCPU;
   }
 
-  function pricePerGiB(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+  function pricePerGiB(inst: V3Instance, term: PricingTerm): number {
     if (!inst.memoryGiB || inst.memoryGiB === 0) return Infinity;
     return getEffectivePrice(inst, term) / inst.memoryGiB;
   }
@@ -1121,7 +1169,12 @@
     return badges.join('');
   }
 
-  function bestSavings(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): string {
+  function bestSavings(inst: V3Instance, term: PricingTerm): string {
+    if (term === 'spot') {
+      const sp = spotPrice(inst);
+      const pct = sp ? spotSavingPct(sp.hourly, sp.onDemand) : null;
+      return pct != null && pct > 0 ? `${pct}%` : '-';
+    }
     if (term === 'on-demand' || !inst.commitments?.length) return '-';
     const matches = inst.commitments.filter((c) => c.term === term);
     if (!matches.length) return '-';
@@ -1134,7 +1187,7 @@
    * monthly price when it publishes one (Vultr/OVH cap monthly billing below
    * hourly × 730); commitment rates are effective hourly × 730.
    */
-  function monthlyPrice(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+  function monthlyPrice(inst: V3Instance, term: PricingTerm): number {
     const pick = regionalPick.get(inst);
     const regional = pick && pick.hourly !== inst.priceUSD_hourly;
     if (term === 'on-demand' && inst.priceUSD_monthly > 0 && !regional) return inst.priceUSD_monthly;
@@ -1143,8 +1196,10 @@
 
   /** Region the row is priced in, when regions are selected. */
   function regionLine(inst: V3Instance): string {
-    const pick = regionalPick.get(inst);
-    return pick ? `<div class="text-[11px] font-normal text-gray-600 font-mono">${escapeHtml(pick.region)}</div>` : '';
+    const region = activeCommitmentTerm === 'spot'
+      ? (regionalRegions().length ? spotPick.get(inst)?.region : undefined)
+      : regionalPick.get(inst)?.region;
+    return region ? `<div class="text-[11px] font-normal text-gray-600 font-mono">${escapeHtml(region)}</div>` : '';
   }
 
   function providerColor(provider: string): string {
@@ -1183,17 +1238,41 @@
     });
   }
 
+  /** Spot-mode note: interruption caveat, data dates and how many rows are hidden. */
+  function spotNote(hiddenCount: number): string {
+    const withSpot = [...(providerEntries?.values() ?? [])].filter((p) => p.spotCount);
+    const dates = withSpot
+      .map((p) => {
+        const asOf = formatAsOf(p.spotAsOf);
+        return asOf ? `${providerLabel(p.id)} as of ${asOf}` : providerLabel(p.id);
+      })
+      .join(', ');
+    let text = 'Spot capacity can be interrupted by the provider at short notice, and spot prices change frequently'
+      + (dates ? ` (${dates}).` : '.');
+    if (hiddenCount > 0) {
+      const n = hiddenCount.toLocaleString('en-US');
+      text += ` ${n} instance${hiddenCount === 1 ? '' : 's'} without a spot price ${hiddenCount === 1 ? 'is' : 'are'} hidden`
+        + (withSpot.length ? ` (spot prices: ${withSpot.map((p) => providerLabel(p.id)).join(', ')}).` : '.');
+    }
+    return text;
+  }
+
   // ---------------------------------------------------------------------------
   // Sort
   // ---------------------------------------------------------------------------
   function sortAndRender() {
     const termFiltered = activeCommitmentTerm === 'on-demand'
       ? baseFilteredInstances
-      : baseFilteredInstances.filter(inst => inst.commitments?.some(c => c.term === activeCommitmentTerm));
+      : activeCommitmentTerm === 'spot'
+        ? baseFilteredInstances.filter((inst) => spotPrice(inst) != null)
+        : baseFilteredInstances.filter(inst => inst.commitments?.some(c => c.term === activeCommitmentTerm));
 
     // Say which providers a 1-yr/3-yr term hides instead of dropping them silently.
     const termNote = document.getElementById('term-note');
-    if (termNote) {
+    if (termNote && activeCommitmentTerm === 'spot') {
+      termNote.textContent = spotNote(baseFilteredInstances.length - termFiltered.length);
+      termNote.classList.remove('hidden');
+    } else if (termNote) {
       const shown = new Set(termFiltered.map((i) => i.provider));
       const hidden = [...new Set(baseFilteredInstances.map((i) => i.provider))].filter((p) => !shown.has(p));
       if (activeCommitmentTerm !== 'on-demand' && hidden.length) {
@@ -1768,6 +1847,17 @@
       `)
       .join('');
 
+    // Spot price (headline region, like the on-demand price above it).
+    const spotHourly = detail.spotPriceUSD_hourly;
+    const spotPct = spotSavingPct(spotHourly, detail.priceUSD_hourly);
+    const spotAsOf = formatAsOf(providerEntries?.get(detail.provider)?.spotAsOf);
+    const spotRowHtml = spotHourly && spotHourly > 0
+      ? `<tr><td class="pr-4 py-0.5 text-gray-500 align-top">Spot</td><td class="text-gray-800">
+          <span class="font-medium">${fmt(spotHourly)}/hr</span>${spotPct != null && spotPct > 0 ? ` <span class="text-green-700">(save ${spotPct}%)</span>` : ''}
+          <div class="text-[11px] text-gray-500">Interruptible; price changes frequently${spotAsOf ? ` (as of ${spotAsOf})` : ''}</div>
+        </td></tr>`
+      : '';
+
     const availableTerms = new Set((detail.commitments ?? []).map(c => c.term));
     const commitmentNote = (detail.commitments?.length ?? 0) > 0 && !availableTerms.has('3yr')
       ? '<p class="text-[11px] text-amber-700 mt-1.5">Only 1-year reservations are available for this instance type.</p>'
@@ -2081,6 +2171,7 @@
               ${detail.networkPerformance ? `<tr><td class="pr-4 py-0.5 text-gray-500">Network</td><td class="text-gray-800">${detail.networkPerformance}</td></tr>` : ''}
               ${detail.gpu ? `<tr><td class="pr-4 py-0.5 text-gray-500">GPU</td><td class="text-gray-800">${detail.gpu.count}× ${escapeHtml(detail.gpu.type)} (${detail.gpu.memoryGiB} GiB)</td></tr>` : ''}
               <tr><td class="pr-4 py-0.5 text-gray-500">On-Demand</td><td class="text-gray-800 font-medium">${fmt(detail.priceUSD_hourly)}/hr</td></tr>
+              ${spotRowHtml}
               ${detail.minimumBillingHours ? `<tr><td class="pr-4 py-0.5 text-gray-500">Min. Billing</td><td class="text-gray-800">${detail.minimumBillingHours}h <span class="text-gray-400 text-[11px]">(dedicated host)</span></td></tr>` : ''}
               <tr><td class="pr-4 py-0.5 text-gray-500">$/vCPU/hr</td><td class="text-gray-800">${fmt(detail.priceUSD_hourly != null ? detail.priceUSD_hourly / (detail.vCPU || 1) : null, 5)}</td></tr>
               <tr><td class="pr-4 py-0.5 text-gray-500">$/GiB/hr</td><td class="text-gray-800">${fmt(detail.priceUSD_hourly != null ? detail.priceUSD_hourly / (detail.memoryGiB || 1) : null, 5)}</td></tr>
@@ -2346,9 +2437,9 @@
     for (const inst of rows) {
       const yr1 = bestCommitment(inst, '1yr');
       const yr3 = bestCommitment(inst, '3yr');
-      const spotMatches = (inst.commitments ?? []).filter((c) => (c.term as string) === 'spot');
-      const spotPrice = spotMatches.length
-        ? String(Math.min(...spotMatches.map((c) => c.effectiveHourlyUSD)).toFixed(6))
+      // Headline (primary-region) spot price, like the on-demand column.
+      const spotHourly = inst.spotPriceUSD_hourly != null && inst.spotPriceUSD_hourly > 0
+        ? inst.spotPriceUSD_hourly.toFixed(6)
         : '';
 
       lines.push([
@@ -2362,7 +2453,7 @@
         csvCell(inst.priceUSD_hourly != null ? inst.priceUSD_hourly.toFixed(6) : ''),
         csvCell(yr1.price), csvCell(yr1.savings),
         csvCell(yr3.price), csvCell(yr3.savings),
-        csvCell(spotPrice),
+        csvCell(spotHourly),
         csvCell((inst.regions ?? []).join('|')),
       ].join(','));
     }
@@ -2400,6 +2491,7 @@
         commitment_1yr_savings_pct: best1yr?.savingsVsOnDemandPct ?? null,
         commitment_3yr_hourly: best3yr?.effectiveHourlyUSD ?? null,
         commitment_3yr_savings_pct: best3yr?.savingsVsOnDemandPct ?? null,
+        spot_hourly: inst.spotPriceUSD_hourly ?? null,
         regions: inst.regions ?? [],
       };
     });

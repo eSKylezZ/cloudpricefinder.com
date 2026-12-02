@@ -1,0 +1,62 @@
+[
+ {
+  "id": "g6-nanode-1",
+  "label": "Nanode 1GB",
+  "class": "nanode",
+  "price": {
+   "hourly": 0.0075,
+   "monthly": 5.0
+  },
+  "transfer": 1000
+ },
+ {
+  "id": "g6-standard-2",
+  "label": "Linode 4GB",
+  "class": "standard",
+  "price": {
+   "hourly": 0.036,
+   "monthly": 24.0
+  },
+  "transfer": 4000
+ },
+ {
+  "id": "g6-standard-16",
+  "label": "Linode 64GB",
+  "class": "standard",
+  "price": {
+   "hourly": 0.576,
+   "monthly": 384.0
+  },
+  "transfer": 20000
+ },
+ {
+  "id": "g6-dedicated-56",
+  "label": "Dedicated 256GB",
+  "class": "dedicated",
+  "price": {
+   "hourly": 3.456,
+   "monthly": 2304.0
+  },
+  "transfer": 11000
+ },
+ {
+  "id": "g2-gpu-rtx4000a1-s",
+  "label": "RTX4000 Ada x1 Small",
+  "class": "gpu",
+  "price": {
+   "hourly": 0.52,
+   "monthly": null
+  },
+  "transfer": 0
+ },
+ {
+  "id": "g8-dedicated-4-2",
+  "label": "G8 Dedicated 4x2",
+  "class": "dedicated",
+  "price": {
+   "hourly": 0.07,
+   "monthly": null
+  },
+  "transfer": 0
+ }
+]

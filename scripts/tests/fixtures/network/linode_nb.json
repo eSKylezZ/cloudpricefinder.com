@@ -1,0 +1,65 @@
+[
+ {
+  "id": "nodebalancer",
+  "label": "NodeBalancer",
+  "price": {
+   "hourly": 0.015,
+   "monthly": 10.0
+  },
+  "region_prices": [
+   {
+    "id": "id-cgk",
+    "hourly": 0.018,
+    "monthly": 12.0
+   },
+   {
+    "id": "br-gru",
+    "hourly": 0.021,
+    "monthly": 14.0
+   }
+  ],
+  "transfer": 0
+ },
+ {
+  "id": "nodebalancer-40GB-pr100",
+  "label": "Nodebalancer Enterprise",
+  "price": {
+   "hourly": 0.45,
+   "monthly": null
+  },
+  "region_prices": [
+   {
+    "id": "id-cgk",
+    "hourly": 0.54,
+    "monthly": null
+   },
+   {
+    "id": "br-gru",
+    "hourly": 0.63,
+    "monthly": null
+   }
+  ],
+  "transfer": 0
+ },
+ {
+  "id": "nodebalancer-pr100",
+  "label": "Nodebalancer Premium",
+  "price": {
+   "hourly": 0.225,
+   "monthly": null
+  },
+  "region_prices": [
+   {
+    "id": "br-gru",
+    "hourly": 0.315,
+    "monthly": null
+   },
+   {
+    "id": "id-cgk",
+    "hourly": 0.27,
+    "monthly": null
+   }
+  ],
+  "transfer": 0
+ }
+]

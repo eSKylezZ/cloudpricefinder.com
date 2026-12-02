@@ -24,6 +24,7 @@ Data is collected from official public provider APIs and served as a fully stati
 | **OVH**      | Yes       | —        | —        | Includes bare-metal GPU instances                        |
 | **Scaleway** | Yes       | —        | —        | Includes ARM (Ampere) instances                          |
 | **Vast.ai**  | Yes       | —        | —        | GPU marketplace; consumer and professional cards         |
+| **NodeRings** | Yes      | —        | —        | VPS marketplace (independent sellers); NodeRings VPS price index CSV |
 | **Vultr**    | Yes       | —        | —        | Cloud compute, high-frequency, optimized, and GPU tiers  |
 
 ## Quick Start (local development)
@@ -84,6 +85,7 @@ cloudpricefinder/
 │   ├── fetch_ovh.py            # OVH Public Cloud API
 │   ├── fetch_scaleway.py       # Scaleway Instance API
 │   ├── fetch_vast.py           # Vast.ai marketplace API (GPU)
+│   ├── fetch_noderings.py      # NodeRings marketplace VPS (public price index CSV)
 │   ├── fetch_vultr.py          # Vultr Plans API
 │   ├── aggregate.py            # Three-tier output builder
 │   ├── orchestrator.py         # Master coordinator

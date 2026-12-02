@@ -1,0 +1,178 @@
+[
+ {
+  "name": "services/CCD8-9BF1-090E/skus/6B92-A835-08AB",
+  "skuId": "6B92-A835-08AB",
+  "description": "Zonal Kubernetes Clusters",
+  "category": {
+   "serviceDisplayName": "Kubernetes Engine",
+   "resourceFamily": "Compute",
+   "resourceGroup": "Kubernetes",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "global"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 100000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "GLOBAL",
+   "regions": []
+  }
+ },
+ {
+  "name": "services/CCD8-9BF1-090E/skus/6E15-CD04-4DC0",
+  "skuId": "6E15-CD04-4DC0",
+  "description": "Extended Period Kubernetes Clusters",
+  "category": {
+   "serviceDisplayName": "Kubernetes Engine",
+   "resourceFamily": "Compute",
+   "resourceGroup": "Kubernetes",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "global"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 500000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "GLOBAL",
+   "regions": []
+  }
+ },
+ {
+  "name": "services/CCD8-9BF1-090E/skus/B561-BFBD-1264",
+  "skuId": "B561-BFBD-1264",
+  "description": "Regional Kubernetes Clusters",
+  "category": {
+   "serviceDisplayName": "Kubernetes Engine",
+   "resourceFamily": "Compute",
+   "resourceGroup": "Kubernetes",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "global"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 100000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "GLOBAL",
+   "regions": []
+  }
+ },
+ {
+  "name": "services/CCD8-9BF1-090E/skus/F52D-A61F-C7D1",
+  "skuId": "F52D-A61F-C7D1",
+  "description": "Autopilot Kubernetes Clusters",
+  "category": {
+   "serviceDisplayName": "Kubernetes Engine",
+   "resourceFamily": "Compute",
+   "resourceGroup": "Kubernetes",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "global"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 100000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "GLOBAL",
+   "regions": []
+  }
+ }
+]

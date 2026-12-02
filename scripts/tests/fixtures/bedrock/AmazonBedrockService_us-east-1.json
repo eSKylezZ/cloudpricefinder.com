@@ -1,0 +1,679 @@
+{
+"formatVersion": "v1.0",
+"offerCode": "AmazonBedrockService",
+"version": "20261128180313",
+"publicationDate": "2026-11-28T18:03:13Z",
+"products": {
+"2C589KJDPANKXZGS": {
+"sku": "2C589KJDPANKXZGS",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-3-month-input-tokens-per-minute-cross-region-geo",
+"crossRegion": "Geo",
+"feature": "Reserved - 3 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Input Tokens Per Minute"
+}
+},
+"2KUTRFJGCUNS2S2E": {
+"sku": "2KUTRFJGCUNS2S2E",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-anthropic.claude-haiku-4-5-mantle-cache-write-tokens-standard",
+"mantleinferencetypes": "Cache write tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"service_tier": "standard",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"3YF5HMBDTXV7QH5C": {
+"sku": "3YF5HMBDTXV7QH5C",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-anthropic.claude-haiku-4-5-mantle-cache-read-tokens-standard",
+"mantleinferencetypes": "Cache read tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"service_tier": "standard",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"8M8U6MVXSV6PE6UP": {
+"sku": "8M8U6MVXSV6PE6UP",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-anthropic.claude-haiku-4-5-mantle-cache-write-tokens-1h-standard",
+"mantleinferencetypes": "Cache write tokens 1h",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"service_tier": "standard",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"8MYS52GEG8CYK9SM": {
+"sku": "8MYS52GEG8CYK9SM",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-output-tokens-long-context-cross-region-global",
+"inferenceType": "Output tokens long context",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"9QJ7X5H6DPWWPD2K": {
+"sku": "9QJ7X5H6DPWWPD2K",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-cache-read-input-token-count-long-context-cross-region-global",
+"featuretype": "Prompt cache read",
+"inferenceType": "Input token count long context",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"9YVUMTE5DSW2U3YD": {
+"sku": "9YVUMTE5DSW2U3YD",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-input-tokens-long-context-cross-region-global",
+"inferenceType": "Input tokens long context",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"A8MVFQFY6HKYMA2C": {
+"sku": "A8MVFQFY6HKYMA2C",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-3-month-input-tokens-per-minute-cross-region-global",
+"crossRegion": "Global",
+"feature": "Reserved - 3 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Input Tokens Per Minute"
+}
+},
+"ASDKQ25SFHSVJ6S9": {
+"sku": "ASDKQ25SFHSVJ6S9",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-anthropic.claude-haiku-4-5-mantle-input-tokens-standard",
+"mantleinferencetypes": "Input tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"service_tier": "standard",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"DB6A8A735XSZBG4T": {
+"sku": "DB6A8A735XSZBG4T",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-3-month-output-tokens-per-minute-cross-region-global",
+"crossRegion": "Global",
+"feature": "Reserved - 3 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Output Tokens Per Minute"
+}
+},
+"DFNKC625U62DCYN7": {
+"sku": "DFNKC625U62DCYN7",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-cache-read-input-token-count-cross-region-global",
+"featuretype": "Prompt cache read",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"F2GQHT6KUA5NDVJD": {
+"sku": "F2GQHT6KUA5NDVJD",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-input-tokens-cross-region-global",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"FUSKMPNGUWTC4MP5": {
+"sku": "FUSKMPNGUWTC4MP5",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-1-month-output-tokens-per-minute-cross-region-geo",
+"crossRegion": "Geo",
+"feature": "Reserved - 1 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Output Tokens Per Minute"
+}
+},
+"JW5P98K7U3PB9WG5": {
+"sku": "JW5P98K7U3PB9WG5",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-3-month-output-tokens-per-minute-cross-region-geo",
+"crossRegion": "Geo",
+"feature": "Reserved - 3 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Output Tokens Per Minute"
+}
+},
+"QU5C6U28GHEAZMRU": {
+"sku": "QU5C6U28GHEAZMRU",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-1-month-input-tokens-per-minute-cross-region-geo",
+"crossRegion": "Geo",
+"feature": "Reserved - 1 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Input Tokens Per Minute"
+}
+},
+"RKM5EEMG7F8Z6ZDM": {
+"sku": "RKM5EEMG7F8Z6ZDM",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-1-month-input-tokens-per-minute-cross-region-global",
+"crossRegion": "Global",
+"feature": "Reserved - 1 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Input Tokens Per Minute"
+}
+},
+"SP4UB6WTT8UUWZFK": {
+"sku": "SP4UB6WTT8UUWZFK",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-anthropic.claude-haiku-4-5-mantle-output-tokens-standard",
+"mantleinferencetypes": "Output tokens",
+"model": "Claude Haiku 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"service_tier": "standard",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"SSEU5Z9WDFGM52J3": {
+"sku": "SSEU5Z9WDFGM52J3",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-cache-write-input-token-count-long-context-cross-region-global",
+"featuretype": "Prompt cache write",
+"inferenceType": "Input token count long context",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"TV7N8ENQSUSUMJ54": {
+"sku": "TV7N8ENQSUSUMJ54",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-output-tokens-cross-region-global",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"TXGG79S3YQ6QCXR8": {
+"sku": "TXGG79S3YQ6QCXR8",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-input-tokens-cross-region-global-batch",
+"inferenceType": "Input tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"V7EV5REESBYGJFPM": {
+"sku": "V7EV5REESBYGJFPM",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-cache-write-input-token-count-cross-region-global",
+"featuretype": "Prompt cache write",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+},
+"VEN5TFCBZ57T3XMJ": {
+"sku": "VEN5TFCBZ57T3XMJ",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4.5Sonnet-reserved-1-month-output-tokens-per-minute-cross-region-global",
+"crossRegion": "Global",
+"feature": "Reserved - 1 Month",
+"model": "Claude Sonnet 4.5",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service",
+"tokenType": "Output Tokens Per Minute"
+}
+},
+"WP8VBGCYW2RUTTVN": {
+"sku": "WP8VBGCYW2RUTTVN",
+"productFamily": "Amazon Bedrock",
+"attributes": {
+"usagetype": "USE1-Claude4Sonnet-output-tokens-cross-region-global-batch",
+"inferenceType": "Output tokens",
+"model": "Claude Sonnet 4",
+"provider": "Anthropic",
+"regionCode": "us-east-1",
+"servicename": "Amazon Bedrock Service"
+}
+}
+},
+"terms": {
+"OnDemand": {
+"2C589KJDPANKXZGS": {
+"2C589KJDPANKXZGS.JRTCKXETXF": {
+"sku": "2C589KJDPANKXZGS",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"2C589KJDPANKXZGS.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.1782 per 1K TPM Hour for Claude4.5Sonnet-reserved-3-month-input-tokens-per-minute-cross-region-geo in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.1782000000"
+}
+}
+}
+}
+},
+"2KUTRFJGCUNS2S2E": {
+"2KUTRFJGCUNS2S2E.JRTCKXETXF": {
+"sku": "2KUTRFJGCUNS2S2E",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"2KUTRFJGCUNS2S2E.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.001375 per 1K token for anthropic.claude-haiku-4-5-mantle-cache-write-tokens-standard in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0013750000"
+}
+}
+}
+}
+},
+"3YF5HMBDTXV7QH5C": {
+"3YF5HMBDTXV7QH5C.JRTCKXETXF": {
+"sku": "3YF5HMBDTXV7QH5C",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"3YF5HMBDTXV7QH5C.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.00011 per 1K token for anthropic.claude-haiku-4-5-mantle-cache-read-tokens-standard in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0001100000"
+}
+}
+}
+}
+},
+"8M8U6MVXSV6PE6UP": {
+"8M8U6MVXSV6PE6UP.JRTCKXETXF": {
+"sku": "8M8U6MVXSV6PE6UP",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8M8U6MVXSV6PE6UP.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0022 per 1K token for anthropic.claude-haiku-4-5-mantle-cache-write-tokens-1h-standard in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0022000000"
+}
+}
+}
+}
+},
+"8MYS52GEG8CYK9SM": {
+"8MYS52GEG8CYK9SM.JRTCKXETXF": {
+"sku": "8MYS52GEG8CYK9SM",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"8MYS52GEG8CYK9SM.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0225 per 1K token for Claude4Sonnet-output-tokens-long-context-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0225000000"
+}
+}
+}
+}
+},
+"9QJ7X5H6DPWWPD2K": {
+"9QJ7X5H6DPWWPD2K.JRTCKXETXF": {
+"sku": "9QJ7X5H6DPWWPD2K",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"9QJ7X5H6DPWWPD2K.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0006 per 1K token for Claude4Sonnet-cache-read-input-token-count-long-context-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0006000000"
+}
+}
+}
+}
+},
+"9YVUMTE5DSW2U3YD": {
+"9YVUMTE5DSW2U3YD.JRTCKXETXF": {
+"sku": "9YVUMTE5DSW2U3YD",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"9YVUMTE5DSW2U3YD.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.006 per 1K token for Claude4Sonnet-input-tokens-long-context-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0060000000"
+}
+}
+}
+}
+},
+"A8MVFQFY6HKYMA2C": {
+"A8MVFQFY6HKYMA2C.JRTCKXETXF": {
+"sku": "A8MVFQFY6HKYMA2C",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"A8MVFQFY6HKYMA2C.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.162 per 1K TPM Hour for Claude4.5Sonnet-reserved-3-month-input-tokens-per-minute-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.1620000000"
+}
+}
+}
+}
+},
+"ASDKQ25SFHSVJ6S9": {
+"ASDKQ25SFHSVJ6S9.JRTCKXETXF": {
+"sku": "ASDKQ25SFHSVJ6S9",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"ASDKQ25SFHSVJ6S9.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0011 per 1K token for anthropic.claude-haiku-4-5-mantle-input-tokens-standard in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0011000000"
+}
+}
+}
+}
+},
+"DB6A8A735XSZBG4T": {
+"DB6A8A735XSZBG4T.JRTCKXETXF": {
+"sku": "DB6A8A735XSZBG4T",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"DB6A8A735XSZBG4T.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.81 per 1K TPM Hour for Claude4.5Sonnet-reserved-3-month-output-tokens-per-minute-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.8100000000"
+}
+}
+}
+}
+},
+"DFNKC625U62DCYN7": {
+"DFNKC625U62DCYN7.JRTCKXETXF": {
+"sku": "DFNKC625U62DCYN7",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"DFNKC625U62DCYN7.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0003 per 1K token for Claude4Sonnet-cache-read-input-token-count-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0003000000"
+}
+}
+}
+}
+},
+"F2GQHT6KUA5NDVJD": {
+"F2GQHT6KUA5NDVJD.JRTCKXETXF": {
+"sku": "F2GQHT6KUA5NDVJD",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"F2GQHT6KUA5NDVJD.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.003 per 1K token for Claude4Sonnet-input-tokens-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0030000000"
+}
+}
+}
+}
+},
+"FUSKMPNGUWTC4MP5": {
+"FUSKMPNGUWTC4MP5.JRTCKXETXF": {
+"sku": "FUSKMPNGUWTC4MP5",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"FUSKMPNGUWTC4MP5.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.99 per 1K TPM Hour for Claude4.5Sonnet-reserved-1-month-output-tokens-per-minute-cross-region-geo in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.9900000000"
+}
+}
+}
+}
+},
+"JW5P98K7U3PB9WG5": {
+"JW5P98K7U3PB9WG5.JRTCKXETXF": {
+"sku": "JW5P98K7U3PB9WG5",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"JW5P98K7U3PB9WG5.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.891 per 1K TPM Hour for Claude4.5Sonnet-reserved-3-month-output-tokens-per-minute-cross-region-geo in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.8910000000"
+}
+}
+}
+}
+},
+"QU5C6U28GHEAZMRU": {
+"QU5C6U28GHEAZMRU.JRTCKXETXF": {
+"sku": "QU5C6U28GHEAZMRU",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"QU5C6U28GHEAZMRU.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.198 per 1K TPM Hour for Claude4.5Sonnet-reserved-1-month-input-tokens-per-minute-cross-region-geo in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.1980000000"
+}
+}
+}
+}
+},
+"RKM5EEMG7F8Z6ZDM": {
+"RKM5EEMG7F8Z6ZDM.JRTCKXETXF": {
+"sku": "RKM5EEMG7F8Z6ZDM",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"RKM5EEMG7F8Z6ZDM.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.18 per 1K TPM Hour for Claude4.5Sonnet-reserved-1-month-input-tokens-per-minute-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.1800000000"
+}
+}
+}
+}
+},
+"SP4UB6WTT8UUWZFK": {
+"SP4UB6WTT8UUWZFK.JRTCKXETXF": {
+"sku": "SP4UB6WTT8UUWZFK",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"SP4UB6WTT8UUWZFK.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0055 per 1K token for anthropic.claude-haiku-4-5-mantle-output-tokens-standard in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0055000000"
+}
+}
+}
+}
+},
+"SSEU5Z9WDFGM52J3": {
+"SSEU5Z9WDFGM52J3.JRTCKXETXF": {
+"sku": "SSEU5Z9WDFGM52J3",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"SSEU5Z9WDFGM52J3.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0075 per 1K token for Claude4Sonnet-cache-write-input-token-count-long-context-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0075000000"
+}
+}
+}
+}
+},
+"TV7N8ENQSUSUMJ54": {
+"TV7N8ENQSUSUMJ54.JRTCKXETXF": {
+"sku": "TV7N8ENQSUSUMJ54",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"TV7N8ENQSUSUMJ54.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.015 per 1K token for Claude4Sonnet-output-tokens-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0150000000"
+}
+}
+}
+}
+},
+"TXGG79S3YQ6QCXR8": {
+"TXGG79S3YQ6QCXR8.JRTCKXETXF": {
+"sku": "TXGG79S3YQ6QCXR8",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"TXGG79S3YQ6QCXR8.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0015 per 1K token for Claude4Sonnet-input-tokens-cross-region-global-batch in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0015000000"
+}
+}
+}
+}
+},
+"V7EV5REESBYGJFPM": {
+"V7EV5REESBYGJFPM.JRTCKXETXF": {
+"sku": "V7EV5REESBYGJFPM",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"V7EV5REESBYGJFPM.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.00375 per 1K token for Claude4Sonnet-cache-write-input-token-count-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0037500000"
+}
+}
+}
+}
+},
+"VEN5TFCBZ57T3XMJ": {
+"VEN5TFCBZ57T3XMJ.JRTCKXETXF": {
+"sku": "VEN5TFCBZ57T3XMJ",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"VEN5TFCBZ57T3XMJ.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K TPM Hour",
+"description": "$0.90 per 1K TPM Hour for Claude4.5Sonnet-reserved-1-month-output-tokens-per-minute-cross-region-global in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.9000000000"
+}
+}
+}
+}
+},
+"WP8VBGCYW2RUTTVN": {
+"WP8VBGCYW2RUTTVN.JRTCKXETXF": {
+"sku": "WP8VBGCYW2RUTTVN",
+"offerTermCode": "JRTCKXETXF",
+"effectiveDate": "2026-11-01T00:00:00Z",
+"priceDimensions": {
+"WP8VBGCYW2RUTTVN.JRTCKXETXF.6YS6EN2CT7": {
+"unit": "1K tokens",
+"description": "$0.0075 per 1K token for Claude4Sonnet-output-tokens-cross-region-global-batch in US East (N. Virginia)",
+"pricePerUnit": {
+"USD": "0.0075000000"
+}
+}
+}
+}
+}
+}
+}
+}

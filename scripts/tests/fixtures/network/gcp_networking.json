@@ -1,0 +1,186 @@
+[
+ {
+  "name": "services/E505-1604-58F8/skus/38B0-323E-1488",
+  "skuId": "38B0-323E-1488",
+  "description": "Regional External Application Load Balancer Forwarding Rule Additional for South Carolina (us-east1)",
+  "category": {
+   "serviceDisplayName": "Networking",
+   "resourceFamily": "Network",
+   "resourceGroup": "LoadBalancing",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-east1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 10000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "REGIONAL",
+   "regions": [
+    "us-east1"
+   ]
+  }
+ },
+ {
+  "name": "services/E505-1604-58F8/skus/5D5C-9D70-6B3E",
+  "skuId": "5D5C-9D70-6B3E",
+  "description": "Regional External Application Load Balancer Forwarding Rule Minimum for South Carolina (us-east1)",
+  "category": {
+   "serviceDisplayName": "Networking",
+   "resourceFamily": "Network",
+   "resourceGroup": "LoadBalancing",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-east1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "h",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 25000000
+       }
+      }
+     ],
+     "usageUnitDescription": "hour",
+     "baseUnit": "s",
+     "baseUnitDescription": "second",
+     "baseUnitConversionFactor": 3600
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "REGIONAL",
+   "regions": [
+    "us-east1"
+   ]
+  }
+ },
+ {
+  "name": "services/E505-1604-58F8/skus/6692-4B3B-9E35",
+  "skuId": "6692-4B3B-9E35",
+  "description": "Regional External Application Load Balancer Outbound Data Processing for South Carolina (us-east1)",
+  "category": {
+   "serviceDisplayName": "Networking",
+   "resourceFamily": "Network",
+   "resourceGroup": "LoadBalancing",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-east1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "GiBy",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 8000000
+       }
+      }
+     ],
+     "usageUnitDescription": "gibibyte",
+     "baseUnit": "By",
+     "baseUnitDescription": "byte",
+     "baseUnitConversionFactor": 1073741824
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "REGIONAL",
+   "regions": [
+    "us-east1"
+   ]
+  }
+ },
+ {
+  "name": "services/E505-1604-58F8/skus/9DF3-2AC6-2D3E",
+  "skuId": "9DF3-2AC6-2D3E",
+  "description": "Regional External Application Load Balancer Inbound Data Processing for South Carolina (us-east1)",
+  "category": {
+   "serviceDisplayName": "Networking",
+   "resourceFamily": "Network",
+   "resourceGroup": "LoadBalancing",
+   "usageType": "OnDemand"
+  },
+  "serviceRegions": [
+   "us-east1"
+  ],
+  "pricingInfo": [
+   {
+    "summary": "",
+    "pricingExpression": {
+     "usageUnit": "GiBy",
+     "displayQuantity": 1,
+     "tieredRates": [
+      {
+       "startUsageAmount": 0,
+       "unitPrice": {
+        "currencyCode": "USD",
+        "units": "0",
+        "nanos": 8000000
+       }
+      }
+     ],
+     "usageUnitDescription": "gibibyte",
+     "baseUnit": "By",
+     "baseUnitDescription": "byte",
+     "baseUnitConversionFactor": 1073741824
+    },
+    "currencyConversionRate": 1,
+    "effectiveTime": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "serviceProviderName": "Google",
+  "geoTaxonomy": {
+   "type": "REGIONAL",
+   "regions": [
+    "us-east1"
+   ]
+  }
+ }
+]

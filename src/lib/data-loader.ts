@@ -53,6 +53,11 @@ export async function loadRegionPrices(provider: string, region: string): Promis
   return _fetchJSON<RegionPriceFile>(`/data/regions/${provider}/${regionSlug(region)}.json`);
 }
 
+/** Spot hourly prices for one provider region (see lib/spot). */
+export async function loadSpotPrices(provider: string, region: string): Promise<RegionPriceFile> {
+  return _fetchJSON<RegionPriceFile>(`/data/regions-spot/${provider}/${regionSlug(region)}.json`);
+}
+
 /** Metro areas and the regions each provider has there (empty if not built). */
 export async function loadLocations(): Promise<Record<string, V3Location>> {
   try {
