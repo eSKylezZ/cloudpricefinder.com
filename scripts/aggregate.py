@@ -134,6 +134,49 @@ def load_raw(provider: str) -> list[dict[str, Any]]:
     return []
 
 
+def record_sort_key(rec: dict[str, Any]) -> tuple[str, ...]:
+    """Deterministic ordering key for instance records."""
+    return (
+        str(rec.get("family") or ""),
+        str(rec.get("instanceType") or ""),
+        str(rec.get("operatingSystem") or ""),
+        str(rec.get("tenancy") or ""),
+        str(rec.get("marketSegment") or ""),
+    )
+
+
+def load_published(provider: str) -> list[dict[str, Any]]:
+    """Load a provider's previously published records from data/instances/.
+
+    Used when a provider has no fresh raw file (fetch failed, credentials
+    missing, or a fresh checkout). Without this, clean_output_dirs() would
+    delete the provider from the site entirely. Instance detail files hold the
+    full record, so re-aggregating them reproduces the same output.
+    """
+    inst_dir = INSTANCES_DIR / provider
+    if not inst_dir.is_dir():
+        return []
+    records = []
+    for path in sorted(inst_dir.glob("*.json")):
+        with open(path, encoding="utf-8") as f:
+            records.append(json.load(f))
+    return records
+
+
+def load_published_products(provider: str) -> list[dict[str, Any]]:
+    """Load a provider's previously published non-compute products from data/products/."""
+    prod_dir = PRODUCTS_DIR / provider
+    if not prod_dir.is_dir():
+        return []
+    records: list[dict[str, Any]] = []
+    for path in sorted(prod_dir.glob("*.json")):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            records.extend(data)
+    return records
+
+
 def safe_id(text: str) -> str:
     """Convert instance type / family name to a filesystem-safe slug."""
     return re.sub(r"[^a-zA-Z0-9._-]", "-", text).lower().strip("-")
@@ -596,20 +639,23 @@ def merge_object_storage_records(recs: list[dict[str, Any]]) -> list[dict[str, A
     order: list[str] = []
     for rec in recs:
         key = rec.get("instanceType", "")
+        # Raw records carry a single pricePerGiBMonth; previously published
+        # (already merged) records also carry the min/max range — prefer that.
         price = rec.get("pricePerGiBMonth")
+        lo = rec["minPricePerGiBMonth"] if rec.get("minPricePerGiBMonth") is not None else price
+        hi = rec["maxPricePerGiBMonth"] if rec.get("maxPricePerGiBMonth") is not None else price
         if key not in by_type:
             entry = {k: v for k, v in rec.items() if k != "raw"}
-            entry["minPricePerGiBMonth"] = price
-            entry["maxPricePerGiBMonth"] = price
+            entry["minPricePerGiBMonth"] = lo
+            entry["maxPricePerGiBMonth"] = hi
             by_type[key] = entry
             order.append(key)
         else:
             entry = by_type[key]
-            if price is not None:
-                if entry["minPricePerGiBMonth"] is None or price < entry["minPricePerGiBMonth"]:
-                    entry["minPricePerGiBMonth"] = price
-                if entry["maxPricePerGiBMonth"] is None or price > entry["maxPricePerGiBMonth"]:
-                    entry["maxPricePerGiBMonth"] = price
+            if lo is not None and (entry["minPricePerGiBMonth"] is None or lo < entry["minPricePerGiBMonth"]):
+                entry["minPricePerGiBMonth"] = lo
+            if hi is not None and (entry["maxPricePerGiBMonth"] is None or hi > entry["maxPricePerGiBMonth"]):
+                entry["maxPricePerGiBMonth"] = hi
             existing_regions: set[str] = set(entry.get("regions") or [])
             existing_regions.update(rec.get("regions") or [])
             entry["regions"] = sorted(existing_regions)
@@ -667,10 +713,6 @@ def aggregate_products(
 def aggregate() -> bool:
     print("\n=== CloudPriceFinder Aggregator ===\n")
 
-    # 0. Clean previous output so stale files never accumulate
-    print("Cleaning previous output ...")
-    clean_output_dirs()
-
     # Warn if raw files exist for providers not in PROVIDERS
     discovered = {p.stem.replace(".raw", "") for p in PROVIDERS_DIR.glob("*.raw.json")}
     unknown = discovered - set(PROVIDERS)
@@ -681,8 +723,15 @@ def aggregate() -> bool:
     print("Loading raw provider data ...")
     t0 = time.perf_counter()
     all_raw: dict[str, list[dict[str, Any]]] = {}
+    stale_providers: list[str] = []
     for provider in PROVIDERS:
         all_raw[provider] = load_raw(provider)
+        if not all_raw[provider]:
+            published = load_published(provider)
+            if published:
+                print(f"  {provider}: no fresh data — reusing {len(published)} previously published instances")
+                all_raw[provider] = published
+                stale_providers.append(provider)
     print(f"  ({time.perf_counter() - t0:.1f}s)")
 
     total_loaded = sum(len(v) for v in all_raw.values())
@@ -699,6 +748,10 @@ def aggregate() -> bool:
         merged = before - len(all_raw[provider])
         if merged:
             print(f"  {provider}: merged {merged} duplicate entr{'y' if merged == 1 else 'ies'}")
+        # Stable order: output (family files, equivalent tie-breaks) must not
+        # depend on the order an API happened to return records in, otherwise
+        # every refresh reshuffles thousands of committed files.
+        all_raw[provider].sort(key=record_sort_key)
     print(f"  ({time.perf_counter() - t0:.1f}s)")
 
     # 1c. Route non-compute product types out of the compute pipeline.
@@ -731,6 +784,23 @@ def aggregate() -> bool:
             if routed:
                 all_product_records.setdefault(provider, []).extend(routed)
                 print(f"  {source}: {len(routed)} product records loaded")
+
+    # 1e. Keep previously published products for providers with no fresh product data
+    for provider in sorted(set(PRODUCT_SOURCES) | set(PROVIDERS)):
+        if all_product_records.get(provider):
+            continue
+        published = load_published_products(provider)
+        if published:
+            all_product_records[provider] = published
+            print(f"  {provider}: no fresh product data — reusing {len(published)} previously published records")
+
+    if stale_providers:
+        print(f"\n  NOTE: published data reused for: {', '.join(stale_providers)}")
+
+    # Clean previous output only now, after everything (including fallbacks)
+    # has been read, so stale files never accumulate and nothing is lost.
+    print("\nCleaning previous output ...")
+    clean_output_dirs()
 
     # Derive stable timestamp from the raw data (idempotency)
     now = latest_timestamp(all_raw)
