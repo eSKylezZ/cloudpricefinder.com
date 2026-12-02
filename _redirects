@@ -8,7 +8,7 @@
 /instances/* /compare 301
 /comparison/* / 301
 
-# 404 fallback (SPA-style: serve index.html for unknown paths)
-# Astro static generates individual pages so no catch-all needed,
-# but keep this as a safety net for any unmatched route.
+# Old /app/ links
 /app/* / 301
+
+# Unknown paths are served dist/404.html (src/pages/404.astro) with a 404 status.

@@ -535,41 +535,6 @@
     if (colToggleContainer) colToggleContainer.style.display = 'none';
   })();
 
-  const COMING_SOON: Record<string, { icon: string; title: string; description: string; features: string[] }> = {
-    'block-storage': {
-      icon: '💾',
-      title: 'Block Storage Comparison — Coming Soon',
-      description: 'Compare managed block storage across AWS, Azure, GCP, OCI, and more.',
-      features: [
-        'EBS, Azure Managed Disks, GCP Persistent Disks, OCI Block Volumes',
-        '$/GiB/month by storage tier (SSD, HDD, premium)',
-        'IOPS and throughput limits at each price point',
-        'Snapshot and backup pricing',
-      ],
-    },
-    'databases': {
-      icon: '🗄️',
-      title: 'Managed Database Comparison — Coming Soon',
-      description: 'Compare managed relational and NoSQL database instance pricing.',
-      features: [
-        'AWS RDS, Azure SQL Database, Cloud SQL, OCI Autonomous DB',
-        'Multi-AZ / High-Availability premium costs',
-        'Storage-included vs. separately-billed instances',
-        '1-year and 3-year reserved instance discounts',
-      ],
-    },
-    'ai-ml': {
-      icon: '🤖',
-      title: 'AI / ML Compute Comparison — Coming Soon',
-      description: 'Compare instances optimized for AI training and inference.',
-      features: [
-        'SageMaker, Vertex AI, Azure ML, and bare-metal GPU options',
-        'GPU memory, model, and count per instance',
-        'Spot / preemptible pricing for training workloads',
-        'Inference-optimized vs. training-optimized tiers',
-      ],
-    },
-  };
 
   let allInstances: V3Instance[] = [];
   let filteredInstances: V3Instance[] = [];
@@ -720,22 +685,19 @@
   // ---------------------------------------------------------------------------
   // Service category helpers
   // ---------------------------------------------------------------------------
+  /** Shown when a category's pricing can't be loaded (no data file or a fetch error). */
   function showComingSoon(category: string) {
-    const data = COMING_SOON[category];
-    if (!data) return;
-
     const csDiv  = document.getElementById('service-coming-soon')!;
     const icon   = document.getElementById('cs-icon')!;
     const title  = document.getElementById('cs-title')!;
     const desc   = document.getElementById('cs-desc')!;
     const feats  = document.getElementById('cs-features')!;
 
-    icon.textContent  = data.icon;
-    title.textContent = data.title;
-    desc.textContent  = data.description;
-    feats.innerHTML   = data.features
-      .map((f) => `<li class="flex items-start gap-2"><span class="mt-0.5 text-primary-500 shrink-0">✓</span><span>${escapeHtml(f)}</span></li>`)
-      .join('');
+    icon.textContent  = '⚠️';
+    title.textContent = `Couldn't load ${(CATEGORY_TITLES[category] ?? 'this').replace(/ Comparison$/, '').toLowerCase()} pricing`;
+    desc.textContent  = 'Please refresh the page or try again in a moment. If it keeps happening, let us know via the Feedback link below.';
+    feats.innerHTML   = '';
+    csDiv.setAttribute('role', 'alert');
 
     tableLoading.classList.add('hidden');
     tableWrapper.classList.add('hidden');
@@ -2511,22 +2473,31 @@
       return;
     }
 
-    if (!productsIndexData) {
-      const resp = await fetch('/data/products/index.json');
-      productsIndexData = (await resp.json()) as ProductsIndex;
-    }
-
     const items: ProductItem[] = [];
-    const providers = productsIndexData.providers;
-    await Promise.all(
-      Object.values(providers)
-        .filter((pd) => pd[productKey])
-        .map(async (pd) => {
-          const resp = await fetch(`/data/${pd[productKey].file}`);
-          const data: ProductItem[] = await resp.json();
-          items.push(...data);
-        })
-    );
+    try {
+      if (!productsIndexData) {
+        const resp = await fetch('/data/products/index.json');
+        if (!resp.ok) throw new Error(`products index: HTTP ${resp.status}`);
+        productsIndexData = (await resp.json()) as ProductsIndex;
+      }
+      const providers = productsIndexData.providers;
+      await Promise.all(
+        Object.values(providers)
+          .filter((pd) => pd[productKey])
+          .map(async (pd) => {
+            const resp = await fetch(`/data/${pd[productKey].file}`);
+            if (!resp.ok) throw new Error(`${pd[productKey].file}: HTTP ${resp.status}`);
+            const data: ProductItem[] = await resp.json();
+            items.push(...data);
+          })
+      );
+    } catch (err) {
+      console.error('Failed to load product pricing:', err);
+      pLoading.classList.add('hidden');
+      section.classList.add('hidden');
+      showComingSoon(category);
+      return;
+    }
 
     allProductItems = items;
     productsPage = 1;

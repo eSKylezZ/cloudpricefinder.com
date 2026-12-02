@@ -1,30 +1,37 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { loadProviderInstances, fmtPrice } from '../../lib/seo-instances';
+import { describeDate, fmtPrice, loadProviderInstances, providerDataDates } from '../../lib/seo-instances';
 import { PROVIDERS } from '../../lib/providers';
 
 export function getStaticPaths() {
-  return PROVIDERS.map((p) => ({
-    params: { provider: p.slug },
-    props: { config: { displayName: p.displayName, dataId: p.id } },
-  }));
+  return PROVIDERS.map((p) => ({ params: { provider: p.slug }, props: { id: p.id } }));
 }
 
-type Props = { config: { displayName: string; dataId: string } };
+type Props = { id: string };
+const { id } = Astro.props;
+const meta = PROVIDERS.find((p) => p.id === id)!;
 
-const { config } = Astro.props;
+// Linux, shared tenancy (see loadProviderInstances), cheapest first.
+const all = loadProviderInstances(id);
+const top20 = [...all].sort((a, b) => a.priceUSD_hourly - b.priceUSD_hourly).slice(0, 20);
+const families = new Set(all.map((i) => i.family)).size;
+const gpuCount = all.filter((i) => i.gpu).length;
+const armCount = all.filter((i) => i.architecture === 'arm64').length;
+const extras = [
+  gpuCount > 0 && `${gpuCount.toLocaleString()} with GPUs`,
+  armCount > 0 && `${armCount.toLocaleString()} Arm`,
+].filter(Boolean).join(', ');
 
-const top20 = loadProviderInstances(config.dataId)
-  .sort((a, b) => a.priceUSD_hourly - b.priceUSD_hourly)
-  .slice(0, 20);
+const asOf = describeDate(providerDataDates()[id]);
+const monthly = (i: (typeof all)[number]) => i.priceUSD_monthly || i.priceUSD_hourly * 730;
 
-const title = `${config.displayName} Instance Pricing — CloudPriceFinder`;
-const description = `Compare ${config.displayName} compute instance prices. Top 20 cheapest ${config.displayName} instances by on-demand hourly rate. Updated daily from the official pricing API.`;
+const title = `${meta.displayName} Instance Pricing: Cheapest VMs — CloudPriceFinder`;
+const description = `${meta.displayName} on-demand Linux instance prices: the 20 cheapest of ${all.length.toLocaleString()} instance types across ${families} families. Prices as of ${asOf.text}.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: `${config.displayName} Cloud Instance Pricing`,
+  name: `${meta.displayName} instance pricing`,
   description,
   numberOfItems: top20.length,
   itemListElement: top20.map((inst, i) => ({
@@ -34,54 +41,87 @@ const jsonLd = {
     description: `${inst.vCPU} vCPU, ${inst.memoryGiB} GiB RAM, ${inst.architecture}`,
   })),
 };
+
+const others = PROVIDERS.filter((p) => p.id !== id);
+const pairSlugs = ['aws', 'azure', 'gcp', 'oci'].includes(id)
+  ? ['aws', 'azure', 'gcp', 'oci'].filter((o) => o !== id).map((o) => {
+      const [x, y] = ['aws', 'azure', 'gcp', 'oci'].indexOf(id) < ['aws', 'azure', 'gcp', 'oci'].indexOf(o) ? [id, o] : [o, id];
+      const mx = PROVIDERS.find((p) => p.id === x)!;
+      const my = PROVIDERS.find((p) => p.id === y)!;
+      return { href: `/compare/${mx.slug}-vs-${my.slug}/`, label: `${mx.displayName} vs ${my.displayName}` };
+    })
+  : [];
 ---
 
 <BaseLayout {title} {description}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} slot="head" />
 
-  <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8">
-    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-      {config.displayName} Cloud Instance Pricing
-    </h1>
-    <p class="text-gray-600 mb-6 max-w-2xl">
-      Top 20 cheapest {config.displayName} compute instances sorted by on-demand hourly price.
-      Data refreshed daily from the {config.displayName} pricing API.
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+      <a href="/" class="hover:text-primary-700 hover:underline">Home</a>
+      <span aria-hidden="true"> › </span>
+      <span class="text-gray-700">{meta.displayName}</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">{meta.displayName} instance pricing</h1>
+    <p class="text-gray-600 mb-2 max-w-3xl">
+      The 20 cheapest {meta.displayName} instances by on-demand hourly price — Linux, shared tenancy, in
+      {' '}{meta.displayName}'s headline region. We track {all.length.toLocaleString()} instance types across
+      {' '}{families} families{extras ? ` (${extras})` : ''}.
     </p>
+    <p class="text-sm text-gray-500 mb-6">Prices as of {asOf.text}.</p>
+    {asOf.stale && (
+      <p class="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 max-w-3xl" role="note">
+        {meta.displayName} pricing hasn't been refreshed recently — check {meta.displayName}'s own pricing page before relying on it.
+      </p>
+    )}
 
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm mb-6">
       <table class="w-full text-sm">
+        <caption class="sr-only">20 cheapest {meta.displayName} instances</caption>
         <thead>
-          <tr class="bg-gray-50 border-b-2 border-gray-200">
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider w-10">#</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Instance</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">vCPU</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">RAM (GiB)</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Arch</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">On-Demand/hr</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Est. Monthly</th>
+          <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+            <th scope="col" class="px-4 py-3 w-10">#</th>
+            <th scope="col" class="px-4 py-3">Instance</th>
+            <th scope="col" class="px-4 py-3">vCPU</th>
+            <th scope="col" class="px-4 py-3">RAM</th>
+            <th scope="col" class="px-4 py-3">Arch</th>
+            <th scope="col" class="px-4 py-3">On-demand</th>
+            <th scope="col" class="px-4 py-3">Monthly</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
           {top20.map((inst, i) => (
             <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
-              <td class="px-4 py-3 font-mono font-medium text-gray-900">{inst.instanceType}</td>
+              <td class="px-4 py-3 text-gray-500 text-xs">{i + 1}</td>
+              <th scope="row" class="px-4 py-3 text-left font-mono font-medium text-gray-900">{inst.instanceType}</th>
               <td class="px-4 py-3 text-gray-700">{inst.vCPU ?? '—'}</td>
-              <td class="px-4 py-3 text-gray-700">{inst.memoryGiB ?? '—'}</td>
-              <td class="px-4 py-3 text-gray-500 text-xs">{inst.architecture ?? '—'}</td>
-              <td class="px-4 py-3 font-semibold text-emerald-700">{fmtPrice(inst.priceUSD_hourly)}</td>
-              <td class="px-4 py-3 text-gray-600">${inst.priceUSD_monthly.toFixed(2)}/mo</td>
+              <td class="px-4 py-3 text-gray-700">{inst.memoryGiB != null ? `${inst.memoryGiB} GiB` : '—'}</td>
+              <td class="px-4 py-3 text-gray-600 text-xs">{inst.architecture === 'arm64' ? 'Arm' : 'x86'}</td>
+              <td class="px-4 py-3 font-semibold text-gray-900">{fmtPrice(inst.priceUSD_hourly)}</td>
+              <td class="px-4 py-3 text-gray-600">${monthly(inst).toFixed(2)}/mo</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+    <p class="text-xs text-gray-500 mb-6">Monthly is the provider's monthly price where it publishes one (some cap monthly billing), otherwise hourly × 730.</p>
 
     <a
-      href={`/?providers=${config.dataId}`}
+      href={`/?providers=${meta.id}`}
       class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
     >
-      View all {config.displayName} instances →
+      Explore all {meta.displayName} instances →
     </a>
+
+    <section class="mt-12 border-t border-gray-200 pt-6" aria-labelledby="h-related">
+      <h2 id="h-related" class="text-sm font-semibold text-gray-700 mb-3">Related</h2>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {pairSlugs.map((p) => <li><a href={p.href} class="text-primary-700 hover:underline">{p.label}</a></li>)}
+        <li><a href="/gpu-instances/" class="text-primary-700 hover:underline">GPU instances</a></li>
+        <li><a href="/arm-instances/" class="text-primary-700 hover:underline">Arm instances</a></li>
+        {others.map((p) => <li><a href={`/providers/${p.slug}/`} class="text-primary-700 hover:underline">{p.displayName} pricing</a></li>)}
+      </ul>
+    </section>
   </div>
 </BaseLayout>

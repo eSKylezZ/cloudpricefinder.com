@@ -1,31 +1,65 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { loadAllInstances, fmtPrice } from '../lib/seo-instances';
+import { loadAllInstances } from '../lib/seo-instances';
 import { providerBadge, providerLabel } from '../lib/providers';
+import type { V3Instance } from '../types/index';
 
+// Canonical GPU model from each provider's naming ("NVIDIA A100 80GB",
+// "A100 SXM4", "Tesla V100S" -> A100 / V100 …). Non-GPU accelerators
+// (Inferentia, Trainium, Gaudi, Qualcomm) aren't listed here.
+const DATACENTRE = ['B300', 'B200', 'H200', 'H100', 'MI355X', 'MI325X', 'MI300X', 'A100', 'L40S', 'A40', 'L4', 'A10G', 'A10', 'A16', 'T4', 'V100'];
 
-const top20 = loadAllInstances()
-  .filter(i => i.gpu != null)
-  .sort((a, b) => a.priceUSD_hourly - b.priceUSD_hourly)
-  .slice(0, 20);
+function canonical(type: string): string | null {
+  const t = type.toUpperCase().replace(/NVIDIA|TESLA|GEFORCE|AMD/g, '').trim();
+  if (/INFERENTIA|TRAINIUM|GAUDI|QUALCOMM|ACCELERATOR/.test(t)) return null;
+  for (const m of DATACENTRE) {
+    if (new RegExp(`(^|\\s)${m}S?(\\s|$)`).test(t)) return m;
+  }
+  return type.replace(/^NVIDIA\s+/i, '').trim();
+}
 
-const title = 'GPU Cloud Instances Price Comparison — CloudPriceFinder';
-const description =
-  'Compare GPU cloud instance prices across AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Vultr and Vast.ai. Includes NVIDIA H100, A100, L4, T4 and consumer RTX cards. Sorted by on-demand hourly rate. Updated daily.';
+interface Offer { inst: V3Instance; model: string; perGpu: number }
+const offers: Offer[] = loadAllInstances().flatMap((inst) => {
+  if (!inst.gpu || !(inst.gpu.count > 0)) return [];
+  const model = canonical(inst.gpu.type ?? '');
+  if (!model) return [];
+  return [{ inst, model, perGpu: inst.priceUSD_hourly / inst.gpu.count }];
+});
+
+// Per data-centre model: cheapest offer per provider, by $/GPU-hr.
+const models = DATACENTRE.map((model) => {
+  const best = new Map<string, Offer>();
+  for (const o of offers.filter((x) => x.model === model)) {
+    const cur = best.get(o.inst.provider);
+    if (!cur || o.perGpu < cur.perGpu) best.set(o.inst.provider, o);
+  }
+  return { model, rows: [...best.values()].sort((a, b) => a.perGpu - b.perGpu) };
+}).filter((m) => m.rows.length > 0);
+
+// Consumer / workstation cards (mostly the Vast.ai marketplace): cheapest per model.
+const consumerBest = new Map<string, Offer>();
+for (const o of offers.filter((x) => !DATACENTRE.includes(x.model))) {
+  const cur = consumerBest.get(o.model);
+  if (!cur || o.perGpu < cur.perGpu) consumerBest.set(o.model, o);
+}
+const consumer = [...consumerBest.values()].sort((a, b) => a.perGpu - b.perGpu).slice(0, 15);
+
+const providersWithGpus = [...new Set(offers.map((o) => o.inst.provider))].map(providerLabel);
+const usd = (n: number) => (n < 0.1 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`);
+
+const title = 'Cloud GPU Pricing by Model (H100, A100, L4…) — CloudPriceFinder';
+const description = `Cheapest on-demand price per GPU-hour for H100, H200, A100, L40S, L4, T4 and more, compared across ${providersWithGpus.join(', ')}.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'GPU Cloud Instances — Price Comparison',
+  name: 'Cloud GPU pricing by model',
   description,
-  numberOfItems: top20.length,
-  itemListElement: top20.map((inst, i) => ({
+  numberOfItems: models.length,
+  itemListElement: models.map((m, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: `${providerLabel(inst.provider)} ${inst.instanceType} — ${fmtPrice(inst.priceUSD_hourly)}`,
-    description: inst.gpu
-      ? `${inst.gpu.count}× ${inst.gpu.type}, ${inst.vCPU} vCPU, ${inst.memoryGiB} GiB RAM`
-      : '',
+    name: `${m.model}: from ${usd(m.rows[0].perGpu)}/GPU-hr (${providerLabel(m.rows[0].inst.provider)} ${m.rows[0].inst.instanceType})`,
   })),
 };
 ---
@@ -33,55 +67,90 @@ const jsonLd = {
 <BaseLayout {title} {description}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} slot="head" />
 
-  <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8">
-    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-      GPU Cloud Instances — Price Comparison
-    </h1>
-    <p class="text-gray-600 mb-6 max-w-2xl">
-      Top 20 cheapest GPU compute instances across AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Vultr and Vast.ai,
-      sorted by on-demand hourly price.
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+      <a href="/" class="hover:text-primary-700 hover:underline">Home</a>
+      <span aria-hidden="true"> › </span>
+      <span class="text-gray-700">GPU instances</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Cloud GPU pricing by model</h1>
+    <p class="text-gray-600 mb-6 max-w-3xl">
+      The cheapest on-demand Linux offer for each GPU model from {providersWithGpus.join(', ')}, ranked by
+      price per GPU-hour so 1-GPU and 8-GPU machines compare fairly. Vast.ai is a marketplace: its prices
+      come from individual hosts and change hourly.
     </p>
 
-    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm mb-6">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="bg-gray-50 border-b-2 border-gray-200">
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider w-10">#</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Provider</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Instance</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">vCPU</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">RAM (GiB)</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">GPU</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">On-Demand/hr</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100">
-          {top20.map((inst, i) => (
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
-              <td class="px-4 py-3">
-                <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(inst.provider)}`}>
-                  {providerLabel(inst.provider)}
-                </span>
-              </td>
-              <td class="px-4 py-3 font-mono font-medium text-gray-900">{inst.instanceType}</td>
-              <td class="px-4 py-3 text-gray-700">{inst.vCPU ?? '—'}</td>
-              <td class="px-4 py-3 text-gray-700">{inst.memoryGiB ?? '—'}</td>
-              <td class="px-4 py-3 text-gray-600 text-xs">
-                {inst.gpu ? `${inst.gpu.count}× ${inst.gpu.type}${inst.gpu.memoryGiB ? ` (${inst.gpu.memoryGiB} GiB)` : ''}` : '—'}
-              </td>
-              <td class="px-4 py-3 font-semibold text-emerald-700">{fmtPrice(inst.priceUSD_hourly)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <nav aria-label="GPU models" class="mb-8 flex flex-wrap gap-2 text-sm">
+      {models.map((m) => <a href={`#gpu-${m.model.toLowerCase()}`} class="px-2.5 py-1 rounded-full border border-gray-200 text-gray-700 hover:border-primary-400 hover:text-primary-700">{m.model}</a>)}
+    </nav>
 
-    <a
-      href="/?gpu=1"
-      class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
-    >
-      View all GPU instances →
+    {models.map((m) => (
+      <section id={`gpu-${m.model.toLowerCase()}`} class="mb-8 scroll-mt-20" aria-labelledby={`h-${m.model}`}>
+        <h2 id={`h-${m.model}`} class="text-lg font-semibold text-gray-900 mb-2">{m.model}</h2>
+        <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+          <table class="w-full text-sm">
+            <caption class="sr-only">Cheapest {m.model} offer per provider</caption>
+            <thead>
+              <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th scope="col" class="px-4 py-2.5">Provider</th>
+                <th scope="col" class="px-4 py-2.5">Instance</th>
+                <th scope="col" class="px-4 py-2.5">GPUs</th>
+                <th scope="col" class="px-4 py-2.5">Per GPU-hour</th>
+                <th scope="col" class="px-4 py-2.5">Instance $/hr</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              {m.rows.map(({ inst, perGpu }, i) => (
+                <tr class={i === 0 ? 'bg-emerald-50/40' : ''}>
+                  <td class="px-4 py-2.5 whitespace-nowrap">
+                    <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(inst.provider)}`}>{providerLabel(inst.provider)}</span>
+                    {inst.provider === 'vast' && <span class="ml-1 text-xs text-gray-600">marketplace</span>}
+                  </td>
+                  <th scope="row" class="px-4 py-2.5 text-left font-mono font-normal text-gray-800">{inst.instanceType}</th>
+                  <td class="px-4 py-2.5 text-gray-700">{inst.gpu!.count}× {inst.gpu!.type}</td>
+                  <td class="px-4 py-2.5 font-semibold text-gray-900">{usd(perGpu)}</td>
+                  <td class="px-4 py-2.5 text-gray-600">{usd(inst.priceUSD_hourly)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
+    {consumer.length > 0 && (
+      <section class="mb-10" aria-labelledby="h-consumer">
+        <h2 id="h-consumer" class="text-lg font-semibold text-gray-900 mb-1">Consumer and workstation GPUs</h2>
+        <p class="text-sm text-gray-600 mb-3">Cheapest offer per card — mostly from the Vast.ai marketplace.</p>
+        <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+          <table class="w-full text-sm">
+            <caption class="sr-only">Cheapest consumer and workstation GPU offers</caption>
+            <thead>
+              <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th scope="col" class="px-4 py-2.5">GPU</th>
+                <th scope="col" class="px-4 py-2.5">Provider</th>
+                <th scope="col" class="px-4 py-2.5">Per GPU-hour</th>
+                <th scope="col" class="px-4 py-2.5">vCPU / RAM</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              {consumer.map(({ inst, model, perGpu }) => (
+                <tr>
+                  <th scope="row" class="px-4 py-2.5 text-left font-medium text-gray-900">{model}</th>
+                  <td class="px-4 py-2.5"><span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(inst.provider)}`}>{providerLabel(inst.provider)}</span></td>
+                  <td class="px-4 py-2.5 font-semibold text-gray-900">{usd(perGpu)}</td>
+                  <td class="px-4 py-2.5 text-gray-600">{inst.vCPU} vCPU · {inst.memoryGiB} GiB</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <a href="/?gpu=1" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors">
+      Filter every GPU instance →
     </a>
   </div>
 </BaseLayout>

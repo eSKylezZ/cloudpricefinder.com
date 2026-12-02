@@ -80,6 +80,8 @@ export interface V3Instance {
   provider: string;
   type: string;
   instanceType: string;
+  /** Azure only: 'exact' specs from a lookup table, or 'inferred' from the size name. */
+  specsSource?: 'exact' | 'inferred';
   family: string;
   architecture: string;
   vCPU: number;

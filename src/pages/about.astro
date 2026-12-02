@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="About — CloudPriceFinder"
-  description="Learn more about CloudPriceFinder — the free, open-source multi-cloud instance cost comparison tool for AWS, Azure, GCP, OCI, OVH, Scaleway, Vultr, and VAST."
+  description="How CloudPriceFinder works: free, open-source price comparison for cloud compute across AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Scaleway, Vultr and Vast.ai, plus AI API, storage and database pricing — sources and methodology."
 >
   <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8 sm:py-12 space-y-6">
 
@@ -21,7 +21,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <svg class="h-3.5 w-3.5 text-primary-500 shrink-0" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.989a.75.75 0 00-.75.75v4.242a.75.75 0 001.5 0v-2.43l.31.31a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm1.23-3.723a.75.75 0 00.219-.53V2.929a.75.75 0 00-1.5 0V5.36l-.31-.31A7 7 0 003.239 8.188a.75.75 0 101.448.389A5.5 5.5 0 0113.89 6.11l.311.31h-2.432a.75.75 0 000 1.5h4.243a.75.75 0 00.53-.219z" clip-rule="evenodd" />
           </svg>
-          Updated Daily
+          Checked Nightly
         </span>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-medium text-gray-600 shadow-xs">
           <svg class="h-3.5 w-3.5 text-primary-500 shrink-0" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
@@ -34,9 +34,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         About CloudPriceFinder
       </h1>
       <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-        Free, open-source multi-cloud instance cost comparison for
-        <strong class="font-medium text-gray-700">AWS, Azure, Google Cloud, Oracle Cloud,</strong> and <strong class="font-medium text-gray-700">OVH, Scaleway, Vultr, VAST</strong>.
-        No ads, no upselling, no tracking.
+        Free, open-source price comparison for cloud compute across
+        <strong class="font-medium text-gray-700">AWS, Azure, Google Cloud, Oracle Cloud,</strong> and <strong class="font-medium text-gray-700">OVHcloud, Scaleway, Vultr, Vast.ai</strong>
+        — plus AI APIs, storage and databases. No ads, no upselling, no tracking.
       </p>
     </div>
 
@@ -49,16 +49,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         What is CloudPriceFinder?
       </h2>
       <p class="text-gray-600 leading-relaxed mb-3">
-        CloudPriceFinder is a free, open-source tool that helps developers and businesses compare
-        cloud compute instance costs across eight providers: AWS, Azure, Google Cloud (GCP),
-        Oracle Cloud (OCI), OVH, Scaleway, Vultr, and VAST. Instead of manually checking each
-        cloud provider's pricing pages, CloudPriceFinder aggregates and normalizes pricing data —
-        including on-demand and 1-year/3-year reserved/committed pricing — so you can make
-        informed decisions quickly.
+        CloudPriceFinder is a free, open-source tool for comparing cloud prices. It covers compute
+        instances from eight providers — AWS, Azure, Google Cloud, Oracle Cloud, OVHcloud, Scaleway,
+        Vultr and Vast.ai — with on-demand and, where providers publish them, 1-year and 3-year
+        commitment prices. It also compares AI model API prices, block and object storage, and
+        managed databases. Instead of checking each provider's pricing pages, you get the numbers
+        normalised side by side.
       </p>
       <p class="text-gray-600 leading-relaxed">
-        There are no ads, no upselling, and no tracking. Data is refreshed periodically
-        and served as a static site on Cloudflare Pages.
+        There are no ads, no upselling and no tracking. Prices are checked every night and served as a
+        static site on Cloudflare Pages.
       </p>
     </div>
 
@@ -124,11 +124,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="flex items-start gap-3 p-4 rounded-xl border border-pink-100 bg-pink-50">
           <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-pink-500 shrink-0" aria-hidden="true"></span>
           <div>
-            <p class="font-semibold text-pink-800 text-sm">VAST.ai</p>
-            <p class="text-pink-700 text-sm mt-0.5">GPU marketplace spot offers — real-time on-demand pricing snapshot (peer-to-peer, no commitment tiers)</p>
+            <p class="font-semibold text-pink-800 text-sm">Vast.ai</p>
+            <p class="text-pink-700 text-sm mt-0.5">GPU marketplace — the cheapest current on-demand offer per GPU model and location (prices are set by individual hosts and change hourly; no commitment tiers)</p>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Beyond compute -->
+    <div class="bg-white rounded-2xl border border-gray-200 px-6 sm:px-8 py-7">
+      <h2 class="text-xl font-bold text-gray-900 mb-5">Beyond compute</h2>
+      <dl class="grid sm:grid-cols-3 gap-5 text-sm">
+        <div>
+          <dt class="font-semibold text-gray-800 mb-1">AI model APIs</dt>
+          <dd class="text-gray-600 leading-relaxed">Per-million-token prices from Anthropic, OpenAI, Google (Gemini API), xAI and DeepSeek, plus the same models on AWS Bedrock and Azure OpenAI — including cached-input, batch and long-context rates where published.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-gray-800 mb-1">Storage</dt>
+          <dd class="text-gray-600 leading-relaxed">Block storage (AWS EBS, Azure Managed Disks, Google Persistent Disk, OCI Block Volumes) and object storage (S3, Azure Blob, Cloud Storage) per GiB-month.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-gray-800 mb-1">Databases</dt>
+          <dd class="text-gray-600 leading-relaxed">Managed database instances on AWS RDS, Azure Database and Google Cloud SQL by engine and size.</dd>
+        </div>
+      </dl>
     </div>
 
     <!-- Features -->
@@ -141,14 +160,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </h2>
       <ul class="space-y-3">
         {[
-          "Real pricing data fetched periodically from public provider APIs and web scraping where required — no guesswork, no hardcoded values",
+          "Real prices from official provider APIs and pricing pages, checked every night — no hardcoded values",
           "On-demand, 1-year, and 3-year commitment pricing in one view",
           "Normalized metrics: $/vCPU/hr and $/GiB-RAM/hr for fair comparison",
           "Side-by-side comparison of up to 4 instances across providers",
           "Filter by vCPU, memory, provider, architecture, and GPU availability",
           "Shareable filter state — bookmark or share filtered views via URL parameters",
           "Export filtered or selected instances as CSV or JSON",
-          "Lazy-loaded data — fast initial page load (< 200 KB)",
           "No tracking, no analytics, no cookies",
         ].map((feature) => (
           <li class="flex items-start gap-3 text-gray-600 text-sm leading-relaxed">
@@ -173,7 +191,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div>
           <h3 class="font-semibold text-gray-800 mb-1">Data Collection</h3>
-          <p>Pricing data is collected periodically using Python scripts. Official public pricing APIs are used where available; web scraping is used where no machine-readable API endpoint exists.</p>
+          <p>Prices are collected every night by Python scripts running in GitHub Actions. Official public pricing APIs are used wherever they exist. AI API vendors (Anthropic, OpenAI, Google, xAI, DeepSeek) don't offer pricing APIs, so their official pricing documentation pages are parsed instead. Each refresh must pass automated checks — no provider may disappear or shrink sharply, and OS prices must be consistent — before it's published.</p>
         </div>
 
         <div>
@@ -201,12 +219,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div>
           <h3 class="font-semibold text-gray-800 mb-1">Commitment Pricing</h3>
-          <p>For AWS, commitment options include Reserved Instances (1yr/3yr, Partial/No/All Upfront) and Savings Plans. For Azure, Reservations are shown. For GCP, Committed Use Discounts (CUDs) are included. OCI commitment pricing is managed via Universal Credits at the account level and is not available per-instance. OVH, Scaleway, Vultr, and VAST do not publish public commitment or reserved pricing — only on-demand prices are shown for these providers.</p>
+          <p>For AWS, commitment options include Reserved Instances (1yr/3yr, Partial/No/All Upfront) and Savings Plans. For Azure, Reservations are shown. For GCP, Committed Use Discounts (CUDs) are included. OVHcloud publishes 1-year savings plans for some instances, which appear under 1-year pricing. OCI commitment pricing is managed via Universal Credits at the account level and isn't available per instance. Scaleway, Vultr and Vast.ai don't publish commitment pricing, so they don't appear when a 1-year or 3-year term is selected.</p>
         </div>
 
         <div>
           <h3 class="font-semibold text-gray-800 mb-1">Data Freshness</h3>
-          <p>Data is refreshed periodically. The "Last Updated" date shown on the homepage reflects when the data was last collected. Pricing changes made by providers between updates will not be reflected until the next refresh.</p>
+          <p>Prices are checked every night. AWS publishes new EC2 prices about once a month, so AWS data only changes when AWS publishes. If a provider's fetch fails, its previously published prices stay on the site, and each provider page shows the date its prices were last updated. Changes a provider makes between refreshes appear after the next successful run.</p>
         </div>
 
         <div>
@@ -253,7 +271,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </svg>
         Data Sources
       </h2>
-      <p class="text-gray-500 text-sm mb-5">All pricing data is fetched directly from official public provider APIs and pricing endpoints.</p>
+      <p class="text-gray-500 text-sm mb-5">Compute, storage and database prices come from each provider's official public pricing APIs; AI API prices come from each vendor's official pricing documentation.</p>
       <div class="space-y-3">
         <div class="flex items-center gap-3 text-sm">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-orange-200 bg-orange-50 text-xs font-semibold text-orange-700 shrink-0">
@@ -279,7 +297,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-red-200 bg-red-50 text-xs font-semibold text-red-700 shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-red-500" aria-hidden="true"></span>OCI
           </span>
-          <a href="https://docs.oracle.com/en-us/iaas/Content/Billing/home.htm" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline text-sm">OCI Billing & Cost Management Docs</a>
+          <a href="https://www.oracle.com/cloud/price-list/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline text-sm">Oracle Cloud Price List</a>
         </div>
         <div class="flex items-center gap-3 text-sm">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-indigo-200 bg-indigo-50 text-xs font-semibold text-indigo-700 shrink-0">
@@ -301,14 +319,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="flex items-center gap-3 text-sm">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-pink-200 bg-pink-50 text-xs font-semibold text-pink-700 shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-pink-500" aria-hidden="true"></span>VAST
+            <span class="w-1.5 h-1.5 rounded-full bg-pink-500" aria-hidden="true"></span>Vast.ai
           </span>
           <a href="https://vast.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline text-sm">Vast.ai Pricing</a>
         </div>
+        <div class="flex items-start gap-3 text-sm pt-2 border-t border-gray-100">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-gray-200 bg-gray-50 text-xs font-semibold text-gray-700 shrink-0">AI APIs</span>
+          <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline">Anthropic</a>
+            <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline">OpenAI</a>
+            <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline">Google Gemini API</a>
+            <a href="https://docs.x.ai/docs/models" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline">xAI</a>
+            <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline">DeepSeek</a>
+            <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 hover:underline">AWS Bedrock</a>
+          </div>
+        </div>
       </div>
       <p class="mt-5 text-xs text-gray-400 border-t border-gray-100 pt-4">
-        Prices are converted to USD for comparison. Original currencies are preserved in the raw data.
-        Data is refreshed periodically and may not reflect the latest provider changes. Always verify with the provider before purchasing.
+        All prices are shown in USD; providers that price in other currencies (e.g. OVHcloud, Scaleway in EUR) are converted at collection time.
+        Always verify with the provider before purchasing.
       </p>
     </div>
 
@@ -321,9 +350,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div>
           <p class="font-semibold text-yellow-800 text-sm mb-1">Pricing accuracy disclaimer</p>
           <p class="text-yellow-700 text-sm leading-relaxed">
-            Pricing is fetched periodically from public provider APIs and web scraping where required, and may not reflect the latest changes.
-            Some instance types or regions may be missing. Always verify pricing directly with your cloud
-            provider before making purchasing decisions. CloudPriceFinder is not affiliated with AWS, Azure, GCP, OCI, OVH, Scaleway, Vultr, or VAST.
+            Prices are collected nightly from public provider APIs and pricing pages and may not reflect the very latest changes.
+            Some instance types or regions may be missing. Always verify pricing directly with the provider before making
+            purchasing decisions. CloudPriceFinder is not affiliated with any provider listed.
           </p>
         </div>
       </div>

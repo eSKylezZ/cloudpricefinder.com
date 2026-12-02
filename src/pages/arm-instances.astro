@@ -1,17 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { loadAllInstances, fmtPrice } from '../lib/seo-instances';
-import { providerBadge, providerLabel } from '../lib/providers';
+import { loadAllInstances, fmtPrice, isGeneralPurpose } from '../lib/seo-instances';
+import { providerBadge, providerDisplayName, providerLabel } from '../lib/providers';
 
+// Usable Arm VMs only (>= 1 GiB RAM per vCPU, trustworthy specs), ranked by
+// $/vCPU-hr, at most 3 per provider so one provider can't fill the list.
+const perVcpu = (i: { priceUSD_hourly: number; vCPU: number }) => i.priceUSD_hourly / i.vCPU;
+const candidates = loadAllInstances()
+  .filter((i) => isGeneralPurpose(i, 'arm64') && i.memoryGiB / i.vCPU >= 1)
+  .sort((a, b) => perVcpu(a) - perVcpu(b));
+const perProvider = new Map<string, number>();
+const top20 = candidates.filter((i) => {
+  const n = perProvider.get(i.provider) ?? 0;
+  if (n >= 3) return false;
+  perProvider.set(i.provider, n + 1);
+  return true;
+}).slice(0, 20);
+const armProviders = [...new Set(candidates.map((i) => i.provider))].map(providerDisplayName);
 
-const top20 = loadAllInstances()
-  .filter(i => i.architecture === 'arm64' && i.vCPU > 0)
-  .sort((a, b) => a.priceUSD_hourly / a.vCPU - b.priceUSD_hourly / b.vCPU)
-  .slice(0, 20);
-
-const title = 'ARM64 Cloud Instances Price Comparison — CloudPriceFinder';
-const description =
-  'Compare ARM64 cloud instances across AWS (Graviton), Azure (Ampere Altra), Google Cloud (Tau T2A / Axion), Oracle Cloud (Ampere A1) and Scaleway (Ampere). Sorted by price per vCPU per hour.';
+const title = 'Arm (ARM64) Cloud Instance Pricing — CloudPriceFinder';
+const description = `Cheapest Arm VMs by price per vCPU-hour across ${armProviders.join(', ')} — Graviton, Axion, Ampere and more.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -31,13 +39,18 @@ const jsonLd = {
 <BaseLayout {title} {description}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} slot="head" />
 
-  <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+      <a href="/" class="hover:text-primary-700 hover:underline">Home</a>
+      <span aria-hidden="true"> › </span>
+      <span class="text-gray-700">Arm instances</span>
+    </nav>
     <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-      ARM64 Cloud Instances — Price Comparison
+      Arm cloud instance pricing
     </h1>
-    <p class="text-gray-600 mb-6 max-w-2xl">
-      Top 20 most cost-effective ARM64 instances across AWS (Graviton), Azure (Ampere Altra),
-      Google Cloud (Tau T2A), and Oracle Cloud (Ampere A1), sorted by price per vCPU/hr.
+    <p class="text-gray-600 mb-6 max-w-3xl">
+      The most cost-effective Arm VMs from {armProviders.join(', ')}, ranked by on-demand price per
+      vCPU-hour (Linux, at least 1 GiB RAM per vCPU, up to three per provider).
     </p>
 
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm mb-6">
@@ -77,7 +90,7 @@ const jsonLd = {
       href="/?arch=arm64"
       class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
     >
-      View all ARM64 instances →
+      Filter every Arm instance →
     </a>
   </div>
 </BaseLayout>
