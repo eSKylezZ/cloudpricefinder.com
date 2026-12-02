@@ -209,6 +209,7 @@
     <div class="hidden sm:block relative lg:h-full lg:flex lg:flex-col">
       <div id="table-scroll" class="overflow-x-auto max-h-[70vh] lg:max-h-none lg:flex-1 overflow-y-auto">
         <table class="min-w-full divide-y divide-gray-200 text-sm" id="instances-table">
+          <caption class="sr-only">Cloud instance prices. Column headers with sort buttons reorder the table.</caption>
           <thead>
             <tr class="bg-slate-100 border-b-2 border-slate-200">
               <th scope="col" class="w-10 px-2 py-3 sticky top-0 bg-slate-100 z-10"><span class="sr-only">Details</span></th>
@@ -393,7 +394,7 @@
   <!-- Pagination -->
   <div id="pagination-controls" class="hidden px-6 py-4 border-t border-gray-200 lg:shrink-0">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="text-sm text-gray-500" id="pagination-info">Showing 1–25</div>
+      <div class="text-sm text-gray-500" id="pagination-info" aria-live="polite">Showing 1–25</div>
       <div class="flex items-center gap-2">
         <button id="prev-page"
           class="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -2364,22 +2365,32 @@
     renderPage();
   });
 
+  /** Change page and bring the top of the results back into view. */
+  function goToPage(page: number) {
+    currentPage = page;
+    renderPage();
+    const top = tableWrapper.getBoundingClientRect().top;
+    if (top < 0) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tableWrapper.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
   prevPageBtn?.addEventListener('click', () => {
-    if (currentPage > 1) { currentPage--; renderPage(); }
+    if (currentPage > 1) goToPage(currentPage - 1);
   });
 
   nextPageBtn?.addEventListener('click', () => {
     const effectivePageSize = isFinite(pageSize) ? pageSize : filteredInstances.length;
     const totalPages = Math.ceil(filteredInstances.length / effectivePageSize);
-    if (currentPage < totalPages) { currentPage++; renderPage(); }
+    if (currentPage < totalPages) goToPage(currentPage + 1);
   });
 
   pageInput?.addEventListener('change', () => {
     const effectivePageSize = isFinite(pageSize) ? pageSize : filteredInstances.length;
     const totalPages = Math.max(1, Math.ceil(filteredInstances.length / effectivePageSize));
     const val = parseInt(pageInput.value, 10);
-    currentPage = isNaN(val) ? 1 : Math.max(1, Math.min(val, totalPages));
-    renderPage();
+    goToPage(isNaN(val) ? 1 : Math.max(1, Math.min(val, totalPages)));
   });
 
   // ===========================================================================

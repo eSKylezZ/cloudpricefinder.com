@@ -21,6 +21,20 @@ html {
   overflow-x: hidden;
 }
 
+/* ── Visible sort direction (screen readers get aria-sort) ───── */
+th[aria-sort="ascending"]::after  { content: " ▲"; font-size: 0.7em; }
+th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.7em; }
+
+/* ── Respect reduced-motion preferences ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ── Base Typography ─────────────────────────────────────────── */
 body {
   font-family: var(--font-sans);
