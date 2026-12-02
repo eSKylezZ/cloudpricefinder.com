@@ -236,7 +236,7 @@
                 data-sort="priceUSD_hourly" aria-sort="ascending" tabindex="0" id="price-col-header">On-Demand/hr</th>
               <th scope="col" class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider sticky top-0 bg-slate-100 cursor-pointer hover:bg-slate-200 z-10 whitespace-nowrap select-none" data-col="monthly"
                 data-sort="priceUSD_monthly" aria-sort="none" tabindex="0"
-                title="Estimated monthly cost based on 730 hours (hourly × 730)">$/mo</th>
+                title="On-demand: the provider's monthly price (some cap monthly billing); otherwise hourly × 730">$/mo</th>
               <th scope="col" class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider sticky top-0 bg-slate-100 z-10 select-none" data-col="savings"
                 title="Best savings % vs on-demand price for the selected commitment term (1yr or 3yr). Switch the pricing term above to see reserved pricing.">
                 <span class="flex items-center gap-0.5">Savings
@@ -1043,6 +1043,16 @@
     return `${best.toFixed(0)}%`;
   }
 
+  /**
+   * Monthly cost shown in the table. On-demand uses the provider's own
+   * monthly price when it publishes one (Vultr/OVH cap monthly billing below
+   * hourly × 730); commitment rates are effective hourly × 730.
+   */
+  function monthlyPrice(inst: V3Instance, term: 'on-demand' | '1yr' | '3yr'): number {
+    if (term === 'on-demand' && inst.priceUSD_monthly > 0) return inst.priceUSD_monthly;
+    return getEffectivePrice(inst, term) * 730;
+  }
+
   function providerColor(provider: string): string {
     return providerBadge(provider);
   }
@@ -1104,9 +1114,12 @@
     const sorted = [...termFiltered].sort((a, b) => {
       let av: number | string = 0;
       let bv: number | string = 0;
-      if (currentSortField === 'priceUSD_hourly' || currentSortField === 'priceUSD_monthly') {
+      if (currentSortField === 'priceUSD_hourly') {
         av = getEffectivePrice(a, activeCommitmentTerm);
         bv = getEffectivePrice(b, activeCommitmentTerm);
+      } else if (currentSortField === 'priceUSD_monthly') {
+        av = monthlyPrice(a, activeCommitmentTerm);
+        bv = monthlyPrice(b, activeCommitmentTerm);
       } else if (currentSortField === 'pricePerVCPU') {
         av = pricePerVCPU(a, activeCommitmentTerm);
         bv = pricePerVCPU(b, activeCommitmentTerm);
@@ -1268,7 +1281,7 @@
         ${formatUSD(effectivePrice)}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono" data-col="monthly">
-        ${formatUSD(effectivePrice * 730, 2)}
+        ${formatUSD(monthlyPrice(inst, activeCommitmentTerm), 2)}
       </td>
       <td class="px-3 py-2.5 whitespace-nowrap" data-col="savings">${savingsHtml}</td>
       <td class="px-3 py-2.5 whitespace-nowrap text-sm text-gray-700 tabular-nums font-mono">
@@ -1772,7 +1785,7 @@
       const initialPriceMap: Record<string, { hourly: number; monthly: number }> = {};
       if (osPricingData && Object.keys(osPricingData).length > 1) {
         for (const [os, hourly] of Object.entries(osPricingData)) {
-          initialPriceMap[os] = { hourly, monthly: hourly * 730.44 };
+          initialPriceMap[os] = { hourly, monthly: hourly * 730 };
         }
       } else {
         for (const sib of osSiblings) {
@@ -2219,7 +2232,9 @@
     }
 
     function csvCell(value: string | number | undefined | null): string {
-      const s = String(value ?? '');
+      let s = String(value ?? '');
+      // Neutralise spreadsheet formulas (=, +, -, @) in text cells (CSV injection).
+      if (typeof value === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
       if (s.includes(',') || s.includes('"') || s.includes('\n')) return `"${s.replace(/"/g, '""')}"`;
       return s;
     }

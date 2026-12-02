@@ -55,8 +55,6 @@ data/
 - `src/components/ComparisonTable.astro` — table with commitment toggle, row-expand, multi-select compare bar (max 4), CSV export
 - `src/components/FilterPanel.astro` — driven by index.json; dispatches `filtersChanged` event; includes searchable region filter with All/None shortcuts
 - `src/components/PresetBar.astro` — quick-select filter preset pills (arch, term, GPU-only, vCPU/memory ranges)
-- `src/components/CurrencySelector.astro` — currency display selector
-- `src/components/DataSummary.astro` — summary stats bar above the table
 - `src/layouts/BaseLayout.astro` — nav, footer with disclaimer and creator link, OG tags
 
 ### CI/CD

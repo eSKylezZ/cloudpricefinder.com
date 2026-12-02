@@ -102,8 +102,7 @@ cloudpricefinder/
 │   │   ├── ComparisonTable.astro  # Table with multi-select compare bar + CSV export
 │   │   ├── FilterPanel.astro      # Filters including searchable region filter
 │   │   ├── PresetBar.astro        # Quick-select filter preset pills
-│   │   ├── CurrencySelector.astro
-│   │   └── DataSummary.astro
+│   │   └── ServiceCategoryBar.astro
 │   ├── lib/data-loader.ts      # Lazy-load helpers
 │   └── types/                  # TypeScript interfaces
 ├── data/                       # Generated output, committed (raw provider files are gitignored)
