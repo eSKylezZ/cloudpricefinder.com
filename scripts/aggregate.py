@@ -84,6 +84,8 @@ PRODUCT_SOURCES: dict[str, list[str]] = {
     "azure": ["azure.storage", "azure.object-storage", "azure.databases", "azure.ai"],
     "oci":   ["oci.storage"],
     "linode": ["linode.storage", "linode.object-storage", "linode.databases"],
+    "ovh":    ["ovh.storage", "ovh.object-storage", "ovh.databases", "ovh.ai"],
+    "scaleway": ["scaleway.storage", "scaleway.object-storage", "scaleway.databases", "scaleway.ai"],
     # First-party LLM API vendors (scripts/extras/fetch_ai_vendors.py)
     "anthropic": ["anthropic.ai"],
     "openai":    ["openai.ai"],

@@ -1,0 +1,207 @@
+[
+ {
+  "sku": "/storage/rdb/node/db-pop2-2c-8g/fr-par1",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database Node DB-POP2-2C-8G",
+  "variant": "Database Node DB-POP2-2C-8G - fr-par-1",
+  "description": "Database Node DB-POP2-2C-8G - fr-par-1 (0.076€ per hour)",
+  "locality": {
+   "zone": "fr-par-1"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 76000000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "node": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/storage/rdb/instance/db-pop2-2c-8g/fr-par",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database management DB-POP2-2C-8G",
+  "variant": "Database management DB-POP2-2C-8G - fr-par",
+  "description": "Database management DB-POP2-2C-8G - fr-par (0.0674€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 67400000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "management": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/storage/rdb/maz-read-replica/db-pop2-2c-8g/fr-par",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database management Multi-AZ DB-POP2-2C-8G",
+  "variant": "Database management Multi-AZ DB-POP2-2C-8G - fr-par",
+  "description": "Database management Multi-AZ DB-POP2-2C-8G - fr-par (0.0608€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 60800000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "multi_az": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/storage/rdb/node/db-pro2-xxs/fr-par1",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database Node DB-PRO2-XXS",
+  "variant": "Database Node DB-PRO2-XXS - fr-par-1",
+  "description": "Database Node DB-PRO2-XXS - fr-par-1 (0.0583€ per hour)",
+  "locality": {
+   "zone": "fr-par-1"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 58300000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "node": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/storage/rdb/instance/db-pro2-xxs/fr-par",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database management DB-PRO2-XXS",
+  "variant": "Database management DB-PRO2-XXS - fr-par",
+  "description": "Database management DB-PRO2-XXS - fr-par (0.0517€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 51700000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "management": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/storage/rdb/maz-read-replica/db-pro2-xxs/fr-par",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database management Multi-AZ DB-PRO2-XXS",
+  "variant": "Database management Multi-AZ DB-PRO2-XXS - fr-par",
+  "description": "Database management Multi-AZ DB-PRO2-XXS - fr-par (0.0466€ per hour)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 46600000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "multi_az": {}
+   }
+  },
+  "unit_of_measure": {
+   "unit": "hour",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/storage/rdb/storage/sbs_5k/fr-par1",
+  "service_category": "Managed Databases",
+  "product_category": "PostgreSQL and MySQL",
+  "product": "Database Storage SBS 5K",
+  "variant": "Database Storage SBS 5K - fr-par-1",
+  "description": "Database Storage SBS 5K - fr-par-1 (0.000136€ per GB)",
+  "locality": {
+   "zone": "fr-par-1"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 136000
+   }
+  },
+  "properties": {
+   "managed_relational_database": {
+    "storage": {
+     "storage_class": "sbs_5k"
+    }
+   }
+  },
+  "unit_of_measure": {
+   "unit": "gigabyte",
+   "size": 1
+  },
+  "status": "general_availability",
+  "badges": []
+ }
+]

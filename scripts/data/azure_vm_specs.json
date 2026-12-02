@@ -1,0 +1,8674 @@
+{
+  "Basic_A0": {
+    "gpu": null,
+    "memoryGiB": 0.75,
+    "vCPU": 1
+  },
+  "Basic_A1": {
+    "gpu": null,
+    "memoryGiB": 1.75,
+    "vCPU": 1
+  },
+  "Basic_A2": {
+    "gpu": null,
+    "memoryGiB": 3.5,
+    "vCPU": 2
+  },
+  "Basic_A3": {
+    "gpu": null,
+    "memoryGiB": 7,
+    "vCPU": 4
+  },
+  "Basic_A4": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 8
+  },
+  "Standard_A0": {
+    "gpu": null,
+    "memoryGiB": 0.768,
+    "vCPU": 1
+  },
+  "Standard_A1": {
+    "gpu": null,
+    "memoryGiB": 1.75,
+    "vCPU": 1
+  },
+  "Standard_A10": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_A11": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_A1_v2": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_A2": {
+    "gpu": null,
+    "memoryGiB": 3.5,
+    "vCPU": 2
+  },
+  "Standard_A2_v2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_A2m_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_A3": {
+    "gpu": null,
+    "memoryGiB": 7,
+    "vCPU": 4
+  },
+  "Standard_A4": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 8
+  },
+  "Standard_A4_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_A4m_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_A5": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 2
+  },
+  "Standard_A6": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 4
+  },
+  "Standard_A7": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_A8": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_A8_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_A8m_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_A9": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_B12ms": {
+    "gpu": null,
+    "memoryGiB": 48,
+    "vCPU": 12
+  },
+  "Standard_B16als_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_B16as_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_B16ls_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_B16ms": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_B16pls_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_B16ps_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_B16s_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_B1ls": {
+    "gpu": null,
+    "memoryGiB": 0.5,
+    "vCPU": 1
+  },
+  "Standard_B1ls2": {
+    "gpu": null,
+    "memoryGiB": 0.5,
+    "vCPU": 1
+  },
+  "Standard_B1ms": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_B1s": {
+    "gpu": null,
+    "memoryGiB": 1,
+    "vCPU": 1
+  },
+  "Standard_B20ms": {
+    "gpu": null,
+    "memoryGiB": 80,
+    "vCPU": 20
+  },
+  "Standard_B2als_v2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_B2as_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_B2ats_v2": {
+    "gpu": null,
+    "memoryGiB": 1,
+    "vCPU": 2
+  },
+  "Standard_B2hms": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_B2ls_v2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_B2ms": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_B2pls_v2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_B2ps_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_B2pts_v2": {
+    "gpu": null,
+    "memoryGiB": 1,
+    "vCPU": 2
+  },
+  "Standard_B2s": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_B2s_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_B2ts_v2": {
+    "gpu": null,
+    "memoryGiB": 1,
+    "vCPU": 2
+  },
+  "Standard_B32als_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_B32as_v2": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_B32ls_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_B32s_v2": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_B4als_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_B4as_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_B4hms": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_B4ls_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_B4ms": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_B4pls_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_B4ps_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_B4s_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_B8als_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_B8as_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_B8ls_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_B8ms": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_B8pls_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_B8ps_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_B8s_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D1": {
+    "gpu": null,
+    "memoryGiB": 3.5,
+    "vCPU": 1
+  },
+  "Standard_D11": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 2
+  },
+  "Standard_D11_v2": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 2
+  },
+  "Standard_D12": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 4
+  },
+  "Standard_D128ads_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128alds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128als_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128as_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128ds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128ds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128lds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128lds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128ls_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128ls_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128nds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128nls_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128ns_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128pds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128plds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128pls_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 128
+  },
+  "Standard_D128ps_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128s_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D128s_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_D12_v2": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 4
+  },
+  "Standard_D13": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_D13_v2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_D14": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_D14_v2": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_D15_v2": {
+    "gpu": null,
+    "memoryGiB": 140,
+    "vCPU": 20
+  },
+  "Standard_D15i_v2": {
+    "gpu": null,
+    "memoryGiB": 140,
+    "vCPU": 20
+  },
+  "Standard_D160ads_v7": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 160
+  },
+  "Standard_D160alds_v7": {
+    "gpu": null,
+    "memoryGiB": 320,
+    "vCPU": 160
+  },
+  "Standard_D160als_v7": {
+    "gpu": null,
+    "memoryGiB": 320,
+    "vCPU": 160
+  },
+  "Standard_D160as_v7": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 160
+  },
+  "Standard_D16_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16a_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ads_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ads_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ads_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16alds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16alds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16als_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16als_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16as_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16as_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16as_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16d_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16d_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ds_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16lds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16lds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16lds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16ls_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16ls_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16ls_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16nds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16nls_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16ns_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16pds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16pds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16pds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16plds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16plds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16plds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16pls_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16pls_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16pls_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_D16ps_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ps_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16ps_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16s_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16s_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16s_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16s_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D16s_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_D192ds_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 192
+  },
+  "Standard_D192ds_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 192
+  },
+  "Standard_D192lds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 192
+  },
+  "Standard_D192ls_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 192
+  },
+  "Standard_D192s_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 192
+  },
+  "Standard_D192s_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 192
+  },
+  "Standard_D1_v2": {
+    "gpu": null,
+    "memoryGiB": 3.5,
+    "vCPU": 1
+  },
+  "Standard_D1pds_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 1
+  },
+  "Standard_D1plds_v7": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_D1pls_v7": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_D1ps_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 1
+  },
+  "Standard_D2": {
+    "gpu": null,
+    "memoryGiB": 7,
+    "vCPU": 2
+  },
+  "Standard_D248ds_v7": {
+    "gpu": null,
+    "memoryGiB": 992,
+    "vCPU": 248
+  },
+  "Standard_D248lds_v7": {
+    "gpu": null,
+    "memoryGiB": 496,
+    "vCPU": 248
+  },
+  "Standard_D248ls_v7": {
+    "gpu": null,
+    "memoryGiB": 496,
+    "vCPU": 248
+  },
+  "Standard_D248s_v7": {
+    "gpu": null,
+    "memoryGiB": 992,
+    "vCPU": 248
+  },
+  "Standard_D2_v2": {
+    "gpu": null,
+    "memoryGiB": 7,
+    "vCPU": 2
+  },
+  "Standard_D2_v3": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2_v4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2a_v4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ads_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ads_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ads_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2alds_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2alds_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2als_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2als_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2as_v4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2as_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2as_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2as_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2d_v4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2d_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ds_v4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ds_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2lds_v5": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2lds_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2lds_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2ls_v5": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2ls_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2ls_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2nds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2nls_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2ns_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2pds_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2pds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2pds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2plds_v5": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2plds_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2plds_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2pls_v5": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2pls_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2pls_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_D2ps_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ps_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2ps_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2s_v3": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2s_v4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2s_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2s_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D2s_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_D3": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 4
+  },
+  "Standard_D32_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32a_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ads_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ads_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ads_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32alds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32alds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32als_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32als_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32as_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32as_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32as_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32d_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32d_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ds_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32lds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32lds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32lds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32ls_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32ls_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32ls_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32nds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32nls_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32ns_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32pds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32pds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32pds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32plds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32plds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32plds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32pls_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32pls_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32pls_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_D32ps_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ps_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32ps_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32s_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32s_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32s_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32s_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D32s_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_D372ds_v7": {
+    "gpu": null,
+    "memoryGiB": 1488,
+    "vCPU": 372
+  },
+  "Standard_D372s_v7": {
+    "gpu": null,
+    "memoryGiB": 1488,
+    "vCPU": 372
+  },
+  "Standard_D3_v2": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 4
+  },
+  "Standard_D4": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 8
+  },
+  "Standard_D48_v3": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48a_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ads_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ads_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ads_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48alds_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48alds_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48als_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48als_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48as_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48as_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48as_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48as_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48d_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48d_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ds_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ds_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ds_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48lds_v5": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48lds_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48lds_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48ls_v5": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48ls_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48ls_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48nds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48nls_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48ns_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48pds_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48pds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48pds_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48plds_v5": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48plds_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48plds_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48pls_v5": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48pls_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48pls_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_D48ps_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ps_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48ps_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48s_v3": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48s_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48s_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48s_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D48s_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_D4_v2": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 8
+  },
+  "Standard_D4_v3": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4a_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ads_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ads_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ads_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4alds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4alds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4als_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4als_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4as_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4as_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4as_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4as_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4d_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4d_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ds_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4lds_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4lds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4lds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4ls_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4ls_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4ls_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4nds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4nls_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4ns_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4pds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4pds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4pds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4plds_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4plds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4plds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4pls_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4pls_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4pls_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_D4ps_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ps_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4ps_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4s_v3": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4s_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4s_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4s_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D4s_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_D5_v2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 16
+  },
+  "Standard_D64_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64a_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ads_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ads_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ads_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64alds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64alds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64als_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64als_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64as_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64as_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64as_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64d_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64d_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ds_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64lds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64lds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64lds_v7": {
+    "gpu": null,
+    "memoryGiB": 126,
+    "vCPU": 64
+  },
+  "Standard_D64ls_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64ls_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64ls_v7": {
+    "gpu": null,
+    "memoryGiB": 126,
+    "vCPU": 64
+  },
+  "Standard_D64nds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64nls_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64ns_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64pds_v5": {
+    "gpu": null,
+    "memoryGiB": 208,
+    "vCPU": 64
+  },
+  "Standard_D64pds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64pds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64plds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64plds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64plds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64pls_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64pls_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64pls_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_D64ps_v5": {
+    "gpu": null,
+    "memoryGiB": 208,
+    "vCPU": 64
+  },
+  "Standard_D64ps_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64ps_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64s_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64s_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64s_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64s_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D64s_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_D8_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8a_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ads_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ads_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ads_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8alds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8alds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8als_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8als_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8as_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8as_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8as_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8as_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8d_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8d_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ds_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8lds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8lds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8lds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8ls_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8ls_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8ls_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8nds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8nls_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8ns_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8pds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8pds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8pds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8plds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8plds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8plds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8pls_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8pls_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8pls_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_D8ps_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ps_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8ps_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8s_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8s_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8s_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8s_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D8s_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_D96_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96a_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ads_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ads_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ads_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96alds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96alds_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96als_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96als_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96as_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96as_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96as_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96as_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96d_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ds_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96lds_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96lds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96lds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ls_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96ls_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96ls_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96nds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96nlds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96nls_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96ns_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96pds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96pds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96plds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96plds_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96pls_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96pls_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 96
+  },
+  "Standard_D96ps_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96ps_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96s_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96s_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_D96s_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC128eds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_DC128es_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 128
+  },
+  "Standard_DC16ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16ads_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16ads_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16as_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16ds_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_DC16eds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16es_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_DC16s_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_DC1ds_v3": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_DC1s_v2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 1
+  },
+  "Standard_DC1s_v3": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_DC24ds_v3": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 24
+  },
+  "Standard_DC24s_v3": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 24
+  },
+  "Standard_DC2ads_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2ads_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2as_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2as_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2ds_v3": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_DC2eds_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2es_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2s": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2s_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_DC2s_v3": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_DC32ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32ads_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32ads_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32as_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32ds_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_DC32eds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32es_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_DC32s_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_DC48ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48ads_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48ads_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48as_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48as_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48ds_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_DC48eds_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48es_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_DC48s_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_DC4ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4ads_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4ads_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4as_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4as_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4ds_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_DC4eds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4es_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4s": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4s_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_DC4s_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_DC64ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64ads_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64ads_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64as_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64eds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC64es_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_DC8_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8ads_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8ads_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8as_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8as_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8ds_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_DC8eds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8es_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_DC8s_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_DC96ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96ads_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96ads_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96as_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96as_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96eds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DC96es_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 96
+  },
+  "Standard_DS1": {
+    "gpu": null,
+    "memoryGiB": 3.5,
+    "vCPU": 1
+  },
+  "Standard_DS11": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 2
+  },
+  "Standard_DS11-1_v2": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 1
+  },
+  "Standard_DS11_v2": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 2
+  },
+  "Standard_DS12": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 4
+  },
+  "Standard_DS12-1_v2": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 1
+  },
+  "Standard_DS12-2_v2": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 2
+  },
+  "Standard_DS12_v2": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 4
+  },
+  "Standard_DS13": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_DS13-2_v2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 2
+  },
+  "Standard_DS13-4_v2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 4
+  },
+  "Standard_DS13_v2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_DS14": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_DS14-4_v2": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 4
+  },
+  "Standard_DS14-8_v2": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 8
+  },
+  "Standard_DS14_v2": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_DS15_v2": {
+    "gpu": null,
+    "memoryGiB": 140,
+    "vCPU": 20
+  },
+  "Standard_DS15i_v2": {
+    "gpu": null,
+    "memoryGiB": 140,
+    "vCPU": 20
+  },
+  "Standard_DS1_v2": {
+    "gpu": null,
+    "memoryGiB": 3.5,
+    "vCPU": 1
+  },
+  "Standard_DS2": {
+    "gpu": null,
+    "memoryGiB": 7,
+    "vCPU": 2
+  },
+  "Standard_DS2_v2": {
+    "gpu": null,
+    "memoryGiB": 7,
+    "vCPU": 2
+  },
+  "Standard_DS3": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 4
+  },
+  "Standard_DS3_v2": {
+    "gpu": null,
+    "memoryGiB": 14,
+    "vCPU": 4
+  },
+  "Standard_DS4": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 8
+  },
+  "Standard_DS4_v2": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 8
+  },
+  "Standard_DS5_v2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 16
+  },
+  "Standard_E104i_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 104
+  },
+  "Standard_E104id_v5": {
+    "gpu": null,
+    "memoryGiB": 661.4,
+    "vCPU": 104
+  },
+  "Standard_E104id_v52": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 104
+  },
+  "Standard_E104ids_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 104
+  },
+  "Standard_E104is_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 104
+  },
+  "Standard_E112iads_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 112
+  },
+  "Standard_E112ias_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 112
+  },
+  "Standard_E112ibds_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 112
+  },
+  "Standard_E112ibs_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 112
+  },
+  "Standard_E128-32ads_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 32
+  },
+  "Standard_E128-32as_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 32
+  },
+  "Standard_E128-32ds_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 32
+  },
+  "Standard_E128-32s_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 32
+  },
+  "Standard_E128-64ads_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_E128-64as_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_E128-64ds_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_E128-64s_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_E128ads_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128as_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128bds_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128bs_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128ds_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128ds_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128nds_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128ns_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128pds_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128ps_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128s_v6": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E128s_v7": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_E16-4ads_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4ads_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4as_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4as_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4ds_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4ds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4ds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4s_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4s_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4s_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-4s_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_E16-8ads_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8ads_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8as_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8as_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8ds_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8ds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8ds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8s_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8s_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8s_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E16-8s_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_E160ads_v7": {
+    "gpu": null,
+    "memoryGiB": 1280,
+    "vCPU": 160
+  },
+  "Standard_E160as_v7": {
+    "gpu": null,
+    "memoryGiB": 1280,
+    "vCPU": 160
+  },
+  "Standard_E16_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16a_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ads_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ads_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ads_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16as_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16as_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16as_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16bds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16bds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16bs_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16bs_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16d_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16d_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ds_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16nds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ns_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16pds_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16pds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16pds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ps_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ps_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16ps_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16s_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16s_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16s_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16s_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E16s_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_E192ds_v7": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 192
+  },
+  "Standard_E192ibds_v6": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 192
+  },
+  "Standard_E192ibs_v6": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 192
+  },
+  "Standard_E192ids_v6": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 192
+  },
+  "Standard_E192is_v6": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 192
+  },
+  "Standard_E192s_v7": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 192
+  },
+  "Standard_E1pds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_E1ps_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_E20_v3": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20_v4": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20a_v4": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ads_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ads_v6": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20as_v4": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20as_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20as_v6": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20d_v4": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20d_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ds_v4": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ds_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ds_v6": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ds_v7": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20pds_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20ps_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20s_v3": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20s_v4": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20s_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20s_v6": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E20s_v7": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_E248ds_v7": {
+    "gpu": null,
+    "memoryGiB": 1888,
+    "vCPU": 248
+  },
+  "Standard_E248s_v7": {
+    "gpu": null,
+    "memoryGiB": 1888,
+    "vCPU": 248
+  },
+  "Standard_E2_v3": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2a_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ads_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ads_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ads_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2as_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2as_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2as_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2as_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2bds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2bds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2bs_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2bs_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2d_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2d_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ds_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2nds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ns_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2pds_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2pds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2pds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ps_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ps_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2ps_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2s_v3": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2s_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2s_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2s_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E2s_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_E32-16ads_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16ads_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16as_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16as_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16ds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16ds_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16ds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16s_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16s_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16s_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-16s_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_E32-8ads_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8ads_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8as_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8as_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8ds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8ds_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8ds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8s_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8s_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8s_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32-8s_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_E32_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32a_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ads_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ads_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ads_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32as_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32as_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32as_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32bds_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32bds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32bs_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32bs_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32d_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32d_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ds_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32nds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ns_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32pds_v5": {
+    "gpu": null,
+    "memoryGiB": 208,
+    "vCPU": 32
+  },
+  "Standard_E32pds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32pds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ps_v5": {
+    "gpu": null,
+    "memoryGiB": 208,
+    "vCPU": 32
+  },
+  "Standard_E32ps_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32ps_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32s_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32s_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32s_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32s_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E32s_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_E372ids_v7": {
+    "gpu": null,
+    "memoryGiB": 2832,
+    "vCPU": 372
+  },
+  "Standard_E372is_v7": {
+    "gpu": null,
+    "memoryGiB": 2832,
+    "vCPU": 372
+  },
+  "Standard_E4-2ads_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2ads_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2as_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2as_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2as_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2ds_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2ds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2ds_v64": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2s_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2s_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2s_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E4-2s_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_E48_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48a_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ads_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ads_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ads_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48as_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48as_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48as_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48as_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48bds_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48bds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48bs_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48bs_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48d_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48d_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ds_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ds_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48nds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ns_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48pds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48pds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ps_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48ps_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48s_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48s_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48s_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48s_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E48s_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_E4_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4a_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ads_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ads_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ads_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4as_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4as_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4as_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4as_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4bds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4bds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4bs_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4bs_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4d_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4d_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ds_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4nds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ns_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4pds_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4pds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4pds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ps_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ps_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4ps_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4s_v3": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4s_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4s_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4s_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E4s_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_E64-16ads_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16ads_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16as_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16as_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16as_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16ds_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 16
+  },
+  "Standard_E64-16ds_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16ds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16s_v3": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 16
+  },
+  "Standard_E64-16s_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 16
+  },
+  "Standard_E64-16s_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-16s_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_E64-32ads_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32ads_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32as_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32as_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32as_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32ds_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 32
+  },
+  "Standard_E64-32ds_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32ds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32s_v3": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 32
+  },
+  "Standard_E64-32s_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 32
+  },
+  "Standard_E64-32s_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64-32s_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_E64_v3": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 64
+  },
+  "Standard_E64_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 64
+  },
+  "Standard_E64_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64a_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ads_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ads_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ads_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64as_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64as_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64as_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64as_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64bds_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64bds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64bs_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64bs_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64d_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 64
+  },
+  "Standard_E64d_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ds_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 64
+  },
+  "Standard_E64ds_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64i_v3": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 64
+  },
+  "Standard_E64is_v3": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 64
+  },
+  "Standard_E64nds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ns_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64pds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64pds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ps_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64ps_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64s_v3": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 64
+  },
+  "Standard_E64s_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 64
+  },
+  "Standard_E64s_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64s_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E64s_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_E8-2ads_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2ads_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2as_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2as_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2ds_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2ds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2ds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2s_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2s_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2s_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-2s_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_E8-4ads_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4ads_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4as_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4as_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4ds_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4ds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4ds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4s_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4s_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4s_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E8-4s_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_E80ids_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 80
+  },
+  "Standard_E80is_v4": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 80
+  },
+  "Standard_E8_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8a_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ads_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ads_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ads_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8as_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8as_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8as_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8bds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8bds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8bs_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8bs_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8d_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8d_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ds_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8nds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ns_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8pds_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8pds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8pds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ps_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ps_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8ps_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8s_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8s_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8s_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8s_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E8s_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_E96-24ads_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 24
+  },
+  "Standard_E96-24ads_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 24
+  },
+  "Standard_E96-24as_v4": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 24
+  },
+  "Standard_E96-24as_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 24
+  },
+  "Standard_E96-24as_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 24
+  },
+  "Standard_E96-24ds_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 24
+  },
+  "Standard_E96-24ds_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 24
+  },
+  "Standard_E96-24s_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 24
+  },
+  "Standard_E96-24s_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 24
+  },
+  "Standard_E96-48ads_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 48
+  },
+  "Standard_E96-48ads_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_E96-48as_v4": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 48
+  },
+  "Standard_E96-48as_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 48
+  },
+  "Standard_E96-48as_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_E96-48ds_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 48
+  },
+  "Standard_E96-48ds_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_E96-48s_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 48
+  },
+  "Standard_E96-48s_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_E96_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96a_v4": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ads_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ads_v6": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ads_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96as_v4": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96as_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96as_v6": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96as_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96bds_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96bds_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96bs_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96bs_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96d_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ds_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ds_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96ds_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96iads_v5": {
+    "gpu": null,
+    "memoryGiB": 661.4,
+    "vCPU": 96
+  },
+  "Standard_E96ias_v4": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ias_v5": {
+    "gpu": null,
+    "memoryGiB": 661.4,
+    "vCPU": 96
+  },
+  "Standard_E96nds_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96ns_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96pds_v6": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96pds_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96ps_v6": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96ps_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96s_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_E96s_v6": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_E96s_v7": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_EC16ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16ads_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16ads_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16as_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16eds_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC16es_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_EC20ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_EC20ads_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_EC20as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_EC20as_v5": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 20
+  },
+  "Standard_EC2ads_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_EC2ads_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_EC2as_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_EC2as_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_EC2eds_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_EC2es_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_EC32ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32ads_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32ads_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32as_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32eds_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC32es_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_EC48ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48ads_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48ads_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48as_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48as_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48eds_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC48es_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_EC4ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4ads_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4ads_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4as_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4as_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4eds_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC4es_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_EC64ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64ads_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64ads_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64as_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64as_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64eds_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC64es_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_EC8ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8ads_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8ads_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8as_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8eds_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC8es_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_EC96ads_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_EC96ads_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_EC96ads_v6": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_EC96as_cc_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_EC96as_v5": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_EC96as_v6": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 96
+  },
+  "Standard_F1": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_F16": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_F16-4amds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_F16-4ams_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 4
+  },
+  "Standard_F16-8amds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_F16-8ams_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_F16ads_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_F16alds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_F16als_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_F16als_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_F16amds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_F16ams_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_F16ams_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_F16as_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_F16as_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 16
+  },
+  "Standard_F16s": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_F16s_v2": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_F1ads_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 1
+  },
+  "Standard_F1alds_v7": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_F1als_v7": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_F1amds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_F1ams_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_F1as_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 1
+  },
+  "Standard_F1s": {
+    "gpu": null,
+    "memoryGiB": 2,
+    "vCPU": 1
+  },
+  "Standard_F2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_F2-1amds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 1
+  },
+  "Standard_F2-1ams_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 1
+  },
+  "Standard_F2ads_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_F2alds_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_F2als_v6": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_F2als_v7": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_F2amds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_F2ams_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_F2ams_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_F2as_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_F2as_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 2
+  },
+  "Standard_F2s": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_F2s_v2": {
+    "gpu": null,
+    "memoryGiB": 4,
+    "vCPU": 2
+  },
+  "Standard_F32-16amds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_F32-16ams_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_F32-8amds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_F32-8ams_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 8
+  },
+  "Standard_F32ads_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_F32alds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_F32als_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_F32als_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_F32amds_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_F32ams_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_F32ams_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_F32as_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_F32as_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 32
+  },
+  "Standard_F32s_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_F4": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_F4-1amds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 1
+  },
+  "Standard_F4-1ams_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 1
+  },
+  "Standard_F4-2amds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_F4-2ams_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_F48ads_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_F48alds_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_F48als_v6": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_F48als_v7": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_F48amds_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_F48ams_v6": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_F48ams_v7": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_F48as_v6": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_F48as_v7": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 48
+  },
+  "Standard_F48s_v2": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 48
+  },
+  "Standard_F4ads_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_F4alds_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_F4als_v6": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_F4als_v7": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_F4amds_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_F4ams_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_F4ams_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_F4as_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_F4as_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_F4s": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_F4s_v2": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 4
+  },
+  "Standard_F64-16amds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_F64-16ams_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 16
+  },
+  "Standard_F64-32amds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_F64-32ams_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_F64ads_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_F64alds_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_F64als_v6": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_F64als_v7": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_F64amds_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_F64ams_v6": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_F64ams_v7": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_F64as_v6": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_F64as_v7": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 64
+  },
+  "Standard_F64s_v2": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 64
+  },
+  "Standard_F72s_v2": {
+    "gpu": null,
+    "memoryGiB": 144,
+    "vCPU": 72
+  },
+  "Standard_F8": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_F8-2amds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_F8-2ams_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 2
+  },
+  "Standard_F8-4amds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_F8-4ams_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_F80ads_v7": {
+    "gpu": null,
+    "memoryGiB": 320,
+    "vCPU": 80
+  },
+  "Standard_F80alds_v7": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 80
+  },
+  "Standard_F80als_v7": {
+    "gpu": null,
+    "memoryGiB": 160,
+    "vCPU": 80
+  },
+  "Standard_F80amds_v7": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_F80ams_v7": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_F80as_v7": {
+    "gpu": null,
+    "memoryGiB": 320,
+    "vCPU": 80
+  },
+  "Standard_F8ads_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_F8alds_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_F8als_v6": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_F8als_v7": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_F8amds_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_F8ams_v6": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_F8ams_v7": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_F8as_v6": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_F8as_v7": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_F8s": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_F8s_v2": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_FX12-6mds_v2": {
+    "gpu": null,
+    "memoryGiB": 252,
+    "vCPU": 6
+  },
+  "Standard_FX12-6ms_v2": {
+    "gpu": null,
+    "memoryGiB": 252,
+    "vCPU": 6
+  },
+  "Standard_FX12mds": {
+    "gpu": null,
+    "memoryGiB": 252,
+    "vCPU": 12
+  },
+  "Standard_FX12mds_v2": {
+    "gpu": null,
+    "memoryGiB": 252,
+    "vCPU": 12
+  },
+  "Standard_FX12ms_v2": {
+    "gpu": null,
+    "memoryGiB": 252,
+    "vCPU": 12
+  },
+  "Standard_FX16-4mds_v2": {
+    "gpu": null,
+    "memoryGiB": 336,
+    "vCPU": 4
+  },
+  "Standard_FX16-4ms_v2": {
+    "gpu": null,
+    "memoryGiB": 336,
+    "vCPU": 4
+  },
+  "Standard_FX16-8mds_v2": {
+    "gpu": null,
+    "memoryGiB": 336,
+    "vCPU": 8
+  },
+  "Standard_FX16-8ms_v2": {
+    "gpu": null,
+    "memoryGiB": 336,
+    "vCPU": 8
+  },
+  "Standard_FX16mds_v2": {
+    "gpu": null,
+    "memoryGiB": 336,
+    "vCPU": 16
+  },
+  "Standard_FX16ms_v2": {
+    "gpu": null,
+    "memoryGiB": 336,
+    "vCPU": 16
+  },
+  "Standard_FX24-12mds_v2": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 12
+  },
+  "Standard_FX24-12ms_v2": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 12
+  },
+  "Standard_FX24-6mds_v2": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 6
+  },
+  "Standard_FX24-6ms_v2": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 6
+  },
+  "Standard_FX24mds": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 24
+  },
+  "Standard_FX24mds_v2": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 24
+  },
+  "Standard_FX24ms_v2": {
+    "gpu": null,
+    "memoryGiB": 504,
+    "vCPU": 24
+  },
+  "Standard_FX2mds_v2": {
+    "gpu": null,
+    "memoryGiB": 42,
+    "vCPU": 2
+  },
+  "Standard_FX2ms_v2": {
+    "gpu": null,
+    "memoryGiB": 42,
+    "vCPU": 2
+  },
+  "Standard_FX32-16mds_v2": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 16
+  },
+  "Standard_FX32-16ms_v2": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 16
+  },
+  "Standard_FX32-8mds_v2": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 8
+  },
+  "Standard_FX32-8ms_v2": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 8
+  },
+  "Standard_FX32mds_v2": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 32
+  },
+  "Standard_FX32ms_v2": {
+    "gpu": null,
+    "memoryGiB": 672,
+    "vCPU": 32
+  },
+  "Standard_FX36mds": {
+    "gpu": null,
+    "memoryGiB": 756,
+    "vCPU": 36
+  },
+  "Standard_FX4-2mds_v2": {
+    "gpu": null,
+    "memoryGiB": 84,
+    "vCPU": 2
+  },
+  "Standard_FX4-2ms_v2": {
+    "gpu": null,
+    "memoryGiB": 84,
+    "vCPU": 2
+  },
+  "Standard_FX48-12mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 12
+  },
+  "Standard_FX48-12ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 12
+  },
+  "Standard_FX48-24mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 24
+  },
+  "Standard_FX48-24ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 24
+  },
+  "Standard_FX48mds": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 48
+  },
+  "Standard_FX48mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 48
+  },
+  "Standard_FX48ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1008,
+    "vCPU": 48
+  },
+  "Standard_FX4mds": {
+    "gpu": null,
+    "memoryGiB": 84,
+    "vCPU": 4
+  },
+  "Standard_FX4mds_v2": {
+    "gpu": null,
+    "memoryGiB": 84,
+    "vCPU": 4
+  },
+  "Standard_FX4ms_v2": {
+    "gpu": null,
+    "memoryGiB": 84,
+    "vCPU": 4
+  },
+  "Standard_FX64-16mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 16
+  },
+  "Standard_FX64-16ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 16
+  },
+  "Standard_FX64-32mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 32
+  },
+  "Standard_FX64-32ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 32
+  },
+  "Standard_FX64mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 64
+  },
+  "Standard_FX64ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 64
+  },
+  "Standard_FX8-2mds_v2": {
+    "gpu": null,
+    "memoryGiB": 168,
+    "vCPU": 2
+  },
+  "Standard_FX8-2ms_v2": {
+    "gpu": null,
+    "memoryGiB": 168,
+    "vCPU": 2
+  },
+  "Standard_FX8-4mds_v2": {
+    "gpu": null,
+    "memoryGiB": 168,
+    "vCPU": 4
+  },
+  "Standard_FX8-4ms_v2": {
+    "gpu": null,
+    "memoryGiB": 168,
+    "vCPU": 4
+  },
+  "Standard_FX8mds_v2": {
+    "gpu": null,
+    "memoryGiB": 168,
+    "vCPU": 8
+  },
+  "Standard_FX8ms_v2": {
+    "gpu": null,
+    "memoryGiB": 168,
+    "vCPU": 8
+  },
+  "Standard_FX96-24mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 24
+  },
+  "Standard_FX96-24ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 24
+  },
+  "Standard_FX96-48mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 48
+  },
+  "Standard_FX96-48ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 48
+  },
+  "Standard_FX96mds_v2": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 96
+  },
+  "Standard_FX96ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1832,
+    "vCPU": 96
+  },
+  "Standard_G1": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 2
+  },
+  "Standard_G2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 4
+  },
+  "Standard_G3": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 8
+  },
+  "Standard_G4": {
+    "gpu": null,
+    "memoryGiB": 224,
+    "vCPU": 16
+  },
+  "Standard_G5": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 32
+  },
+  "Standard_GS1": {
+    "gpu": null,
+    "memoryGiB": 28,
+    "vCPU": 2
+  },
+  "Standard_GS2": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 4
+  },
+  "Standard_GS3": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 8
+  },
+  "Standard_GS4": {
+    "gpu": null,
+    "memoryGiB": 224,
+    "vCPU": 16
+  },
+  "Standard_GS4-4": {
+    "gpu": null,
+    "memoryGiB": 224,
+    "vCPU": 4
+  },
+  "Standard_GS4-8": {
+    "gpu": null,
+    "memoryGiB": 224,
+    "vCPU": 8
+  },
+  "Standard_GS5": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 32
+  },
+  "Standard_GS5-16": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 16
+  },
+  "Standard_GS5-8": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 8
+  },
+  "Standard_H16": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_H16m": {
+    "gpu": null,
+    "memoryGiB": 224,
+    "vCPU": 16
+  },
+  "Standard_H16mr": {
+    "gpu": null,
+    "memoryGiB": 224,
+    "vCPU": 16
+  },
+  "Standard_H16r": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 16
+  },
+  "Standard_H8": {
+    "gpu": null,
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_H8m": {
+    "gpu": null,
+    "memoryGiB": 112,
+    "vCPU": 8
+  },
+  "Standard_HB120-16rs_v2": {
+    "gpu": null,
+    "memoryGiB": 456,
+    "vCPU": 16
+  },
+  "Standard_HB120-16rs_v3": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 16
+  },
+  "Standard_HB120-32rs_v2": {
+    "gpu": null,
+    "memoryGiB": 456,
+    "vCPU": 32
+  },
+  "Standard_HB120-32rs_v3": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 32
+  },
+  "Standard_HB120-64rs_v2": {
+    "gpu": null,
+    "memoryGiB": 456,
+    "vCPU": 64
+  },
+  "Standard_HB120-64rs_v3": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 64
+  },
+  "Standard_HB120-96rs_v2": {
+    "gpu": null,
+    "memoryGiB": 456,
+    "vCPU": 96
+  },
+  "Standard_HB120-96rs_v3": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 96
+  },
+  "Standard_HB120rs_v2": {
+    "gpu": null,
+    "memoryGiB": 456,
+    "vCPU": 120
+  },
+  "Standard_HB120rs_v3": {
+    "gpu": null,
+    "memoryGiB": 448,
+    "vCPU": 120
+  },
+  "Standard_HB176-144rs_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 144
+  },
+  "Standard_HB176-24rs_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 24
+  },
+  "Standard_HB176-48rs_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_HB176-96rs_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_HB176rs_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 176
+  },
+  "Standard_HB368-144rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 144
+  },
+  "Standard_HB368-192rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 192
+  },
+  "Standard_HB368-240rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 240
+  },
+  "Standard_HB368-288rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 288
+  },
+  "Standard_HB368-336rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 336
+  },
+  "Standard_HB368-48rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 48
+  },
+  "Standard_HB368-96rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 96
+  },
+  "Standard_HB368rs_v5": {
+    "gpu": null,
+    "memoryGiB": 432,
+    "vCPU": 368
+  },
+  "Standard_HB60rs": {
+    "gpu": null,
+    "memoryGiB": 228,
+    "vCPU": 60
+  },
+  "Standard_HC44-16rs": {
+    "gpu": null,
+    "memoryGiB": 352,
+    "vCPU": 16
+  },
+  "Standard_HC44-32rs": {
+    "gpu": null,
+    "memoryGiB": 352,
+    "vCPU": 32
+  },
+  "Standard_HC44rs": {
+    "gpu": null,
+    "memoryGiB": 352,
+    "vCPU": 44
+  },
+  "Standard_HX176-144rs": {
+    "gpu": null,
+    "memoryGiB": 1408,
+    "vCPU": 144
+  },
+  "Standard_HX176-24rs": {
+    "gpu": null,
+    "memoryGiB": 1408,
+    "vCPU": 24
+  },
+  "Standard_HX176-48rs": {
+    "gpu": null,
+    "memoryGiB": 1408,
+    "vCPU": 48
+  },
+  "Standard_HX176-96rs": {
+    "gpu": null,
+    "memoryGiB": 1408,
+    "vCPU": 96
+  },
+  "Standard_HX176rs": {
+    "gpu": null,
+    "memoryGiB": 1408,
+    "vCPU": 176
+  },
+  "Standard_L128aos_v5": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_L128as_v5": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_L128ps_v5": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_L12aos_v4": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 12
+  },
+  "Standard_L12aos_v5": {
+    "gpu": null,
+    "memoryGiB": 96,
+    "vCPU": 12
+  },
+  "Standard_L160iaos_v5": {
+    "gpu": null,
+    "memoryGiB": 1040,
+    "vCPU": 160
+  },
+  "Standard_L160ias_v5": {
+    "gpu": null,
+    "memoryGiB": 1280,
+    "vCPU": 160
+  },
+  "Standard_L16aos_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16aos_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16as_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16as_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16as_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16ps_v5": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16s": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16s_v2": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16s_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L16s_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_L1ps_v5": {
+    "gpu": null,
+    "memoryGiB": 8,
+    "vCPU": 1
+  },
+  "Standard_L24aos_v4": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 24
+  },
+  "Standard_L24aos_v5": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 24
+  },
+  "Standard_L2aos_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_L2aos_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_L2as_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_L2as_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_L2ps_v5": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_L2s_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 2
+  },
+  "Standard_L32aos_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32aos_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32as_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32as_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32as_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32ps_v5": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32s": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32s_v2": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32s_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L32s_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_L48aos_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48as_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48as_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48as_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48ps_v5": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48s_v2": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48s_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L48s_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_L4aos_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L4aos_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L4as_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L4as_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L4ps_v5": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L4s": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L4s_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 4
+  },
+  "Standard_L64aos_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64as_v3": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64as_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64as_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64ps_v5": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64s_v2": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64s_v3": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L64s_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_L80as_v3": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L80as_v4": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L80as_v5": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L80s_v2": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L80s_v26": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L80s_v3": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L80s_v4": {
+    "gpu": null,
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_L8aos_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8aos_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8as_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8as_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8as_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8ps_v5": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8s": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8s_v2": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8s_v3": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L8s_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 8
+  },
+  "Standard_L96aos_v5": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_L96as_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_L96as_v5": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_L96ps_v5": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_L96s_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_M128": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 128
+  },
+  "Standard_M128-32ms": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 32
+  },
+  "Standard_M128-64bds_3_v3": {
+    "gpu": null,
+    "memoryGiB": 2794,
+    "vCPU": 64
+  },
+  "Standard_M128-64bds_v3": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M128-64bs_v3": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M128-64ms": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 64
+  },
+  "Standard_M128bds_1_v4": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_M128bds_3_v3": {
+    "gpu": null,
+    "memoryGiB": 2794,
+    "vCPU": 128
+  },
+  "Standard_M128bds_3_v4": {
+    "gpu": null,
+    "memoryGiB": 2796,
+    "vCPU": 128
+  },
+  "Standard_M128bds_v3": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_M128bs_1_v4": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_M128bs_v3": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 128
+  },
+  "Standard_M128dms_v2": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 128
+  },
+  "Standard_M128ds_v2": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 128
+  },
+  "Standard_M128lds_v4": {
+    "gpu": null,
+    "memoryGiB": 1944,
+    "vCPU": 128
+  },
+  "Standard_M128ls_v4": {
+    "gpu": null,
+    "memoryGiB": 1944,
+    "vCPU": 128
+  },
+  "Standard_M128m": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 128
+  },
+  "Standard_M128ms": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 128
+  },
+  "Standard_M128ms_v2": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 128
+  },
+  "Standard_M128pds_v4": {
+    "gpu": null,
+    "memoryGiB": 1388,
+    "vCPU": 128
+  },
+  "Standard_M128ps_v4": {
+    "gpu": null,
+    "memoryGiB": 1388,
+    "vCPU": 128
+  },
+  "Standard_M128s": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 128
+  },
+  "Standard_M128s_v2": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 128
+  },
+  "Standard_M12ds_v3": {
+    "gpu": null,
+    "memoryGiB": 240,
+    "vCPU": 12
+  },
+  "Standard_M12s_v3": {
+    "gpu": null,
+    "memoryGiB": 240,
+    "vCPU": 12
+  },
+  "Standard_M16-4ms": {
+    "gpu": null,
+    "memoryGiB": 437.5,
+    "vCPU": 4
+  },
+  "Standard_M16-8ms": {
+    "gpu": null,
+    "memoryGiB": 437.5,
+    "vCPU": 8
+  },
+  "Standard_M16bds_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_M16bds_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_M16bs_v3": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_M16bs_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 16
+  },
+  "Standard_M16lds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_M16ls_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_M16ms": {
+    "gpu": null,
+    "memoryGiB": 437.5,
+    "vCPU": 16
+  },
+  "Standard_M16pds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_M16ps_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 16
+  },
+  "Standard_M176-88bds_4_v3": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 88
+  },
+  "Standard_M176-88bds_v3": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 88
+  },
+  "Standard_M176-88bs_v3": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 88
+  },
+  "Standard_M176bds_4_v3": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 176
+  },
+  "Standard_M176bds_4_v4": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 176
+  },
+  "Standard_M176bds_v3": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 176
+  },
+  "Standard_M176bs_v3": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 176
+  },
+  "Standard_M176ds_3_v3": {
+    "gpu": null,
+    "memoryGiB": 2794,
+    "vCPU": 176
+  },
+  "Standard_M176ds_4_v3": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 176
+  },
+  "Standard_M176s_3_v3": {
+    "gpu": null,
+    "memoryGiB": 2794,
+    "vCPU": 176
+  },
+  "Standard_M176s_4_v3": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 176
+  },
+  "Standard_M1792ixds_32_v3": {
+    "gpu": null,
+    "memoryGiB": 30400,
+    "vCPU": 1792
+  },
+  "Standard_M192idms_v2": {
+    "gpu": null,
+    "memoryGiB": 4096,
+    "vCPU": 192
+  },
+  "Standard_M192ids_v2": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 192
+  },
+  "Standard_M192ims_v2": {
+    "gpu": null,
+    "memoryGiB": 4096,
+    "vCPU": 192
+  },
+  "Standard_M192is_v2": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 192
+  },
+  "Standard_M192lds_v4": {
+    "gpu": null,
+    "memoryGiB": 3072,
+    "vCPU": 192
+  },
+  "Standard_M192ls_v4": {
+    "gpu": null,
+    "memoryGiB": 3072,
+    "vCPU": 192
+  },
+  "Standard_M192ms_v2": {
+    "gpu": null,
+    "memoryGiB": 4031.9,
+    "vCPU": 192
+  },
+  "Standard_M1pds_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 1
+  },
+  "Standard_M1ps_v4": {
+    "gpu": null,
+    "memoryGiB": 16,
+    "vCPU": 1
+  },
+  "Standard_M208ms_v2": {
+    "gpu": null,
+    "memoryGiB": 5700,
+    "vCPU": 208
+  },
+  "Standard_M208s_v2": {
+    "gpu": null,
+    "memoryGiB": 2850,
+    "vCPU": 208
+  },
+  "Standard_M24ds_v3": {
+    "gpu": null,
+    "memoryGiB": 480,
+    "vCPU": 24
+  },
+  "Standard_M24s_v3": {
+    "gpu": null,
+    "memoryGiB": 480,
+    "vCPU": 24
+  },
+  "Standard_M256bds_2_v4": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 256
+  },
+  "Standard_M256bs_2_v4": {
+    "gpu": null,
+    "memoryGiB": 2048,
+    "vCPU": 256
+  },
+  "Standard_M256lds_v4": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 256
+  },
+  "Standard_M256ls_v4": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 256
+  },
+  "Standard_M2pds_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_M2ps_v4": {
+    "gpu": null,
+    "memoryGiB": 32,
+    "vCPU": 2
+  },
+  "Standard_M304bds_4_v4": {
+    "gpu": null,
+    "memoryGiB": 3800,
+    "vCPU": 304
+  },
+  "Standard_M304bs_4_v4": {
+    "gpu": null,
+    "memoryGiB": 3892,
+    "vCPU": 304
+  },
+  "Standard_M32-16ms": {
+    "gpu": null,
+    "memoryGiB": 875,
+    "vCPU": 16
+  },
+  "Standard_M32-8ms": {
+    "gpu": null,
+    "memoryGiB": 875,
+    "vCPU": 8
+  },
+  "Standard_M32bds_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_M32bds_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_M32bs_v3": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_M32bs_v4": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_M32dms_v2": {
+    "gpu": null,
+    "memoryGiB": 875,
+    "vCPU": 32
+  },
+  "Standard_M32lds_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_M32ls": {
+    "gpu": null,
+    "memoryGiB": 256,
+    "vCPU": 32
+  },
+  "Standard_M32ls_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_M32ms": {
+    "gpu": null,
+    "memoryGiB": 875,
+    "vCPU": 32
+  },
+  "Standard_M32ms_v2": {
+    "gpu": null,
+    "memoryGiB": 875,
+    "vCPU": 32
+  },
+  "Standard_M32pds_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_M32ps_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 32
+  },
+  "Standard_M32ts": {
+    "gpu": null,
+    "memoryGiB": 192,
+    "vCPU": 32
+  },
+  "Standard_M416-208ms_v2": {
+    "gpu": null,
+    "memoryGiB": 11400,
+    "vCPU": 208
+  },
+  "Standard_M416-208s_v2": {
+    "gpu": null,
+    "memoryGiB": 5700,
+    "vCPU": 208
+  },
+  "Standard_M416bs_v3": {
+    "gpu": null,
+    "memoryGiB": 3800,
+    "vCPU": 416
+  },
+  "Standard_M416ds_6_v3": {
+    "gpu": null,
+    "memoryGiB": 5696,
+    "vCPU": 416
+  },
+  "Standard_M416ds_8_v3": {
+    "gpu": null,
+    "memoryGiB": 7600,
+    "vCPU": 416
+  },
+  "Standard_M416ms_v2": {
+    "gpu": null,
+    "memoryGiB": 11400,
+    "vCPU": 416
+  },
+  "Standard_M416s_6_v3": {
+    "gpu": null,
+    "memoryGiB": 5696,
+    "vCPU": 416
+  },
+  "Standard_M416s_8_v2": {
+    "gpu": null,
+    "memoryGiB": 7600,
+    "vCPU": 416
+  },
+  "Standard_M416s_8_v3": {
+    "gpu": null,
+    "memoryGiB": 7600,
+    "vCPU": 416
+  },
+  "Standard_M416s_v2": {
+    "gpu": null,
+    "memoryGiB": 5700,
+    "vCPU": 416
+  },
+  "Standard_M48bds_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_M48bds_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_M48bs_v3": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_M48bs_v4": {
+    "gpu": null,
+    "memoryGiB": 384,
+    "vCPU": 48
+  },
+  "Standard_M48ds_1_v3": {
+    "gpu": null,
+    "memoryGiB": 974,
+    "vCPU": 48
+  },
+  "Standard_M48lds_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_M48ls_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_M48pds_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_M48ps_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 48
+  },
+  "Standard_M48s_1_v3": {
+    "gpu": null,
+    "memoryGiB": 974,
+    "vCPU": 48
+  },
+  "Standard_M4pds_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_M4ps_v4": {
+    "gpu": null,
+    "memoryGiB": 64,
+    "vCPU": 4
+  },
+  "Standard_M624ds_12_v3": {
+    "gpu": null,
+    "memoryGiB": 11400,
+    "vCPU": 624
+  },
+  "Standard_M624s_12_v3": {
+    "gpu": null,
+    "memoryGiB": 11400,
+    "vCPU": 624
+  },
+  "Standard_M64": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64-16ms": {
+    "gpu": null,
+    "memoryGiB": 1792,
+    "vCPU": 16
+  },
+  "Standard_M64-32bds_1_v3": {
+    "gpu": null,
+    "memoryGiB": 1397,
+    "vCPU": 32
+  },
+  "Standard_M64-32ms": {
+    "gpu": null,
+    "memoryGiB": 1792,
+    "vCPU": 32
+  },
+  "Standard_M64bds_1_v3": {
+    "gpu": null,
+    "memoryGiB": 1397,
+    "vCPU": 64
+  },
+  "Standard_M64bds_1_v4": {
+    "gpu": null,
+    "memoryGiB": 1440,
+    "vCPU": 64
+  },
+  "Standard_M64bds_v3": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_M64bds_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_M64bs_v3": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_M64bs_v4": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_M64dms_v2": {
+    "gpu": null,
+    "memoryGiB": 1792,
+    "vCPU": 64
+  },
+  "Standard_M64ds_v2": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64lds_v4": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64ls": {
+    "gpu": null,
+    "memoryGiB": 512,
+    "vCPU": 64
+  },
+  "Standard_M64ls_v4": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64m": {
+    "gpu": null,
+    "memoryGiB": 1792,
+    "vCPU": 64
+  },
+  "Standard_M64ms": {
+    "gpu": null,
+    "memoryGiB": 1792,
+    "vCPU": 64
+  },
+  "Standard_M64ms_v2": {
+    "gpu": null,
+    "memoryGiB": 1792,
+    "vCPU": 64
+  },
+  "Standard_M64pds_v4": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64ps_v4": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64s": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M64s_v2": {
+    "gpu": null,
+    "memoryGiB": 1024,
+    "vCPU": 64
+  },
+  "Standard_M8-2ms": {
+    "gpu": null,
+    "memoryGiB": 218.75,
+    "vCPU": 2
+  },
+  "Standard_M8-4ms": {
+    "gpu": null,
+    "memoryGiB": 218.75,
+    "vCPU": 4
+  },
+  "Standard_M832ds_12_v3": {
+    "gpu": null,
+    "memoryGiB": 11400,
+    "vCPU": 832
+  },
+  "Standard_M832ids_16_v3": {
+    "gpu": null,
+    "memoryGiB": 15200,
+    "vCPU": 832
+  },
+  "Standard_M832is_16_v3": {
+    "gpu": null,
+    "memoryGiB": 15200,
+    "vCPU": 832
+  },
+  "Standard_M832s_12_v3": {
+    "gpu": null,
+    "memoryGiB": 11400,
+    "vCPU": 832
+  },
+  "Standard_M84pds_v4": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 84
+  },
+  "Standard_M84ps_v4": {
+    "gpu": null,
+    "memoryGiB": 1344,
+    "vCPU": 84
+  },
+  "Standard_M896ixds_24_v3": {
+    "gpu": null,
+    "memoryGiB": 23088,
+    "vCPU": 896
+  },
+  "Standard_M896ixds_32_v3": {
+    "gpu": null,
+    "memoryGiB": 30400,
+    "vCPU": 896
+  },
+  "Standard_M8ms": {
+    "gpu": null,
+    "memoryGiB": 218.75,
+    "vCPU": 8
+  },
+  "Standard_M8pds_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_M8ps_v4": {
+    "gpu": null,
+    "memoryGiB": 128,
+    "vCPU": 8
+  },
+  "Standard_M96-48bds_2_v3": {
+    "gpu": null,
+    "memoryGiB": 1946,
+    "vCPU": 48
+  },
+  "Standard_M96bds_1_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_M96bds_2_v3": {
+    "gpu": null,
+    "memoryGiB": 1946,
+    "vCPU": 96
+  },
+  "Standard_M96bds_2_v4": {
+    "gpu": null,
+    "memoryGiB": 1946,
+    "vCPU": 96
+  },
+  "Standard_M96bds_v3": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_M96bs_1_v4": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_M96bs_v3": {
+    "gpu": null,
+    "memoryGiB": 768,
+    "vCPU": 96
+  },
+  "Standard_M96ds_1_v3": {
+    "gpu": null,
+    "memoryGiB": 974,
+    "vCPU": 96
+  },
+  "Standard_M96ds_2_v3": {
+    "gpu": null,
+    "memoryGiB": 1946,
+    "vCPU": 96
+  },
+  "Standard_M96lds_v4": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 96
+  },
+  "Standard_M96ls_v4": {
+    "gpu": null,
+    "memoryGiB": 1536,
+    "vCPU": 96
+  },
+  "Standard_M96s_1_v3": {
+    "gpu": null,
+    "memoryGiB": 974,
+    "vCPU": 96
+  },
+  "Standard_M96s_2_v3": {
+    "gpu": null,
+    "memoryGiB": 1946,
+    "vCPU": 96
+  },
+  "Standard_NC12": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 24,
+      "type": "NVIDIA K80"
+    },
+    "memoryGiB": 112,
+    "vCPU": 12
+  },
+  "Standard_NC12s_v2": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 32,
+      "type": "NVIDIA P100"
+    },
+    "memoryGiB": 224,
+    "vCPU": 12
+  },
+  "Standard_NC12s_v3": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 32,
+      "type": "NVIDIA V100"
+    },
+    "memoryGiB": 224,
+    "vCPU": 12
+  },
+  "Standard_NC144ds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 96,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 516,
+    "vCPU": 144
+  },
+  "Standard_NC144lds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 96,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 264,
+    "vCPU": 144
+  },
+  "Standard_NC16as_T4_v3": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "NVIDIA T4"
+    },
+    "memoryGiB": 110,
+    "vCPU": 16
+  },
+  "Standard_NC24": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 48,
+      "type": "NVIDIA K80"
+    },
+    "memoryGiB": 224,
+    "vCPU": 24
+  },
+  "Standard_NC24ads_A100_v4": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 80,
+      "type": "NVIDIA A100"
+    },
+    "memoryGiB": 220,
+    "vCPU": 24
+  },
+  "Standard_NC24lds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 0.25,
+      "fraction": "1/4",
+      "memoryGiB": 24,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 72,
+    "vCPU": 24
+  },
+  "Standard_NC24r": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 48,
+      "type": "NVIDIA K80"
+    },
+    "memoryGiB": 224,
+    "vCPU": 24
+  },
+  "Standard_NC24rs_v2": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 64,
+      "type": "NVIDIA P100"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_NC24rs_v3": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 64,
+      "type": "NVIDIA V100"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_NC24s_v2": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 64,
+      "type": "NVIDIA P100"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_NC24s_v3": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 64,
+      "type": "NVIDIA V100"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_NC288ds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 192,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 1032,
+    "vCPU": 288
+  },
+  "Standard_NC288lds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 192,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 516,
+    "vCPU": 288
+  },
+  "Standard_NC36ds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 0.25,
+      "fraction": "1/4",
+      "memoryGiB": 24,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 132,
+    "vCPU": 36
+  },
+  "Standard_NC36lds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 0.25,
+      "fraction": "1/4",
+      "memoryGiB": 24,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 72,
+    "vCPU": 36
+  },
+  "Standard_NC40ads_H100_v5": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 94,
+      "type": "NVIDIA H100"
+    },
+    "memoryGiB": 320,
+    "vCPU": 40
+  },
+  "Standard_NC48ads_A100_v4": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 160,
+      "type": "NVIDIA A100"
+    },
+    "memoryGiB": 440,
+    "vCPU": 48
+  },
+  "Standard_NC4as_T4_v3": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "NVIDIA T4"
+    },
+    "memoryGiB": 28,
+    "vCPU": 4
+  },
+  "Standard_NC6": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 12,
+      "type": "NVIDIA K80"
+    },
+    "memoryGiB": 56,
+    "vCPU": 6
+  },
+  "Standard_NC64as_T4_v3": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 64,
+      "type": "NVIDIA T4"
+    },
+    "memoryGiB": 440,
+    "vCPU": 64
+  },
+  "Standard_NC6s_v2": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "NVIDIA P100"
+    },
+    "memoryGiB": 112,
+    "vCPU": 6
+  },
+  "Standard_NC6s_v3": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "NVIDIA V100"
+    },
+    "memoryGiB": 112,
+    "vCPU": 6
+  },
+  "Standard_NC72ds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 48,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 264,
+    "vCPU": 72
+  },
+  "Standard_NC72lds_xl_RTXPRO6000BSE_v6": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 48,
+      "type": "NVIDIA RTX PRO 6000 Blackwell"
+    },
+    "memoryGiB": 132,
+    "vCPU": 72
+  },
+  "Standard_NC80adis_H100_v5": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 188,
+      "type": "NVIDIA H100"
+    },
+    "memoryGiB": 640,
+    "vCPU": 80
+  },
+  "Standard_NC8as_T4_v3": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "NVIDIA T4"
+    },
+    "memoryGiB": 56,
+    "vCPU": 8
+  },
+  "Standard_NC96ads_A100_v4": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 320,
+      "type": "NVIDIA A100"
+    },
+    "memoryGiB": 880,
+    "vCPU": 96
+  },
+  "Standard_NCC40ads_H100_v5": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 94,
+      "type": "NVIDIA H100"
+    },
+    "memoryGiB": 320,
+    "vCPU": 40
+  },
+  "Standard_ND128isrG5_GB300_v6": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 1152,
+      "type": "NVIDIA GB300"
+    },
+    "memoryGiB": 864,
+    "vCPU": 128
+  },
+  "Standard_ND128isr_GB300_v6": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 1152,
+      "type": "NVIDIA GB300"
+    },
+    "memoryGiB": 864,
+    "vCPU": 128
+  },
+  "Standard_ND128isr_NDR_GB200_v6": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 768,
+      "type": "NVIDIA GB200"
+    },
+    "memoryGiB": 900,
+    "vCPU": 128
+  },
+  "Standard_ND12s": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 48,
+      "type": "NVIDIA P40"
+    },
+    "memoryGiB": 224,
+    "vCPU": 12
+  },
+  "Standard_ND24rs": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 96,
+      "type": "NVIDIA P40"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_ND24s": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 96,
+      "type": "NVIDIA P40"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_ND40rs_v2": {
+    "gpu": {
+      "count": 8,
+      "memoryGiB": 256,
+      "type": "NVIDIA V100"
+    },
+    "memoryGiB": 672,
+    "vCPU": 40
+  },
+  "Standard_ND6s": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 24,
+      "type": "NVIDIA P40"
+    },
+    "memoryGiB": 112,
+    "vCPU": 6
+  },
+  "Standard_ND96amsr_A100_v4": {
+    "gpu": {
+      "count": 8,
+      "memoryGiB": 640,
+      "type": "NVIDIA A100"
+    },
+    "memoryGiB": 1900,
+    "vCPU": 96
+  },
+  "Standard_ND96asr_v4": {
+    "gpu": {
+      "count": 8,
+      "memoryGiB": 320,
+      "type": "NVIDIA A100"
+    },
+    "memoryGiB": 900,
+    "vCPU": 96
+  },
+  "Standard_ND96isr_H100_v5": {
+    "gpu": {
+      "count": 8,
+      "memoryGiB": 640,
+      "type": "NVIDIA H100"
+    },
+    "memoryGiB": 1900,
+    "vCPU": 96
+  },
+  "Standard_ND96isr_H200_v5": {
+    "gpu": {
+      "count": 8,
+      "memoryGiB": 1128,
+      "type": "NVIDIA H200"
+    },
+    "memoryGiB": 1850,
+    "vCPU": 96
+  },
+  "Standard_ND96isr_MI300X_v5": {
+    "gpu": {
+      "count": 8,
+      "memoryGiB": 1535,
+      "type": "AMD Instinct MI300X"
+    },
+    "memoryGiB": 1850,
+    "vCPU": 96
+  },
+  "Standard_NG16ads_V620_v1": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 16,
+      "type": "AMD Radeon Pro V620"
+    },
+    "memoryGiB": 32,
+    "vCPU": 16
+  },
+  "Standard_NG32adms_V620_v1": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 32,
+      "type": "AMD Radeon Pro V620"
+    },
+    "memoryGiB": 176,
+    "vCPU": 32
+  },
+  "Standard_NG32ads_V620_v1": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 32,
+      "type": "AMD Radeon Pro V620"
+    },
+    "memoryGiB": 64,
+    "vCPU": 32
+  },
+  "Standard_NG8ads_V620_v1": {
+    "gpu": {
+      "count": 0.25,
+      "fraction": "1/4",
+      "memoryGiB": 8,
+      "type": "AMD Radeon Pro V620"
+    },
+    "memoryGiB": 16,
+    "vCPU": 8
+  },
+  "Standard_NP10s": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 64,
+      "type": "AMD Alveo U250 FPGA"
+    },
+    "memoryGiB": 168,
+    "vCPU": 10
+  },
+  "Standard_NP20s": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 128,
+      "type": "AMD Alveo U250 FPGA"
+    },
+    "memoryGiB": 336,
+    "vCPU": 20
+  },
+  "Standard_NP40s": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 256,
+      "type": "AMD Alveo U250 FPGA"
+    },
+    "memoryGiB": 672,
+    "vCPU": 40
+  },
+  "Standard_NV12": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 112,
+    "vCPU": 12
+  },
+  "Standard_NV12ads_A10_v5": {
+    "gpu": {
+      "count": 0.3333,
+      "fraction": "1/3",
+      "memoryGiB": 8,
+      "type": "NVIDIA A10"
+    },
+    "memoryGiB": 110,
+    "vCPU": 12
+  },
+  "Standard_NV12ads_V710_v5": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 12,
+      "type": "AMD Radeon Pro V710"
+    },
+    "memoryGiB": 64,
+    "vCPU": 12
+  },
+  "Standard_NV12s_v2": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 16,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 224,
+    "vCPU": 12
+  },
+  "Standard_NV12s_v3": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 8,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 112,
+    "vCPU": 12
+  },
+  "Standard_NV16as_v4": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 8,
+      "type": "AMD Instinct MI25"
+    },
+    "memoryGiB": 56,
+    "vCPU": 16
+  },
+  "Standard_NV18ads_A10_v5": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 12,
+      "type": "NVIDIA A10"
+    },
+    "memoryGiB": 220,
+    "vCPU": 18
+  },
+  "Standard_NV24": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 32,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 224,
+    "vCPU": 24
+  },
+  "Standard_NV24ads_V710_v5": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 24,
+      "type": "AMD Radeon Pro V710"
+    },
+    "memoryGiB": 128,
+    "vCPU": 24
+  },
+  "Standard_NV24s_v2": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 32,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 448,
+    "vCPU": 24
+  },
+  "Standard_NV24s_v3": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 16,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 224,
+    "vCPU": 24
+  },
+  "Standard_NV28adms_V710_v5": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 24,
+      "type": "AMD Radeon Pro V710"
+    },
+    "memoryGiB": 160,
+    "vCPU": 28
+  },
+  "Standard_NV32as_v4": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 16,
+      "type": "AMD Instinct MI25"
+    },
+    "memoryGiB": 112,
+    "vCPU": 32
+  },
+  "Standard_NV36adms_A10_v5": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 24,
+      "type": "NVIDIA A10"
+    },
+    "memoryGiB": 880,
+    "vCPU": 36
+  },
+  "Standard_NV36ads_A10_v5": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 24,
+      "type": "NVIDIA A10"
+    },
+    "memoryGiB": 440,
+    "vCPU": 36
+  },
+  "Standard_NV48s_v3": {
+    "gpu": {
+      "count": 4,
+      "memoryGiB": 32,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 448,
+    "vCPU": 48
+  },
+  "Standard_NV4ads_V710_v5": {
+    "gpu": {
+      "count": 0.1667,
+      "fraction": "1/6",
+      "memoryGiB": 4,
+      "type": "AMD Radeon Pro V710"
+    },
+    "memoryGiB": 16,
+    "vCPU": 4
+  },
+  "Standard_NV4as_v4": {
+    "gpu": {
+      "count": 0.125,
+      "fraction": "1/8",
+      "memoryGiB": 2,
+      "type": "AMD Instinct MI25"
+    },
+    "memoryGiB": 14,
+    "vCPU": 4
+  },
+  "Standard_NV6": {
+    "gpu": {
+      "count": 0.5,
+      "fraction": "1/2",
+      "memoryGiB": 8,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 56,
+    "vCPU": 6
+  },
+  "Standard_NV6ads_A10_v5": {
+    "gpu": {
+      "count": 0.1667,
+      "fraction": "1/6",
+      "memoryGiB": 4,
+      "type": "NVIDIA A10"
+    },
+    "memoryGiB": 55,
+    "vCPU": 6
+  },
+  "Standard_NV6s_v2": {
+    "gpu": {
+      "count": 1,
+      "memoryGiB": 8,
+      "type": "NVIDIA M60"
+    },
+    "memoryGiB": 112,
+    "vCPU": 6
+  },
+  "Standard_NV72ads_A10_v5": {
+    "gpu": {
+      "count": 2,
+      "memoryGiB": 48,
+      "type": "NVIDIA A10"
+    },
+    "memoryGiB": 880,
+    "vCPU": 72
+  },
+  "Standard_NV8ads_V710_v5": {
+    "gpu": {
+      "count": 0.3333,
+      "fraction": "1/3",
+      "memoryGiB": 8,
+      "type": "AMD Radeon Pro V710"
+    },
+    "memoryGiB": 32,
+    "vCPU": 8
+  },
+  "Standard_NV8as_v4": {
+    "gpu": {
+      "count": 0.25,
+      "fraction": "1/4",
+      "memoryGiB": 4,
+      "type": "AMD Instinct MI25"
+    },
+    "memoryGiB": 28,
+    "vCPU": 8
+  }
+}

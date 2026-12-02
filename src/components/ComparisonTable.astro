@@ -2506,7 +2506,17 @@
     key: string;
     label: string;
     fmt?: (val: unknown) => string;
+    /** Small second line from the whole row (e.g. a minimum monthly fee). */
+    note?: (item: Record<string, unknown>) => string | null;
     extraClass?: string;
+  }
+
+  /** "min $5.00/mo · 1,000 GB transfer incl." for object storage with a base fee. */
+  function objectStorageNote(item: Record<string, unknown>): string | null {
+    const parts: string[] = [];
+    if (Number(item.minimumMonthlyUSD) > 0) parts.push(`min $${Number(item.minimumMonthlyUSD).toFixed(2)}/mo`);
+    if (Number(item.includedTransferGB) > 0) parts.push(`${Number(item.includedTransferGB).toLocaleString('en-US')} GB transfer incl.`);
+    return parts.length ? parts.join(' · ') : null;
   }
 
   interface ProductFileRef { file: string }
@@ -2571,7 +2581,7 @@
     ],
     'object-storage': [
       { key: 'provider', label: 'Provider', fmt: (v) => String(v ?? '').toUpperCase() },
-      { key: 'storageClass', label: 'Storage Class', fmt: (v) => String(v ?? '—') },
+      { key: 'storageClass', label: 'Storage Class', fmt: (v) => String(v ?? '—'), note: objectStorageNote },
       { key: 'redundancy', label: 'Redundancy', fmt: (v) => v != null ? String(v) : '—' },
       { key: 'minPricePerGiBMonth', label: 'Min $/GiB/mo', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(4)}` : '—' },
       { key: 'maxPricePerGiBMonth', label: 'Max $/GiB/mo', extraClass: 'font-mono tabular-nums', fmt: (v) => v != null ? `$${Number(v).toFixed(4)}` : '—' },
@@ -2676,7 +2686,10 @@
   }
 
   // In the AI tab the cloud rows are the providers' hosted model services.
-  const AI_HOST_LABELS: Record<string, string> = { aws: 'AWS Bedrock', azure: 'Azure OpenAI', gcp: 'Vertex AI' };
+  const AI_HOST_LABELS: Record<string, string> = {
+    aws: 'AWS Bedrock', azure: 'Azure OpenAI', gcp: 'Vertex AI',
+    ovh: 'OVHcloud AI Endpoints', scaleway: 'Scaleway Generative APIs',
+  };
 
   function applyAndRenderProducts(selectedProviders?: string[], selectedRegions?: string[]) {
     filteredProductItems = allProductItems.filter((item) => {
@@ -2761,6 +2774,8 @@
           display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug whitespace-nowrap ${providerColor(prov)}">${escapeHtml(label)}</span>`;
         } else {
           display = col.fmt ? escapeHtml(col.fmt(val)) : (val != null ? escapeHtml(val) : '—');
+          const note = col.note?.(item as Record<string, unknown>);
+          if (note) display += `<div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(note)}</div>`;
         }
         let heatStyle = '';
         if (col.key === heatKey && heatMax > heatMin && val != null) {
@@ -2894,6 +2909,7 @@
             <div class="flex items-center flex-wrap gap-1.5 mb-1.5">${provBadge}</div>
             <div class="font-medium text-sm text-gray-900 truncate">${item.storageClass ?? '—'}</div>
             ${item.redundancy ? `<div class="text-xs text-gray-500 mt-0.5">${item.redundancy}</div>` : ''}
+            ${objectStorageNote(item as Record<string, unknown>) ? `<div class="text-xs text-gray-600 mt-0.5">${escapeHtml(objectStorageNote(item as Record<string, unknown>) ?? '')}</div>` : ''}
           </div>
           <div class="text-right shrink-0">
             <div class="text-base font-bold tabular-nums leading-tight"${heatInline(price)}>${priceStr}</div>

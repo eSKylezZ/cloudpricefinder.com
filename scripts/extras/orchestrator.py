@@ -79,6 +79,8 @@ CATEGORY_CONFIG: dict = {
             "azure": {"enabled": True,  "description": "Azure Managed Disks"},
             "oci":   {"enabled": True,  "description": "OCI Block Volumes"},
             "linode": {"enabled": True, "description": "Akamai (Linode) Block Storage"},
+            "ovh":    {"enabled": True, "description": "OVHcloud Block Storage"},
+            "scaleway": {"enabled": True, "description": "Scaleway Block Storage"},
         },
     },
     "object_storage": {
@@ -90,6 +92,8 @@ CATEGORY_CONFIG: dict = {
             "gcp":   {"enabled": True,  "description": "GCP Cloud Storage"},
             "azure": {"enabled": True,  "description": "Azure Blob Storage"},
             "linode": {"enabled": True, "description": "Akamai (Linode) Object Storage"},
+            "ovh":    {"enabled": True, "description": "OVHcloud Object Storage"},
+            "scaleway": {"enabled": True, "description": "Scaleway Object Storage"},
         },
     },
     "databases": {
@@ -101,6 +105,8 @@ CATEGORY_CONFIG: dict = {
             "gcp":   {"enabled": True,  "description": "GCP Cloud SQL"},
             "azure": {"enabled": True,  "description": "Azure Database"},
             "linode": {"enabled": True, "description": "Akamai (Linode) Managed Databases"},
+            "ovh":    {"enabled": True, "description": "OVHcloud Managed Databases"},
+            "scaleway": {"enabled": True, "description": "Scaleway Managed Databases"},
         },
     },
     "ai": {
@@ -111,6 +117,8 @@ CATEGORY_CONFIG: dict = {
             "aws":   {"enabled": True,  "description": "AWS Bedrock"},
             "gcp":   {"enabled": True,  "description": "GCP Vertex AI"},
             "azure": {"enabled": True,  "description": "Azure OpenAI"},
+            "ovh":   {"enabled": True,  "description": "OVHcloud AI Endpoints"},
+            "scaleway": {"enabled": True, "description": "Scaleway Generative APIs"},
         },
     },
     "ai_vendors": {

@@ -40,7 +40,7 @@ _REPO_ROOT = _SCRIPT_DIR.parent.parent          # repo root
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts.utils.http_client import USER_AGENT, make_session, get_json
+from scripts.utils.http_client import USER_AGENT, make_session, get_json, redact
 
 logging.basicConfig(
     level=logging.INFO,
@@ -491,62 +491,7 @@ def fetch_aws_bedrock() -> List[Dict[str, Any]]:
 # ===========================================================================
 
 VERTEX_AI_SERVICE_NAME = "Vertex AI"
-
-# GCP pricingExpression.usageUnit -> multiplier to reach price-per-1M-tokens.
-# Gemini models are billed per character (~4 chars ≈ 1 token).
-_GCP_UNIT_MULTIPLIERS: Dict[str, float] = {
-    "character":       4_000_000.0,
-    "char":            4_000_000.0,
-    "token":           1_000_000.0,
-    "kilo_token":      1_000.0,
-    "kilotoken":       1_000.0,
-    "1k_token":        1_000.0,
-    "kilo_character":  4_000.0,
-    "kilocharacter":   4_000.0,
-    "1k_character":    4_000.0,
-    "million_token":   1.0,
-    "megacharacter":   4.0,
-}
-
-
-def _gcp_price_to_per_m_tokens(unit_price: float, usage_unit: str) -> float:
-    unit_key = usage_unit.lower().replace(" ", "_")
-    multiplier = _GCP_UNIT_MULTIPLIERS.get(unit_key, 1_000_000.0)
-    return round(unit_price * multiplier, 6)
-
-
-def _gcp_extract_model_name(description: str) -> Optional[str]:
-    """Strip token-type suffixes from a Vertex AI SKU description."""
-    desc = description.strip()
-    suffixes = [
-        " (within context window)", " (over 128k context window)",
-        " (over 200k context window)", " per 1k characters",
-        " text input", " text output", " image input", " audio input",
-        " video input", " document input", " input tokens", " output tokens",
-        " characters", " cached input",
-    ]
-    # Strip iteratively — a description may need multiple passes
-    # e.g. "Gemini 1.5 Pro Text Input (within context window)"
-    changed = True
-    while changed:
-        changed = False
-        for sfx in suffixes:
-            if desc.lower().endswith(sfx.lower()):
-                desc = desc[: -len(sfx)].strip()
-                changed = True
-                break
-    return desc or None
-
-
-def _gcp_is_input(description: str) -> bool:
-    low = description.lower()
-    return ("input" in low or "prompt" in low) and "output" not in low
-
-
-def _gcp_is_output(description: str) -> bool:
-    low = description.lower()
-    return ("output" in low or "completion" in low) and "input" not in low
-
+VERTEX_AI_SERVICE_ID = "C7E2-9256-1C43"  # fallback if the name ever changes
 
 def _gcp_extract_unit_price(pricing_info: List[Dict]) -> Tuple[Optional[float], str]:
     if not pricing_info:
@@ -598,7 +543,7 @@ def _gcp_paginate_skus(session: requests.Session, service_id: str, api_key: Opti
     url = f"{GCP_BILLING_BASE}/services/{service_id}/skus"
     page_token = None
     while True:
-        params: Dict[str, Any] = {"pageSize": 5000}
+        params: Dict[str, Any] = {"pageSize": 5000, "currencyCode": "USD"}
         if api_key:
             params["key"] = api_key
         if page_token:
@@ -622,6 +567,343 @@ def _gcp_load_api_key() -> Optional[str]:
     return api_key
 
 
+# The catalogue has one SKU per (model, endpoint, modality, direction, tier,
+# context band), e.g. "Gemini 3.5 Flash Global Text Input - Predictions" or
+# "Gemini 3.5 Flash Regional Text Output Priority - Predictions". Each SKU is
+# parsed into an entry, then the entries are grouped into one record per model
+# using the standard on-demand tier (see _vertex_build_records).
+#
+# Units: token SKUs are usageUnit "count" (one token) with displayQuantity
+# 1,000,000, so unitPrice * 1e6 is the price per 1M tokens. Legacy models
+# (Gemini 1.x, PaLM, Codey) are billed per character and show
+# displayQuantity 1,000 ("per 1k characters"); they are not converted to
+# tokens (there is no exact ratio) and are skipped.
+
+# Preference when a model is sold on several endpoints. "unmarked" is a SKU
+# with no Global/Regional word (older models, a single global price).
+_VERTEX_ENDPOINT_RANK: Dict[str, int] = {
+    "global": 0, "unmarked": 1, "regional": 2, "us": 3, "eu": 4,
+}
+
+# Models the shared _MODEL_META matches too loosely ("gemma" -> 8K).
+_VERTEX_META_OVERRIDES: Dict[str, Tuple[Optional[int], str]] = {
+    "gemma-4": (None, "multimodal"),
+}
+
+# Model-name words marking variants that are not the public base model.
+_VERTEX_SKIP_VARIANTS = ("codemender", "tuned", "cyber", "permissive")
+
+_VERTEX_MAAS_PREFIX = re.compile(
+    r"^Cloud Vertex AI Model Garden Model as a Service\s+", re.I)
+
+# "<model> [Global|Regional] [Thinking] Text Input|Output <rest>" or
+# "<model> [Global|Regional] Input Text Caching <rest>"
+_VERTEX_GEMINI_RE = re.compile(
+    r"^(?P<model>.+?)\s+(?:(?P<ep>Global|Regional)\s+)?"
+    r"(?P<body>(?:Thinking\s+)?(?P<mod1>Text|Audio|Image|Video)\s+(?P<dir>Input|Output)"
+    r"|Input\s+(?P<mod2>Text|Audio|Image|Video)\s+Caching)"
+    r"(?P<rest>.*)$",
+    re.I,
+)
+
+# Model Garden MaaS: "<model> [Batch] [Cached [Text]] Input|Output [Token(s)]"
+_VERTEX_MAAS_RE = re.compile(
+    r"^(?P<model>.+?)\s+(?P<batch>Batch\s+)?(?P<cached>Cached\s+(?:Text\s+)?)?"
+    r"(?P<dir>Input|Output)(?:\s+Tokens?)?$",
+    re.I,
+)
+
+# Anthropic on Vertex: "Claude Opus 5 5 — Input Tokens — global —
+# Context Window Size from 0 to 200000 Tokens"
+_VERTEX_CLAUDE_RE = re.compile(
+    r"^(?P<model>Claude\s.+?)\s+—\s+(?P<kind>.+?)\s+—\s+(?P<ep>\w+)\s+—\s+"
+    r"Context Window Size from (?P<lo>\d+) to (?P<hi>\d+) Tokens$",
+    re.I,
+)
+
+_VERTEX_CLAUDE_KINDS: Dict[str, Tuple[str, str]] = {
+    "input tokens":                ("input", "standard"),
+    "output tokens":               ("output", "standard"),
+    "input cache read tokens":     ("cached", "standard"),
+    "offline batch input tokens":  ("input", "batch"),
+    "offline batch output tokens": ("output", "batch"),
+}
+
+
+def _gcp_unit_price_per_m(sku: Dict[str, Any]) -> Tuple[Optional[float], str]:
+    """(price per 1M tokens, unit kind) for a SKU.
+
+    kind is "token", "character" (legacy per-character billing, price is per
+    1M characters and must not be compared with token prices) or "unknown"."""
+    price, usage_unit = _gcp_extract_unit_price(sku.get("pricingInfo", []))
+    if price is None:
+        return None, "unknown"
+    pricing = sku.get("pricingInfo") or [{}]
+    expr = pricing[0].get("pricingExpression", {})
+    unit_desc = str(expr.get("usageUnitDescription", "")).lower()
+    desc = sku.get("description", "").lower()
+    if "character" in desc or "character" in unit_desc:
+        return round(price * 1_000_000, 6), "character"
+    if usage_unit.lower() in ("count", "token", "{token}"):
+        display_qty = expr.get("displayQuantity")
+        if display_qty == 1000:
+            # Gemini 1.x / PaLM / Codey: "per 1k characters" pricing.
+            return round(price * 1_000_000, 6), "character"
+        if display_qty == 1_000_000:
+            return round(price * 1_000_000, 6), "token"
+    return None, "unknown"
+
+
+def _vertex_model_key(name: str) -> str:
+    return re.sub(r"[\s_-]+", "-", name.strip().lower())
+
+
+def _vertex_clean_name(name: str) -> str:
+    name = re.sub(r"\s+", " ", name).strip(" -")
+    name = re.sub(r"\bFlash Lite\b", "Flash-Lite", name, flags=re.I)
+    name = re.sub(r"^OpenAI\s+", "", name, flags=re.I)
+    name = re.sub(r"\bLlama(\d)", r"Llama \1", name)
+    name = re.sub(r"\bGemma-(\d)", r"Gemma \1", name)
+    name = re.sub(r"\bDeepseek\b", "DeepSeek", name)
+    # "Gemini 3.0 Pro" is sold as "Gemini 3 Pro" (2.0 keeps its ".0").
+    name = re.sub(r"\b(Gemini [3-9])\.0\b", r"\1", name)
+    return name
+
+
+def _vertex_tier(rest: str) -> str:
+    low = rest.lower()
+    for word, tier in (("batch", "batch"), ("deferred", "deferred"),
+                       ("off-peak", "offpeak"), ("offpeak", "offpeak"),
+                       ("flex", "flex"), ("priority", "priority"),
+                       ("provisioned", "provisioned")):
+        if word in low:
+            return tier
+    return "standard"   # "- Predictions", "- Online Predictions", "Online", ""
+
+
+def _vertex_parse_sku(sku: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Parse one Vertex AI SKU into zero or more price entries.
+
+    An entry is {key, name, kind (input|output|cached|cache_write), tier,
+    endpoint, long, thinking, ga, price, unit, skip, contextK}. ``skip`` holds
+    a reason for entries that are recognised but not used (variant models,
+    non-text modalities, character units). Most SKUs give one entry; a SKU
+    shared by several models ("Gemini 3.0 Pro / 3.1 Pro / ...") gives one per
+    model."""
+    desc = re.sub(r"\s+", " ", sku.get("description", "")).strip()
+    if not desc or _is_excluded_model(desc):
+        return []
+
+    base: Dict[str, Any] = {"long": False, "thinking": False, "ga": False,
+                            "skip": None, "contextK": None}
+    names: List[str] = []
+
+    m = _VERTEX_CLAUDE_RE.match(desc)
+    if m:
+        kind_tier = _VERTEX_CLAUDE_KINDS.get(m.group("kind").lower())
+        if kind_tier is None:
+            if m.group("kind").lower().startswith("input cache write tokens (ttl 300"):
+                kind_tier = ("cache_write", "standard")
+            else:
+                return []
+        model = re.sub(r"(\d) (\d)$", r"\1.\2", m.group("model").strip())
+        base.update(kind=kind_tier[0], tier=kind_tier[1],
+                    endpoint=m.group("ep").lower(), long=int(m.group("lo")) > 0,
+                    contextK=int(m.group("hi")) // 1000)
+        names = [model]
+    else:
+        maas = bool(_VERTEX_MAAS_PREFIX.match(desc))
+        stripped = _VERTEX_MAAS_PREFIX.sub("", desc)
+        g = _VERTEX_GEMINI_RE.match(stripped) if not maas else None
+        if g and g.group("model").lower().startswith("gemini"):
+            modality = (g.group("mod1") or g.group("mod2")).lower()
+            body, rest = g.group("body").lower(), g.group("rest")
+            cached = "caching" in body or "caching" in rest.lower()
+            direction = "input" if (g.group("dir") or "input").lower() == "input" else "output"
+            model = g.group("model").strip(" -")
+            ga = bool(re.search(r"\bGA\b", model, re.I))
+            model = re.sub(r"\s+GA\b", "", model, flags=re.I)
+            low_model = model.lower()
+            skip = next((v for v in _VERTEX_SKIP_VARIANTS if v in low_model), None)
+            if skip is None and modality != "text":
+                skip = f"{modality} modality"
+            base.update(
+                kind="cached" if cached else direction,
+                tier=_vertex_tier(rest),
+                endpoint=(g.group("ep") or "unmarked").lower(),
+                long=bool(re.search(r"\blong\b", rest, re.I)),
+                thinking=body.startswith("thinking") or "thinking" in rest.lower(),
+                ga=ga, skip=skip,
+            )
+            # "Gemini 3.0 Pro / 3.1 Pro / 3 Pro Image": one SKU, several models.
+            parts = [p.strip() for p in model.split(" / ")]
+            prefix = parts[0].split(" ")[0]
+            for i, part in enumerate(parts):
+                if i and not part.lower().startswith(prefix.lower()):
+                    part = f"{prefix} {part}"
+                names.append(part)
+        else:
+            mm = _VERTEX_MAAS_RE.match(stripped)
+            if not mm:
+                return []
+            cached = bool(mm.group("cached"))
+            base.update(
+                kind="cached" if cached else mm.group("dir").lower(),
+                tier="batch" if mm.group("batch") else "standard",
+                # Model Garden MaaS is a single global price.
+                endpoint="global",
+                maas=maas,
+            )
+            names = [mm.group("model")]
+            low_model = names[0].lower()
+            base["skip"] = next((v for v in _VERTEX_SKIP_VARIANTS if v in low_model), None)
+
+    price, unit = _gcp_unit_price_per_m(sku)
+    if price is None:
+        return []
+    if unit != "token" and not base["skip"]:
+        base["skip"] = f"{unit} units"
+    out = []
+    for raw in names:
+        name = _vertex_clean_name(raw)
+        if not name:
+            continue
+        out.append({**base, "key": _vertex_model_key(name), "name": name,
+                    "price": price, "unit": unit, "description": desc})
+    return out
+
+
+def _vertex_pick(entries: List[Dict[str, Any]], kind: str, tier: str, long: bool,
+                 endpoint: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """Best entry of a kind/tier/context band: preferred endpoint first, then
+    plain over "thinking" output."""
+    cands = [e for e in entries
+             if e["kind"] == kind and e["tier"] == tier and e["long"] == long
+             and (endpoint is None or e["endpoint"] == endpoint)]
+    if not cands:
+        return None
+    return min(cands, key=lambda e: (_VERTEX_ENDPOINT_RANK.get(e["endpoint"], 9),
+                                     e["thinking"], e["price"]))
+
+
+def _vertex_build_records(skus: List[Dict[str, Any]], fetched_at: str = NOW,
+                          ) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """Group Vertex AI SKUs into one record per model.
+
+    Standard tier = on-demand "Predictions"/"Online Predictions" text input
+    and output on the global endpoint when sold there, else the unmarked or
+    regional endpoint. Cached-input, batch and long-context (>200K prompt)
+    prices from the same endpoint fill the optional fields used by the vendor
+    records. Returns (records, skipped-reason counts)."""
+    skipped: Dict[str, int] = {}
+
+    def skip(reason: str, n: int = 1) -> None:
+        skipped[reason] = skipped.get(reason, 0) + n
+
+    by_model: Dict[str, List[Dict[str, Any]]] = {}
+    for sku in skus:
+        for e in _vertex_parse_sku(sku):
+            if e["skip"]:
+                skip(e["skip"])
+                continue
+            by_model.setdefault(e["key"], []).append(e)
+
+    # A partner-model SKU without the "Model Garden Model as a Service" prefix
+    # ("Llama 4 Maverick Output Tokens") only counts when the model is known.
+    for key in list(by_model):
+        es = by_model[key]
+        if all(e.get("maas") is False for e in es):
+            skip("unrecognised non-Gemini SKU", len(es))
+            del by_model[key]
+
+    records: List[Dict[str, Any]] = []
+    for key, entries in by_model.items():
+        # "Gemini 2.5 Flash GA ..." SKUs replace the preview-era ones.
+        if any(e["ga"] for e in entries):
+            dropped = [e for e in entries if not e["ga"]]
+            if dropped:
+                skip("superseded non-GA SKU", len(dropped))
+            entries = [e for e in entries if e["ga"]]
+        for e in entries:
+            if e["tier"] not in ("standard", "batch"):
+                skip(f"{e['tier']} tier")
+
+        endpoint = next(
+            (ep for ep in sorted(_VERTEX_ENDPOINT_RANK, key=_VERTEX_ENDPOINT_RANK.get)
+             if _vertex_pick(entries, "input", "standard", False, ep)
+             and _vertex_pick(entries, "output", "standard", False, ep)),
+            None,
+        )
+        if endpoint is None:
+            skip("no standard input+output pair")
+            continue
+
+        def price(kind: str, tier: str = "standard", long: bool = False,
+                  same_endpoint: bool = True) -> Optional[float]:
+            e = _vertex_pick(entries, kind, tier, long, endpoint)
+            if e is None and not same_endpoint:
+                e = _vertex_pick(entries, kind, tier, long)
+            return e["price"] if e else None
+
+        inp = price("input")
+        out = price("output")
+        inp_long = price("input", long=True)
+        out_long = price("output", long=True)
+        name = _vertex_pick(entries, "input", "standard", False, endpoint)["name"]
+        slug = _slugify(name)
+        ctx_k, modality = _VERTEX_META_OVERRIDES.get(slug) or _get_model_meta(slug)
+        claude_ctx = max((e["contextK"] or 0 for e in entries), default=0)
+        if claude_ctx:
+            ctx_k = claude_ctx
+        elif ctx_k is None and slug.startswith("gemini"):
+            ctx_k = 1000
+        if slug.startswith(("gemini", "claude")):
+            modality = "multimodal"
+
+        rec: Dict[str, Any] = {
+            "provider": "gcp",
+            "type": "ai-model",
+            "instanceType": slug,
+            "family": _extract_family(slug),
+            "modelName": name,
+            "priceUSD_hourly": None,
+            "pricePerMInputTokens": inp,
+            "pricePerMOutputTokens": out,
+            "contextWindowK": ctx_k,
+            "modality": modality,
+            "regions": ["global"],
+            "source": "gcp_billing_catalog_api",
+            "lastUpdated": fetched_at,
+            "pricingModel": "on-demand",
+        }
+        extras = {
+            "pricePerMCachedInputTokens": price("cached", same_endpoint=False),
+            "pricePerMCacheWriteTokens": price("cache_write", same_endpoint=False),
+            "pricePerMBatchInputTokens": price("input", "batch", same_endpoint=False),
+            "pricePerMBatchOutputTokens": price("output", "batch", same_endpoint=False),
+        }
+        # Long-context (>200K prompt) prices only when they differ.
+        if inp_long is not None and out_long is not None and (inp_long, out_long) != (inp, out):
+            extras["pricePerMInputTokensLongContext"] = inp_long
+            extras["pricePerMOutputTokensLongContext"] = out_long
+        rec.update({k: v for k, v in extras.items() if v is not None})
+        rec["_endpoint"] = endpoint
+        records.append(rec)
+
+    records.sort(key=lambda r: r["instanceType"])
+    # Two catalogue names can slug the same ("Gemini 3.0 Pro" / "Gemini 3 Pro"):
+    # keep the first.
+    seen: set = set()
+    unique = []
+    for r in records:
+        if r["instanceType"] in seen:
+            skip("duplicate model slug")
+            continue
+        seen.add(r["instanceType"])
+        unique.append(r)
+    return unique, skipped
+
+
 def fetch_gcp_vertex() -> List[Dict[str, Any]]:
     api_key = _gcp_load_api_key()
     session = _gcp_make_session(api_key)
@@ -629,115 +911,48 @@ def fetch_gcp_vertex() -> List[Dict[str, Any]]:
     # Resolve Vertex AI service ID from the billing catalog
     logger.info("GCP Vertex AI: resolving service ID from Billing Catalog API...")
     try:
-        params: Dict[str, Any] = {"pageSize": 500}
+        # ~1,800 services (mostly Marketplace listings): ask for them all in
+        # one page, and match the name exactly. A substring match picked up
+        # third-party listings like "... and Vertex AI" with no model SKUs.
+        params: Dict[str, Any] = {"pageSize": 5000}
         if api_key:
             params["key"] = api_key
         services_data = get_json(session, f"{GCP_BILLING_BASE}/services", params=params)
     except Exception as exc:
         print(
-            f"WARNING: GCP Billing API unreachable (auth or network): {exc}",
+            f"WARNING: GCP Billing API unreachable (auth or network): {redact(exc)}",
             file=sys.stderr,
         )
-        logger.warning("GCP services fetch failed: %s", exc)
+        logger.warning("GCP services fetch failed: %s", redact(exc))
         return []
 
-    vertex_service_id: Optional[str] = None
-    for svc in services_data.get("services", []):
-        if VERTEX_AI_SERVICE_NAME in svc.get("displayName", ""):
-            vertex_service_id = svc["name"].split("/")[-1]
-            logger.info("Found Vertex AI service")
-            break
-
+    vertex_service_id: Optional[str] = next(
+        (svc["name"].split("/")[-1] for svc in services_data.get("services", [])
+         if svc.get("displayName", "").strip() == VERTEX_AI_SERVICE_NAME),
+        None,
+    )
     if vertex_service_id is None:
-        print(
-            "WARNING: Vertex AI service not found in GCP Billing Catalog. "
-            "Check that the GCP_API_KEY has Cloud Billing API access.",
-            file=sys.stderr,
-        )
-        logger.warning("Vertex AI service not found in GCP Billing Catalog")
-        return []
+        logger.warning("Vertex AI not found by name; using its known service ID %s", VERTEX_AI_SERVICE_ID)
+        vertex_service_id = VERTEX_AI_SERVICE_ID
+    logger.info("Found Vertex AI service (%s)", vertex_service_id)
 
     logger.info("GCP Vertex AI: fetching SKUs...")
     try:
         all_skus = list(_gcp_paginate_skus(session, vertex_service_id, api_key))
     except Exception as exc:
-        print(f"WARNING: GCP Vertex AI SKU fetch failed: {exc}", file=sys.stderr)
-        logger.warning("GCP SKU fetch failed: %s", exc)
+        print(f"WARNING: GCP Vertex AI SKU fetch failed: {redact(exc)}", file=sys.stderr)
+        logger.warning("GCP SKU fetch failed: %s", redact(exc))
         return []
 
     logger.info("GCP Vertex AI: fetched %d SKUs", len(all_skus))
 
-    # model_name -> {"input": (price_per_m, regions), "output": (price_per_m, regions)}
-    model_pricing: Dict[str, Dict[str, Any]] = {}
-
-    for sku in all_skus:
-        desc = sku.get("description", "")
-        desc_lower = desc.lower()
-
-        if _is_excluded_model(desc):
-            continue
-
-        # Limit to text/multimodal LLM token SKUs
-        is_token_sku = any(kw in desc_lower for kw in (
-            "text input", "text output", "input token", "output token",
-            "prompt token", "completion token", "input characters", "output characters",
-        ))
-        if not is_token_sku:
-            continue
-
-        model_name = _gcp_extract_model_name(desc)
-        if not model_name:
-            continue
-
-        price, usage_unit = _gcp_extract_unit_price(sku.get("pricingInfo", []))
-        if price is None:
-            continue
-
-        price_per_m = _gcp_price_to_per_m_tokens(price, usage_unit)
-        regions = sku.get("serviceRegions", [])
-
-        if model_name not in model_pricing:
-            model_pricing[model_name] = {}
-
-        if _gcp_is_input(desc):
-            existing = model_pricing[model_name].get("input")
-            if existing is None or price_per_m < existing[0]:
-                model_pricing[model_name]["input"] = (price_per_m, regions)
-        elif _gcp_is_output(desc):
-            existing = model_pricing[model_name].get("output")
-            if existing is None or price_per_m < existing[0]:
-                model_pricing[model_name]["output"] = (price_per_m, regions)
-
-    records: List[Dict[str, Any]] = []
-    for model_name, pricing_data in model_pricing.items():
-        if "input" not in pricing_data:
-            continue
-
-        input_price, input_regions = pricing_data["input"]
-        output_entry = pricing_data.get("output")
-        output_price = output_entry[0] if output_entry else None
-        output_regions = output_entry[1] if output_entry else []
-
-        all_regions = sorted(set(input_regions) | set(output_regions))
-        slug = _slugify(model_name)
-        ctx_k, modality = _get_model_meta(slug)
-
-        records.append({
-            "provider": "gcp",
-            "type": "ai-model",
-            "instanceType": slug,
-            "family": _extract_family(slug),
-            "modelName": model_name,
-            "priceUSD_hourly": None,
-            "pricePerMInputTokens": input_price,
-            "pricePerMOutputTokens": output_price,
-            "contextWindowK": ctx_k,
-            "modality": modality,
-            "regions": all_regions,
-            "source": "gcp_billing_catalog_api",
-            "lastUpdated": NOW,
-            "pricingModel": "on-demand",
-        })
+    records, skipped = _vertex_build_records(all_skus)
+    for reason, n in sorted(skipped.items(), key=lambda kv: -kv[1]):
+        logger.info("GCP Vertex AI: skipped %d SKU entries (%s)", n, reason)
+    for rec in records:
+        endpoint = rec.pop("_endpoint", None)
+        if endpoint != "global":
+            logger.info("GCP Vertex AI: %s priced from the %s endpoint", rec["modelName"], endpoint)
 
     logger.info("GCP Vertex AI: built %d model records", len(records))
     return records

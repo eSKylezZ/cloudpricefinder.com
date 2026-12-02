@@ -1,0 +1,692 @@
+[
+ {
+  "sku": "/ai/generative_apis/consumption/offer",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "Generative APIs Free Tier",
+  "variant": "Generative APIs Free Tier - global",
+  "description": "Generative APIs Free Tier - global",
+  "locality": {
+   "global": true
+  },
+  "unit_of_measure": null,
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/whisper_large_v3_input_audio/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "whisper-large-v3",
+  "variant": "whisper-large-v3 - input audio - realtime - fr-par",
+  "description": "whisper-large-v3 - input audio - realtime - fr-par (0.003€ per 60 second)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 3000000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/audio/transcriptions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "OpenAI",
+    "tasks": [
+     "audio_transcription"
+    ],
+    "token_type": "input_audio",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "second",
+   "size": 60
+  },
+  "status": "general_availability",
+  "badges": [
+   "popular"
+  ]
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/whisper_large_v3_input_audio_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "whisper-large-v3",
+  "variant": "whisper-large-v3 - input audio - batch - fr-par",
+  "description": "whisper-large-v3 - input audio - batch - fr-par (0.0015€ per 60 second)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 1500000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/audio/transcriptions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "OpenAI",
+    "tasks": [
+     "audio_transcription"
+    ],
+    "token_type": "input_audio",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "second",
+   "size": 60
+  },
+  "status": "general_availability",
+  "badges": [
+   "popular"
+  ]
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/llama_3_3_70b_instruct_input/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "llama-3.3-70b-instruct",
+  "variant": "llama-3.3-70b-instruct - input token - realtime - fr-par",
+  "description": "llama-3.3-70b-instruct - input token - realtime - fr-par (0.0009€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 900000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Meta",
+    "tasks": [
+     "chat"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/llama_3_3_70b_instruct_input_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "llama-3.3-70b-instruct",
+  "variant": "llama-3.3-70b-instruct - input token - batch - fr-par",
+  "description": "llama-3.3-70b-instruct - input token - batch - fr-par (0.00045€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 450000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Meta",
+    "tasks": [
+     "chat"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/llama_3_3_70b_instruct_output/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "llama-3.3-70b-instruct",
+  "variant": "llama-3.3-70b-instruct - output token - realtime - fr-par",
+  "description": "llama-3.3-70b-instruct - output token - realtime - fr-par (0.0009€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 900000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Meta",
+    "tasks": [
+     "chat"
+    ],
+    "token_type": "output_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/llama_3_3_70b_instruct_output_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "llama-3.3-70b-instruct",
+  "variant": "llama-3.3-70b-instruct - output token - batch - fr-par",
+  "description": "llama-3.3-70b-instruct - output token - batch - fr-par (0.00045€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 450000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Meta",
+    "tasks": [
+     "chat"
+    ],
+    "token_type": "output_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "general_availability",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/qwen3_embedding_8b_input/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "qwen3-embedding-8b",
+  "variant": "qwen3-embedding-8b - input token - realtime - fr-par",
+  "description": "qwen3-embedding-8b - input token - realtime - fr-par (0.0001€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 100000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/embeddings"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Qwen",
+    "tasks": [
+     "embeddings"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "general_availability",
+  "badges": [
+   "popular"
+  ]
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/qwen3_embedding_8b_input_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "qwen3-embedding-8b",
+  "variant": "qwen3-embedding-8b - input token - batch - fr-par",
+  "description": "qwen3-embedding-8b - input token - batch - fr-par (0.00005€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 50000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/embeddings"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Qwen",
+    "tasks": [
+     "embeddings"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "general_availability",
+  "badges": [
+   "popular"
+  ]
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/deepseek_v4_flash_input/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "deepseek-v4-flash-0731",
+  "variant": "deepseek-v4-flash-0731 - input token - realtime - fr-par",
+  "description": "deepseek-v4-flash-0731 - input token - realtime - fr-par (0.0004€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 400000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": true,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Deepseek",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": [
+     "none",
+     "low",
+     "high",
+     "max"
+    ],
+    "default_reasoning_value": "high"
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "preview",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/deepseek_v4_flash_input_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "deepseek-v4-flash-0731",
+  "variant": "deepseek-v4-flash-0731 - input token - batch - fr-par",
+  "description": "deepseek-v4-flash-0731 - input token - batch - fr-par (0.0002€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 200000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": true,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Deepseek",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": [
+     "none",
+     "low",
+     "high",
+     "max"
+    ],
+    "default_reasoning_value": "high"
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "preview",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/deepseek_v4_flash_input_cached/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "deepseek-v4-flash-0731",
+  "variant": "deepseek-v4-flash-0731 - input cached token - realtime - fr-par",
+  "description": "deepseek-v4-flash-0731 - input cached token - realtime - fr-par (0.00008€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 80000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": true,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Deepseek",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "input_cached_token",
+    "supported_reasoning_values": [
+     "none",
+     "low",
+     "high",
+     "max"
+    ],
+    "default_reasoning_value": "high"
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "preview",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/deepseek_v4_flash_input_cached_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "deepseek-v4-flash-0731",
+  "variant": "deepseek-v4-flash-0731 - input cached token - batch - fr-par",
+  "description": "deepseek-v4-flash-0731 - input cached token - batch - fr-par (0.00004€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 40000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": true,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Deepseek",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "input_cached_token",
+    "supported_reasoning_values": [
+     "none",
+     "low",
+     "high",
+     "max"
+    ],
+    "default_reasoning_value": "high"
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "preview",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/deepseek_v4_flash_output/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "deepseek-v4-flash-0731",
+  "variant": "deepseek-v4-flash-0731 - output token - realtime - fr-par",
+  "description": "deepseek-v4-flash-0731 - output token - realtime - fr-par (0.0008€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 800000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": true,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Deepseek",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "output_token",
+    "supported_reasoning_values": [
+     "none",
+     "low",
+     "high",
+     "max"
+    ],
+    "default_reasoning_value": "high"
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "preview",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/deepseek_v4_flash_output_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "deepseek-v4-flash-0731",
+  "variant": "deepseek-v4-flash-0731 - output token - batch - fr-par",
+  "description": "deepseek-v4-flash-0731 - output token - batch - fr-par (0.0004€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 400000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": true,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Deepseek",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "output_token",
+    "supported_reasoning_values": [
+     "none",
+     "low",
+     "high",
+     "max"
+    ],
+    "default_reasoning_value": "high"
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "preview",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/qwen3_coder_30b_a3b_instruct_input/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "qwen3-coder-30b-a3b-instruct",
+  "variant": "qwen3-coder-30b-a3b-instruct - input token - realtime - fr-par",
+  "description": "qwen3-coder-30b-a3b-instruct - input token - realtime - fr-par (0.0002€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 200000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "realtime",
+    "provider_name": "Qwen",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "end_of_life",
+  "badges": []
+ },
+ {
+  "sku": "/ai/generative_apis/consumption/qwen3_coder_30b_a3b_instruct_input_batch/fr-par",
+  "service_category": "AI",
+  "product_category": "Generative APIs",
+  "product": "qwen3-coder-30b-a3b-instruct",
+  "variant": "qwen3-coder-30b-a3b-instruct - input token - batch - fr-par",
+  "description": "qwen3-coder-30b-a3b-instruct - input token - batch - fr-par (0.0001€ per 1000 token)",
+  "locality": {
+   "region": "fr-par"
+  },
+  "price": {
+   "retail_price": {
+    "currency_code": "EUR",
+    "units": 0,
+    "nanos": 100000
+   }
+  },
+  "properties": {
+   "generative_apis": {
+    "reasoning": false,
+    "supported_apis": [
+     "/v1/chat/completions"
+    ],
+    "consumption_mode": "batch",
+    "provider_name": "Qwen",
+    "tasks": [
+     "chat",
+     "code"
+    ],
+    "token_type": "input_token",
+    "supported_reasoning_values": []
+   }
+  },
+  "unit_of_measure": {
+   "unit": "token",
+   "size": 1000
+  },
+  "status": "end_of_life",
+  "badges": []
+ }
+]
