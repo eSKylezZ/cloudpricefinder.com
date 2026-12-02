@@ -1,0 +1,382 @@
+---
+import { existsSync, readFileSync } from 'fs';
+import { join } from 'path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { providerBadge, providerDisplayName } from '../lib/providers';
+import { describeDate, isGeneralPurpose, loadProviderInstances } from '../lib/seo-instances';
+import { clusterCost, extraIpv4Monthly, normalizeNetwork, pickControlPlane, type NetworkData, type NodePrice, type ProviderNetworkEntry } from '../lib/network-cost';
+import type { V3Instance } from '../types/index';
+
+// Build time: network add-ons (scripts/fetch_network.py) + the cheapest node per provider and size.
+const DATA_DIR = join(process.cwd(), 'data');
+const data = JSON.parse(readFileSync(join(DATA_DIR, 'network.json'), 'utf-8')) as NetworkData;
+const HPM = data.hoursPerMonth || 730.44;
+const all = normalizeNetwork(data);
+const managed = all.filter((p) => p.kubernetesControlPlane);
+const unmanaged = all.filter((p) => !p.kubernetesControlPlane);
+
+const PRESETS = [
+  { key: '2-4', vCPU: 2, memoryGiB: 4, label: '2 vCPU / 4 GiB' },
+  { key: '2-8', vCPU: 2, memoryGiB: 8, label: '2 vCPU / 8 GiB' },
+  { key: '4-16', vCPU: 4, memoryGiB: 16, label: '4 vCPU / 16 GiB' },
+  { key: '8-32', vCPU: 8, memoryGiB: 32, label: '8 vCPU / 32 GiB' },
+];
+const DEFAULT_PRESET = '2-8';
+
+// Credit-based burstable sizes (AWS T, Azure B) throttle under sustained load, so they
+// aren't picked as Kubernetes nodes.
+const BURSTABLE = /^(t\d|standard_b\d)/i;
+// Not usable or not meant as production cluster nodes: OVHcloud VPS (not Public Cloud
+// instances, so MKS can't use them), and the development/sandbox ranges.
+const NOT_A_NODE = (i: V3Instance) => /_vps_/.test(i.source ?? '') || /^(development|sandbox)$/.test(i.family ?? '');
+
+/** Region-file price (primary region) when the provider prices by region. */
+function regionPrices(id: string, region: string): Record<string, number> | null {
+  const file = join(DATA_DIR, 'regions', id, `${region.toLowerCase()}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf-8')) as Record<string, number>) : null;
+}
+
+/** Monthly node price in the primary region: the provider's monthly price when it is a real cap, else hourly × hours. */
+function nodeMonthly(inst: V3Instance, regional: Record<string, number> | null): number | null {
+  let hourly = inst.priceUSD_hourly;
+  if (regional) {
+    const rp = regional[`${inst.instanceType}|Linux|shared`];
+    if (rp == null) return null; // not sold in the primary region
+    hourly = rp;
+  }
+  const listed = inst.priceUSD_monthly;
+  const isCap = listed > 0 && hourly === inst.priceUSD_hourly && listed < hourly * 730 * 0.995;
+  return isCap ? listed : hourly * HPM;
+}
+
+function pickNode(p: ProviderNetworkEntry, vCPU: number, mem: number): (NodePrice & { family: string }) | null {
+  const regional = regionPrices(p.id, p.region);
+  const region = p.region.toLowerCase();
+  const fits = loadProviderInstances(p.id).filter(
+    (i) => isGeneralPurpose(i) && !BURSTABLE.test(i.instanceType) && !NOT_A_NODE(i) && i.vCPU >= vCPU && i.memoryGiB >= mem && i.vCPU <= vCPU * 2 && i.memoryGiB <= mem * 2,
+  );
+  const inRegion = fits.filter((i) => !i.regions?.length || i.regions.some((r) => r.toLowerCase() === region));
+  const priced = (inRegion.length ? inRegion : fits)
+    .map((i) => ({ i, monthly: nodeMonthly(i, regional) }))
+    .filter((x): x is { i: V3Instance; monthly: number } => x.monthly != null && x.monthly > 0)
+    .sort((a, b) => a.monthly - b.monthly || a.i.vCPU + a.i.memoryGiB - (b.i.vCPU + b.i.memoryGiB) || a.i.instanceType.localeCompare(b.i.instanceType));
+  const best = priced[0];
+  if (!best) return null;
+  return { instanceType: best.i.instanceType, vCPU: best.i.vCPU, memoryGiB: best.i.memoryGiB, monthly: Math.round(best.monthly * 100) / 100, family: best.i.family ?? '' };
+}
+
+const nodes: Record<string, Record<string, NodePrice | null>> = Object.fromEntries(
+  PRESETS.map((s) => [s.key, Object.fromEntries(managed.map((p) => [p.id, pickNode(p, s.vCPU, s.memoryGiB)]))]),
+);
+
+const instanceDates: Record<string, string | null> = Object.fromEntries(
+  managed.map((p) => {
+    const latest = loadProviderInstances(p.id).map((i) => i.lastUpdated).filter(Boolean).sort().pop() ?? null;
+    return [p.id, latest ?? null];
+  }),
+);
+
+const clientData = {
+  hoursPerMonth: HPM,
+  nodes,
+  providers: managed.map((p) => ({
+    id: p.id,
+    name: providerDisplayName(p.id),
+    badge: providerBadge(p.id),
+    regionLabel: p.regionLabel,
+    stale: p.stale || describeDate(p.lastUpdated).stale || describeDate(instanceDates[p.id]).stale,
+    net: { ...p, sources: [], staticFacts: [] },
+  })),
+};
+
+// Build-time summary for the default inputs; the script refreshes it.
+const DEFAULTS = { nodes: 3, egressGB: 1000, loadBalancers: 1, ipv4: 1, haControlPlane: false };
+const initialRanked = managed
+  .map((p) => ({ p, node: nodes[DEFAULT_PRESET][p.id] }))
+  .filter((x): x is { p: ProviderNetworkEntry; node: NodePrice } => x.node != null)
+  .map((x) => ({ name: providerDisplayName(x.p.id), total: clusterCost(DEFAULTS, x.p, x.node, HPM).total }))
+  .sort((a, b) => a.total - b.total);
+const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const initialSummary = initialRanked.length
+  ? `3 nodes of 2 vCPU / 8 GiB, 1 load balancer, 1 TB egress: cheapest ${initialRanked[0].name} at ${usd(initialRanked[0].total)}/month, most expensive ${initialRanked[initialRanked.length - 1].name} at ${usd(initialRanked[initialRanked.length - 1].total)}/month.`
+  : '';
+
+const title = 'What a Small Kubernetes Cluster Really Costs: EKS vs AKS vs GKE vs OKE and more — CloudPriceFinder';
+const description = `Monthly cost of a small managed Kubernetes cluster on ${managed.map((p) => providerDisplayName(p.id)).join(', ')}: control plane, worker nodes, load balancer, public IPv4 and egress, side by side.`;
+const SEGMENTS = [
+  { key: 'cp', label: 'Control plane', color: '#6366f1' },
+  { key: 'nodes', label: 'Nodes', color: '#0ea5e9' },
+  { key: 'lb', label: 'Load balancer', color: '#f59e0b' },
+  { key: 'ip', label: 'Public IPv4', color: '#ec4899' },
+  { key: 'egress', label: 'Egress', color: '#10b981' },
+];
+const generated = describeDate(data.generatedAt);
+---
+
+<BaseLayout {title} {description}>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+      <a href="/" class="hover:text-primary-700 hover:underline">Home</a>
+      <span aria-hidden="true"> › </span>
+      <span class="text-gray-700">Kubernetes cluster cost</span>
+    </nav>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">The real cost of a small Kubernetes cluster</h1>
+    <p class="text-gray-600 mb-6 max-w-3xl">
+      A managed cluster costs more than its nodes. Add the control-plane fee, a load balancer, public IPv4 addresses
+      and egress, and the cheapest provider can change. Set up your cluster below to compare the monthly bill on
+      {managed.length} managed Kubernetes services.
+    </p>
+
+    <form id="k8s-form" class="mb-6 rounded-lg border border-gray-200 bg-white shadow-sm p-4 sm:p-5">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <label for="k8s-nodes" class="block text-sm font-medium text-gray-700 mb-1">Worker nodes</label>
+          <input id="k8s-nodes" type="number" min="1" max="100" step="1" value="3" inputmode="numeric"
+            class="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" />
+        </div>
+        <div>
+          <label for="k8s-size" class="block text-sm font-medium text-gray-700 mb-1">Node size (x86, no GPU)</label>
+          <select id="k8s-size"
+            class="w-full max-w-xs rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+            {PRESETS.map((s) => <option value={s.key} selected={s.key === DEFAULT_PRESET}>{s.label}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="k8s-egress" class="block text-sm font-medium text-gray-700 mb-1">Egress per month (TB)</label>
+          <input id="k8s-egress" type="number" min="0" step="any" value="1" inputmode="decimal"
+            class="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" />
+        </div>
+        <div>
+          <label for="k8s-lb" class="block text-sm font-medium text-gray-700 mb-1">Load balancers</label>
+          <input id="k8s-lb" type="number" min="0" max="20" step="1" value="1" inputmode="numeric"
+            class="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" />
+        </div>
+        <div>
+          <label for="k8s-ipv4" class="block text-sm font-medium text-gray-700 mb-1">Public IPv4 addresses</label>
+          <input id="k8s-ipv4" type="number" min="0" max="100" step="1" value="1" inputmode="numeric" aria-describedby="k8s-ipv4-help"
+            class="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" />
+          <p id="k8s-ipv4-help" class="mt-1 text-xs text-gray-500">Default: one per load balancer. Nodes are assumed private; where a provider includes a node's IPv4 in its price, that's free anyway.</p>
+        </div>
+        <div class="flex items-start gap-2 pt-1">
+          <input id="k8s-ha" type="checkbox" class="mt-1 h-4 w-4 accent-primary-600" aria-describedby="k8s-ha-help" />
+          <div>
+            <label for="k8s-ha" class="text-sm font-medium text-gray-700">HA / SLA control plane</label>
+            <p id="k8s-ha-help" class="text-xs text-gray-500">Use each provider's cheapest paid tier with an uptime SLA or a highly available control plane, instead of the free tier.</p>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <p id="k8s-summary" class="mb-3 text-sm text-gray-700" aria-live="polite" aria-atomic="true">{initialSummary}</p>
+
+    <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600" aria-hidden="true">
+      {SEGMENTS.map((s) => (
+        <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-sm" style={`background:${s.color}`}></span>{s.label}</span>
+      ))}
+    </div>
+
+    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Monthly cost of the cluster by provider, cheapest first, with a cost breakdown</caption>
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+            <th scope="col" class="px-3 py-2.5 text-right w-10">#</th>
+            <th scope="col" class="px-3 py-2.5">Provider</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Control plane</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Nodes</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Load balancer</th>
+            <th scope="col" class="px-3 py-2.5 text-right">IPv4</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Egress</th>
+            <th scope="col" class="px-3 py-2.5 text-right">Total $/month</th>
+          </tr>
+        </thead>
+        <tbody id="k8s-rows">
+          <tr><td colspan="8" class="px-3 py-4 text-gray-500">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <noscript><p class="mb-6 text-sm text-gray-600">The calculator needs JavaScript. The prices it uses are listed below.</p></noscript>
+    <p class="mb-8 text-xs text-gray-500">
+      <span class="font-semibold text-amber-700">⚠</span> = price data may be out of date.
+      Load balancer includes an estimate of usage fees (AWS LCUs, Azure and Google per-GB processing, the Oracle bandwidth shape) assuming all egress passes through it.
+    </p>
+
+    {unmanaged.length > 0 && (
+      <div class="mb-8 max-w-3xl rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+        {unmanaged.map((p) => (
+          <p><strong class="font-semibold">{providerDisplayName(p.id)} isn't ranked:</strong> {p.kubernetesControlPlaneNote ?? 'no managed Kubernetes service.'} Its egress, load balancer and IPv4 prices are in the <a href="/egress-calculator/" class="text-primary-700 hover:underline">egress calculator</a>.</p>
+        ))}
+      </div>
+    )}
+
+    <section class="mb-10 max-w-3xl text-sm text-gray-600" aria-labelledby="h-method">
+      <h2 id="h-method" class="text-lg font-semibold text-gray-900 mb-2">How it's calculated</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong class="text-gray-800">Control plane:</strong> the cheapest tier by default (free on AKS, OKE Basic, LKE, MKS, Kapsule and VKE; GKE's free-tier credit covers one zonal cluster per billing account). With "HA / SLA" ticked, the cheapest paid tier with an uptime SLA or HA control plane (AKS Standard, GKE regional, OKE Enhanced, LKE HA, MKS Standard, Kapsule Dedicated-4). EKS has a single standard price. Extended/long-term support tiers are left out.</li>
+        <li><strong class="text-gray-800">Nodes:</strong> the cheapest on-demand Linux, x86, general-purpose size with at least the chosen vCPU and memory (and no more than double), sold in the provider's primary region. Credit-based burstable sizes (AWS T, Azure B), development/sandbox ranges (Scaleway DEV1, OVHcloud Sandbox) and OVHcloud VPS plans (not Public Cloud instances) are skipped. Some picks are shared-vCPU plans; the instance name is shown so you can check. Monthly = the provider's monthly price where it caps billing, otherwise hourly × {HPM}.</li>
+        <li><strong class="text-gray-800">Load balancer:</strong> the provider's cheapest public load balancer, plus estimated usage fees where they scale with traffic. AWS LCUs are estimated from bytes processed only (1 GB per LCU-hour); new connections or rule evaluations can cost more.</li>
+        <li><strong class="text-gray-800">Public IPv4:</strong> addresses beyond the nodes' own (one per load balancer by default). Where the server IPv4 is included (OVHcloud, Linode, Vultr, Oracle), extra addresses use the provider's floating-IP price, if it has one. An internet-facing AWS ALB uses one public IPv4 per Availability Zone (at least two), so add one more for AWS if you want that counted.</li>
+        <li><strong class="text-gray-800">Egress:</strong> internet egress after free allowances, as in the <a href="/egress-calculator/" class="text-primary-700 hover:underline">egress calculator</a>. Per-node allowances (Linode, Vultr) use the smallest plan's allowance, so the real figure may be lower.</li>
+        <li><strong class="text-gray-800">Not included:</strong> persistent volumes and other storage, NAT gateways, traffic between zones or regions, container registries, logging and monitoring, support plans, taxes, and commitment or spot discounts. Free-tier load balancer and IP hours mentioned in a provider's notes (e.g. Oracle's Always Free load balancer) aren't deducted.</li>
+        <li>Prices are for one primary region per provider (listed below); EUR prices are converted to US dollars.</li>
+      </ul>
+    </section>
+
+    <section class="mb-10" aria-labelledby="h-prices">
+      <h2 id="h-prices" class="text-lg font-semibold text-gray-900 mb-3">Prices used</h2>
+      <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Control plane, load balancer and IPv4 prices per provider, US dollars per month</caption>
+          <thead>
+            <tr class="bg-gray-50 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              <th scope="col" class="px-3 py-2.5">Provider (region)</th>
+              <th scope="col" class="px-3 py-2.5">Control plane: free / HA</th>
+              <th scope="col" class="px-3 py-2.5">Load balancer</th>
+              <th scope="col" class="px-3 py-2.5 text-right">Extra IPv4</th>
+              <th scope="col" class="px-3 py-2.5">Data as of</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            {managed.map((p) => {
+              const basic = pickControlPlane(p.kubernetesControlPlane!, false);
+              const ha = pickControlPlane(p.kubernetesControlPlane!, true);
+              const d = describeDate(p.lastUpdated);
+              const di = describeDate(instanceDates[p.id]);
+              return (
+                <tr>
+                  <th scope="row" class="px-3 py-2.5 text-left font-normal">
+                    <span class={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${providerBadge(p.id)}`}>{providerDisplayName(p.id)}</span>
+                    <span class="block mt-0.5 text-xs text-gray-500">{p.regionLabel}</span>
+                  </th>
+                  <td class="px-3 py-2.5 text-gray-700">
+                    {basic.name} {usd(basic.monthly)}{basic.note && <span class="text-xs text-gray-500"> ({basic.note})</span>}
+                    <span class="block text-xs text-gray-600">HA: {ha.name} {usd(ha.monthly)}{ha.note && ` (${ha.note})`}</span>
+                  </td>
+                  <td class="px-3 py-2.5 text-gray-700">
+                    {p.loadBalancer ? <>{p.loadBalancer.name} {usd(p.loadBalancer.priceMonthly)}{p.loadBalancer.dataProcessing && <span class="block text-xs text-gray-500">+ ${p.loadBalancer.dataProcessing.price} per {p.loadBalancer.dataProcessing.unit}</span>}</> : '—'}
+                  </td>
+                  <td class="px-3 py-2.5 text-right tabular-nums text-gray-700">{usd(extraIpv4Monthly(p.ipv4))}</td>
+                  <td class="px-3 py-2.5 text-xs text-gray-600 whitespace-nowrap">
+                    Network {d.text}{(p.stale || d.stale) && <span class="ml-1 font-semibold text-amber-700">(may be out of date)</span>}
+                    <span class="block">Nodes {di.text}{di.stale && <span class="ml-1 font-semibold text-amber-700">(may be out of date)</span>}</span>
+                    <span class="block">{p.sources.slice(0, 3).map((s, i) => <>{i > 0 && ' · '}<a href={s} class="text-primary-700 hover:underline" rel="noopener noreferrer" target="_blank">source {i + 1}</a></>)}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-gray-500">Network prices last collected {generated.text}. Node prices come from the same nightly data as the <a href="/" class="text-primary-700 hover:underline">main table</a>.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script type="application/json" id="k8s-data" is:inline set:html={JSON.stringify(clientData).replace(/</g, '\\u003c')} />
+
+<script>
+  import { clusterCost, type ClusterBreakdown, type NodePrice, type ProviderNetwork } from '../lib/network-cost';
+  import { escapeHtml } from '../lib/html';
+
+  interface ClientData {
+    hoursPerMonth: number;
+    nodes: Record<string, Record<string, NodePrice | null>>;
+    providers: Array<{ id: string; name: string; badge: string; regionLabel: string; stale: boolean; net: ProviderNetwork }>;
+  }
+
+  const COLORS = { cp: '#6366f1', nodes: '#0ea5e9', lb: '#f59e0b', ip: '#ec4899', egress: '#10b981' };
+  const data = JSON.parse(document.getElementById('k8s-data')?.textContent ?? '{}') as ClientData;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const nodesIn = $<HTMLInputElement>('k8s-nodes');
+  const sizeIn = $<HTMLSelectElement>('k8s-size');
+  const egressIn = $<HTMLInputElement>('k8s-egress');
+  const lbIn = $<HTMLInputElement>('k8s-lb');
+  const ipIn = $<HTMLInputElement>('k8s-ipv4');
+  const haIn = $<HTMLInputElement>('k8s-ha');
+  const rows = $('k8s-rows');
+  const summary = $('k8s-summary');
+  let ipTouched = false;
+  let summaryTimer: number | undefined;
+
+  const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const num = (el: HTMLInputElement, min: number, max: number, int = true) => {
+    const v = int ? parseInt(el.value, 10) : parseFloat(el.value);
+    return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : min;
+  };
+
+  function render() {
+    const inputs = {
+      nodes: num(nodesIn, 1, 100),
+      egressGB: num(egressIn, 0, 1e6, false) * 1000,
+      loadBalancers: num(lbIn, 0, 20),
+      ipv4: num(ipIn, 0, 100),
+      haControlPlane: haIn.checked,
+    };
+    const sizeNodes = data.nodes[sizeIn.value] ?? {};
+    const results = data.providers
+      .map((p) => ({ p, node: sizeNodes[p.id] ?? null }))
+      .map(({ p, node }) => ({ p, node, b: node ? clusterCost(inputs, p.net, node, data.hoursPerMonth) : null }))
+      .sort((a, b) => (a.b?.total ?? Infinity) - (b.b?.total ?? Infinity) || a.p.name.localeCompare(b.p.name));
+    const maxTotal = Math.max(...results.map((r) => r.b?.total ?? 0), 1);
+
+    rows.innerHTML = results
+      .map(({ p, node, b }, i) => {
+        const stale = p.stale ? ' <span class="text-amber-700 font-semibold" title="Price data may be out of date">⚠<span class="sr-only"> data may be out of date</span></span>' : '';
+        const head = `<th scope="row" class="px-3 pt-2.5 pb-1 text-left font-normal whitespace-nowrap">
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${escapeHtml(p.badge)}">${escapeHtml(p.name)}</span>${stale}
+            <span class="block mt-0.5 text-xs text-gray-500">${escapeHtml(p.regionLabel)}</span></th>`;
+        if (!b || !node) {
+          return `<tr class="border-t border-gray-100"><td class="px-3 pt-2.5 text-right text-gray-500">–</td>${head}
+            <td colspan="6" class="px-3 pt-2.5 text-gray-500 text-xs">No general-purpose x86 size of this shape in our data for this provider.</td></tr>`;
+        }
+        const segs = [
+          ['cp', b.controlPlane.monthly, 'Control plane'],
+          ['nodes', b.nodes, 'Nodes'],
+          ['lb', b.loadBalancers + b.lbProcessing, 'Load balancer'],
+          ['ip', b.ipv4, 'Public IPv4'],
+          ['egress', b.egress.cost, 'Egress'],
+        ] as const;
+        const bar = segs
+          .filter(([, v]) => v > 0)
+          .map(([k, v, label]) => `<span style="width:${((v / maxTotal) * 100).toFixed(2)}%;background:${COLORS[k]}" class="block h-full" title="${label}: ${usd(v)}"></span>`)
+          .join('');
+        const cpNote = `${escapeHtml(b.controlPlane.name)}${b.controlPlane.note ? ` — ${escapeHtml(b.controlPlane.note)}` : ''}`;
+        const egNote = b.egress.unmetered ? 'unmetered' : b.egress.dependsOnPlan ? 'smallest-plan allowance' : b.egress.freeUsedGB > 0 ? `${Math.round(b.egress.freeUsedGB).toLocaleString('en-US')} GB free` : '';
+        const lbNote = b.lbProcessing > 0 ? `incl. ~${usd(b.lbProcessing)} usage` : '';
+        const cell = (v: number, note: string) => `<td class="px-3 pt-2.5 pb-1 text-right tabular-nums text-gray-700 align-top">${usd(v)}${note ? `<span class="block text-xs text-gray-500 whitespace-normal">${note}</span>` : ''}</td>`;
+        return `<tr class="border-t border-gray-100 ${i === 0 ? 'bg-emerald-50/40' : ''}">
+            <td class="px-3 pt-2.5 pb-1 text-right tabular-nums text-gray-500 align-top">${i + 1}</td>
+            ${head}
+            ${cell(b.controlPlane.monthly, cpNote)}
+            ${cell(b.nodes, `${inputs.nodes} × <span class="font-mono">${escapeHtml(node.instanceType)}</span> (${node.vCPU} vCPU / ${node.memoryGiB} GiB, ${usd(node.monthly)})`)}
+            ${cell(b.loadBalancers + b.lbProcessing, lbNote)}
+            ${cell(b.ipv4, '')}
+            ${cell(b.egress.cost, egNote)}
+            <td class="px-3 pt-2.5 pb-1 text-right tabular-nums font-semibold text-gray-900 align-top">${usd(b.total)}</td>
+          </tr>
+          <tr class="${i === 0 ? 'bg-emerald-50/40' : ''}" aria-hidden="true"><td></td><td colspan="7" class="px-3 pb-2.5">
+            <span class="flex h-2.5 w-full overflow-hidden rounded-sm bg-gray-100">${bar}</span></td></tr>`;
+      })
+      .join('');
+
+    const ranked = results.filter((r): r is typeof r & { b: ClusterBreakdown } => r.b != null);
+    window.clearTimeout(summaryTimer);
+    summaryTimer = window.setTimeout(() => {
+      if (!ranked.length) { summary.textContent = 'No provider has a node of this size in our data.'; return; }
+      const first = ranked[0];
+      const last = ranked[ranked.length - 1];
+      const size = sizeIn.options[sizeIn.selectedIndex]?.text ?? '';
+      summary.textContent = `${inputs.nodes} node${inputs.nodes === 1 ? '' : 's'} of ${size}, ${inputs.loadBalancers} load balancer${inputs.loadBalancers === 1 ? '' : 's'}, ${Number((inputs.egressGB / 1000).toFixed(2))} TB egress${inputs.haControlPlane ? ', HA control plane' : ''}: cheapest ${first.p.name} at ${usd(first.b.total)}/month, most expensive ${last.p.name} at ${usd(last.b.total)}/month.`;
+    }, 400);
+  }
+
+  lbIn.addEventListener('input', () => {
+    if (!ipTouched) ipIn.value = String(num(lbIn, 0, 20));
+    render();
+  });
+  ipIn.addEventListener('input', () => { ipTouched = true; render(); });
+  for (const el of [nodesIn, egressIn, sizeIn, haIn]) el.addEventListener(el === haIn || el === sizeIn ? 'change' : 'input', render);
+  $('k8s-form').addEventListener('submit', (e) => e.preventDefault());
+  render();
+</script>

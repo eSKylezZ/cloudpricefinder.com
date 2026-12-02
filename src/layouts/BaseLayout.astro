@@ -255,7 +255,7 @@ const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
           Prices are collected nightly from public provider APIs and pricing pages; each provider's page shows when its data was last updated. Always verify with the provider before purchasing.
           CloudPriceFinder is not affiliated with any provider listed.
         </div>
-        <nav aria-label="Browse" class="mb-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm">
+        <nav aria-label="Browse" class="mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-sm">
           <div>
             <h2 class="font-semibold text-gray-700 mb-2">Providers</h2>
             <ul class="space-y-1">
@@ -274,6 +274,14 @@ const navLinks: Array<{ href: string; label: string; tooltip?: string }> = [
             <ul class="space-y-1">
               <li><a href="/gpu-instances/" class="text-gray-600 hover:text-primary-700 hover:underline">GPU pricing by model</a></li>
               <li><a href="/arm-instances/" class="text-gray-600 hover:text-primary-700 hover:underline">Arm instances</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-700 mb-2">Tools</h2>
+            <ul class="space-y-1">
+              <li><a href="/egress-calculator/" class="text-gray-600 hover:text-primary-700 hover:underline">Egress cost calculator</a></li>
+              <li><a href="/kubernetes-cost/" class="text-gray-600 hover:text-primary-700 hover:underline">Kubernetes cluster cost</a></li>
+              <li><a href="/ai-models/" class="text-gray-600 hover:text-primary-700 hover:underline">Same AI model, many hosts</a></li>
             </ul>
           </div>
           <div>
