@@ -196,19 +196,49 @@ def _extract_family_generation(instance_type: str) -> Tuple[str, Optional[str]]:
     return family, generation
 
 
+# The offer file has GPU count and total GPU memory ("gpuMemory": "640 GB
+# HBM3") but no model name, so the model comes from the instance family
+# (per AWS's accelerated-computing instance documentation). Inferentia,
+# Trainium and Qualcomm AI 100 are accelerators rather than GPUs.
+_AWS_GPU_FAMILY_MODELS: Dict[str, str] = {
+    "p2": "NVIDIA K80",
+    "p3": "NVIDIA V100", "p3dn": "NVIDIA V100",
+    "p4d": "NVIDIA A100 40GB", "p4de": "NVIDIA A100 80GB",
+    "p5": "NVIDIA H100", "p5e": "NVIDIA H200", "p5en": "NVIDIA H200",
+    "p6-b200": "NVIDIA B200", "p6-b300": "NVIDIA B300",
+    "g2": "NVIDIA GRID K520",
+    "g3": "NVIDIA Tesla M60", "g3s": "NVIDIA Tesla M60",
+    "g4dn": "NVIDIA T4", "g4ad": "AMD Radeon Pro V520",
+    "g5": "NVIDIA A10G", "g5g": "NVIDIA T4G",
+    "g6": "NVIDIA L4", "gr6": "NVIDIA L4", "g6e": "NVIDIA L40S",
+    "inf1": "AWS Inferentia", "inf2": "AWS Inferentia2",
+    "trn1": "AWS Trainium", "trn1n": "AWS Trainium",
+    "trn2": "AWS Trainium2", "trn3": "AWS Trainium3",
+    "dl1": "Habana Gaudi", "dl2q": "Qualcomm AI 100",
+}
+
+
+def _parse_gpu_memory_gib(text: str) -> float:
+    """'640 GB HBM3' / '128 GiB' -> 640.0 / 128.0 (total across all GPUs); 0 if unknown."""
+    m = re.match(r"\s*([0-9][0-9.,]*)\s*(GB|GiB)", text or "", re.I)
+    return float(m.group(1).replace(",", "")) if m else 0.0
+
+
 def _parse_gpu_info(
-    gpu_count_str: str, gpu_type_str: str
+    gpu_count_str: str, gpu_memory_str: str, family: str = ""
 ) -> Optional[Dict[str, Any]]:
     """Return a gpu dict or None if the instance has no GPU."""
     count = _parse_gpu_count(gpu_count_str)
     if count == 0:
         return None
-    model_key = (gpu_type_str or "").lower().strip()
-    model_info = _GPU_MODELS.get(model_key, {"type": gpu_type_str or "Unknown", "memoryGiB": 0})
+    model = _AWS_GPU_FAMILY_MODELS.get(family)
+    if model is None:
+        legacy = _GPU_MODELS.get((gpu_memory_str or "").lower().strip())
+        model = legacy["type"] if legacy else f"{family} accelerator" if family else "Unknown"
     return {
         "count": count,
-        "type": model_info["type"],
-        "memoryGiB": model_info["memoryGiB"],
+        "type": model,
+        "memoryGiB": _parse_gpu_memory_gib(gpu_memory_str),
     }
 
 
@@ -784,8 +814,8 @@ def _process_region(
         memory_gib = _parse_memory_gib(attrs.get("memory", "0 GiB"))
         processor = attrs.get("physicalProcessor", "")
         architecture = _detect_architecture(processor)
-        gpu_info = _parse_gpu_info(attrs.get("gpu", "0"), attrs.get("gpuMemory", ""))
         family, generation = _extract_family_generation(instance_type)
+        gpu_info = _parse_gpu_info(attrs.get("gpu", "0"), attrs.get("gpuMemory", ""), family)
 
         instances_by_type[key] = {
             "instance_type": instance_type,

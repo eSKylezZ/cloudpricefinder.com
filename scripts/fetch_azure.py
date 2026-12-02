@@ -62,12 +62,23 @@ TERM_MAP = {
 _ARM_SKU_RE = re.compile(r'_p[1-9]\d*[bmsv]*', re.IGNORECASE)  # Dpsv5, Epsv6 etc.
 _ARM_KEYWORDS = ('ampere', 'arm', '_p')
 
+# Azure VM size naming: Standard_<Family><vCPUs>[-<constrained vCPUs>]<features>[_<accelerator>][_v<version>]
+# e.g. Standard_E8-2ds_v5 (2 active vCPUs, E8 memory), Standard_D4pls_v5 (p = Arm).
+_SIZE_RE = re.compile(r'^Standard_([A-Z]+)(\d+)(?:-(\d+))?([a-z]*)(?:_([A-Za-z0-9]+?))?(?:_v(\d+))?$')
+
+
+def sku_parts(sku_name: str) -> Optional[Tuple[str, int, Optional[int], str]]:
+    """(family, vCPUs, constrained vCPUs, feature letters) or None if not parseable."""
+    m = _SIZE_RE.match(sku_name or '')
+    if not m:
+        return None
+    return m.group(1), int(m.group(2)), int(m.group(3)) if m.group(3) else None, m.group(4)
+
+
 def detect_architecture(sku_name: str) -> str:
-    """Return 'arm64' for known ARM SKUs, else 'x86_64'."""
-    if not sku_name:
-        return 'x86_64'
-    s = sku_name.lower()
-    if 'dpds' in s or 'dpsv' in s or 'epsv' in s or 'dpls' in s or '_p' in s:
+    """'arm64' when the size's feature letters include 'p' (Ampere), else 'x86_64'."""
+    parts = sku_parts(sku_name)
+    if parts and 'p' in parts[3]:
         return 'arm64'
     return 'x86_64'
 
@@ -167,6 +178,19 @@ _SKU_PATTERNS = [
     (re.compile(r'^Standard_E(\d+)$', re.I), lambda n: (n, n * 8)),
     (re.compile(r'^Standard_F(\d+)$', re.I), lambda n: (n, n * 2)),
 ]
+
+
+def parse_sku_specs_with_source(sku_name: str) -> Tuple[Optional[int], Optional[float], str]:
+    """(vCPU, memoryGiB, source): 'exact' from the lookup table, otherwise
+    'inferred' from the size name (memory especially is approximate)."""
+    if sku_name in EXACT_SKU_SPECS:
+        vcpu, mem = EXACT_SKU_SPECS[sku_name]
+        return vcpu, mem, 'exact'
+    vcpu, mem = parse_sku_specs(sku_name)
+    parts = sku_parts(sku_name)
+    if vcpu is not None and parts and parts[2]:
+        vcpu = parts[2]  # constrained-core size: full size's memory, fewer active vCPUs
+    return vcpu, mem, 'inferred'
 
 
 def parse_sku_specs(sku_name: str) -> Tuple[Optional[int], Optional[float]]:
@@ -325,7 +349,7 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
             skipped_no_sku += 1
             continue
 
-        vcpu, mem_gib = parse_sku_specs(sku_name)
+        vcpu, mem_gib, spec_source = parse_sku_specs_with_source(sku_name)
         if vcpu is None or mem_gib is None:
             skipped_no_specs += 1
             continue
@@ -348,6 +372,7 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
                 'priceUSD_hourly': hourly,
                 'priceUSD_monthly': monthly,
                 'architecture': detect_architecture(sku_name),
+                'specsSource': spec_source,
                 'family': extract_family(sku_name),
                 'operatingSystem': os_label,
                 'commitments': [],
@@ -419,7 +444,7 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
         if base is None:
             # No matching consumption entry; create a bare base so the
             # reservation is still represented (on-demand price = 0).
-            vcpu, mem_gib = parse_sku_specs(sku_name)
+            vcpu, mem_gib, spec_source = parse_sku_specs_with_source(sku_name)
             if vcpu is None:
                 reservation_unmatched += 1
                 continue
@@ -436,6 +461,7 @@ def fetch_azure_data() -> List[Dict[str, Any]]:
                 'priceUSD_hourly': 0.0,
                 'priceUSD_monthly': 0.0,
                 'architecture': detect_architecture(sku_name),
+                'specsSource': spec_source,
                 'family': extract_family(sku_name),
                 'operatingSystem': os_label,
                 'commitments': [],
