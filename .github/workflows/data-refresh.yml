@@ -1,0 +1,135 @@
+name: Pricing Data Refresh
+
+# Weekly: fetch fresh prices from every provider, rebuild data/, run the
+# data-quality gate + tests + site build, then open a PR with the new data
+# and merge it automatically when everything passes. Cloudflare Pages
+# deploys the merge to main.
+#
+# If any check fails the PR is left open with the report and the run fails
+# (GitHub emails the repo owner). Providers whose fetch fails keep their
+# previously published data and are flagged as stale in the report.
+#
+# One-time setup (see README "Automated data refresh"):
+#   - Settings → Actions → General → Workflow permissions:
+#     tick "Allow GitHub Actions to create and approve pull requests"
+#   - Settings → Secrets → Actions: GCP_API_KEY (Cloud Billing API key)
+
+on:
+  schedule:
+    - cron: '0 4 * * 0' # Sundays 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      providers:
+        description: 'Providers to fetch (space-separated, blank = all enabled)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: automation/pricing-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+          cache: 'pip'
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt pytest
+          npm ci
+
+      - name: Save previously published index
+        run: cp data/index.json "$RUNNER_TEMP/index.before.json"
+
+      - name: Fetch prices and aggregate
+        env:
+          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
+          PROVIDERS: ${{ inputs.providers }}
+        run: |
+          # shellcheck disable=SC2086
+          python scripts/orchestrator.py ${PROVIDERS:+--providers $PROVIDERS}
+
+      - name: Data-quality gate
+        id: gate
+        continue-on-error: true
+        run: python scripts/check_data.py --baseline "$RUNNER_TEMP/index.before.json" --report "$RUNNER_TEMP/report.md"
+
+      - name: Tests and site build
+        id: build
+        continue-on-error: true
+        run: |
+          npm test
+          npm run test:py
+          npm run build
+
+      - name: Commit data and open pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -q -m "chore(data): refresh pricing data $(date -u +%Y-%m-%d)"
+          git push --force origin "$BRANCH"
+
+          {
+            cat "$RUNNER_TEMP/report.md" 2>/dev/null || echo "Data-quality report missing — gate step crashed."
+            echo
+            echo "- Data-quality gate: **${{ steps.gate.outcome }}**"
+            echo "- Tests + site build: **${{ steps.build.outcome }}**"
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > "$RUNNER_TEMP/body.md"
+
+          title="Pricing data refresh $(date -u +%Y-%m-%d)"
+          if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Merge pull request
+        if: steps.pr.outputs.changed == 'true' && steps.gate.outcome == 'success' && steps.build.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "$BRANCH" --squash --delete-branch
+
+      - name: Fail if checks failed
+        if: steps.gate.outcome != 'success' || steps.build.outcome != 'success'
+        run: |
+          echo "::error::Data refresh checks failed — PR left open for review."
+          exit 1

@@ -1,0 +1,48 @@
+"""Tests for scripts/check_data.py."""
+
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from check_data import check  # noqa: E402
+
+NOW = datetime(2026, 12, 6, tzinfo=timezone.utc)
+FRESH = "2026-12-06T04:00:00+00:00"
+OLD = "2026-05-14T19:00:00+00:00"
+
+
+def idx(**providers):
+    return {"providers": [{"id": pid, "instanceCount": n, "lastUpdated": ts} for pid, (n, ts) in providers.items()]}
+
+
+def test_passes_on_normal_refresh():
+    ok, problems, report = check(idx(aws=(7800, FRESH), gcp=(190, FRESH)),
+                                 idx(aws=(7762, OLD), gcp=(185, OLD)), now=NOW)
+    assert ok, problems
+    assert "All checks passed" in report
+
+
+def test_fails_when_provider_disappears():
+    ok, problems, _ = check(idx(aws=(7800, FRESH)), idx(aws=(7762, OLD), gcp=(185, OLD)), now=NOW)
+    assert not ok
+    assert any("`gcp`" in p and "missing" in p for p in problems)
+
+
+def test_fails_on_large_drop():
+    ok, problems, _ = check(idx(aws=(3000, FRESH)), idx(aws=(7762, OLD)), now=NOW)
+    assert not ok
+    assert any("dropped" in p for p in problems)
+
+
+def test_stale_provider_is_warning_not_failure():
+    ok, problems, report = check(idx(aws=(7800, FRESH), gcp=(185, OLD)),
+                                 idx(aws=(7762, OLD), gcp=(185, OLD)), now=NOW)
+    assert ok, problems
+    assert "Stale providers" in report and "`gcp`" in report
+
+
+def test_fails_when_empty():
+    ok, problems, _ = check({"providers": []}, None, now=NOW)
+    assert not ok

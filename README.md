@@ -106,26 +106,41 @@ cloudpricefinder/
 │   │   └── DataSummary.astro
 │   ├── lib/data-loader.ts      # Lazy-load helpers
 │   └── types/                  # TypeScript interfaces
-├── data/                       # Generated at runtime (gitignored raw files)
+├── data/                       # Generated output, committed (raw provider files are gitignored)
 │   ├── index.json              # Provider + family index (< 100 KB)
 │   ├── families/{provider}/    # Per-family instance lists
 │   ├── instances/{provider}/   # Per-instance detail files
 │   └── equivalents.json        # Cross-provider family matches
 ├── .github/workflows/
-│   └── build.yml               # PR lint/type-check/build
+│   ├── build.yml               # PR lint/type-check/tests/build
+│   └── data-refresh.yml        # Weekly price refresh → auto-merged PR
 └── public/                     # Static assets copied to dist/
     └── robots.txt
 ```
 
 ### Data pipeline
 
-1. **Fetch** — each `scripts/fetch_{provider}.py` hits the provider's public API and writes `data/providers/{provider}.raw.json`.
-2. **Aggregate** — `scripts/aggregate.py` reads the raw files and produces the three-tier output:
-   - `data/index.json` — lightweight index (provider list, family list, instance counts, lastUpdated)
+1. **Fetch** — `scripts/orchestrator.py` runs each `scripts/fetch_{provider}.py` in parallel and writes `data/providers/{provider}.json` (gitignored).
+2. **Aggregate** — `scripts/aggregate.py` (run automatically by the orchestrator) produces the three-tier output:
+   - `data/index.json` — lightweight index (provider list, family list, instance counts, per-provider `lastUpdated`)
    - `data/families/{provider}/{family}.json` — all instances in a family
    - `data/instances/{provider}/{id}.json` — single-instance detail with regional pricing
-3. **Build** — `npm run build` runs Astro's static build and copies `data/` to `dist/data/`.
-4. **Deploy** — Cloudflare Pages serves `dist/` from the edge.
+
+   If a provider has no fresh data (fetch failed, no credentials), its previously published data is reused rather than dropped, and it shows as stale.
+3. **Check** — `scripts/check_data.py` compares the new index with the published one and fails if a provider vanished or shrank by more than 30%.
+4. **Build** — `npm run build` runs Astro's static build and copies `data/` to `dist/data/`.
+5. **Deploy** — Cloudflare Pages builds and serves `main` from the edge.
+
+### Automated data refresh
+
+`.github/workflows/data-refresh.yml` runs every Sunday at 04:00 UTC (or on demand from the Actions tab, optionally for specific providers). It fetches, aggregates, runs the data-quality gate, tests and a full site build, then opens a PR from `automation/pricing-data` and squash-merges it when everything passes. If a check fails, the PR stays open with the report and the run fails, so GitHub emails you.
+
+One-time setup:
+
+1. **Settings → Actions → General → Workflow permissions** — tick *Allow GitHub Actions to create and approve pull requests*.
+2. **Settings → Secrets and variables → Actions** — add `GCP_API_KEY` (a Google Cloud API key restricted to the Cloud Billing API). Without it, GCP keeps its last published prices.
+
+To refresh locally instead: `npm run fetch-data` then `python scripts/check_data.py --baseline <(git show HEAD:data/index.json)`.
 
 ### Frontend lazy-loading
 

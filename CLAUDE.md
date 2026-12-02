@@ -23,7 +23,8 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
   - `fetch_vast.py` — Vast.ai marketplace API; GPU-only; consumer and professional GPU cards
   - `fetch_vultr.py` — Vultr Plans API; on-demand; cloud compute, high-frequency, optimized, GPU tiers
 - `scripts/orchestrator.py` — runs fetchers in parallel; `PROVIDER_CONFIG` controls which are enabled
-- `scripts/aggregate.py` — consumes `data/providers/*.raw.json`, produces three-tier output; `build_equivalents` stores a representative `instanceType` per family match
+- `scripts/aggregate.py` — consumes the newer of `data/providers/{p}.json` / `{p}.raw.json`, produces three-tier output; providers with no fresh data reuse their published `data/instances/{p}` (never dropped); records are sorted with a stable key so output is deterministic; `build_equivalents` stores a representative `instanceType` per family match
+- `scripts/check_data.py` — data-quality gate: fails if a provider vanished or shrank > 30% vs the previous index; flags providers older than 10 days as stale
 - `scripts/copy-data.mjs` — post-build step; copies `data/` (minus raw provider files and legacy `all_instances.json`/`summary.json`) plus `_headers`/`_redirects` into `dist/`
 - `scripts/utils/` — `data_validator.py`, `data_normalizer.py`, `currency_converter.py`
 
@@ -37,7 +38,7 @@ data/
 └── equivalents.json        # cross-provider family matches; each entry has instanceType (representative slug)
 ```
 
-### Frontend (Astro 5 + TypeScript + Tailwind)
+### Frontend (Astro 7 + TypeScript + Tailwind 4)
 
 - `src/pages/index.astro` — main comparison table; bootstraps from index.json client-side
 - `src/pages/compare.astro` — side-by-side compare; deep-link via `?items=aws:m7i.xlarge,...`; Print/PDF export via `window.print()`
@@ -60,6 +61,8 @@ data/
 ### CI/CD
 
 - `.github/workflows/build.yml` — PR type-check + lint + Vitest + pytest + build (runs on all non-main branches and PRs targeting main)
+- `.github/workflows/data-refresh.yml` — weekly (Sun 04:00 UTC) + manual: fetch → aggregate → `check_data.py` → tests + build → PR from `automation/pricing-data`, squash-merged automatically when all checks pass. Needs `GCP_API_KEY` secret and "Allow GitHub Actions to create and approve pull requests"
+- Node version comes from `.node-version` (used by CI and Cloudflare Pages)
 
 ## Development Commands
 

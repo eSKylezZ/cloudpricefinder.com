@@ -54,6 +54,8 @@ export interface V3FamilySummary {
 /** Provider entry inside index.json */
 export interface V3ProviderEntry {
   id: string;
+  /** Newest record timestamp for this provider (when its data was last fetched). */
+  lastUpdated?: string | null;
   instanceCount: number;
   familyCount: number;
   regionCount: number;

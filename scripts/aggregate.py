@@ -522,8 +522,14 @@ def build_index(
                 **metrics,
             })
 
+        stamps = [
+            str(i["lastUpdated"]) for insts in families.values() for i in insts if i.get("lastUpdated")
+        ]
         providers_meta.append({
             "id": provider,
+            # Newest record timestamp: shows when this provider's data was last
+            # actually fetched (stays old when published data was reused).
+            "lastUpdated": max(stamps) if stamps else None,
             "instanceCount": instance_counts.get(provider, 0),
             "familyCount": len(families),
             "regionCount": len(regions),
