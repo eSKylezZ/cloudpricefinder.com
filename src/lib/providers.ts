@@ -31,7 +31,19 @@ export const PROVIDERS: readonly ProviderMeta[] = [
 
 export const PROVIDER_IDS: readonly string[] = PROVIDERS.map((p) => p.id);
 
-const BY_ID = new Map(PROVIDERS.map((p) => [p.id, p]));
+/**
+ * First-party AI/LLM API vendors. They appear only in the AI products tab —
+ * kept out of PROVIDERS so they get no compute landing pages.
+ */
+export const AI_VENDORS: readonly ProviderMeta[] = [
+  { id: 'anthropic', slug: 'anthropic', label: 'Anthropic', displayName: 'Anthropic', badge: 'bg-orange-100 text-orange-800' },
+  { id: 'openai', slug: 'openai', label: 'OpenAI', displayName: 'OpenAI', badge: 'bg-emerald-100 text-emerald-800' },
+  { id: 'google', slug: 'google', label: 'Google AI', displayName: 'Google Gemini API', badge: 'bg-sky-100 text-sky-800' },
+  { id: 'xai', slug: 'xai', label: 'xAI', displayName: 'xAI', badge: 'bg-zinc-200 text-zinc-800' },
+  { id: 'deepseek', slug: 'deepseek', label: 'DeepSeek', displayName: 'DeepSeek', badge: 'bg-violet-100 text-violet-800' },
+];
+
+const BY_ID = new Map([...PROVIDERS, ...AI_VENDORS].map((p) => [p.id, p]));
 
 export function isKnownProvider(id: string): boolean {
   return BY_ID.has(id);

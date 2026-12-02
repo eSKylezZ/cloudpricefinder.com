@@ -76,6 +76,12 @@ PRODUCT_SOURCES: dict[str, list[str]] = {
     "gcp":   ["gcp.storage", "gcp.object-storage", "gcp.databases", "gcp.ai"],
     "azure": ["azure.storage", "azure.object-storage", "azure.databases", "azure.ai"],
     "oci":   ["oci.storage"],
+    # First-party LLM API vendors (scripts/extras/fetch_ai_vendors.py)
+    "anthropic": ["anthropic.ai"],
+    "openai":    ["openai.ai"],
+    "google":    ["google.ai"],
+    "xai":       ["xai.ai"],
+    "deepseek":  ["deepseek.ai"],
 }
 
 # Primary region per provider for normalized $/vCPU and $/GiB metrics
@@ -795,14 +801,19 @@ def aggregate() -> bool:
                 all_product_records.setdefault(provider, []).extend(routed)
                 print(f"  {source}: {len(routed)} product records loaded")
 
-    # 1e. Keep previously published products for providers with no fresh product data
+    # 1e. Keep previously published products for any provider *category* with
+    # no fresh data (e.g. AWS databases fetched but AWS AI failed).
     for provider in sorted(set(PRODUCT_SOURCES) | set(PROVIDERS)):
-        if all_product_records.get(provider):
-            continue
-        published = load_published_products(provider)
-        if published:
-            all_product_records[provider] = published
-            print(f"  {provider}: no fresh product data — reusing {len(published)} previously published records")
+        fresh = all_product_records.get(provider, [])
+        fresh_categories = {PRODUCT_CATEGORY_MAP.get(r.get("type", "")) for r in fresh}
+        reused = [
+            r for r in load_published_products(provider)
+            if PRODUCT_CATEGORY_MAP.get(r.get("type", "")) not in fresh_categories
+        ]
+        if reused:
+            all_product_records.setdefault(provider, []).extend(reused)
+            cats = sorted({PRODUCT_CATEGORY_MAP.get(r.get("type", ""), "?") for r in reused})
+            print(f"  {provider}: no fresh {'/'.join(cats)} data — reusing {len(reused)} previously published records")
 
     if stale_providers:
         print(f"\n  NOTE: published data reused for: {', '.join(stale_providers)}")

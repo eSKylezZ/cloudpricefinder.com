@@ -60,3 +60,13 @@ def test_monthly_provider_within_backstop_not_stale():
     three_weeks = "2026-11-15T00:00:00+00:00"
     ok, _, report = check(idx(aws=(7800, three_weeks)), idx(aws=(7762, OLD)), now=NOW)
     assert ok and "Stale providers" not in report
+
+
+def test_products_missing_category_fails():
+    from check_data import check_products
+    before = {"providers": {"aws": {"ai": {"count": 150}, "database": {"count": 1800}}}}
+    after = {"providers": {"aws": {"database": {"count": 1790}}, "anthropic": {"ai": {"count": 22}}}}
+    problems, report = check_products(after, before)
+    assert any("aws/ai" in p and "missing" in p for p in problems)
+    assert "🆕 new" in report  # anthropic/ai is new, not a problem
+    assert len(problems) == 1

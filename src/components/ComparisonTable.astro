@@ -496,7 +496,7 @@
   import type { V3Instance, V3InstanceFile } from '../types';
   import { loadInstance, loadInstanceForOS } from '../lib/data-loader';
   import { escapeHtml } from '../lib/html';
-  import { providerBadge } from '../lib/providers';
+  import { providerBadge, providerLabel } from '../lib/providers';
 
   // ---------------------------------------------------------------------------
   // Equivalents data shape
@@ -2568,7 +2568,7 @@
         let display: string;
         if (col.key === 'provider') {
           const prov = String(val ?? '').toLowerCase();
-          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(prov)}">${escapeHtml(String(val ?? '').toUpperCase())}</span>`;
+          display = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-snug ${providerColor(prov)}">${escapeHtml(providerLabel(prov))}</span>`;
         } else {
           display = col.fmt ? escapeHtml(col.fmt(val)) : (val != null ? escapeHtml(val) : '—');
         }
@@ -2613,7 +2613,7 @@
 
   function buildProductCard(item: ProductItem, category: string, isEven: boolean, heatMin: number, heatMax: number): string {
     const provider = String(item.provider ?? '').toLowerCase();
-    const provBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(provider)}">${provider.toUpperCase()}</span>`;
+    const provBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${providerColor(provider)}">${escapeHtml(providerLabel(provider))}</span>`;
 
     function heatInline(val: number | null | undefined): string {
       if (val == null || isNaN(val) || val <= 0 || heatMax <= heatMin) return '';

@@ -35,6 +35,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INDEX = REPO_ROOT / "data" / "index.json"
+DEFAULT_PRODUCTS_INDEX = REPO_ROOT / "data" / "products" / "index.json"
 
 
 def _load(path: Path | None) -> dict[str, Any] | None:
@@ -127,6 +128,44 @@ def check(
     return not problems, problems, "\n".join(lines) + "\n"
 
 
+def check_products(
+    new_products: dict[str, Any] | None,
+    baseline: dict[str, Any] | None,
+    max_drop: float = 0.30,
+) -> tuple[list[str], str]:
+    """Compare data/products/index.json ({providers: {p: {category: {count}}}})."""
+    def flat(idx: dict[str, Any] | None) -> dict[tuple[str, str], int]:
+        out: dict[tuple[str, str], int] = {}
+        for prov, cats in ((idx or {}).get("providers") or {}).items():
+            for cat, meta in (cats or {}).items():
+                out[(prov, cat)] = int((meta or {}).get("count", 0))
+        return out
+
+    new, old = flat(new_products), flat(baseline)
+    if not new and not old:
+        return [], ""
+    problems: list[str] = []
+    rows = []
+    for key in sorted(set(new) | set(old)):
+        before, after = old.get(key), new.get(key)
+        status = "✅"
+        if after is None:
+            status = "❌ missing"
+            problems.append(f"Product category `{key[0]}/{key[1]}` was published before but is missing now.")
+        elif before and (after - before) / before < -max_drop:
+            status = "❌ dropped"
+            problems.append(f"`{key[0]}/{key[1]}` products dropped {before} → {after}.")
+        elif before is None:
+            status = "🆕 new"
+        rows.append(f"| {key[0]} | {key[1]} | {before if before is not None else '—'} | "
+                    f"{after if after is not None else '—'} | {status} |")
+    lines = [
+        "### Products (storage, databases, AI)", "",
+        "| Provider | Category | Before | After | Status |", "|---|---|---:|---:|---|", *rows, "",
+    ]
+    return problems, "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX, help="new index.json (default: data/index.json)")
@@ -135,6 +174,8 @@ def main() -> int:
     parser.add_argument("--max-drop", type=float, default=0.30, help="max allowed per-provider drop (0.30 = 30%%)")
     parser.add_argument("--stale-days", type=float, default=45.0, help="flag providers older than this many days")
     parser.add_argument("--summary", type=Path, help="orchestrator summary.json; providers with errors are flagged stale")
+    parser.add_argument("--products-index", type=Path, default=DEFAULT_PRODUCTS_INDEX, help="new products/index.json")
+    parser.add_argument("--products-baseline", type=Path, help="previously published products/index.json")
     args = parser.parse_args()
 
     new_index = _load(args.index)
@@ -146,6 +187,12 @@ def main() -> int:
     ok, _problems, report = check(
         new_index, _load(args.baseline), args.max_drop, args.stale_days, fetch_errors=errors
     )
+    if args.products_baseline:
+        p_problems, p_report = check_products(_load(args.products_index), _load(args.products_baseline), args.max_drop)
+        report += "\n" + p_report
+        if p_problems:
+            ok = False
+            report += "\n### ❌ Product checks failed\n" + "".join(f"- {p}\n" for p in p_problems)
 
     print(report)
     if args.report:

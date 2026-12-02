@@ -64,8 +64,17 @@ jobs:
           pip install -r requirements.txt pytest
           npm ci
 
-      - name: Save previously published index
-        run: cp data/index.json "$RUNNER_TEMP/index.before.json"
+      - name: Save previously published indexes
+        run: |
+          cp data/index.json "$RUNNER_TEMP/index.before.json"
+          cp data/products/index.json "$RUNNER_TEMP/products.before.json"
+
+      - name: Fetch product prices (storage, databases, AI)
+        # Non-fatal: a failed category keeps its published data (aggregate.py)
+        # and the gate below catches anything that vanished.
+        env:
+          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
+        run: python scripts/extras/orchestrator.py || echo "::warning::Some product fetches failed — published data kept for those categories"
 
       - name: Fetch prices and aggregate
         env:
@@ -78,7 +87,7 @@ jobs:
       - name: Data-quality gate
         id: gate
         continue-on-error: true
-        run: python scripts/check_data.py --baseline "$RUNNER_TEMP/index.before.json" --summary data/summary.json --report "$RUNNER_TEMP/report.md"
+        run: python scripts/check_data.py --baseline "$RUNNER_TEMP/index.before.json" --summary data/summary.json --products-baseline "$RUNNER_TEMP/products.before.json" --report "$RUNNER_TEMP/report.md"
 
       - name: Tests and site build
         id: build

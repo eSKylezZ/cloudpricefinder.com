@@ -336,6 +336,7 @@
 <script>
   import type { V3Index, V3ProviderEntry } from '../types';
   import { escapeHtml } from '../lib/html';
+  import { providerLabel } from '../lib/providers';
 
   let indexData: V3Index | null = null;
   let currentCategory: string = (() => {
@@ -673,7 +674,35 @@
     const { providerCounts } = (event as CustomEvent<{ providerCounts: Record<string, number> | null }>).detail;
     const container = document.getElementById('provider-checkboxes');
     if (!container) return;
+
+    // Product-only vendors (e.g. AI API vendors) have no compute index entry,
+    // so add a checkbox for them; otherwise they could never be filtered and
+    // would drop out of the products table as soon as any filter changed.
+    if (providerCounts) {
+      const existing = new Set(
+        Array.from(container.querySelectorAll<HTMLInputElement>('input[name="provider"]')).map((i) => i.value),
+      );
+      for (const id of Object.keys(providerCounts).sort()) {
+        if (existing.has(id)) continue;
+        const label = document.createElement('label');
+        label.className = 'flex items-center';
+        label.dataset.productOnly = 'true';
+        label.innerHTML = `
+          <input type="checkbox" name="provider" value="${escapeHtml(id)}" checked
+            class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500" />
+          <span class="ml-2 text-sm text-gray-600">${escapeHtml(providerLabel(id))}</span>
+          <span class="ml-1 text-xs text-gray-400"></span>
+        `;
+        label.querySelector('input')?.addEventListener('change', applyFilters);
+        container.appendChild(label);
+      }
+    }
+
     container.querySelectorAll<HTMLLabelElement>('label').forEach((label) => {
+      if (providerCounts === null && label.dataset.productOnly) {
+        label.style.display = 'none';
+        return;
+      }
       const checkbox = label.querySelector<HTMLInputElement>('input[name="provider"]');
       if (!checkbox) return;
       const providerId = checkbox.value;
