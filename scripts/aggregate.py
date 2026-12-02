@@ -31,7 +31,7 @@ FAMILIES_DIR = DATA_DIR / "families"
 INSTANCES_DIR = DATA_DIR / "instances"
 PRODUCTS_DIR = DATA_DIR / "products"
 
-PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "linode", "cherry", "verda", "ibm", "kamatera", "netcup", "contabo", "hetzner", "digitalocean", "upcloud", "civo"]
+PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
 
 # Fields excluded from family-level summary files.
 # regionPricing and locationDetails are stripped because they are large and
@@ -94,9 +94,6 @@ PRIMARY_REGION: dict[str, str] = {
     "scaleway": "fr-par",  # Paris — Scaleway default
     "vultr": "ewr",     # New Jersey — Vultr default
     "vast": "global",
-    "civo": "lon1",
-    "upcloud": "fi-hel1",
-    "digitalocean": "nyc3",
     "hetzner": "fsn1",   # Vast has no regions; sentinel triggers priceUSD_hourly fallback
     "linode": "us-lax",
     "cherry": "LT-Siauliai",

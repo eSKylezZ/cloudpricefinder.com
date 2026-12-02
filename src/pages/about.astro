@@ -11,12 +11,8 @@ const MORE_NOTES: Record<string, string> = {
   cherry: 'Bare-metal servers and VPS — on-demand pricing from the public Cherry Servers API (EUR, converted)',
   verda: 'GPU and CPU instances — per-location on-demand pricing from the public Verda API',
   ibm: 'VPC virtual server profiles — per-region on-demand pricing from the public IBM Global Catalog',
-  hetzner: 'Cloud servers — Hetzner Cloud API, or its public pricing page when no API token is configured',
-  digitalocean: 'Droplets — DigitalOcean API, or its public pricing page when no API token is configured',
-  upcloud: 'Cloud servers — UpCloud API, or its public pricing page when no API token is configured',
-  civo: 'Cloud instances — Civo API, or its public pricing page when no API token is configured',
+  hetzner: 'Cloud servers — from Hetzner’s public pricing pages (EUR, converted)',
   kamatera: 'Cloud servers — from Kamatera’s public pricing page',
-  netcup: 'VPS and root servers — from netcup’s public pricing pages (EUR, converted)',
   contabo: 'VPS, VDS and dedicated servers — from Contabo’s public pricing pages',
 };
 const more = PROVIDERS.filter((p) => !ORIGINAL.has(p.id));

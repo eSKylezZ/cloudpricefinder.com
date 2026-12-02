@@ -12,7 +12,9 @@ name: Pricing Data Refresh
 # One-time setup (see README "Automated data refresh"):
 #   - Settings → Actions → General → Workflow permissions:
 #     tick "Allow GitHub Actions to create and approve pull requests"
-#   - Settings → Secrets → Actions: GCP_API_KEY (Cloud Billing API key)
+#
+# No API keys or secrets are used: every source is a public price list, a
+# public API that needs no account, or a public pricing page.
 
 on:
   schedule:
@@ -72,21 +74,10 @@ jobs:
       - name: Fetch product prices (storage, databases, AI)
         # Non-fatal: a failed category keeps its published data (aggregate.py)
         # and the gate below catches anything that vanished.
-        env:
-          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
         run: python scripts/extras/orchestrator.py || echo "::warning::Some product fetches failed — published data kept for those categories"
 
       - name: Fetch prices and aggregate
         env:
-          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
-          # Optional: providers whose official API needs a free token. Without
-          # one, Hetzner falls back to its pricing page; DigitalOcean and
-          # UpCloud (terms prohibit scraping) keep their last published data.
-          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
-          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
-          UPCLOUD_USERNAME: ${{ secrets.UPCLOUD_USERNAME }}
-          UPCLOUD_PASSWORD: ${{ secrets.UPCLOUD_PASSWORD }}
-          CIVO_TOKEN: ${{ secrets.CIVO_TOKEN }}
           PROVIDERS: ${{ inputs.providers }}
         run: |
           # shellcheck disable=SC2086

@@ -136,10 +136,9 @@ cloudpricefinder/
 
 AWS only publishes new EC2 prices about once a month, so the job checks AWS's version first and skips the ~11 GB download when nothing has changed; most nights the whole run takes a few minutes.
 
-One-time setup:
+One-time setup: **Settings → Actions → General → Workflow permissions** — tick *Allow GitHub Actions to create and approve pull requests*.
 
-1. **Settings → Actions → General → Workflow permissions** — tick *Allow GitHub Actions to create and approve pull requests*.
-2. **Settings → Secrets and variables → Actions** — add `GCP_API_KEY` (a Google Cloud API key restricted to the Cloud Billing API). Without it, GCP keeps its last published prices.
+The workflow uses no API keys or secrets. Every source is a public price list, a public API that needs no account, or a public pricing page. GCP is the exception: its only machine-readable price source (the Cloud Billing Catalog API) needs a key, so without one GCP keeps its last published prices and is flagged as stale.
 
 To refresh locally instead: `npm run fetch-data` then `python scripts/check_data.py --baseline <(git show HEAD:data/index.json)`.
 
@@ -149,14 +148,7 @@ The site only loads `data/index.json` on initial page load (~a few KB). Family f
 
 ## Environment Variables
 
-Create a `.env` file (gitignored) for local data collection:
-
-```env
-# GCP — obtain from https://console.cloud.google.com/apis/credentials
-GCP_API_KEY=your-gcp-api-key
-```
-
-AWS, Azure, OCI, OVH, Scaleway, Vast.ai, and Vultr all use public/unauthenticated endpoints and require no credentials. Only GCP requires an API key.
+None are required. Optional, local only: `GCP_API_KEY` (Cloud Billing API) refreshes GCP prices; `AWS_FETCH_WORKERS` / `AWS_FORCE_FETCH` tune the AWS fetch.
 
 ## Contributing
 
