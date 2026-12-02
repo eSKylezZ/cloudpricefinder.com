@@ -34,6 +34,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import provider_products  # noqa: E402  (scripts/extras is on sys.path)
+
 import re
 
 import ijson
@@ -746,6 +748,9 @@ def fetch_azure_object_storage() -> List[Dict[str, Any]]:
 
 def fetch_data(provider: str) -> List[Dict[str, Any]]:
     """Dispatcher called by the extras orchestrator."""
+    records = provider_products.fetch(provider, "fetch_object_storage")
+    if records is not None:
+        return records
     if provider == "aws":
         return fetch_aws_object_storage()
     if provider == "gcp":

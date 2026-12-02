@@ -83,6 +83,7 @@ PRODUCT_SOURCES: dict[str, list[str]] = {
     "gcp":   ["gcp.storage", "gcp.object-storage", "gcp.databases", "gcp.ai"],
     "azure": ["azure.storage", "azure.object-storage", "azure.databases", "azure.ai"],
     "oci":   ["oci.storage"],
+    "linode": ["linode.storage", "linode.object-storage", "linode.databases"],
     # First-party LLM API vendors (scripts/extras/fetch_ai_vendors.py)
     "anthropic": ["anthropic.ai"],
     "openai":    ["openai.ai"],

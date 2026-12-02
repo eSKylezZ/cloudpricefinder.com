@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Set, Tuple
 
+import provider_products  # noqa: E402  (scripts/extras is on sys.path)
+
 import ijson
 import requests
 
@@ -1075,6 +1077,9 @@ def fetch_azure_databases(engines: Set[str]) -> List[Dict[str, Any]]:
 
 def fetch_data(provider: str) -> List[Dict[str, Any]]:
     """Dispatcher called by the extras orchestrator."""
+    records = provider_products.fetch(provider, "fetch_databases")
+    if records is not None:
+        return records
     if provider == "aws":
         return fetch_aws_databases(engines=DEFAULT_ENGINES)
     if provider == "gcp":

@@ -78,6 +78,7 @@ CATEGORY_CONFIG: dict = {
             "gcp":   {"enabled": True,  "description": "GCP Persistent Disk"},
             "azure": {"enabled": True,  "description": "Azure Managed Disks"},
             "oci":   {"enabled": True,  "description": "OCI Block Volumes"},
+            "linode": {"enabled": True, "description": "Akamai (Linode) Block Storage"},
         },
     },
     "object_storage": {
@@ -88,6 +89,7 @@ CATEGORY_CONFIG: dict = {
             "aws":   {"enabled": True,  "description": "AWS S3"},
             "gcp":   {"enabled": True,  "description": "GCP Cloud Storage"},
             "azure": {"enabled": True,  "description": "Azure Blob Storage"},
+            "linode": {"enabled": True, "description": "Akamai (Linode) Object Storage"},
         },
     },
     "databases": {
@@ -98,6 +100,7 @@ CATEGORY_CONFIG: dict = {
             "aws":   {"enabled": True,  "description": "AWS RDS"},
             "gcp":   {"enabled": True,  "description": "GCP Cloud SQL"},
             "azure": {"enabled": True,  "description": "Azure Database"},
+            "linode": {"enabled": True, "description": "Akamai (Linode) Managed Databases"},
         },
     },
     "ai": {

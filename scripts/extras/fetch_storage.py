@@ -50,6 +50,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional, Tuple
 
+import provider_products  # noqa: E402  (scripts/extras is on sys.path)
+
 import requests
 
 # ---------------------------------------------------------------------------
@@ -559,6 +561,9 @@ def fetch_data(provider: str) -> List[Dict[str, Any]]:
     Called by scripts/extras/orchestrator.py as fetch_data(provider).
     GCP auth: reads GCP_API_KEY from environment (or .env at repo root).
     """
+    records = provider_products.fetch(provider, "fetch_storage")
+    if records is not None:
+        return records
     if provider == "gcp":
         api_key = _load_gcp_api_key()
         return fetch_gcp_storage(api_key=api_key)
