@@ -61,6 +61,22 @@ TIMEOUT_SECONDS = 2 * 60 * 60
 #
 # v3 launch providers (Big-4 only):
 PROVIDER_CONFIG = {
+    'civo': {
+        'enabled': True,
+        'description': 'Civo'
+    },
+    'upcloud': {
+        'enabled': True,
+        'description': 'UpCloud'
+    },
+    'netcup': {
+        'enabled': True,
+        'description': 'netcup'
+    },
+    'kamatera': {
+        'enabled': True,
+        'description': 'Kamatera'
+    },
     'ibm': {
         'enabled': True,
         'description': 'IBM Cloud VPC'
@@ -95,15 +111,15 @@ PROVIDER_CONFIG = {
     },
     # v3.1 — disabled for v1 launch
     'hetzner': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
-        'description': 'Hetzner Cloud and Dedicated Servers'
+        'enabled': True,
+        'description': 'Hetzner Cloud'
     },
     'ovh': {
         'enabled': True,  # v3.1 — disabled for v1 launch
         'description': 'OVH Cloud'
     },
     'digitalocean': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
+        'enabled': True,
         'description': 'DigitalOcean'
     },
     'linode': {
@@ -119,7 +135,7 @@ PROVIDER_CONFIG = {
         'description': 'Vultr'
     },
     'contabo': {
-        'enabled': False,  # v3.1 — disabled for v1 launch
+        'enabled': True,
         'description': 'Contabo'
     },
     'vast': {
@@ -131,6 +147,13 @@ PROVIDER_CONFIG = {
 # Providers whose fetcher is a standalone scripts/fetch_<x>.py module exposing
 # a fetch function (registered automatically in CloudDataOrchestrator).
 MODULE_FETCHERS: Dict[str, Tuple[str, str]] = {
+    'civo': ('fetch_civo', 'fetch_civo_data'),
+    'upcloud': ('fetch_upcloud', 'fetch_upcloud_data'),
+    'digitalocean': ('fetch_digitalocean', 'fetch_digitalocean_data'),
+    'hetzner': ('fetch_hetzner_cloud', 'fetch_hetzner_cloud_data'),
+    'contabo': ('fetch_contabo', 'fetch_contabo_data'),
+    'netcup': ('fetch_netcup', 'fetch_netcup_data'),
+    'kamatera': ('fetch_kamatera', 'fetch_kamatera_data'),
     'ibm': ('fetch_ibm', 'fetch_ibm_data'),
     'verda': ('fetch_verda', 'fetch_verda_data'),
     'cherry': ('fetch_cherry', 'fetch_cherry_data'),

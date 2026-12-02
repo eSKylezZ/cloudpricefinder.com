@@ -79,6 +79,14 @@ jobs:
       - name: Fetch prices and aggregate
         env:
           GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
+          # Optional: providers whose official API needs a free token. Without
+          # one, Hetzner falls back to its pricing page; DigitalOcean and
+          # UpCloud (terms prohibit scraping) keep their last published data.
+          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          UPCLOUD_USERNAME: ${{ secrets.UPCLOUD_USERNAME }}
+          UPCLOUD_PASSWORD: ${{ secrets.UPCLOUD_PASSWORD }}
+          CIVO_TOKEN: ${{ secrets.CIVO_TOKEN }}
           PROVIDERS: ${{ inputs.providers }}
         run: |
           # shellcheck disable=SC2086

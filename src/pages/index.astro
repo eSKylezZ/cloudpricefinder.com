@@ -4,7 +4,7 @@ import ComparisonTable from '../components/ComparisonTable.astro';
 import FilterPanel from '../components/FilterPanel.astro';
 import PresetBar from '../components/PresetBar.astro';
 import ServiceCategoryBar from '../components/ServiceCategoryBar.astro';
-import { PROVIDERS } from '../lib/providers';
+import { ACTIVE_PROVIDERS as PROVIDERS } from '../lib/seo-instances';
 
 // Provider names/count come from the registry so copy never goes stale.
 const names = PROVIDERS.map((p) => p.displayName);

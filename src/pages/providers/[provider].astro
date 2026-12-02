@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { describeDate, fmtPrice, loadProviderInstances, providerDataDates } from '../../lib/seo-instances';
-import { PROVIDERS } from '../../lib/providers';
+import { ACTIVE_PROVIDERS as PROVIDERS } from '../../lib/seo-instances';
 
 export function getStaticPaths() {
   return PROVIDERS.map((p) => ({ params: { provider: p.slug }, props: { id: p.id } }));

@@ -31,6 +31,13 @@ export const PROVIDERS: readonly ProviderMeta[] = [
   { id: 'cherry', slug: 'cherry-servers', label: 'Cherry', displayName: 'Cherry Servers', badge: 'bg-rose-100 text-rose-800' },
   { id: 'verda', slug: 'verda', label: 'Verda', displayName: 'Verda (DataCrunch)', badge: 'bg-lime-100 text-lime-800' },
   { id: 'ibm', slug: 'ibm-cloud', label: 'IBM', displayName: 'IBM Cloud', badge: 'bg-slate-200 text-slate-800' },
+  { id: 'kamatera', slug: 'kamatera', label: 'Kamatera', displayName: 'Kamatera', badge: 'bg-sky-100 text-sky-800' },
+  { id: 'netcup', slug: 'netcup', label: 'netcup', displayName: 'netcup', badge: 'bg-green-100 text-green-800' },
+  { id: 'contabo', slug: 'contabo', label: 'Contabo', displayName: 'Contabo', badge: 'bg-yellow-100 text-yellow-800' },
+  { id: 'hetzner', slug: 'hetzner', label: 'Hetzner', displayName: 'Hetzner', badge: 'bg-red-100 text-red-800' },
+  { id: 'digitalocean', slug: 'digitalocean', label: 'DigitalOcean', displayName: 'DigitalOcean', badge: 'bg-blue-100 text-blue-800' },
+  { id: 'upcloud', slug: 'upcloud', label: 'UpCloud', displayName: 'UpCloud', badge: 'bg-violet-100 text-violet-800' },
+  { id: 'civo', slug: 'civo', label: 'Civo', displayName: 'Civo', badge: 'bg-emerald-100 text-emerald-800' },
 ];
 
 export const PROVIDER_IDS: readonly string[] = PROVIDERS.map((p) => p.id);

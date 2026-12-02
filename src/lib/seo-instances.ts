@@ -1,10 +1,21 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import type { V3Index, V3Instance } from '../types/index';
-import { PROVIDER_IDS } from './providers';
+import { PROVIDERS, PROVIDER_IDS } from './providers';
 
 const DATA_DIR = join(process.cwd(), 'data');
 const FAMILIES_DIR = join(DATA_DIR, 'families');
+
+/**
+ * Registry providers that actually have published data. Providers whose
+ * fetcher needs a token that isn't configured yet (e.g. DigitalOcean,
+ * UpCloud) stay in the registry but get no pages, links or counts until data
+ * exists. Build-time only (reads data/ from disk).
+ */
+export const ACTIVE_PROVIDERS = PROVIDERS.filter((p) => {
+  const dir = join(FAMILIES_DIR, p.id);
+  return existsSync(dir) && readdirSync(dir).some((f) => f.endsWith('.json'));
+});
 
 /**
  * Build-time loader for the static SEO pages.
