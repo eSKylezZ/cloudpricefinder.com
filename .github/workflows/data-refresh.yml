@@ -13,8 +13,11 @@ name: Pricing Data Refresh
 #   - Settings → Actions → General → Workflow permissions:
 #     tick "Allow GitHub Actions to create and approve pull requests"
 #
-# No API keys or secrets are used: every source is a public price list, a
-# public API that needs no account, or a public pricing page.
+# One secret, optional: GCP_API_KEY — a restricted Cloud Billing API key
+# (read-only public price catalogue, in a project with no billing account).
+# Without it Google Cloud keeps its last published prices and is flagged stale.
+# Every other source is a public price list, a public API that needs no
+# account, or a public pricing page.
 
 on:
   schedule:
@@ -74,15 +77,20 @@ jobs:
       - name: Fetch product prices (storage, databases, AI)
         # Non-fatal: a failed category keeps its published data (aggregate.py)
         # and the gate below catches anything that vanished.
+        env:
+          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
         run: python scripts/extras/orchestrator.py || echo "::warning::Some product fetches failed — published data kept for those categories"
 
       - name: Fetch network and platform fees (egress, Kubernetes, LB, IPv4)
         # Non-fatal: a failed provider keeps its previous entry (marked stale).
+        env:
+          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
         run: python scripts/fetch_network.py || echo "::warning::Network fee fetch failed — previous data/network.json kept"
 
       - name: Fetch prices and aggregate
         env:
           PROVIDERS: ${{ inputs.providers }}
+          GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
         run: |
           # shellcheck disable=SC2086
           python scripts/orchestrator.py ${PROVIDERS:+--providers $PROVIDERS}

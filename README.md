@@ -140,7 +140,7 @@ AWS only publishes new EC2 prices about once a month, so the job checks AWS's ve
 
 One-time setup: **Settings → Actions → General → Workflow permissions** — tick *Allow GitHub Actions to create and approve pull requests*.
 
-The workflow uses no API keys or secrets. Every source is a public price list, a public API that needs no account, or a public pricing page. GCP is the exception: its only machine-readable price source (the Cloud Billing Catalog API) needs a key, so without one GCP keeps its last published prices and is flagged as stale.
+Every source is a public price list, a public API that needs no account, or a public pricing page — except Google Cloud, whose only machine-readable price source (the Cloud Billing Catalog API) needs a key. Add it as the repository secret `GCP_API_KEY` (**Settings → Secrets and variables → Actions**): an API key restricted to the Cloud Billing API, in a project with no billing account linked, so it can only read public prices. Without it GCP keeps its last published prices and is flagged as stale. Locally, put `GCP_API_KEY=...` in `.env` (git-ignored).
 
 To refresh locally instead: `npm run fetch-data` then `python scripts/check_data.py --baseline <(git show HEAD:data/index.json)`.
 
