@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T20:01:19+00:00",
+  "generatedAt": "2026-12-02T21:39:08+00:00",
   "currency": "USD",
   "hoursPerMonth": 730.44,
   "providers": {
     "aws": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-east-1",
@@ -116,7 +116,7 @@
       ]
     },
     "azure": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "eastus",
@@ -217,7 +217,7 @@
       ]
     },
     "gcp": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-east1",
@@ -326,7 +326,7 @@
       ]
     },
     "oci": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-ashburn-1",
@@ -410,7 +410,7 @@
       ]
     },
     "linode": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-east",
@@ -498,7 +498,7 @@
       ]
     },
     "ovh": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "GRA",
@@ -598,7 +598,7 @@
       ]
     },
     "scaleway": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "fr-par-1",
@@ -726,7 +726,7 @@
       ]
     },
     "hetzner": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "fsn1",
@@ -805,7 +805,7 @@
       ]
     },
     "vultr": {
-      "lastUpdated": "2026-12-02T20:01:19+00:00",
+      "lastUpdated": "2026-12-02T21:39:08+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "ewr",
