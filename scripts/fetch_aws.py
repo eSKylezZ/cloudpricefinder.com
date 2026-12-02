@@ -299,17 +299,7 @@ def _parse_ec2_skus(raw_bytes: bytes) -> Generator[Dict[str, Any], None, None]:
         if os_name not in INCLUDED_OS:
             continue
 
-        # Keep only the plain, license-included SKU for each instance/OS.
-        # The offer file also lists capacity-reservation SKUs, OS images with
-        # pre-installed SQL Server, and BYOL variants under the same
-        # instanceType/operatingSystem; without this filter whichever variant
-        # appears first sets the published price (e.g. m5.large Linux showing
-        # the Linux+SQL Web rate).
-        if attributes.get("capacitystatus", "Used") != "Used":
-            continue
-        if attributes.get("preInstalledSw", "NA") != "NA":
-            continue
-        if attributes.get("licenseModel", "") == "Bring your own license":
+        if not _is_standard_ondemand_sku(attributes):
             continue
 
         products[sku] = attributes
@@ -647,6 +637,35 @@ def _fetch_savings_plans_for_region(
 # ---------------------------------------------------------------------------
 # Per-region processing
 # ---------------------------------------------------------------------------
+
+def _is_standard_ondemand_sku(attributes: Dict[str, Any]) -> bool:
+    """True for the one SKU per instance/OS/tenancy that carries the real
+    on-demand price.
+
+    The offer file lists many SKUs for the same instanceType/operatingSystem,
+    and whichever matched first used to set the published price:
+      - capacity-reservation lines (capacitystatus != "Used", often $0)
+      - OS images with pre-installed SQL Server (preInstalledSw != "NA")
+      - BYOL (Windows priced like Linux)
+      - "License Included - Infrastructure" (:box) lines: the infrastructure
+        part of a licence-included price, i.e. Windows priced like Linux
+      - EC2 Capacity Blocks for ML (marketoption "CapacityBlock"): the
+        instance fee is billed up front, so the hourly line is only the OS
+        licence surcharge (p5.4xlarge Windows "$0.736/hr" vs real $7.616)
+    """
+    if attributes.get("marketoption", "OnDemand") != "OnDemand":
+        return False
+    if attributes.get("capacitystatus", "Used") != "Used":
+        return False
+    if attributes.get("preInstalledSw", "NA") != "NA":
+        return False
+    license_model = attributes.get("licenseModel", "")
+    if license_model == "Bring your own license" or license_model.startswith("License Included - Infrastructure"):
+        return False
+    if str(attributes.get("operation", "")).endswith((":box", ":CB")):
+        return False
+    return True
+
 
 def _version_from_url(url: str, service: str) -> Optional[str]:
     """Extract the publication version id from a pricing URL, e.g.
