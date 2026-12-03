@@ -13,6 +13,12 @@ updates:
       timezone: Europe/London
     open-pull-requests-limit: 5
     labels: [dependencies]
+    ignore:
+      # TypeScript 7 (the native compiler rewrite) isn't supported yet by
+      # @astrojs/check (peer ^5 || ^6) or typescript-eslint (<6.1.0), so npm
+      # can't install it. Remove once both support TypeScript 7.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       # Minor/patch bumps of everything together; majors get their own PR.
       npm-minor-and-patch:
