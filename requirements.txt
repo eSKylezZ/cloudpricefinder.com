@@ -1,5 +1,5 @@
 requests>=2.34.2
 ijson>=3.6.0
-google-auth>=2.63.1
+google-auth>=2.63.3
 # Only used by scripts/extras/fetch_ai.py
 beautifulsoup4>=4.15.0
