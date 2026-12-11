@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T19:08:27+00:00",
+  "generatedAt": "2026-12-11T20:23:19+00:00",
   "currency": "USD",
   "hoursPerMonth": 730.44,
   "providers": {
     "aws": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-east-1",
@@ -116,7 +116,7 @@
       ]
     },
     "azure": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "eastus",
@@ -217,7 +217,7 @@
       ]
     },
     "gcp": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-east1",
@@ -326,8 +326,8 @@
       ]
     },
     "oci": {
-      "lastUpdated": "2026-12-09T17:37:09+00:00",
-      "stale": true,
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
+      "stale": false,
       "carriedOver": false,
       "region": "us-ashburn-1",
       "regionLabel": "US East (Ashburn)",
@@ -407,11 +407,10 @@
       "sources": [
         "https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD",
         "https://www.oracle.com/cloud/price-list/"
-      ],
-      "staleReason": "HTTPError: 502 Server Error: Bad Gateway for url: https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD"
+      ]
     },
     "linode": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "us-east",
@@ -499,13 +498,13 @@
       ]
     },
     "ovh": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "GRA",
       "regionLabel": "Gravelines, France",
       "originalCurrency": "EUR",
-      "eurUsdRate": 1.088139,
+      "eurUsdRate": 1.081081,
       "egress": {
         "tiers": [
           {
@@ -519,7 +518,7 @@
         "unmetered": true,
         "notes": [
           "Public Cloud instance egress is included (not metered) in BHS1, BHS3, BHS5, DE1, GRA1, GRA3, GRA5, SBG1, SBG3, SBG5, UK1, WAW1.",
-          "Exceptions: Singapore/Sydney include 1024 GiB per month, then EUR 0.01/GiB (~$0.010881)."
+          "Exceptions: Singapore/Sydney include 1024 GiB per month, then EUR 0.01/GiB (~$0.010811)."
         ]
       },
       "kubernetesControlPlane": {
@@ -544,8 +543,8 @@
           },
           {
             "name": "MKS Standard",
-            "pricePerHour": 0.097933,
-            "priceMonthly": 71.53,
+            "pricePerHour": 0.097297,
+            "priceMonthly": 71.07,
             "original": {
               "currency": "EUR",
               "pricePerHour": 0.09,
@@ -558,8 +557,8 @@
       },
       "loadBalancer": {
         "name": "Public Cloud Load Balancer S (Octavia)",
-        "pricePerHour": 0.009032,
-        "priceMonthly": 6.53,
+        "pricePerHour": 0.008973,
+        "priceMonthly": 6.49,
         "original": {
           "currency": "EUR",
           "pricePerHour": 0.0083,
@@ -581,8 +580,8 @@
         "includedWithServer": true,
         "additional": {
           "name": "Floating IP",
-          "pricePerHour": 0.002938,
-          "priceMonthly": 2.14,
+          "pricePerHour": 0.002919,
+          "priceMonthly": 2.13,
           "original": {
             "currency": "EUR",
             "pricePerHour": 0.0027,
@@ -599,13 +598,13 @@
       ]
     },
     "scaleway": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "fr-par-1",
       "regionLabel": "Paris 1, France",
       "originalCurrency": "EUR",
-      "eurUsdRate": 1.088139,
+      "eurUsdRate": 1.081081,
       "egress": {
         "tiers": [
           {
@@ -643,8 +642,8 @@
           },
           {
             "name": "Kapsule Dedicated-4",
-            "pricePerHour": 0.119695,
-            "priceMonthly": 87.43,
+            "pricePerHour": 0.118919,
+            "priceMonthly": 86.86,
             "original": {
               "currency": "EUR",
               "pricePerHour": 0.11,
@@ -653,8 +652,8 @@
           },
           {
             "name": "Kapsule Dedicated-8",
-            "pricePerHour": 0.195865,
-            "priceMonthly": 143.07,
+            "pricePerHour": 0.194595,
+            "priceMonthly": 142.14,
             "original": {
               "currency": "EUR",
               "pricePerHour": 0.18,
@@ -663,8 +662,8 @@
           },
           {
             "name": "Kapsule Dedicated-16",
-            "pricePerHour": 0.380849,
-            "priceMonthly": 278.19,
+            "pricePerHour": 0.378378,
+            "priceMonthly": 276.38,
             "original": {
               "currency": "EUR",
               "pricePerHour": 0.35,
@@ -673,8 +672,8 @@
           },
           {
             "name": "Kosmos mutualized (multi-cloud)",
-            "pricePerHour": 0.157127,
-            "priceMonthly": 114.77,
+            "pricePerHour": 0.156108,
+            "priceMonthly": 114.03,
             "original": {
               "currency": "EUR",
               "pricePerHour": 0.1444,
@@ -686,8 +685,8 @@
       },
       "loadBalancer": {
         "name": "Load Balancer LB-S",
-        "pricePerHour": 0.025027,
-        "priceMonthly": 18.28,
+        "pricePerHour": 0.024865,
+        "priceMonthly": 18.16,
         "original": {
           "currency": "EUR",
           "pricePerHour": 0.023,
@@ -699,8 +698,8 @@
         ]
       },
       "ipv4": {
-        "pricePerHour": 0.005441,
-        "priceMonthly": 3.97,
+        "pricePerHour": 0.005405,
+        "priceMonthly": 3.95,
         "original": {
           "currency": "EUR",
           "pricePerHour": 0.005,
@@ -727,19 +726,19 @@
       ]
     },
     "hetzner": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "fsn1",
       "regionLabel": "Falkenstein, Germany",
       "originalCurrency": "EUR",
-      "eurUsdRate": 1.088139,
+      "eurUsdRate": 1.081081,
       "egress": {
         "tiers": [
           {
             "fromGB": 0,
             "toGB": null,
-            "pricePerGB": 0.001088
+            "pricePerGB": 0.001081
           }
         ],
         "original": {
@@ -764,8 +763,8 @@
       "kubernetesControlPlaneNote": "Hetzner has no managed Kubernetes service; clusters are self-managed (e.g. k3s, with the official hcloud cloud-controller-manager).",
       "loadBalancer": {
         "name": "Load Balancer LB11",
-        "pricePerHour": 0.013058,
-        "priceMonthly": 8.15,
+        "pricePerHour": 0.012973,
+        "priceMonthly": 8.1,
         "original": {
           "currency": "EUR",
           "pricePerHour": 0.012,
@@ -781,7 +780,7 @@
         ]
       },
       "ipv4": {
-        "pricePerHour": 0.000871,
+        "pricePerHour": 0.000865,
         "priceMonthly": 0.54,
         "original": {
           "currency": "EUR",
@@ -806,7 +805,7 @@
       ]
     },
     "vultr": {
-      "lastUpdated": "2026-12-10T19:08:27+00:00",
+      "lastUpdated": "2026-12-11T20:23:19+00:00",
       "stale": false,
       "carriedOver": false,
       "region": "ewr",
