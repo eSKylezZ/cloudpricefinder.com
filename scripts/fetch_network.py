@@ -112,6 +112,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from scripts.utils import azure_retail  # noqa: E402
 from scripts.utils.currency_converter import convert_currency  # noqa: E402
 from scripts.utils.http_client import HOURS_PER_MONTH, get_json, make_session, redact  # noqa: E402
 
@@ -492,15 +493,7 @@ def parse_azure(bandwidth: List[Dict], aks: List[Dict], lb: List[Dict], vnet: Li
 
 
 def _azure_query(session: requests.Session, flt: str) -> List[Dict]:
-    items: List[Dict] = []
-    url: Optional[str] = AZURE_PRICES
-    params: Optional[Dict] = {"$filter": flt}
-    for _ in range(50):
-        data = get_json(session, url, params=params)
-        items.extend(data.get("Items") or [])
-        url, params = data.get("NextPageLink"), None
-        if not url:
-            break
+    items = azure_retail.fetch_all(flt, session)
     if not items:
         raise ValueError(f"Azure: no rows for {flt}")
     return items

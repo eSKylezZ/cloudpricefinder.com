@@ -86,17 +86,18 @@ def test_ai_layout_changed_raises():
 
 
 def test_volumes():
-    [rec] = hp.parse_storage(_html("block-storage.html"), TS)
+    assert hp._volume_product_id(_html("block-storage.html")) == "CLOUD_23"
+    [rec] = hp.build_storage(_product("CLOUD_23"), TS)
     assert set(rec) == VOLUME_KEYS
     assert rec["type"] == "cloud-volume" and rec["family"] == "block-storage"
-    assert rec["priceUSD_monthly"] == 0.0767  # calculator usdprice (not the stale €0.044 blurb)
+    assert rec["priceUSD_monthly"] == 0.0767  # native USD list price
     assert rec["priceUSD_hourly"] == pytest.approx(0.0767 / 730, abs=1e-8)
     assert rec["regions"] == ["ash", "fsn1", "hel1", "hil", "nbg1", "sin"]
 
 
 def test_volumes_layout_changed_raises():
     with pytest.raises(RuntimeError, match="layout changed"):
-        hp.parse_storage("<html></html>", TS)
+        hp._volume_product_id("<html></html>")
 
 
 def test_object_storage():

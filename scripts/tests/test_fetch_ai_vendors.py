@@ -48,55 +48,297 @@ OPENAI = """
 """
 
 GOOGLE = """
-## Gemini 4 Neon  {% id="gemini-4-neon" %}
+## Gemini Neon {#gemini-4-neon}
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+*[`gemini-4-neon`](/docs/models/gemini-4-neon)*
 
-  ---
+Standard
 
-  * Input price
-  * Free of charge
-  * $3.00, prompts <= 200k tokens
-  $6.00, prompts > 200k tokens
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $15.00
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * Context caching price
-  * Not available
-  * $0.15
-  {% /table %}
-  {% /tab %}
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Input price
-  * Not available
-  * $1.50
-  {% /table %}
-  {% /tab %}
-{% /tabs %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
 
-## Imagen 5  {% id="imagen-5" %}
+Input price
 
-  * Image price
-  * Not available
-  * $0.04 per image
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$3.00, prompts &lt;= 200k tokens   
+$6.00, prompts &gt; 200k tokens
+
+</td>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$15.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.15   
+$4.50 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Batch
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+Input price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$7.50
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini 3.8 Flash {#gemini-3.8-flash}
+
+Standard
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+Input price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.75 through December 31, 2026.   
+$1.50 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$3.75 through December 31, 2026.   
+$7.50 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.075 through December 31, 2026.   
+$0.15 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini 2.5 Flash Image (Nano Banana) 🍌 {#gemini-2.5-flash-image}
+
+Standard
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+Input price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.30 (text / image)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.039 per image*
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Notes {#notes}
+
+Prices may change.
 """
 
 XAI = """
@@ -145,13 +387,22 @@ def test_openai_long_context_and_batch():
     assert len(recs) == 2  # batch rows don't become separate models
 
 
-def test_google_uses_standard_tab_paid_tier():
+def test_google_uses_standard_table_paid_tier():
     recs = by_id(parse_google(GOOGLE, TS))
-    assert set(recs) == {"gemini-4-neon"}  # per-image models skipped
+    assert set(recs) == {"gemini-4-neon", "gemini-3.8-flash"}  # per-image output skipped
     neon = recs["gemini-4-neon"]
     assert (neon["pricePerMInputTokens"], neon["pricePerMOutputTokens"]) == (3.0, 15.0)
     assert neon["pricePerMCachedInputTokens"] == 0.15
-    assert neon["modelName"] == "Gemini 4 Neon"
+    assert neon["modelName"] == "Gemini 4 Neon"  # heading dropped the version, the id has it
+
+
+def test_google_dated_prices_follow_the_calendar():
+    def flash(day):
+        rec = by_id(parse_google(GOOGLE, f"{day}T09:00:00+00:00"))["gemini-3.8-flash"]
+        return rec["pricePerMInputTokens"], rec["pricePerMOutputTokens"], rec["pricePerMCachedInputTokens"]
+
+    assert flash("2026-12-31") == (0.75, 3.75, 0.075)
+    assert flash("2027-01-01") == (1.5, 7.5, 0.15)
 
 
 def test_xai_long_context_tier_folded_in():
@@ -182,9 +433,9 @@ def test_context_window_parsers():
 """
     assert parse_anthropic_context(anth) == {"claude-sonnet-5-5": 1000, "claude-haiku-4-5": 200}
     gem = """
-  *   *Model code* **gemini-4-carbon**
+  *   *Model code* `gemini-4-carbon`
   *   *Context* **1M tokens**
-  *   *Model code* **gemini-4-live**
+  *   *Model code* `gemini-4-live`
   *   *Context* **128K tokens**
 """
     assert parse_google_context(gem) == {"gemini-4-carbon": 1000, "gemini-4-live": 128}

@@ -65,6 +65,7 @@ for _p in [str(_REPO_ROOT), str(_SCRIPTS_DIR)]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from scripts.utils import azure_retail  # noqa: E402
 from scripts.utils.http_client import get_json, make_session, redact
 
 logging.basicConfig(
@@ -200,13 +201,13 @@ def fetch_gcp_storage(api_key: Optional[str] = None) -> List[Dict[str, Any]]:
 
     # Resolve Compute Engine service ID dynamically.
     logger.info("Resolving GCP Compute Engine service ID…")
-    params: Dict[str, Any] = {"pageSize": 500}
+    params: Dict[str, Any] = {"pageSize": 5000}  # ~1,800 services, one page
     if api_key:
         session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     services_data = _gcp_get_json(session, f"{_GCP_BILLING_BASE}/services", params=params)
     service_id = _GCP_COMPUTE_SERVICE_ID_FALLBACK
     for svc in services_data.get("services", []):
-        if _GCP_COMPUTE_SERVICE_NAME in svc.get("displayName", ""):
+        if svc.get("displayName", "").strip() == _GCP_COMPUTE_SERVICE_NAME:
             service_id = svc["name"].split("/")[-1]
             break
     logger.info("Found GCP Compute Engine service for storage SKUs")
@@ -276,8 +277,6 @@ def fetch_gcp_storage(api_key: Optional[str] = None) -> List[Dict[str, Any]]:
 # Azure Managed Disks
 # ===========================================================================
 
-_AZURE_RETAIL_URL = "https://prices.azure.com/api/retail/prices"
-_AZURE_API_VERSION = "2023-01-01-preview"
 
 # Managed disk product names to query (serviceName is now always 'Storage').
 _AZURE_DISK_SERVICES = [
@@ -337,34 +336,12 @@ def _azure_parse_sku(sku_name: str) -> Tuple[str, Optional[int], str]:
 
 
 def _azure_page_items(service_name: str) -> List[Dict[str, Any]]:
-    params = {
-        "$filter": (
-            f"serviceName eq 'Storage' "
-            f"and productName eq '{service_name}' "
-            f"and priceType eq 'Consumption'"
-        ),
-        "api-version": _AZURE_API_VERSION,
-    }
-    items: List[Dict[str, Any]] = []
-    url: Optional[str] = _AZURE_RETAIL_URL
-    page = 0
-
-    while url:
-        page += 1
-        try:
-            resp = requests.get(url, params=params if page == 1 else None, timeout=60)
-            resp.raise_for_status()
-        except requests.RequestException as exc:
-            logger.warning("Azure request error (page %d, %s): %s", page, service_name, exc)
-            break
-        body = resp.json()
-        items.extend(body.get("Items", []))
-        url = body.get("NextPageLink")
-        if page % 5 == 0:
-            logger.info("  Azure %s: %d records so far (page %d)…", service_name, len(items), page)
-
-    logger.info("  Azure %s: %d total records", service_name, len(items))
-    return items
+    """All Consumption rows for one disk product. Raises if any page fails."""
+    return azure_retail.fetch_all(
+        f"serviceName eq 'Storage' "
+        f"and productName eq '{service_name}' "
+        f"and priceType eq 'Consumption'"
+    )
 
 
 def fetch_azure_storage() -> List[Dict[str, Any]]:

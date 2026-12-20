@@ -1,7 +1,7 @@
 """Checks for the curated region -> location (metro area) mapping in scripts/data/region_locations.json."""
 import json
-import os
 import re
+import warnings
 from pathlib import Path
 
 import pytest
@@ -26,18 +26,28 @@ def index():
     return json.loads(INDEX_PATH.read_text(encoding="utf-8"))
 
 
-def test_every_index_region_is_mapped(mapping, index):
+def test_index_regions_are_mapped(mapping, index):
+    # data/ changes on main every night, so a region a provider launched last
+    # night must not fail every open PR. It warns here, and the nightly report
+    # (check_data.py) lists it as a job to do.
     missing = [
         (p["id"], r)
         for p in index["providers"]
         for r in p.get("regions", [])
         if r not in mapping["regions"].get(p["id"], {})
     ]
-    if missing and os.environ.get("DATA_REFRESH") == "1":
-        # Nightly refresh: a new provider region is reported by check_data.py
-        # instead of blocking the data merge.
-        pytest.skip(f"unmapped regions (reported by check_data.py): {missing}")
-    assert not missing, f"unmapped regions: {missing}"
+    if missing:
+        warnings.warn(f"regions missing from region_locations.json: {missing}", stacklevel=1)
+
+
+def test_index_is_mostly_mapped(mapping, index):
+    """Catches a broken or truncated map, which a warning alone would let through."""
+    for p in index["providers"]:
+        regions = p.get("regions", [])
+        if p["id"] == "vast" or not regions:  # Vast: wherever its hosts are that day
+            continue
+        mapped = sum(r in mapping["regions"].get(p["id"], {}) for r in regions)
+        assert mapped >= 0.8 * len(regions), f"{p['id']}: only {mapped}/{len(regions)} regions mapped"
 
 
 def test_values_reference_known_locations(mapping):

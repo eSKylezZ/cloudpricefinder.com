@@ -5,7 +5,8 @@ Hetzner non-compute product pricing for CloudPriceFinder extras. Keyless.
 Sources (public, no authentication; the inference ``/v1/models`` endpoint needs
 a token and is not used):
     https://www.hetzner.com/ai/inference-api/      Inference API model table
-    https://www.hetzner.com/cloud/block-storage/   Volumes calculator
+    https://www.hetzner.com/cloud/block-storage/   Volumes product id, priced by the
+        Hetzner Price API (as Object Storage below)
     https://www.hetzner.com/storage/object-storage/ + Hetzner Price API
         https://website-price-api.hetzner.com/api/v1/products/{CLOUD_84,85,86}
 
@@ -215,14 +216,18 @@ def fetch_ai(session: Optional[requests.Session] = None) -> List[Dict[str, Any]]
 # Volumes (block storage)
 # ---------------------------------------------------------------------------
 
-def parse_storage(html: str, fetched_at: str) -> List[Dict[str, Any]]:
+def _volume_product_id(html: str) -> str:
+    """Price API product id from the Volumes calculator (public id, e.g. CLOUD_23)."""
     from bs4 import BeautifulSoup
 
-    soup = BeautifulSoup(html, "html.parser")
-    calc = soup.select_one("ho-block-storage-calculator[eurprice]")
-    if calc is None:
-        raise RuntimeError("Hetzner Volumes: no ho-block-storage-calculator price — layout changed?")
-    per_gb = _usd(calc.get("usdprice"), calc.get("eurprice"))
+    calc = BeautifulSoup(html, "html.parser").select_one("ho-block-storage-calculator[product-key]")
+    if calc is None or not re.fullmatch(r"CLOUD_\d+", calc["product-key"]):
+        raise RuntimeError("Hetzner Volumes: no calculator product id — layout changed?")
+    return calc["product-key"]
+
+
+def build_storage(product: Dict[str, Any], fetched_at: str) -> List[Dict[str, Any]]:
+    per_gb = _all_price(product, "hourly")  # the API files the per-GB-month rate under "hourly"
     if not per_gb or not 0.005 <= per_gb <= 1.0:
         raise RuntimeError(f"Hetzner Volumes: implausible $/GB-month {per_gb}")
     return [{
@@ -245,7 +250,12 @@ def parse_storage(html: str, fetched_at: str) -> List[Dict[str, Any]]:
 def fetch_storage(session: Optional[requests.Session] = None) -> List[Dict[str, Any]]:
     """Hetzner Cloud Volumes ($/GB-month). Raises RuntimeError on failure."""
     session = session or make_session(USER_AGENT)
-    return parse_storage(_get_text(session, BLOCK_STORAGE_URL), _now())
+    product_id = _volume_product_id(_get_text(session, BLOCK_STORAGE_URL))
+    try:
+        product = get_json(session, f"{PRICE_API}/products/{product_id}")
+    except (requests.RequestException, ValueError) as exc:
+        raise RuntimeError(f"Hetzner Price API {product_id} failed: {redact(exc)}") from None
+    return build_storage(product, _now())
 
 
 # ---------------------------------------------------------------------------
