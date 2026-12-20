@@ -6,7 +6,7 @@ the vendors' docs sites) and turns the price tables into ``ai-model`` records:
 
   anthropic  platform.claude.com/docs/en/about-claude/pricing.md
   openai     developers.openai.com/api/docs/pricing.md
-  google     ai.google.dev/gemini-api/docs/pricing.md.txt   (Gemini Developer API)
+  google     aistudio.google.com/docs/pricing.md   (Gemini Developer API)
   xai        docs.x.ai/docs/models.md
   deepseek   api-docs.deepseek.com/quick_start/pricing.md
 
@@ -30,7 +30,7 @@ import json
 import logging
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
 
@@ -50,7 +50,7 @@ MIN_MODELS: Dict[str, int] = {"anthropic": 8, "openai": 10, "google": 10, "xai":
 SOURCES: Dict[str, str] = {
     "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing.md",
     "openai": "https://developers.openai.com/api/docs/pricing.md",
-    "google": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+    "google": "https://aistudio.google.com/docs/pricing.md",
     "xai": "https://docs.x.ai/docs/models.md",
     "deepseek": "https://api-docs.deepseek.com/quick_start/pricing.md",
 }
@@ -233,35 +233,72 @@ def parse_openai(md: str, fetched_at: str, url: str = SOURCES["openai"]) -> List
     return list(records.values())
 
 
+_DATED_RE = re.compile(r"\b(through|until|starting|from)\s+([A-Z][a-z]+ \d{1,2}, \d{4})")
+_PER_ITEM_RE = re.compile(r"\s*(?:/|per)\s*(?:image|song|request|second|minute|min)\b", re.I)
+
+
+def _price_on(text: str, today: date) -> Optional[float]:
+    """The per-token price in force on `today`.
+
+    Cells can hold an introductory and a later price: "$0.75 through December
+    31, 2026. $1.50 starting January 1, 2027." Otherwise the first amount is
+    the text price. None when the first amount is per image, song, etc.
+    """
+    amounts = list(_PRICE_RE.finditer(text))
+    for i, m in enumerate(amounts):
+        tail = text[m.end():amounts[i + 1].start() if i + 1 < len(amounts) else len(text)]
+        if _PER_ITEM_RE.match(tail):
+            return None
+        dated = _DATED_RE.search(tail)
+        if dated:
+            day = datetime.strptime(dated.group(2), "%B %d, %Y").date()
+            if (today > day) if dated.group(1) in ("through", "until") else (today < day):
+                continue
+        return float(m.group(1))
+    return None
+
+
+def _google_name(heading: str, model_id: str) -> str:
+    """Heading without links/emoji; "Gemini Carbon" (gemini-4-carbon) -> "Gemini 4 Carbon"."""
+    name = re.sub(r"\s*[\U0001F000-\U0001FAFF]+", "", _clean_name(heading)).strip()
+    version = re.match(r"gemini-(\d+(?:\.\d+)?)-", model_id)
+    if version and name.startswith("Gemini ") and not re.search(r"\d", name):
+        name = f"Gemini {version.group(1)} {name[len('Gemini '):]}"
+    return name
+
+
 def parse_google(md: str, fetched_at: str, url: str = SOURCES["google"]) -> List[Dict[str, Any]]:
-    """Gemini Developer API: one '## Model {% id="slug" %}' section per model,
-    each with Markdoc tables; use the 'Standard' tab's Paid Tier column."""
+    """Gemini Developer API: one '## Model {#id}' section per model, each with
+    HTML tables per service tier. The first table is the Standard tier; its
+    last column is the Paid Tier."""
+    from bs4 import BeautifulSoup
+
+    today = datetime.fromisoformat(fetched_at).date()
     records: List[Dict[str, Any]] = []
     for section in re.split(r"(?m)^## ", md)[1:]:
         head, _, body = section.partition("\n")
-        m = re.search(r'\{%\s*id="([^"]+)"\s*%\}', head)
-        if not m:
+        m = re.search(r"\{#([^}]+)\}\s*$", head)
+        table = re.search(r"<table\b.*?</table>", body, re.S)
+        if not m or not table:
             continue
-        model_id, name = m.group(1), _clean_name(re.sub(r"\{%.*?%\}", "", head))
-        std = re.search(r'\{%\s*tab title="Standard"\s*%\}(.*?)(\{%\s*/tab\s*%\})', body, re.S)
-        block = std.group(1) if std else body
+        model_id = m.group(1)
         prices: Dict[str, Optional[float]] = {}
-        for row in re.split(r"(?m)^\s*---\s*$", block):
-            cells = [c.strip() for c in re.findall(r"(?m)^\s*\*\s+(.*(?:\n(?!\s*\*\s).*)*)", row)]
-            if len(cells) >= 3:
-                label = cells[0].lower()
-                paid = cells[-1]
-                if label.startswith("input price"):
-                    prices["in"] = _price(paid)
-                elif label.startswith("output price"):
-                    prices["out"] = _price(paid)
-                elif label.startswith("context caching price"):
-                    prices["cache"] = _price(paid)
+        for row in BeautifulSoup(table.group(0), "html.parser").find_all("tr"):
+            cells = [" ".join(c.get_text(" ").split()) for c in row.find_all(["th", "td"])]
+            if len(cells) < 3:
+                continue
+            label, paid = cells[0].lower(), cells[-1]
+            if label.startswith("input price"):
+                prices["in"] = _price_on(paid, today)
+            elif label.startswith("output price"):
+                prices["out"] = _price_on(paid, today)
+            elif label.startswith("context caching price"):
+                prices["cache"] = _price_on(paid, today)
         if prices.get("in") is None or prices.get("out") is None:
             continue  # e.g. image/video/embedding models priced per item
         records.append(_record(
-            "google", name, model_id, prices["in"], prices["out"], fetched_at, url,
-            modality="multimodal", pricePerMCachedInputTokens=prices.get("cache"),
+            "google", _google_name(head[:m.start()], model_id), model_id, prices["in"], prices["out"],
+            fetched_at, url, modality="multimodal", pricePerMCachedInputTokens=prices.get("cache"),
         ))
     return records
 
@@ -344,7 +381,7 @@ PARSERS: Dict[str, Callable[..., List[Dict[str, Any]]]] = {
 
 CONTEXT_SOURCES: Dict[str, str] = {
     "anthropic": "https://platform.claude.com/docs/en/about-claude/models/overview.md",
-    "google": "https://ai.google.dev/gemini-api/docs/models.md.txt",
+    "google": "https://aistudio.google.com/docs/models.md",
 }
 
 
@@ -365,11 +402,11 @@ def parse_anthropic_context(md: str) -> Dict[str, int]:
 
 
 def parse_google_context(md: str) -> Dict[str, int]:
-    """{model id: context K} from '*Model code* **id**' followed by '*Context* **1M tokens**'."""
+    """{model id: context K} from '*Model code* `id`' followed by '*Context* **1M tokens**'."""
     out: Dict[str, int] = {}
     current = None
     for line in md.splitlines():
-        m = re.search(r"\*Model code\*\s+\*\*([a-z0-9.\-]+)\*\*", line)
+        m = re.search(r"\*Model code\*\s+`([a-z0-9.\-]+)`", line)
         if m:
             current = m.group(1)
             continue

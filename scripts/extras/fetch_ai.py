@@ -40,6 +40,7 @@ _REPO_ROOT = _SCRIPT_DIR.parent.parent          # repo root
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from scripts.utils import azure_retail
 from scripts.utils.http_client import USER_AGENT, make_session, get_json, redact
 
 logging.basicConfig(
@@ -56,8 +57,6 @@ OUTPUT_DIR = _REPO_ROOT / "data" / "providers"
 
 AWS_BEDROCK_PRICING_URL = "https://aws.amazon.com/bedrock/pricing/"
 GCP_BILLING_BASE = "https://cloudbilling.googleapis.com/v1"
-AZURE_RETAIL_URL = "https://prices.azure.com/api/retail/prices"
-AZURE_API_VERSION = "2023-01-01-preview"
 
 # ---------------------------------------------------------------------------
 # Models to exclude (image generation, audio synthesis, embeddings, etc.)
@@ -1175,69 +1174,53 @@ def _azure_price_to_per_m(retail_price: float, unit_of_measure: str) -> float:
     return round(retail_price, 6)
 
 
-def _azure_paginate(session: requests.Session):
-    """Yield all Foundry Models Consumption items from the Azure Retail Prices API."""
-    url: Optional[str] = AZURE_RETAIL_URL
-    params: Optional[Dict] = {
-        "api-version": AZURE_API_VERSION,
-        "$filter": f"serviceName eq '{AZURE_FOUNDRY_SERVICE}' and priceType eq 'Consumption'",
-    }
-    while url:
-        data = get_json(session, url, params=params)
-        params = None   # NextPageLink already embeds all params
-        yield from data.get("Items", [])
-        url = data.get("NextPageLink")
+def _azure_paginate() -> List[Dict[str, Any]]:
+    """All Foundry Models Consumption items. Raises if any page fails."""
+    return azure_retail.fetch_all(f"serviceName eq '{AZURE_FOUNDRY_SERVICE}' and priceType eq 'Consumption'")
 
 
 def fetch_azure_openai() -> List[Dict[str, Any]]:
-    session = make_session()
     logger.info("Azure AI (Foundry Models): fetching from Retail Prices API...")
 
     # (slug, region) -> {model_name, input, output}
     per_region: Dict[Tuple[str, str], Dict[str, Any]] = {}
 
-    try:
-        for item in _azure_paginate(session):
-            if _azure_should_skip(item):
-                continue
+    for item in _azure_paginate():
+        if _azure_should_skip(item):
+            continue
 
-            meter_name = item.get("meterName", "")
-            product_name = item.get("productName", "")
-            region = item.get("armRegionName", "")
-            retail_price = float(item.get("retailPrice", 0))
-            uom = item.get("unitOfMeasure", "")
+        meter_name = item.get("meterName", "")
+        product_name = item.get("productName", "")
+        region = item.get("armRegionName", "")
+        retail_price = float(item.get("retailPrice", 0))
+        uom = item.get("unitOfMeasure", "")
 
-            parsed = _azure_parse_meter(meter_name)
-            if parsed is None:
-                continue
-            raw_model, token_type = parsed
+        parsed = _azure_parse_meter(meter_name)
+        if parsed is None:
+            continue
+        raw_model, token_type = parsed
 
-            model_name = _azure_resolve_model(raw_model, product_name)
-            if not model_name or _is_excluded_model(model_name):
-                continue
+        model_name = _azure_resolve_model(raw_model, product_name)
+        if not model_name or _is_excluded_model(model_name):
+            continue
 
-            slug = _slugify(model_name)
-            price_per_m = _azure_price_to_per_m(retail_price, uom)
+        slug = _slugify(model_name)
+        price_per_m = _azure_price_to_per_m(retail_price, uom)
 
-            key = (slug, region)
-            if key not in per_region:
-                per_region[key] = {
-                    "model_name": model_name,
-                    "slug": slug,
-                    "region": region,
-                }
-            entry = per_region[key]
-            if token_type == "input":
-                if "input" not in entry or price_per_m < entry["input"]:
-                    entry["input"] = price_per_m
-            else:
-                if "output" not in entry or price_per_m < entry["output"]:
-                    entry["output"] = price_per_m
-
-    except Exception as exc:
-        print(f"WARNING: Azure AI fetch failed: {exc}", file=sys.stderr)
-        logger.warning("Azure fetch failed: %s", exc)
-        return []
+        key = (slug, region)
+        if key not in per_region:
+            per_region[key] = {
+                "model_name": model_name,
+                "slug": slug,
+                "region": region,
+            }
+        entry = per_region[key]
+        if token_type == "input":
+            if "input" not in entry or price_per_m < entry["input"]:
+                entry["input"] = price_per_m
+        else:
+            if "output" not in entry or price_per_m < entry["output"]:
+                entry["output"] = price_per_m
 
     raw: List[Dict[str, Any]] = []
     for (slug, region), data in per_region.items():

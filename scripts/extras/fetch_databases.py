@@ -51,6 +51,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from scripts.utils.data_normalizer import normalize_commitments
+from scripts.utils import azure_retail  # noqa: E402
 from scripts.utils.http_client import HOURS_PER_MONTH, get_json, make_session
 
 logging.basicConfig(
@@ -800,38 +801,12 @@ def fetch_gcp_databases(
 # ---------------------------------------------------------------------------
 # Azure Database helpers
 # ---------------------------------------------------------------------------
-_AZURE_RETAIL_URL = "https://prices.azure.com/api/retail/prices"
-_AZURE_API_VERSION = "2023-01-01-preview"
 _AZURE_TERM_MAP = {"1 Year": "1yr", "3 Years": "3yr"}
 
 
 def _azure_page_db_items(service_name: str, price_type: str) -> List[Dict[str, Any]]:
-    """Page through the Azure Retail API for a specific DB service and priceType."""
-    params = {
-        "$filter": f"serviceName eq '{service_name}' and priceType eq '{price_type}'",
-        "api-version": _AZURE_API_VERSION,
-    }
-    items: List[Dict[str, Any]] = []
-    url: Optional[str] = _AZURE_RETAIL_URL
-    page = 0
-
-    while url:
-        page += 1
-        try:
-            resp = requests.get(url, params=params if page == 1 else None, timeout=60)
-            resp.raise_for_status()
-        except requests.RequestException as exc:
-            logger.warning(f"  [{service_name} page {page}] Request error: {exc}")
-            break
-
-        body = resp.json()
-        items.extend(body.get("Items", []) if isinstance(body, dict) else body)
-        url = body.get("NextPageLink") if isinstance(body, dict) else None
-        if page % 5 == 0:
-            logger.info(f"  {service_name} {price_type}: {len(items)} records (page {page})")
-
-    logger.info(f"  {service_name} {price_type}: {len(items)} total records")
-    return items
+    """All rows for one DB service and priceType. Raises if any page fails."""
+    return azure_retail.fetch_all(f"serviceName eq '{service_name}' and priceType eq '{price_type}'")
 
 
 def _azure_parse_db_sku_specs(sku_name: str) -> Tuple[Optional[int], Optional[float]]:

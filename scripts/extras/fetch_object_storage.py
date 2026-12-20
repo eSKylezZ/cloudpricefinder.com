@@ -45,6 +45,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from scripts.utils import azure_retail  # noqa: E402
 from scripts.utils.http_client import HOURS_PER_MONTH, make_session, redact
 
 logging.basicConfig(
@@ -490,7 +491,7 @@ def fetch_gcp_object_storage(
 
     # Resolve Cloud Storage service ID
     logger.info("Resolving Cloud Storage service ID…")
-    svc_params: Dict[str, Any] = {"pageSize": 500}
+    svc_params: Dict[str, Any] = {"pageSize": 5000}  # ~1,800 services, one page
     if api_key:
         session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     services = _gcp_get_json(session, f"{_GCP_BILLING_BASE}/services", params=svc_params)
@@ -572,8 +573,6 @@ def fetch_gcp_object_storage(
 # Azure Blob Storage
 # ===========================================================================
 
-_AZURE_RETAIL_URL = "https://prices.azure.com/api/retail/prices"
-_AZURE_API_VERSION = "2023-01-01-preview"
 
 _AZURE_TIER_KEYWORDS = ("archive", "cold", "cool", "hot")  # order: longest match first
 _AZURE_REDUNDANCY_KEYWORDS = (
@@ -581,21 +580,7 @@ _AZURE_REDUNDANCY_KEYWORDS = (
 )
 
 
-def _azure_paginate(
-    session: requests.Session, filter_str: str
-) -> List[Dict[str, Any]]:
-    url = _AZURE_RETAIL_URL
-    params: Optional[Dict] = {"api-version": _AZURE_API_VERSION, "$filter": filter_str}
-    items: List[Dict] = []
-    while True:
-        data = _get_json(session, url, params=params)
-        items.extend(data.get("Items", []))
-        next_link = data.get("NextPageLink")
-        if not next_link:
-            break
-        url = next_link
-        params = None  # NextPageLink already encodes all params
-    return items
+
 
 
 def _azure_parse_item(
@@ -675,11 +660,8 @@ def _azure_ops_to_per_request(price: float, unit: str) -> float:
 
 
 def fetch_azure_object_storage() -> List[Dict[str, Any]]:
-    session = make_session()
-
     logger.info("Fetching Azure Blob Storage pricing…")
-    items = _azure_paginate(
-        session,
+    items = azure_retail.fetch_all(
         "serviceName eq 'Storage' and productName eq 'Blob Storage' and priceType eq 'Consumption'",
     )
     logger.info("Fetched %d Azure Blob Storage items", len(items))

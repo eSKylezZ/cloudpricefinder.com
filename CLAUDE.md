@@ -33,7 +33,8 @@ Architecture: Python data collection + Astro frontend + Cloudflare Pages hosting
 - `scripts/aggregate.py` — consumes the newer of `data/providers/{p}.json` / `{p}.raw.json`, produces three-tier output; providers with no fresh data reuse their published `data/instances/{p}` (never dropped); records are sorted with a stable key so output is deterministic; `build_equivalents` stores a representative `instanceType` per family match
 - `scripts/check_data.py` — data-quality gate: fails if a provider vanished or shrank > 30% vs the previous index; flags providers whose fetch failed this run (or older than 45 days) as stale
 - `scripts/copy-data.mjs` — post-build step; copies `data/` (minus raw provider files and legacy `all_instances.json`/`summary.json`) plus `_headers`/`_redirects` into `dist/`
-- `scripts/utils/` — `data_validator.py`, `data_normalizer.py`, `currency_converter.py`
+- `scripts/utils/` — `data_validator.py`, `data_normalizer.py`, `currency_converter.py`, `azure_retail.py` (shared, rate-limit-aware Azure Retail Prices client for everything except VM prices)
+- Fetchers must raise when a page or request fails, never return what they have so far: a partial result gets published, a failure keeps the previous data
 
 ### Three-tier Data Output
 
@@ -54,7 +55,7 @@ Region compare: when regions are selected (or a location is picked in the filter
 lazy-loads those region files and prices each row at the cheapest selected region
 (`src/lib/region-prices.ts`). Providers with no region files charge the same everywhere.
 When a provider adds regions, add them to `scripts/data/region_locations.json`
-(`scripts/tests/test_region_locations.py` fails until every region is mapped).
+(the nightly report lists unmapped ones; the pytest check only warns, so new data never breaks PRs).
 
 ### Frontend (Astro 7 + TypeScript + Tailwind 4)
 

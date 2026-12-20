@@ -186,6 +186,12 @@
       "countryCode": "DK",
       "name": "Copenhagen"
     },
+    "country-af": {
+      "continent": "Asia",
+      "country": "Afghanistan",
+      "countryCode": "AF",
+      "name": "Afghanistan (country)"
+    },
     "country-al": {
       "continent": "Europe",
       "country": "Albania",
@@ -228,6 +234,12 @@
       "countryCode": "BR",
       "name": "Brazil (country)"
     },
+    "country-ca": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Canada (country)"
+    },
     "country-ch": {
       "continent": "Europe",
       "country": "Switzerland",
@@ -245,6 +257,12 @@
       "country": "China",
       "countryCode": "CN",
       "name": "China (country)"
+    },
+    "country-cy": {
+      "continent": "Europe",
+      "country": "Cyprus",
+      "countryCode": "CY",
+      "name": "Cyprus (country)"
     },
     "country-cz": {
       "continent": "Europe",
@@ -384,6 +402,24 @@
       "countryCode": "LV",
       "name": "Latvia (country)"
     },
+    "country-md": {
+      "continent": "Europe",
+      "country": "Moldova",
+      "countryCode": "MD",
+      "name": "Moldova (country)"
+    },
+    "country-mk": {
+      "continent": "Europe",
+      "country": "North Macedonia",
+      "countryCode": "MK",
+      "name": "North Macedonia (country)"
+    },
+    "country-mt": {
+      "continent": "Europe",
+      "country": "Malta",
+      "countryCode": "MT",
+      "name": "Malta (country)"
+    },
     "country-mx": {
       "continent": "North America",
       "country": "Mexico",
@@ -414,6 +450,12 @@
       "countryCode": "NZ",
       "name": "New Zealand (country)"
     },
+    "country-om": {
+      "continent": "Middle East",
+      "country": "Oman",
+      "countryCode": "OM",
+      "name": "Oman (country)"
+    },
     "country-pl": {
       "continent": "Europe",
       "country": "Poland",
@@ -425,6 +467,12 @@
       "country": "Portugal",
       "countryCode": "PT",
       "name": "Portugal (country)"
+    },
+    "country-qa": {
+      "continent": "Middle East",
+      "country": "Qatar",
+      "countryCode": "QA",
+      "name": "Qatar (country)"
     },
     "country-ro": {
       "continent": "Europe",
@@ -461,6 +509,12 @@
       "country": "Thailand",
       "countryCode": "TH",
       "name": "Thailand (country)"
+    },
+    "country-tn": {
+      "continent": "Africa",
+      "country": "Tunisia",
+      "countryCode": "TN",
+      "name": "Tunisia (country)"
     },
     "country-tr": {
       "continent": "Europe",
@@ -978,6 +1032,12 @@
       "countryCode": "KR",
       "name": "Seoul"
     },
+    "shanghai": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Shanghai"
+    },
     "siauliai": {
       "continent": "Europe",
       "country": "Lithuania",
@@ -1026,6 +1086,12 @@
       "countryCode": "CA",
       "name": "British Columbia (province, CA)"
     },
+    "state-ca-mb": {
+      "continent": "North America",
+      "country": "Canada",
+      "countryCode": "CA",
+      "name": "Manitoba (province, CA)"
+    },
     "state-ca-ns": {
       "continent": "North America",
       "country": "Canada",
@@ -1067,6 +1133,12 @@
       "country": "China",
       "countryCode": "CN",
       "name": "Jiangxi (province, CN)"
+    },
+    "state-cn-sc": {
+      "continent": "Asia",
+      "country": "China",
+      "countryCode": "CN",
+      "name": "Sichuan (province, CN)"
     },
     "state-cn-yn": {
       "continent": "Asia",
@@ -1212,6 +1284,12 @@
       "countryCode": "US",
       "name": "North Carolina (state, US)"
     },
+    "state-us-nd": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "North Dakota (state, US)"
+    },
     "state-us-ne": {
       "continent": "North America",
       "country": "United States",
@@ -1253,6 +1331,12 @@
       "country": "United States",
       "countryCode": "US",
       "name": "Pennsylvania (state, US)"
+    },
+    "state-us-sd": {
+      "continent": "North America",
+      "country": "United States",
+      "countryCode": "US",
+      "name": "South Dakota (state, US)"
     },
     "state-us-tn": {
       "continent": "North America",
@@ -1452,6 +1536,7 @@
       "me-south-1-mct-1": "muscat",
       "mx-central-1": "queretaro",
       "sa-east-1": "sao-paulo",
+      "sa-west-1": "santiago",
       "us-east-1": "virginia-us",
       "us-east-1-atl-1": "atlanta",
       "us-east-1-bog-1": "bogota",
@@ -1805,6 +1890,7 @@
     "vast": {
       ", CN": "country-cn",
       ", US": "country-us",
+      "Afghanistan, AF": "country-af",
       "Albania, AL": "country-al",
       "Alberta, CA": "state-ca-ab",
       "Argentina, AR": "country-ar",
@@ -1818,14 +1904,17 @@
       "British Columbia, CA": "state-ca-bc",
       "Bulgaria, BG": "country-bg",
       "California, US": "state-us-ca",
+      "Canada, CA": "country-ca",
       "Chile, CL": "country-cl",
       "China, CN": "country-cn",
       "Colorado, US": "state-us-co",
       "Connecticut, US": "state-us-ct",
       "Croatia, HR": "country-hr",
+      "Cyprus, CY": "country-cy",
       "Czechia, CZ": "country-cz",
       "Delaware, US": "state-us-de",
       "Denmark, DK": "country-dk",
+      "District of Columbia, US": "virginia-us",
       "Egypt, EG": "country-eg",
       "Estonia, EE": "country-ee",
       "Finland, FI": "country-fi",
@@ -1860,6 +1949,8 @@
       "Luxembourg, LU": "luxembourg",
       "Maine, US": "state-us-me",
       "Malaysia, MY": "country-my",
+      "Malta, MT": "country-mt",
+      "Manitoba, CA": "state-ca-mb",
       "Maryland, US": "state-us-md",
       "Massachusetts, US": "state-us-ma",
       "Mexico, MX": "country-mx",
@@ -1867,8 +1958,10 @@
       "Minnesota, US": "state-us-mn",
       "Mississippi, US": "state-us-ms",
       "Missouri, US": "state-us-mo",
+      "Moldova, MD": "country-md",
       "Montana, US": "state-us-mt",
       "Moscow, RU": "moscow",
+      "Moskva, RU": "moscow",
       "Nebraska, US": "state-us-ne",
       "Nevada, US": "state-us-nv",
       "New Jersey, US": "state-us-nj",
@@ -1876,24 +1969,31 @@
       "New York, US": "state-us-ny",
       "New Zealand, NZ": "country-nz",
       "North Carolina, US": "state-us-nc",
+      "North Dakota, US": "state-us-nd",
+      "North Macedonia, MK": "country-mk",
       "Norway, NO": "country-no",
       "Nova Scotia, CA": "state-ca-ns",
       "Ohio, US": "ohio-us",
       "Oklahoma, US": "state-us-ok",
+      "Oman, OM": "country-om",
       "Ontario, CA": "state-ca-on",
       "Oregon, US": "oregon-us",
       "Pennsylvania, US": "state-us-pa",
       "Poland, PL": "country-pl",
       "Portugal, PT": "country-pt",
+      "Qatar, QA": "country-qa",
       "Quebec, CA": "state-ca-qc",
       "Romania, RO": "country-ro",
       "Rostovskaya oblast', RU": "state-ru-ros",
       "Serbia, RS": "country-rs",
+      "Shanghai, CN": "shanghai",
+      "Sichuan, CN": "state-cn-sc",
       "Singapore, SG": "singapore",
       "Slovakia, SK": "country-sk",
       "Slovenia, SI": "country-si",
       "South Africa, ZA": "country-za",
       "South Carolina, US": "south-carolina-us",
+      "South Dakota, US": "state-us-sd",
       "South Korea, KR": "country-kr",
       "Spain, ES": "country-es",
       "Sweden, SE": "country-se",
@@ -1903,6 +2003,7 @@
       "Texas, US": "state-us-tx",
       "Thailand, TH": "country-th",
       "The Netherlands, NL": "country-nl",
+      "Tunisia, TN": "country-tn",
       "Türkiye, TR": "country-tr",
       "Ukraine, UA": "country-ua",
       "United Arab Emirates, AE": "uae",

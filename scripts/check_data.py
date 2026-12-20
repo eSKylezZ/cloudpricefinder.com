@@ -267,6 +267,12 @@ def main() -> int:
 
     # Informational only: a provider launching a region must not block fresh prices.
     unmapped = unmapped_regions(new_index, Path(__file__).resolve().parent / "data" / "region_locations.json")
+    # Vast.ai regions are wherever its hosts happen to be that day. Counting them
+    # in one line keeps a real new cloud region from being buried in the list.
+    vast = [r for r in unmapped if r.startswith("vast:")]
+    unmapped = [r for r in unmapped if r not in vast]
+    if vast:
+        report += f"\n{len(vast)} Vast.ai host place(s) aren't in the location map (not a problem).\n"
     if unmapped:
         report += (
             "\n### ℹ️ Regions without a location\n"

@@ -1400,7 +1400,7 @@ def fetch_gcp_data(
 
     # --- Step 1: Resolve the Compute Engine service ID ---
     logger.info("Resolving Compute Engine service ID from Billing API...")
-    services_params: Dict[str, Any] = {"pageSize": 500}
+    services_params: Dict[str, Any] = {"pageSize": 5000}  # ~1,800 services, one page
     if api_key:
         session.headers["X-Goog-Api-Key"] = api_key  # header, never in URLs/logs
     services_data = _get_json(
@@ -1410,7 +1410,7 @@ def fetch_gcp_data(
     )
     compute_service_id: Optional[str] = None
     for svc in services_data.get("services", []):
-        if COMPUTE_SERVICE_NAME in svc.get("displayName", ""):
+        if svc.get("displayName", "").strip() == COMPUTE_SERVICE_NAME:
             compute_service_id = svc["name"].split("/")[-1]
             logger.debug("Found Compute Engine service")
             break
