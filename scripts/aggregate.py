@@ -34,7 +34,7 @@ REGION_PRICES_DIR = DATA_DIR / "regions"
 SPOT_PRICES_DIR = DATA_DIR / "regions-spot"
 LOCATIONS_SRC = REPO_ROOT / "scripts" / "data" / "region_locations.json"
 
-PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "noderings", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
+PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "noderings", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner", "apidly"]
 
 # Fields excluded from family-level summary files.
 # regionPricing and locationDetails are stripped because they are large and
@@ -116,6 +116,7 @@ PRIMARY_REGION: dict[str, str] = {
     "scaleway": "fr-par",  # Paris — Scaleway default
     "vultr": "ewr",     # New Jersey — Vultr default
     "vast": "global",
+    "apidly": "global",
     "hetzner": "fsn1",   # Vast has no regions; sentinel triggers priceUSD_hourly fallback
     "linode": "us-lax",
     "cherry": "LT-Siauliai",

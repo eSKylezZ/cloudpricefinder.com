@@ -39,6 +39,7 @@ export const PROVIDERS: readonly ProviderMeta[] = [
   { id: 'ibm', slug: 'ibm-cloud', label: 'IBM', displayName: 'IBM Cloud', badge: 'bg-slate-700 text-slate-50 dark:bg-slate-400 dark:text-slate-950' },
   { id: 'kamatera', slug: 'kamatera', label: 'Kamatera', displayName: 'Kamatera', badge: 'bg-sky-700 text-white' },
   { id: 'contabo', slug: 'contabo', label: 'Contabo', displayName: 'Contabo', badge: 'bg-yellow-200 text-yellow-900 dark:bg-yellow-400/30 dark:text-yellow-300' },
+  { id: 'apidly', slug: 'apidly-cloud', label: 'Apidly', displayName: 'Apidly Cloud', badge: 'bg-emerald-200 text-emerald-900 dark:bg-emerald-400/30 dark:text-emerald-300' },
   { id: 'hetzner', slug: 'hetzner', label: 'Hetzner', displayName: 'Hetzner', badge: 'bg-red-700 text-white' },
 ];
 

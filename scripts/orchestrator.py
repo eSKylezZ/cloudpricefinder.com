@@ -69,6 +69,10 @@ PROVIDER_CONFIG = {
         'enabled': True,
         'description': 'IBM Cloud VPC'
     },
+    'apidly': {
+        'enabled': True,
+        'description': 'Apidly Cloud GPU servers'
+    },
     'verda': {
         'enabled': True,
         'description': 'Verda (DataCrunch) GPU cloud'
@@ -140,6 +144,7 @@ MODULE_FETCHERS: Dict[str, Tuple[str, str]] = {
     'kamatera': ('fetch_kamatera', 'fetch_kamatera_data'),
     'ibm': ('fetch_ibm', 'fetch_ibm_data'),
     'verda': ('fetch_verda', 'fetch_verda_data'),
+    'apidly': ('fetch_apidly', 'fetch_apidly_data'),
     'cherry': ('fetch_cherry', 'fetch_cherry_data'),
     'linode': ('fetch_linode', 'fetch_linode_data'),
     'noderings': ('fetch_noderings', 'fetch_noderings_data'),  # marketplace (public CSV index)
