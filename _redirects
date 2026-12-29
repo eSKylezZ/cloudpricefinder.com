@@ -8,6 +8,9 @@
 /instances/* /compare 301
 /comparison/* / 301
 
+# Provider removed 2026-12
+/providers/noderings/* / 301
+
 # Old /app/ links
 /app/* / 301
 

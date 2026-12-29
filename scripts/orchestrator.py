@@ -110,10 +110,6 @@ PROVIDER_CONFIG = {
         'enabled': True,
         'description': 'Akamai (Linode)'
     },
-    'noderings': {
-        'enabled': True,
-        'description': 'NodeRings marketplace (public VPS price index CSV)'
-    },
     'scaleway': {
         'enabled': True,  # v3.1 — disabled for v1 launch
         'description': 'Scaleway'
@@ -142,7 +138,6 @@ MODULE_FETCHERS: Dict[str, Tuple[str, str]] = {
     'verda': ('fetch_verda', 'fetch_verda_data'),
     'cherry': ('fetch_cherry', 'fetch_cherry_data'),
     'linode': ('fetch_linode', 'fetch_linode_data'),
-    'noderings': ('fetch_noderings', 'fetch_noderings_data'),  # marketplace (public CSV index)
 }
 
 # Side fetchers that enrich a provider's records instead of producing their

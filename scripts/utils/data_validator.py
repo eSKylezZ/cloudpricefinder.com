@@ -105,7 +105,7 @@ REQUIRED_FIELDS = [
     'lastUpdated'
 ]
 
-VALID_PROVIDERS = ['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vast', 'vultr', 'linode', 'cherry', 'verda', 'ibm', 'kamatera', 'contabo', 'hetzner', 'noderings']
+VALID_PROVIDERS = ['aws', 'azure', 'gcp', 'oci', 'ovh', 'scaleway', 'vast', 'vultr', 'linode', 'cherry', 'verda', 'ibm', 'kamatera', 'contabo', 'hetzner']
 VALID_TYPES = [
     'cloud-server',
     'cloud-loadbalancer', 

@@ -34,7 +34,7 @@ REGION_PRICES_DIR = DATA_DIR / "regions"
 SPOT_PRICES_DIR = DATA_DIR / "regions-spot"
 LOCATIONS_SRC = REPO_ROOT / "scripts" / "data" / "region_locations.json"
 
-PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "noderings", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
+PROVIDERS = ["aws", "azure", "gcp", "oci", "ovh", "scaleway", "vultr", "vast", "linode", "cherry", "verda", "ibm", "kamatera", "contabo", "hetzner"]
 
 # Fields excluded from family-level summary files.
 # regionPricing and locationDetails are stripped because they are large and
