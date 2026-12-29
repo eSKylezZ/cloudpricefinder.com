@@ -160,6 +160,8 @@ Pull requests are welcome. The easiest contributions are:
 
 For large changes, open an issue first to discuss the approach.
 
+Want to add a provider? Read the [provider rules](CONTRIBUTING.md#adding-a-provider) first.
+
 ## License
 
 MIT — see [LICENSE](LICENSE) for details.
