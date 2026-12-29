@@ -101,6 +101,7 @@ npm run fetch-data     # python scripts/orchestrator.py
 - `data/providers/_archive/` contains disabled secondary providers — kept for v3.1
 - Never commit secrets; `GCP_API_KEY` goes in `.env` (gitignored) or GitHub Actions secrets
 - The `local/` directory at repo root is gitignored — use it for developer scratch files
+- New providers must meet the rules in `CONTRIBUTING.md` (12+ months trading, independent reviews, public keyless source, disclosed connections)
 
 ## Schema
 
