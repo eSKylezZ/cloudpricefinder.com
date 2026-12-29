@@ -32,7 +32,6 @@ export const PROVIDERS: readonly ProviderMeta[] = [
   { id: 'scaleway', slug: 'scaleway', label: 'Scaleway', displayName: 'Scaleway', badge: 'bg-purple-200 text-purple-900 dark:bg-purple-400/30 dark:text-purple-300' },
   { id: 'vultr', slug: 'vultr', label: 'Vultr', displayName: 'Vultr', badge: 'bg-cyan-100 text-cyan-900 dark:bg-cyan-400/20 dark:text-cyan-300' },
   { id: 'vast', slug: 'vast-ai', label: 'Vast.ai', displayName: 'Vast.ai', badge: 'bg-pink-200 text-pink-900 dark:bg-pink-400/30 dark:text-pink-300' },
-  { id: 'noderings', slug: 'noderings', label: 'NodeRings', displayName: 'NodeRings (marketplace)', badge: 'bg-pink-700 text-white' },
   { id: 'linode', slug: 'akamai-linode', label: 'Linode', displayName: 'Akamai (Linode)', badge: 'bg-teal-200 text-teal-900 dark:bg-teal-300 dark:text-teal-950' },
   { id: 'cherry', slug: 'cherry-servers', label: 'Cherry', displayName: 'Cherry Servers', badge: 'bg-fuchsia-700 text-white' },
   { id: 'verda', slug: 'verda', label: 'Verda', displayName: 'Verda (DataCrunch)', badge: 'bg-lime-200 text-lime-900 dark:bg-lime-400/30 dark:text-lime-300' },

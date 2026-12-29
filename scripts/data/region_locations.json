@@ -1811,11 +1811,6 @@
       "us-southeast": "atlanta",
       "us-west": "silicon-valley"
     },
-    "noderings": {
-      "amsterdam": "amsterdam",
-      "ashburn": "virginia-us",
-      "phoenix": "arizona-us"
-    },
     "oci": {
       "af-johannesburg-1": "johannesburg",
       "ap-chuncheon-1": "chuncheon",
